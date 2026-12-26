@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Es gibt unendlich viele Primzahlen – Zwölf Stufen</title>
+<meta name="description" content="Nach so vielen Schritten wie dem Produkt der Primzahlen stehen alle Räder auf null. Einen Schritt später stehen alle daneben.">
+<link rel="icon" href="../assets/winkel.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/buch.css">
+</head>
+<body class="kapitel" data-kapitel="primzahlen">
+<noscript>
+  <a href="../index.html#inhalt">Zwölf Stufen · Inhaltsverzeichnis</a>
+  <h1>Es gibt unendlich viele Primzahlen</h1>
+  <p>Für das bewegte Bild und den Formelsatz ist JavaScript nötig. <a href="../index.html#entstehung">Zur Rolle der KI</a></p>
+</noscript>
+
+<article>
+
+<section class="satz" data-name="Satz von Euklid" data-legende="Jedes Rad gehört zu einer Primzahl $p$ und rückt pro Zählschritt um eine von $p$ Stellen weiter. Der Zeiger steht genau dann oben, wenn $p$ die Zahl $n$ teilt.">
+<p>Zu jeder endlichen Liste von Primzahlen gibt es eine Primzahl, die nicht in der Liste steht. Es gibt also unendlich viele Primzahlen.</p>
+</section>
+
+<section>
+<p class="definition">Natürliche Zahlen sind hier die Zahlen $1, 2, 3, \dots$ Eine natürliche Zahl $d$ teilt eine natürliche Zahl $n$, wenn es eine natürliche Zahl $m$ mit $n = d \cdot m$ gibt. Eine Primzahl ist eine natürliche Zahl grösser als $1$, die nur von $1$ und von sich selbst geteilt wird.</p>
+</section>
+
+<section class="idee">
+<p>Das Produkt aller Primzahlen einer Liste ist durch jede von ihnen teilbar. Die nächste Zahl nach dem Produkt lässt bei jeder dieser Primzahlen den Rest $1$. Sie hat aber wie jede Zahl ab $2$ einen Primteiler. Dieser Primteiler fehlt in der Liste.</p>
+</section>
+
+<section>
+<p class="bemerkung" data-name="Vorausgesetzt">Jede nichtleere Menge natürlicher Zahlen enthält eine kleinste Zahl.</p>
+</section>
+
+<section class="schritt" data-legende="Die Zahl $n$ als Rechteck mit möglichst wenigen Reihen, aber mehr als einer. Die Zahl der Reihen ist der kleinste Teiler grösser als $1$. Ist $n$ eine Primzahl, so zeigt das Bild eine einzige Reihe, und der kleinste Teiler ist $n$ selbst.">
+<h3>Jede Zahl ab 2 hat einen Primteiler</h3>
+<p>Sei $n \ge 2$. Die Menge der Teiler von $n$, die grösser als $1$ sind, ist nicht leer, denn sie enthält $n$ selbst. Sei $q$ ihre kleinste Zahl.</p>
+<p>Angenommen, $q$ wäre keine Primzahl. Dann hätte $q$ einen Teiler $d$, der weder $1$ noch $q$ ist, also $q = d \cdot e$. Wegen $e \ge 1$ ist $d \le q$, und deshalb gilt $1 \lt d \lt q$. Weil $q$ die Zahl $n$ teilt, gilt $n = q \cdot m = d \cdot (e \cdot m)$. Damit wäre $d$ ein Teiler von $n$, der grösser als $1$ und kleiner als $q$ ist. Das widerspricht der Wahl von $q$.</p>
+<p>Also ist $q$ eine Primzahl, und $q$ teilt $n$.</p>
+</section>
+
+<section class="schritt" data-legende="Der Zähler läuft bis zum Produkt $P$ der Liste. Dort stehen alle Zeiger oben.">
+<h3>Das Produkt der Liste</h3>
+<p>Für die leere Liste ist nichts zu zeigen, weil in ihr die Primzahl $2$ fehlt. Gegeben sei deshalb eine endliche Liste von Primzahlen $p_1, p_2, \dots, p_k$ mit $k \ge 1$. Sei
+$$P = p_1 \cdot p_2 \cdots p_k$$
+ihr Produkt. Jede Primzahl $p_i$ der Liste teilt $P$, denn $P$ ist $p_i$ mal das Produkt der übrigen Faktoren.</p>
+</section>
+
+<section class="schritt" data-legende="Ein Zählschritt weiter stehen alle Zeiger eine Stelle neben der Marke. Keine Primzahl der Liste teilt $P + 1$.">
+<h3>Ein Schritt weiter</h3>
+<p>Sei $N = P + 1$. Angenommen, eine Primzahl $p_i$ der Liste teilt $N$. Dann gibt es natürliche Zahlen $s$ und $t$ mit $N = p_i \cdot s$ und $P = p_i \cdot t$. Daraus folgt
+$$1 = N - P = p_i \cdot (s - t).$$
+Die Zahl $s - t$ ist positiv, weil das Produkt $1$ ergibt. Zwei natürliche Zahlen haben aber nur dann das Produkt $1$, wenn beide gleich $1$ sind. Das widerspricht $p_i \ge 2$.</p>
+<p>Keine Primzahl der Liste teilt also $N$.</p>
+</section>
+
+<section class="schritt" data-legende="Der kleinste Primteiler von $P + 1$ fehlt in der Liste. Der Knopf nimmt ihn als neues Rad auf, und das Spiel beginnt von vorn.">
+<h3>Eine Primzahl ausserhalb der Liste</h3>
+<p>Es ist $N = P + 1 \ge 3$. Nach Schritt 1 hat $N$ einen Primteiler $q$. Nach Schritt 3 ist $q$ keine der Primzahlen $p_1, \dots, p_k$. Die Liste enthält also nicht alle Primzahlen.</p>
+<p>Das gilt für jede endliche Liste. Keine endliche Liste enthält deshalb alle Primzahlen, und es gibt unendlich viele.</p>
+</section>
+
+<section class="nachsatz">
+<p>Der Beweis steht in Euklids <em>Elementen</em>, Buch IX, Proposition 20. Euklid nimmt nicht an, die Liste sei vollständig. Er gibt ein Verfahren an, das aus jeder endlichen Liste eine weitere Primzahl gewinnt.</p>
+<p>Die Zahl $P + 1$ muss selbst keine Primzahl sein. Für die Liste $2, 3, 5, 7, 11, 13$ ist $P + 1 = 30031 = 59 \cdot 509$. Das Bild zeigt diesen Fall, wenn die Liste «2 bis 13» gewählt wird.</p>
+<p>Wer mit der Liste aus der einzigen Primzahl $2$ beginnt und immer den kleinsten Primteiler von $P + 1$ aufnimmt, erhält die Folge $2, 3, 7, 43, 13, 53, 5, \dots$ Ob in dieser Folge jede Primzahl irgendwann vorkommt, ist nicht bekannt.</p>
+</section>
+
+</article>
+
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/kapitel.js"></script>
+<script src="../assets/buch.js"></script>
+<script>
+Buch.buehne(function (B) {
+  var ctx = B.ctx;
+  var START = { a: [2, 3, 5], b: [2, 3, 5, 7, 11, 13], c: [2] }, MAXRAD = 7;
+  var liste = START.a.slice();
+  var neuIndex = -1, neuZeit = 0;   // zuletzt aufgenommenes Rad, für das Einblenden
+  var z = 0;                        // Zählerstand, zwischen ganzen Zahlen stetig
+  var folge = [], fahrt = null;     // geplante und laufende Zählerfahrt
+  var takt = 0;                     // Uhr für den freien Lauf in Schritt 0
+  var punkte = B.lauf(0, 2.5);      // 1 = Punktrechteck von Schritt 1 statt der Räder
+
+  function produkt() { return liste.reduce(function (p, q) { return p * q; }, 1); }
+  function kleinsterTeiler(n) { for (var d = 2; d * d <= n; d++) if (n % d === 0) return d; return n; }
+  // Zahl mit schmalen Abständen zwischen Dreiergruppen, für KaTeX.
+  function zahl(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\\,'); }
+
+  function fahre(ziele) { folge = ziele.slice(); fahrt = null; }
+  function zuPplusEins() {
+    var P = produkt();
+    if (!fahrt && Math.abs(z - (P + 1)) < 1e-9) return;
+    if (!fahrt && Math.abs(z - P) < 1e-9) fahre([{ ziel: P + 1, dauer: 0.8 }]);
+    else fahre([{ ziel: P, dauer: 1.5 }, { ziel: P + 1, dauer: 0.8 }]);
+  }
+  function bewegeZaehler() {
+    if (!fahrt && folge.length) { var f = folge.shift(); fahrt = { von: z, bis: f.ziel, t: 0, dauer: f.dauer }; }
+    if (!fahrt) return;
+    if (!B.bewegt) { z = fahrt.bis; fahrt = null; while (folge.length) z = folge.shift().ziel; return; }
+    fahrt.t += B.dt;
+    var q = B.klemm(fahrt.t / fahrt.dauer, 0, 1);
+    z = fahrt.von + (fahrt.bis - fahrt.von) * B.ease.io(q);
+    if (q >= 1) { z = fahrt.bis; fahrt = null; }
+  }
+
+  var wahl = B.wahl('Liste', [['a', '2, 3, 5'], ['b', '2 bis 13'], ['c', 'nur 2']], 'a', function (v) {
+    liste = START[v].slice(); neuIndex = -1; takt = 0; z = 0; folge = []; fahrt = null;
+    weiter.sperre(false);
+    if (B.schritt === 2) fahre([{ ziel: produkt(), dauer: 1.5 }]);
+    if (B.schritt >= 3) zuPplusEins();
+  });
+  var weiter = B.knopf('Nächste Primzahl aufnehmen', function () {
+    if (liste.length >= MAXRAD) return;
+    liste.push(kleinsterTeiler(produkt() + 1));
+    neuIndex = liste.length - 1; neuZeit = B.t;
+    if (liste.length >= MAXRAD) weiter.sperre(true);
+    zuPplusEins();
+  });
+  var nWahl = B.regler('n', { min: 2, max: 60, wert: 35 });
+
+  // Ein Rad für die Primzahl p. `stand` ist der Zählerstand, `deck` die Deckkraft.
+  function rad(cx, cy, r, p, stand, deck, ruht) {
+    var rest = ((stand % p) + p) % p, oben = Math.min(rest, p - rest) < 0.04;
+    var w = -Math.PI / 2 + 2 * Math.PI * rest / p, rr = r * 0.8;
+    B.kreis(cx, cy, r, { fuell: oben ? 'gelb' : 'blatt', rand: 'tinte', breite: 1.8, deck: deck });
+    // Marke über dem Rad: hier steht der Zeiger, wenn p teilt.
+    B.pfad([[cx - 6, cy - r - 12], [cx + 6, cy - r - 12], [cx, cy - r - 3]], { fuell: 'tinte', deck: deck });
+    if (p <= 36) {
+      var pr = B.klemm(r * 0.055, 1.4, 3.2);
+      ctx.globalAlpha = deck * 0.75; ctx.fillStyle = B.farbe('tinte'); ctx.beginPath();
+      for (var i = 0; i < p; i++) {
+        var wi = -Math.PI / 2 + 2 * Math.PI * i / p, x = cx + rr * Math.cos(wi), y = cy + rr * Math.sin(wi);
+        ctx.moveTo(x + pr, y); ctx.arc(x, y, pr, 0, 6.2832);
+      }
+      ctx.fill(); ctx.globalAlpha = 1;
+    } else {
+      // Viele Stellen werden nicht einzeln gezeichnet.
+      ctx.globalAlpha = deck * 0.7; ctx.strokeStyle = B.farbe('tinte'); ctx.lineWidth = 2; ctx.setLineDash([1, 4]);
+      ctx.beginPath(); ctx.arc(cx, cy, rr, 0, 6.2832); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+    }
+    var nabe = r * 0.4, zx = cx + rr * Math.cos(w), zy = cy + rr * Math.sin(w);
+    B.linie(cx + nabe * Math.cos(w), cy + nabe * Math.sin(w), zx, zy, { farbe: 'blau', breite: Math.max(2, r * 0.06), deck: deck });
+    B.kreis(zx, zy, B.klemm(r * 0.12, 3.5, 8), { fuell: 'blau', deck: deck });
+    B.kreis(cx, cy, nabe, { fuell: 'weiss', rand: 'tinte', breite: 1.5, deck: deck });
+    B.text(String(p), cx, cy + 1, { gr: Math.max(11, nabe * (p > 99 ? 0.72 : 0.95)), fett: 750, deck: deck });
+    if (ruht) {
+      var rz = Math.round(rest) % p;
+      B.text(rz === 0 ? 'teilt n' : 'Rest ' + rz, cx, cy + r + 15, { gr: 13, fett: rz === 0 ? 720 : 560, farbe: rz === 0 ? 'tinte' : 'blei', deck: deck });
+    }
+  }
+
+  function raeder(deck, oben) {
+    var k = liste.length, H = B.h - oben - 8, best = null;
+    for (var reihen = 1; reihen <= 3; reihen++) {
+      var sp = Math.ceil(k / reihen), zw = (B.w - 16) / sp, zh = H / reihen;
+      var r = Math.min(zw * 0.42, (zh - 44) * 0.5, 118);
+      if (!best || r > best.r) best = { r: r, reihen: reihen, sp: sp, zw: zw, zh: zh };
+    }
+    var ruht = !fahrt && !folge.length && B.schritt !== 0;
+    for (var i = 0; i < k; i++) {
+      var zeile = Math.floor(i / best.sp), inZeile = Math.min(best.sp, k - zeile * best.sp), spalte = i - zeile * best.sp;
+      var cx = B.w / 2 + (spalte - (inZeile - 1) / 2) * best.zw, cy = oben + (zeile + 0.5) * best.zh - 2;
+      var d = deck;
+      if (i === neuIndex && B.bewegt) d *= B.ease.aus(B.klemm((B.t - neuZeit) / 0.6, 0, 1));
+      rad(cx, cy, Math.max(8, best.r), liste[i], z, d, ruht || B.schritt === 0);
+    }
+  }
+
+  function rechteck(deck) {
+    var n = nWahl.wert, q = kleinsterTeiler(n), prim = q === n;
+    var reihen = prim ? 1 : q, spalten = n / reihen;
+    var oben = 92, W = B.welt({ x: [0, spalten], y: [0, reihen], bereich: { x: 0, y: oben, w: B.w, h: B.h - oben }, rand: 26 });
+    var r = Math.max(1.6, Math.min(W.L(1) * 0.36, 16));
+    for (var i = 0; i < reihen; i++) for (var j = 0; j < spalten; j++) {
+      B.kreis(W.X(j + 0.5), W.Y(i + 0.5), r, { fuell: !prim && j === 0 ? 'rot' : 'blau', deck: deck });
+    }
+    var gr = B.klemm(B.w / 22, 16, 24);
+    B.marke('pn', prim ? 'n = ' + n : 'n = ' + n + ' = ' + q + ' \\cdot ' + (n / q), B.w / 2, 30, { gr: gr, deck: deck });
+    B.marke('pq', prim ? n + ' ist selbst eine Primzahl' : 'Der kleinste Teiler grösser als 1 ist ' + q, B.w / 2, 64, { text: true, gr: B.klemm(B.w / 30, 12.5, 15), deck: deck });
+  }
+
+  return {
+    schritt: function (s) {
+      punkte.ziel = s === 1 ? 1 : 0;
+      nWahl.zeige(s === 1); wahl.zeige(s !== 1); weiter.zeige(s === 4);
+      var P = produkt();
+      if (s === 0) { folge = []; fahrt = null; takt = 0; z = 0; }
+      if (s === 2) fahre([{ ziel: P, dauer: 1.5 }]);
+      if (s >= 3) zuPplusEins();
+    },
+    zeichne: function () {
+      var s = B.schritt, P = produkt();
+      if (s === 0) {
+        // Freier Lauf: Der Zähler rückt Schritt für Schritt bis 30 und beginnt von vorn.
+        if (B.bewegt) {
+          takt += B.dt * 1.5;
+          var ganz = Math.floor(takt) % 34;
+          z = ganz >= 30 ? 30 : ganz + B.ease.io(B.klemm((takt % 1) / 0.45, 0, 1));
+        } else z = 6;
+      } else bewegeZaehler();
+
+      var dp = punkte.wert, dr = 1 - dp;
+      if (dp > 0.01) rechteck(dp);
+      if (dr > 0.01) {
+        var gr = B.klemm(B.w / 24, 14, 20), n = Math.round(z), ruht = !fahrt && !folge.length;
+        B.marke('n', 'n = ' + zahl(n), B.w / 2, 26, { gr: gr * 1.25, deck: dr });
+        var zeile = '';
+        if (s >= 2) {
+          var prod = liste.join(' \\cdot ');
+          if (ruht && n === P) zeile = 'P = ' + prod + ' = ' + zahl(P);
+          else if (ruht && n === P + 1) {
+            var q = kleinsterTeiler(P + 1);
+            if (s === 3) zeile = 'P + 1 = ' + prod + ' + 1 = ' + zahl(P + 1);
+            else zeile = q === P + 1 ? String(P + 1).replace(/\B(?=(\d{3})+(?!\d))/g, '\u2009') + ' ist eine Primzahl' : zahl(P + 1) + ' = ' + q + ' \\cdot ' + zahl((P + 1) / q);
+          }
+        }
+        if (zeile) B.marke('zeile', zeile, B.w / 2, 62, { gr: B.klemm(B.w / 30, 12, 18), deck: dr, text: zeile.indexOf('Primzahl') > 0 });
+        raeder(dr, s >= 2 ? 96 : 62);
+      }
+    }
+  };
+});
+</script>
+</body>
+</html>

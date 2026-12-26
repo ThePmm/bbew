@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Der Zwei-Quadrate-Satz – Zwölf Stufen</title>
+<meta name="description" content="Windmühlen aus einem Quadrat und vier Rechtecken paaren sich. Eine bleibt übrig und erzwingt die Zerlegung.">
+<link rel="icon" href="../assets/winkel.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/buch.css">
+</head>
+<body class="kapitel" data-kapitel="zwei-quadrate">
+<noscript>
+  <a href="../index.html#inhalt">Zwölf Stufen · Inhaltsverzeichnis</a>
+  <h1>Der Zwei-Quadrate-Satz</h1>
+  <p>Für das bewegte Bild und den Formelsatz ist JavaScript nötig. <a href="../index.html#entstehung">Zur Rolle der KI</a></p>
+</noscript>
+
+<article>
+
+<section class="satz" data-name="Zwei-Quadrate-Satz" data-legende="Die $p$ Kästchen einer Primzahl $p = 4k+1$, gelegt als zwei Quadrate. Der Regler wählt die Primzahl.">
+<p>Jede Primzahl $p$ der Form $p = 4k + 1$ ist die Summe zweier Quadratzahlen. Es gibt also natürliche Zahlen $a$ und $b$ mit
+$$p = a^2 + b^2.$$</p>
+</section>
+
+<section class="idee">
+<p>Die Lösungen der Gleichung $x^2 + 4yz = p$ in natürlichen Zahlen lassen sich als Windmühlen aus $p$ Kästchen zeichnen. Eine Abbildung liest jede Windmühle auf eine zweite Art und ordnet die Windmühlen so zu Paaren. Genau eine Windmühle bleibt dabei allein, also ist ihre Anzahl ungerade. Das Vertauschen von $y$ und $z$ bildet ebenfalls Paare. Bei ungerader Anzahl muss auch dabei eine Windmühle allein bleiben. Ihre Flügel sind Quadrate, und sie zeigt die gesuchte Zerlegung.</p>
+</section>
+
+<section class="schritt" data-legende="Eine Windmühle aus $p$ Kästchen. Sie besteht aus einem Quadrat der Seitenlänge $x$ und vier Flügeln mit den Seiten $y$ und $z$. Der Knopf blättert durch alle Windmühlen zu $p$.">
+<h3>Windmühlen</h3>
+<p>Sei $p = 4k + 1$ eine Primzahl. Mit $S$ wird die Menge aller Tripel $(x, y, z)$ natürlicher Zahlen bezeichnet, für die
+$$x^2 + 4yz = p$$
+gilt. Die Zahlen $x$, $y$, $z$ sind dabei mindestens $1$. Aus der Gleichung folgt, dass jede von ihnen kleiner als $p$ ist. Die Menge $S$ ist deshalb endlich. Sie ist nicht leer, denn das Tripel $(1, 1, k)$ gehört dazu.</p>
+<p>Ein Tripel aus $S$ wird als Windmühle gezeichnet. In der Mitte liegt ein Quadrat der Seitenlänge $x$. An jeder seiner vier Seiten sitzt ein Rechteck mit den Seiten $y$ und $z$ als Flügel. Der Flügel liegt mit einer Seite der Länge $y$ an der Quadratseite an, beginnt an einer Ecke des Quadrats und steht um $z$ nach aussen ab. Ist $y$ grösser als $x$, so ragt er über die nächste Ecke hinaus. Die vier Flügel gehen durch Vierteldrehungen um die Quadratmitte auseinander hervor und überlappen sich nicht. Die Windmühle besteht aus $x^2 + 4yz = p$ Kästchen.</p>
+</section>
+
+<section class="schritt" data-legende="Derselbe Umriss, zweimal gelesen. Das gelbe Innenquadrat wechselt, die Kästchen bleiben liegen.">
+<h3>Eine zweite Lesart derselben Windmühle</h3>
+<p>Die Abbildung $f$ ordnet jedem Tripel aus $S$ ein neues Tripel zu. Sie unterscheidet drei Fälle.</p>
+<ul>
+<li>Fall A. Ist $x \lt y - z$, so ist $f(x, y, z) = (x + 2z,\; z,\; y - x - z)$.</li>
+<li>Fall B. Ist $y - z \lt x \lt 2y$, so ist $f(x, y, z) = (2y - x,\; y,\; x - y + z)$.</li>
+<li>Fall C. Ist $x \gt 2y$, so ist $f(x, y, z) = (x - 2y,\; x - y + z,\; y)$.</li>
+</ul>
+<p>Die Grenzfälle kommen in $S$ nicht vor. Aus $x = y - z$ folgt $p = (y - z)^2 + 4yz = (y + z)^2$. Aus $x = 2y$ folgt $p = 4y^2 + 4yz = 4y(y + z)$. Beides ist für eine Primzahl unmöglich. Jedes Tripel aus $S$ gehört also zu genau einem der drei Fälle.</p>
+<p>Das Bild $f(x, y, z)$ liegt wieder in $S$. Die Bedingung des jeweiligen Falls sorgt dafür, dass alle drei Einträge mindestens $1$ sind. Die Gleichung bleibt erhalten, wie Ausmultiplizieren zeigt.
+$$\begin{aligned}
+(x + 2z)^2 + 4z(y - x - z) &= x^2 + 4yz,\\
+(2y - x)^2 + 4y(x - y + z) &= x^2 + 4yz,\\
+(x - 2y)^2 + 4(x - y + z)\,y &= x^2 + 4yz.
+\end{aligned}$$</p>
+<p>Im Bild behält die Windmühle unter $f$ ihren Umriss. In Fall A füllt sie ein grösseres Quadrat der Seitenlänge $x + 2z$ aus, und die überstehenden Enden der alten Flügel sind die neuen Flügel. In Fall C wird das Innenquadrat auf die Seitenlänge $x - 2y$ verkleinert, und der abgeschnittene Rahmen wird den Flügeln zugeschlagen. In Fall B hat das neue Innenquadrat die Seitenlänge $2y - x$, und die Flügel drehen ihren Umlaufsinn um. Der Beweis benutzt nur die Formeln. Das Bild zeigt, woher sie kommen.</p>
+</section>
+
+<section class="schritt" data-legende="Alle Windmühlen zu $p$. Ein Rahmen fasst je zwei zusammen, die $f$ miteinander vertauscht.">
+<h3><span>Zweimal angewendet ändert $f$ nichts</span></h3>
+<p>Für jedes Tripel aus $S$ gilt $f(f(x, y, z)) = (x, y, z)$. Das Bild $f(x, y, z)$ wird dazu mit $(x', y', z')$ bezeichnet.</p>
+<p>In Fall A ist $x' = x + 2z$ und $y' = z$, also $x' \gt 2y'$. Auf das Bild ist Fall C anzuwenden, und es ergibt sich
+$$(x' - 2y',\; x' - y' + z',\; y') = (x,\; y,\; z).$$</p>
+<p>In Fall C ist $x' = x - 2y$, $y' = x - y + z$ und $z' = y$. Wegen $y' - z' = x - 2y + z \gt x'$ ist Fall A anzuwenden, und es ergibt sich
+$$(x' + 2z',\; z',\; y' - x' - z') = (x,\; y,\; z).$$</p>
+<p>In Fall B ist $x' = 2y - x$, $y' = y$ und $z' = x - y + z$. Es gilt $y' - z' = 2y - x - z \lt x'$ und $x' \lt 2y'$. Das Bild liegt wieder in Fall B, und es ergibt sich
+$$(2y' - x',\; y',\; x' - y' + z') = (x,\; y,\; z).$$</p>
+<p>Die Fälle A und C tauschen also die Rollen, und Fall B führt in sich zurück.</p>
+</section>
+
+<section class="schritt" data-legende="Rot gerahmt ist das Kreuz $(1, 1, k)$. Es ist die einzige Windmühle, die $f$ nicht verändert. Alle anderen stehen in Paaren.">
+<h3>Genau eine Windmühle bleibt allein</h3>
+<p>Ein Fixpunkt von $f$ ist ein Tripel mit $f(x, y, z) = (x, y, z)$. In Fall A wird der erste Eintrag grösser, in Fall C wird er kleiner. Ein Fixpunkt liegt deshalb in Fall B. Dort verlangt der erste Eintrag $2y - x = x$, also $x = y$. Der dritte Eintrag $x - y + z$ ist dann von selbst gleich $z$. Für ein solches Tripel gilt
+$$p = x^2 + 4xz = x\,(x + 4z).$$
+Der zweite Faktor ist grösser als $1$, und $p$ ist prim. Also ist $x = 1$, damit $y = 1$ und $z = k$. Das Tripel $(1, 1, k)$ erfüllt die Bedingung $1 - k \lt 1 \lt 2$ von Fall B. Es ist der einzige Fixpunkt von $f$.</p>
+<p class="hilfssatz">Sei $M$ eine endliche Menge und $h$ eine Abbildung von $M$ in sich mit $h(h(m)) = m$ für alle $m$. Dann ist die Anzahl der Elemente von $M$ gerade oder ungerade, je nachdem ob die Anzahl der Fixpunkte von $h$ gerade oder ungerade ist.</p>
+<p>Zum Beweis werden die Elemente betrachtet, die keine Fixpunkte sind. Jedes solche $m$ bildet mit $h(m)$ ein Paar aus zwei verschiedenen Elementen. Wegen $h(h(m)) = m$ gehört zu $h(m)$ dasselbe Paar. Die Elemente ohne Fixpunkteigenschaft zerfallen also in Paare, und ihre Anzahl ist gerade.</p>
+<p>Nach Schritt 3 erfüllt $f$ die Voraussetzung des Hilfssatzes, und $f$ hat genau einen Fixpunkt. Die Anzahl der Elemente von $S$ ist also ungerade.</p>
+</section>
+
+<section class="schritt" data-legende="Die neuen Paare bestehen aus je zwei Windmühlen, die durch Vertauschen von $y$ und $z$ auseinander hervorgehen. Die Windmühle ohne Partner hat quadratische Flügel. Sie fügen sich zu einem Quadrat der Seitenlänge $2y$.">
+<h3><span>Vertauschen von $y$ und $z$</span></h3>
+<p>Die Abbildung $g(x, y, z) = (x, z, y)$ führt $S$ in sich über, weil die Gleichung $x^2 + 4yz = p$ in $y$ und $z$ symmetrisch ist. Zweimal angewendet ändert auch sie nichts. Hätte $g$ keinen Fixpunkt, so wäre die Anzahl der Elemente von $S$ nach dem Hilfssatz gerade. Nach Schritt 4 ist sie ungerade. Also hat $g$ einen Fixpunkt. Das ist ein Tripel aus $S$ mit $y = z$, und für dieses gilt
+$$p = x^2 + 4y^2 = x^2 + (2y)^2.$$
+Die Zahlen $a = x$ und $b = 2y$ leisten das Verlangte.</p>
+</section>
+
+<section class="nachsatz">
+<p>Fermat teilte den Satz 1640 ohne Beweis mit, Euler bewies ihn gut hundert Jahre später. Der hier gezeigte Beweis stammt von Don Zagier, der ihn 1990 in einem einzigen Satz veröffentlichte. Die Abbildung $f$ geht auf Roger Heath-Brown zurück. Die Deutung der Tripel als Windmühlen stammt von Alexander Spivak.</p>
+<p>Der Beweis zeigt, dass es eine Zerlegung gibt. Er liefert kein Verfahren, das sie schneller findet als das Durchprobieren. Die Voraussetzung $p = 4k + 1$ wird nur gebraucht, damit das Kreuz $(1, 1, k)$ existiert. Für Primzahlen der Form $4k + 3$ gibt es keine Zerlegung, weil ein Quadrat bei Division durch $4$ nur den Rest $0$ oder $1$ lässt und die Summe zweier Quadrate deshalb nie den Rest $3$.</p>
+</section>
+
+</article>
+
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/kapitel.js"></script>
+<script src="../assets/buch.js"></script>
+<script>
+Buch.buehne(function (B) {
+  var ctx = B.ctx, PRIM = [13, 17, 29, 37, 41, 53, 61, 73];
+  var p = 0, S = [], M = [], gewaehlt = 0, blF = [], blG = [], fixG = 0;
+
+  // ---- Rechnen mit Tripeln ----
+
+  function loesungen(q) {
+    var L = [];
+    for (var x = 1; x * x < q; x += 2) {
+      var r = (q - x * x) / 4; if (r !== Math.floor(r)) continue;
+      for (var y = 1; y <= r; y++) if (r % y === 0) L.push([x, y, r / y]);
+    }
+    return L;
+  }
+  // Zagiers Abbildung f. Zusätzlich die Lage der zweiten Lesart im Gitter der
+  // ersten: Versatz o entlang der Diagonale und ob der Umlaufsinn der Flügel wechselt.
+  function partner(t) {
+    var x = t[0], y = t[1], z = t[2];
+    if (x < y - z) return { t: [x + 2 * z, z, y - x - z], gespiegelt: false, o: -z, fall: 'A' };
+    if (x < 2 * y) return { t: [2 * y - x, y, x - y + z], gespiegelt: true, o: x - y, fall: 'B' };
+    return { t: [x - 2 * y, x - y + z, y], gespiegelt: false, o: y, fall: 'C' };
+  }
+  // Fünf Rechtecke [u0, v0, u1, v1]: Innenquadrat und die Flügel unten, rechts, oben, links.
+  function teile(t, gespiegelt, o) {
+    var x = t[0], y = t[1], z = t[2];
+    return [[0, 0, x, x], [x - y, -z, x, 0], [x, x - y, x + z, x], [0, x, y, x + z], [-z, 0, 0, y]].map(function (q) {
+      if (gespiegelt) q = [q[1], q[0], q[3], q[2]];
+      return [q[0] + o, q[1] + o, q[2] + o, q[3] + o];
+    });
+  }
+  function huelle(rechtecke) {
+    var b = [Infinity, Infinity, -Infinity, -Infinity];
+    rechtecke.forEach(function (q) { b[0] = Math.min(b[0], q[0]); b[1] = Math.min(b[1], q[1]); b[2] = Math.max(b[2], q[2]); b[3] = Math.max(b[3], q[3]); });
+    return b;
+  }
+  // Randstrecken der Vereinigung aller Kästchen.
+  function umriss(rechtecke) {
+    var m = {}, zl = [], seg = [];
+    rechtecke.forEach(function (q) { for (var u = q[0]; u < q[2]; u++) for (var v = q[1]; v < q[3]; v++) { m[u + ',' + v] = 1; zl.push([u, v]); } });
+    zl.forEach(function (c) {
+      var u = c[0], v = c[1];
+      if (!m[(u - 1) + ',' + v]) seg.push([u, v, u, v + 1]);
+      if (!m[(u + 1) + ',' + v]) seg.push([u + 1, v, u + 1, v + 1]);
+      if (!m[u + ',' + (v - 1)]) seg.push([u, v, u + 1, v]);
+      if (!m[u + ',' + (v + 1)]) seg.push([u, v + 1, u + 1, v + 1]);
+    });
+    return seg;
+  }
+  function stelle(t) { for (var i = 0; i < S.length; i++) if (S[i][0] === t[0] && S[i][1] === t[1] && S[i][2] === t[2]) return i; return -1; }
+  function bloecke(bild) {
+    var bl = [], da = {};
+    S.forEach(function (t, i) {
+      if (da[i]) return;
+      var j = stelle(bild(t)); da[i] = da[j] = true;
+      if (j === i) bl.unshift([i]); else bl.push([i, j]);
+    });
+    return bl;
+  }
+
+  function neu() {
+    p = PRIM[wahlP.wert]; S = loesungen(p);
+    M = S.map(function (t) { var r = teile(t, false, 0); return { r: r, bb: huelle(r), rand: umriss(r) }; });
+    blF = bloecke(function (t) { return partner(t).t; });
+    blG = bloecke(function (t) { return [t[0], t[2], t[1]]; });
+    fixG = blG[0][0];
+    // Für die grosse Ansicht eine Windmühle, die f wirklich verändert.
+    gewaehlt = 0;
+    for (var i = 0; i < S.length; i++) if (stelle(partner(S[i]).t) !== i) { gewaehlt = i; break; }
+  }
+
+  var wahlP = B.regler('p', { min: 0, max: PRIM.length - 1, wert: 2, anzeige: function (i) { return String(PRIM[i]); }, bei: neu });
+  var weiter = B.knopf('Nächste Windmühle', function () { gewaehlt = (gewaehlt + 1) % S.length; B.ts = 0; });
+  var q = B.lauf(0, 1.1), zus = B.lauf(0, 0.8);
+  neu();
+
+  // ---- Zeichnen ----
+
+  // Abbildung eines Gitterausschnitts bb in das Rechteck R. v zeigt nach oben.
+  function sicht(bb, R, maxS) {
+    var s = Math.min(R.w / (bb[2] - bb[0]), R.h / (bb[3] - bb[1]), maxS || 60);
+    var cx = R.x + R.w / 2, cy = R.y + R.h / 2, mu = (bb[0] + bb[2]) / 2, mv = (bb[1] + bb[3]) / 2;
+    return { s: s, X: function (u) { return cx + (u - mu) * s; }, Y: function (v) { return cy - (v - mv) * s; } };
+  }
+  function kaestchen(V, u, v, tinte) {
+    var s = V.s, luft = s > 9 ? Math.max(0.6, s * 0.05) : 0.3;
+    ctx.fillStyle = B.farbe(tinte);
+    ctx.fillRect(V.X(u) + luft, V.Y(v + 1) + luft, s - 2 * luft, s - 2 * luft);
+  }
+  function muehle(V, rechtecke, deck) {
+    ctx.globalAlpha = deck;
+    rechtecke.forEach(function (r, k) {
+      for (var u = r[0]; u < r[2]; u++) for (var v = r[1]; v < r[3]; v++) kaestchen(V, u, v, k === 0 ? 'gelb' : 'blau');
+    });
+    ctx.globalAlpha = 1;
+  }
+  function fugen(V, rechtecke, deck, breite) {
+    ctx.globalAlpha = deck; ctx.strokeStyle = B.F.tinte; ctx.lineWidth = breite;
+    rechtecke.forEach(function (r) { ctx.strokeRect(V.X(r[0]), V.Y(r[3]), (r[2] - r[0]) * V.s, (r[3] - r[1]) * V.s); });
+    ctx.globalAlpha = 1;
+  }
+  function rand(V, seg, breite) {
+    ctx.strokeStyle = B.F.tinte; ctx.lineWidth = breite; ctx.beginPath();
+    seg.forEach(function (g) { ctx.moveTo(V.X(g[0]), V.Y(g[1])); ctx.lineTo(V.X(g[2]), V.Y(g[3])); });
+    ctx.stroke();
+  }
+  function karo(V, bb) {
+    ctx.strokeStyle = B.a('blau', 0.16); ctx.lineWidth = 1; ctx.beginPath();
+    var u0 = bb[0] - Math.ceil(B.w / V.s), u1 = bb[2] + Math.ceil(B.w / V.s), v0 = bb[1] - Math.ceil(B.h / V.s), v1 = bb[3] + Math.ceil(B.h / V.s);
+    for (var u = u0; u <= u1; u++) { var px = Math.round(V.X(u)) + 0.5; if (px < 0 || px > B.w) continue; ctx.moveTo(px, 0); ctx.lineTo(px, B.h); }
+    for (var v = v0; v <= v1; v++) { var py = Math.round(V.Y(v)) + 0.5; if (py < 0 || py > B.h) continue; ctx.moveTo(0, py); ctx.lineTo(B.w, py); }
+    ctx.stroke();
+  }
+  // Namen x, y, z an Innenquadrat und oberem Flügel einer Lesart.
+  function namen(V, t, gespiegelt, o, deck) {
+    var x = t[0], y = t[1], z = t[2], gr = B.klemm(V.s * 0.62, 14, 21), ab = gr * 0.85;
+    B.marke('nx', 'x', V.X(o + x / 2), V.Y(o + x / 2), { gr: gr, deck: deck, platte: true });
+    if (!gespiegelt) {
+      B.marke('ny', 'y', V.X(o + y / 2), V.Y(o + x + z) - ab, { gr: gr, deck: deck, platte: true });
+      B.marke('nz', 'z', V.X(o + y) + ab, V.Y(o + x + z / 2), { gr: gr, deck: deck, platte: true });
+    } else {
+      B.marke('ny', 'y', V.X(o + x + z) + ab, V.Y(o + y / 2), { gr: gr, deck: deck, platte: true });
+      B.marke('nz', 'z', V.X(o + x + z / 2), V.Y(o + y) - ab, { gr: gr, deck: deck, platte: true });
+    }
+  }
+  // Die Windmühle mit y = z und ihre Umlagerung zu zwei Quadraten (e = 0 Windmühle, e = 1 Quadrate).
+  function zusammen(R, t, e, maxS, gross) {
+    var x = t[0], y = t[1], r = teile(t, false, 0), U0 = x + 1, V0 = Math.floor((x - 2 * y) / 2);
+    var ziel = [null, [U0 + y, V0], [U0 + y, V0 + y], [U0, V0 + y], [U0, V0]];
+    var b0 = huelle(r), b1 = [0, Math.min(0, V0), U0 + 2 * y, Math.max(x, V0 + 2 * y)];
+    var bb = [B.lerp(b0[0], b1[0], e), B.lerp(b0[1], b1[1], e), B.lerp(b0[2], b1[2], e), B.lerp(b0[3], b1[3], e)];
+    var V = sicht(bb, R, maxS);
+    if (gross) karo(V, bb);
+    r.forEach(function (q0, k) {
+      for (var u = q0[0]; u < q0[2]; u++) for (var v = q0[1]; v < q0[3]; v++) {
+        if (k === 0) kaestchen(V, u, v, 'gelb');
+        else kaestchen(V, B.lerp(u, ziel[k][0] + u - q0[0], e), B.lerp(v, ziel[k][1] + v - q0[1], e), 'blau');
+      }
+    });
+    if (e > 0.995) {
+      ctx.strokeStyle = B.F.tinte; ctx.lineWidth = gross ? 2 : 1.3;
+      ctx.strokeRect(V.X(0), V.Y(x), x * V.s, x * V.s);
+      ctx.strokeRect(V.X(U0), V.Y(V0 + 2 * y), 2 * y * V.s, 2 * y * V.s);
+      if (gross) {
+        var gr = B.klemm(V.s * 0.6, 15, 24);
+        B.marke('qa', x + '^2', V.X(x / 2), V.Y(x / 2), { gr: gr, platte: true });
+        B.marke('qb', (2 * y) + '^2', V.X(U0 + y), V.Y(V0 + y), { gr: gr, platte: true });
+      }
+    } else if (e < 0.005) { fugen(V, r, 0.7, 1); rand(V, M[stelle(t)].rand, 1.4); }
+  }
+
+  // Verteilt Blöcke aus einer oder zwei Kacheln auf das Rechteck R.
+  function ordne(bl, R) {
+    var best = null, lx = 16, ly = 14;
+    for (var c = 1; c <= 6; c++) {
+      var zeilen = Math.ceil(bl.length / c);
+      var k = Math.min((R.w - (c - 1) * lx) / (2 * c), (R.h - (zeilen - 1) * ly) / zeilen);
+      if (!best || k > best.k) best = { c: c, zeilen: zeilen, k: k };
+    }
+    var k2 = best.k, x0 = R.x + (R.w - best.c * 2 * k2 - (best.c - 1) * lx) / 2, y0 = R.y + (R.h - best.zeilen * k2 - (best.zeilen - 1) * ly) / 2;
+    var pos = [], rahmen = [];
+    bl.forEach(function (b, n) {
+      var bx = x0 + (n % best.c) * (2 * k2 + lx), by = y0 + Math.floor(n / best.c) * (k2 + ly);
+      rahmen.push({ x: bx, y: by, w: 2 * k2, h: k2, einzeln: b.length === 1 });
+      if (b.length === 1) pos[b[0]] = { x: bx + k2 / 2, y: by, w: k2, h: k2 };
+      else { pos[b[0]] = { x: bx, y: by, w: k2, h: k2 }; pos[b[1]] = { x: bx + k2, y: by, w: k2, h: k2 }; }
+    });
+    return { pos: pos, rahmen: rahmen };
+  }
+  function rahmen(liste, deck) {
+    if (deck < 0.01) return;
+    liste.forEach(function (r) {
+      B.rechteck(r.x + 1, r.y + 1, r.w - 2, r.h - 2, { rand: r.einzeln ? 'rot' : 'tinte', breite: r.einzeln ? 2.4 : 1.2, deck: deck * (r.einzeln ? 1 : 0.75) });
+    });
+  }
+  function tripel(t) { return '(' + t.join(',\\,') + ')'; }
+
+  return {
+    zeichne: function () {
+      var s = B.schritt, fussH = 46, R = { x: 8, y: 8, w: B.w - 16, h: B.h - fussH - 8 };
+      var grF = B.klemm(B.w / 24, 15, 22), fussY = B.h - fussH / 2 - 2, zeile = '';
+      q.ziel = s >= 5 ? 1 : 0;
+      zus.ziel = s === 5 && q.wert > 0.98 ? 1 : 0;
+      weiter.zeige(s === 1 || s === 2);
+
+      if (s === 0) {
+        var tf = S[fixG];
+        zusammen({ x: R.x + 20, y: R.y + 14, w: R.w - 40, h: R.h - 28 }, tf, 1, 46, true);
+        zeile = p + ' = ' + tf[0] + '^2 + ' + (2 * tf[1]) + '^2';
+      } else if (s <= 2) {
+        var A = S[gewaehlt], P = partner(A), rA = M[gewaehlt].r, rB = teile(P.t, P.gespiegelt, P.o);
+        var fix = stelle(P.t) === gewaehlt, m = 0;
+        if (s === 2 && !fix) {
+          if (!B.bewegt) m = 1;
+          else { var uhr = B.ts % 4.6; m = uhr < 1 ? 0 : uhr < 2 ? B.ease.io(uhr - 1) : uhr < 3.6 ? 1 : 1 - B.ease.io(uhr - 3.6); }
+        }
+        var V = sicht(M[gewaehlt].bb, { x: R.x + 30, y: R.y + 44, w: R.w - 60, h: R.h - 74 }, 44);
+        karo(V, M[gewaehlt].bb);
+        muehle(V, rA, 1); if (m > 0) muehle(V, rB, m);
+        fugen(V, rA, 0.75 * (1 - m), 1.1); fugen(V, rB, 0.75 * m, 1.1);
+        rand(V, M[gewaehlt].rand, 2.2);
+        if (m < 0.5) namen(V, A, false, 0, 1 - 2 * m); else namen(V, P.t, P.gespiegelt, P.o, 2 * m - 1);
+        B.text('Windmühle ' + (gewaehlt + 1) + ' von ' + S.length, R.x + 4, R.y + 12, { anker: 'l', gr: 14, fett: 620 });
+        if (s === 1) zeile = 'x^2 + 4yz = ' + A[0] + '^2 + 4\\cdot ' + A[1] + '\\cdot ' + A[2] + ' = ' + p;
+        else {
+          zeile = 'f' + tripel(A) + ' = ' + tripel(P.t);
+          var fall = fix ? 'Fixpunkt von f' : P.fall === 'A' ? 'Fall A: x < y − z' : P.fall === 'B' ? 'Fall B: y − z < x < 2y' : 'Fall C: x > 2y';
+          B.text(fall, R.x + R.w - 4, R.y + 12, { anker: 'r', gr: 14, fett: 620, farbe: fix ? 'rot' : 'tinte' });
+        }
+      } else {
+        var LF = ordne(blF, R), LG = ordne(blG, R), e = B.ease.io(q.wert);
+        rahmen(LF.rahmen, 1 - e); rahmen(LG.rahmen, e);
+        for (var i = 0; i < S.length; i++) {
+          var a = LF.pos[i], b = LG.pos[i];
+          var K = { x: B.lerp(a.x, b.x, e), y: B.lerp(a.y, b.y, e), w: B.lerp(a.w, b.w, e), h: B.lerp(a.h, b.h, e) };
+          var rand2 = Math.max(4, K.w * 0.09);
+          if (i === fixG && s === 5 && q.wert > 0.98) {
+            var bl = LG.rahmen[0];
+            zusammen({ x: bl.x + rand2, y: bl.y + rand2, w: bl.w - 2 * rand2, h: bl.h - 2 * rand2 }, S[i], B.ease.io(zus.wert), K.w * 0.16, false);
+            continue;
+          }
+          var Vk = sicht(M[i].bb, { x: K.x + rand2, y: K.y + rand2, w: K.w - 2 * rand2, h: K.h - 2 * rand2 }, K.w * 0.16);
+          muehle(Vk, M[i].r, 1);
+          if (Vk.s > 5) fugen(Vk, M[i].r, 0.6, 0.8);
+          rand(Vk, M[i].rand, Vk.s > 5 ? 1.4 : 1);
+        }
+        var paare = (S.length - 1) / 2, tg = S[fixG];
+        if (s === 3) zeile = 'f(f(x,y,z)) = (x,y,z)';
+        else if (s === 4) zeile = '|S| = 2\\cdot ' + paare + ' + 1 = ' + S.length;
+        else zeile = p + ' = ' + tg[0] + '^2 + 4\\cdot ' + tg[1] + '^2 = ' + tg[0] + '^2 + ' + (2 * tg[1]) + '^2';
+      }
+      B.marke('zeile', zeile, B.w / 2, fussY, { gr: grF });
+    }
+  };
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Das 14-15-Puzzle ist unlösbar – Zwölf Stufen</title>
+<meta name="description" content="Jeder Zug ändert zwei Vorzeichen zugleich. Ihr Produkt bleibt erhalten und trennt die Stellungen in zwei Hälften.">
+<link rel="icon" href="../assets/winkel.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/buch.css">
+</head>
+<body class="kapitel" data-kapitel="fuenfzehn-puzzle">
+<noscript>
+  <a href="../index.html#inhalt">Zwölf Stufen · Inhaltsverzeichnis</a>
+  <h1>Das 14-15-Puzzle ist unlösbar</h1>
+  <p>Für das bewegte Bild und den Formelsatz ist JavaScript nötig. <a href="../index.html#entstehung">Zur Rolle der KI</a></p>
+</noscript>
+
+<article>
+
+<section class="satz" data-legende="Die Stellung mit vertauschten Steinen 14 und 15. Ein Klick auf einen Stein in der Zeile oder Spalte der Lücke schiebt ihn.">
+<p>Im Schiebepuzzle mit 15 Steinen auf $4 \times 4$ Feldern lässt sich die Stellung, in der gegenüber der Grundstellung nur die Steine 14 und 15 vertauscht sind, durch Schieben nicht aus der Grundstellung erreichen.</p>
+</section>
+
+<section>
+<p class="definition" data-name="Das Spiel">In der Grundstellung liegen die Steine 1 bis 15 zeilenweise geordnet, und das Feld unten rechts ist leer. Ein Zug schiebt einen Stein, der waagrecht oder senkrecht neben der Lücke liegt, in die Lücke.</p>
+</section>
+
+<section class="idee">
+<p>Jeder Zug ändert zwei Grössen zugleich. Die erste ist das Vorzeichen der Anordnung aller Steine. Die zweite ist die Farbe, die das Feld der Lücke auf einem Schachbrett hätte. Beide wechseln bei jedem Zug, ihr Produkt bleibt deshalb gleich. Grundstellung und Zielstellung haben verschiedene Produkte.</p>
+</section>
+
+<section class="schritt" data-legende="Die Felder werden zeilenweise gelesen. Unter dem Brett steht die Stellung als Liste, die Lücke zählt als Stein 16.">
+<h3>Eine Stellung ist eine Liste</h3>
+<p>Die Lücke wird als Stein mit der Nummer 16 behandelt. Die 16 Felder werden zeilenweise von links nach rechts gelesen. Eine Stellung ist dann eine Liste
+$$(a_1, a_2, \dots, a_{16}),$$
+in der jede Zahl von 1 bis 16 genau einmal vorkommt. Dabei ist $a_i$ der Stein auf dem $i$-ten Feld. Die Grundstellung ist die Liste $(1, 2, \dots, 16)$. In der Zielstellung des Satzes lautet das Ende der Liste $\dots, 13, 15, 14, 16$.</p>
+</section>
+
+<section class="schritt" data-legende="Jeder Bogen verbindet zwei Listenplätze, an denen die grössere Zahl vor der kleineren steht.">
+<h3>Fehlstände und Vorzeichen</h3>
+<p>Ein Fehlstand einer Liste ist ein Paar von Plätzen $i \lt j$ mit $a_i \gt a_j$. Die grössere Zahl steht also vor der kleineren. Das Vorzeichen der Liste ist $+1$, wenn die Anzahl ihrer Fehlstände gerade ist, und $-1$, wenn sie ungerade ist.</p>
+<p>Die Grundstellung hat keinen Fehlstand und damit das Vorzeichen $+1$. Die Zielstellung hat genau einen Fehlstand, nämlich das Paar aus 15 und 14. Ihr Vorzeichen ist $-1$.</p>
+</section>
+
+<section class="schritt" data-legende="Nach jedem Zug zeigt das Bild die Anzahl der Fehlstände vorher und nachher. Die beiden getauschten Listenplätze sind gelb markiert.">
+<h3>Ein Tausch kehrt das Vorzeichen um</h3>
+<p class="hilfssatz">Werden in einer Liste verschiedener Zahlen zwei Einträge vertauscht, so ändert sich die Anzahl der Fehlstände um eine ungerade Zahl.</p>
+<p>Vertauscht werden die Einträge $x = a_i$ und $y = a_j$ an den Plätzen $i \lt j$. Die Paare von Plätzen zerfallen in vier Sorten.</p>
+<ul>
+<li>Paare, die weder $i$ noch $j$ enthalten, bleiben unverändert.</li>
+<li>Für einen Platz $k$ links von $i$ oder rechts von $j$ werden die Paare von $k$ mit $i$ und von $k$ mit $j$ gemeinsam betrachtet. Vor und nach dem Tausch wird $a_k$ auf derselben Seite mit $x$ und mit $y$ verglichen. Die Zahl der Fehlstände unter diesen beiden Paaren bleibt gleich.</li>
+<li>Für einen Platz $k$ zwischen $i$ und $j$ gibt es die Paare $(i, k)$ und $(k, j)$. Vor dem Tausch ist $(i,k)$ ein Fehlstand, wenn $x \gt a_k$ gilt, und $(k,j)$ einer, wenn $a_k \gt y$ gilt. Nach dem Tausch sind die Bedingungen $y \gt a_k$ und $a_k \gt x$. Das sind genau die Verneinungen der alten Bedingungen in vertauschter Reihenfolge. Waren vorher $m$ der beiden Paare Fehlstände, so sind es nachher $2 - m$. Die Änderung $2 - 2m$ ist gerade.</li>
+<li>Das Paar $(i, j)$ selbst ist vor dem Tausch genau dann ein Fehlstand, wenn es nachher keiner ist. Es ändert die Anzahl um $1$.</li>
+</ul>
+<p>Die gesamte Änderung ist eine Summe gerader Zahlen und einer $\pm 1$. Sie ist ungerade.</p>
+<p>Ein Zug des Puzzles vertauscht in der Liste die 16 mit einem anderen Eintrag. Nach dem Hilfssatz kehrt jeder Zug das Vorzeichen der Liste um.</p>
+</section>
+
+<section class="schritt" data-legende="Die Felder sind wie ein Schachbrett gefärbt. Bei jedem Zug wechselt die Lücke die Feldfarbe.">
+<h3>Die Lücke wechselt die Feldfarbe</h3>
+<p>Das Feld in Zeile $r$ und Spalte $c$ erhält den Wert $(-1)^{r+c}$. Felder mit dem Wert $+1$ sind im Bild gelb, Felder mit dem Wert $-1$ blau. Benachbarte Felder haben verschiedene Farben, weil sich $r + c$ zwischen ihnen um $1$ ändert.</p>
+<p>Bei einem Zug wandert die Lücke auf ein Nachbarfeld. Der Wert ihres Feldes wechselt also bei jedem Zug das Vorzeichen.</p>
+</section>
+
+<section class="schritt" data-legende="Die Lampe zeigt das Produkt aus Vorzeichen und Feldwert der Lücke. Mischen ändert sie nie, der verbotene Tausch von 14 und 15 schaltet sie um.">
+<h3>Das Produkt bleibt erhalten</h3>
+<p>Das Vorzeichen der Liste heisse $v$, der Wert des Feldes der Lücke heisse $w$. Zu jeder Stellung wird das Produkt
+$$I = v \cdot w$$
+gebildet. Ein Zug kehrt nach Schritt 3 den ersten Faktor um und nach Schritt 4 den zweiten. Das Produkt $I$ ändert sich deshalb bei keinem Zug. Alle Stellungen, die aus der Grundstellung durch Schieben entstehen, haben denselben Wert $I$ wie die Grundstellung.</p>
+<p>In der Grundstellung ist das Vorzeichen $+1$. Die Lücke liegt in Zeile 4 und Spalte 4 auf einem Feld mit dem Wert $(-1)^8 = +1$. Also ist $I = +1$. In der Zielstellung liegt die Lücke auf demselben Feld, das Vorzeichen ist aber nach Schritt 2 gleich $-1$. Dort ist $I = -1$. Die Zielstellung ist nicht erreichbar.</p>
+</section>
+
+<section class="nachsatz">
+<p>Der Beweis zeigt mehr als den Satz. Die $16!$ Anordnungen der Steine und der Lücke zerfallen nach dem Wert von $I$ in zwei Hälften, und Schieben führt nie von einer Hälfte in die andere. Die Hälften sind gleich gross, weil der Tausch zweier fester Steine jede Stellung der einen in eine Stellung der anderen überführt. Es gilt auch die Umkehrung. Jede Stellung mit $I = +1$ ist aus der Grundstellung erreichbar. Diese Aussage wird hier nicht bewiesen.</p>
+<p>William Woolsey Johnson und William Story veröffentlichten 1879 beide Richtungen im <em>American Journal of Mathematics</em>. Das Vorzeichen einer Liste ist das Vorzeichen der zugehörigen Permutation. Es ordnet die Permutationen von 16 Dingen in gerade und ungerade, und die geraden bilden eine Untergruppe. Nach dem <a href="lagrange.html">Satz von Lagrange</a> teilt ihre Ordnung die Zahl $16!$. Hier ist sie genau die Hälfte davon.</p>
+</section>
+
+</article>
+
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/kapitel.js"></script>
+<script src="../assets/buch.js"></script>
+<script>
+Buch.buehne(function (B) {
+  var ctx = B.ctx;
+  // feld[z] ist der Stein auf Feld z (0 bis 15, zeilenweise). 16 ist die Lücke.
+  var feld = [], ort = [], letzter = null, mischen = 0, uhr = 0, vorigeLuecke = -1;
+
+  function fehlstaende() {
+    var n = 0;
+    for (var i = 0; i < 16; i++) for (var j = i + 1; j < 16; j++) if (feld[i] > feld[j]) n++;
+    return n;
+  }
+  function tausche(i, j, erlaubt) {
+    var vor = fehlstaende(), t = feld[i]; feld[i] = feld[j]; feld[j] = t;
+    letzter = { vor: vor, nach: fehlstaende(), i: Math.min(i, j), j: Math.max(i, j), erlaubt: erlaubt };
+  }
+  function benachbart(p, q) {
+    var dr = Math.abs((p >> 2) - (q >> 2)), dc = Math.abs((p & 3) - (q & 3));
+    return dr + dc === 1;
+  }
+  // Schiebt den Stein auf Feld z zur Lücke. Liegen weitere Steine dazwischen, rücken sie nacheinander mit.
+  function schiebe(z) {
+    var l = feld.indexOf(16);
+    if (z === l) return false;
+    var gleicheZeile = (z >> 2) === (l >> 2), gleicheSpalte = (z & 3) === (l & 3);
+    if (!gleicheZeile && !gleicheSpalte) return false;
+    var schritt = gleicheZeile ? (z > l ? 1 : -1) : (z > l ? 4 : -4);
+    while (l !== z) { tausche(l, l + schritt, true); l += schritt; }
+    return true;
+  }
+  function grundstellung() {
+    for (var i = 0; i < 16; i++) feld[i] = i + 1;
+    letzter = null; mischen = 0;
+  }
+  function zufallszug() {
+    var l = feld.indexOf(16), wahl = [];
+    [l - 4, l + 4, l - 1, l + 1].forEach(function (z) {
+      if (z >= 0 && z < 16 && benachbart(z, l) && z !== vorigeLuecke) wahl.push(z);
+    });
+    vorigeLuecke = l;
+    tausche(l, wahl[Math.floor(Math.random() * wahl.length)], true);
+  }
+
+  grundstellung(); tausche(13, 14, false); letzter = null;
+  for (var s = 1; s <= 16; s++) { var z0 = feld.indexOf(s); ort[s] = { x: z0 & 3, y: z0 >> 2 }; }
+
+  B.knopf('Grundstellung', function () { grundstellung(); });
+  B.knopf('14 und 15 vertauschen', function () { mischen = 0; tausche(feld.indexOf(14), feld.indexOf(15), false); });
+  B.knopf('Mischen', function () { mischen = 70; vorigeLuecke = -1; });
+
+  var schach = B.lauf(0, 2.5), listenbild = B.lauf(0, 2.5), boegen = B.lauf(0, 2.5), lampe = B.lauf(0, 2.5), feldanzeige = B.lauf(0, 2.5), zeichenanzeige = B.lauf(0, 2.5);
+  var L = null; // Lage der Bildteile, in jedem Bild neu berechnet
+
+  function lage() {
+    var w = B.w, h = B.h, pad = Math.max(10, Math.min(w, h) * 0.03);
+    var streifH = B.klemm(h * 0.19, 54, 124), hoch = h > w * 0.92, o = {};
+    if (hoch) {
+      var indH = B.klemm(h * 0.12, 54, 86);
+      o.s = Math.min(w - 2 * pad, h - streifH - indH - 4 * pad);
+      var rest = Math.max(0, h - (o.s + indH + streifH + 4 * pad)) / 2;
+      o.bx = (w - o.s) / 2; o.by = pad + rest;
+      o.ind = { x: pad, y: o.by + o.s + pad, w: w - 2 * pad, h: indH, quer: true };
+      o.streif = { x: pad, y: o.ind.y + indH + pad, w: w - 2 * pad, h: streifH };
+    } else {
+      o.s = Math.min(h - streifH - 3 * pad, (w - 3 * pad) * 0.56);
+      var frei = Math.max(0, h - (o.s + streifH + 3 * pad)) / 2;
+      o.bx = pad; o.by = pad + frei;
+      o.ind = { x: o.bx + o.s + pad, y: o.by, w: w - o.s - 3 * pad, h: o.s, quer: false };
+      o.streif = { x: pad, y: o.by + o.s + pad, w: w - 2 * pad, h: streifH };
+    }
+    o.z = o.s / 4;
+    return o;
+  }
+
+  B.bei({
+    klick: function (p) {
+      if (!L) return false;
+      var c = Math.floor((p.x - L.bx) / L.z), r = Math.floor((p.y - L.by) / L.z);
+      if (c < 0 || c > 3 || r < 0 || r > 3) return false;
+      mischen = 0;
+      return schiebe(r * 4 + c);
+    }
+  });
+  B.cursor('pointer');
+
+  // Eine der drei Anzeigen: Beschriftung links, Wert in einem Abzeichen rechts.
+  function anzeige(nr, titel, unter, wert, form, fuell, deck) {
+    if (deck < 0.01) return;
+    var q = L.ind, x, y, w, h;
+    if (q.quer) { w = q.w / 3; h = q.h; x = q.x + nr * w; y = q.y; }
+    else { w = q.w; h = q.h / 3; x = q.x; y = q.y + nr * h; }
+    var g = Math.min(h * 0.62, w * 0.3, 54), ax = x + g / 2 + 2, ay = y + h / 2, tx = x + g + 12;
+    var gr = B.klemm(w / 11, 10.5, 15);
+    B.text(titel, tx, ay - gr * 0.62, { anker: 'l', gr: gr, fett: 700, deck: deck });
+    B.text(unter, tx, ay + gr * 0.72, { anker: 'l', gr: gr * 0.92, fett: 500, deck: deck });
+    if (form === 'kreis') B.kreis(ax, ay, g / 2, { fuell: fuell, rand: 'tinte', breite: 1.5, deck: deck });
+    else B.rechteck(ax - g / 2, ay - g / 2, g, g, { fuell: fuell, rand: 'tinte', breite: 1.5, deck: deck });
+    B.text(wert > 0 ? '+1' : '−1', ax, ay + 1, { gr: g * 0.42, fett: 750, farbe: form === 'kreis' ? 'weiss' : 'tinte', deck: deck });
+  }
+
+  return {
+    zeichne: function () {
+      var s = B.schritt;
+      L = lage();
+      listenbild.ziel = s >= 1 ? 1 : 0; boegen.ziel = s >= 2 ? 1 : 0; zeichenanzeige.ziel = s >= 2 ? 1 : 0;
+      schach.ziel = s >= 4 ? 1 : 0; feldanzeige.ziel = s >= 4 ? 1 : 0; lampe.ziel = s >= 5 ? 1 : 0;
+
+      // Mischen: ein Zufallszug alle 80 Millisekunden, ohne Bewegung alle auf einmal.
+      if (mischen > 0) {
+        if (!B.bewegt) { while (mischen-- > 0) zufallszug(); mischen = 0; }
+        else { uhr += B.dt; while (uhr > 0.08 && mischen > 0) { uhr -= 0.08; mischen--; zufallszug(); } }
+      } else uhr = 0;
+
+      var z = L.z, bx = L.bx, by = L.by, luecke = feld.indexOf(16);
+
+      // Brett mit Schachbrettfärbung.
+      B.ueberdruck(function () {
+        for (var f = 0; f < 16; f++) {
+          var r = f >> 2, c = f & 3, gerade = (r + c) % 2 === 0;
+          if (schach.wert > 0.01) B.rechteck(bx + c * z, by + r * z, z, z, { fuell: gerade ? 'gelb' : 'blau', deck: (gerade ? 0.62 : 0.5) * schach.wert });
+        }
+      });
+      ctx.strokeStyle = B.a('blau', 0.22); ctx.lineWidth = 1; ctx.beginPath();
+      for (var g = 1; g < 4; g++) { ctx.moveTo(bx + g * z, by); ctx.lineTo(bx + g * z, by + 4 * z); ctx.moveTo(bx, by + g * z); ctx.lineTo(bx + 4 * z, by + g * z); }
+      ctx.stroke();
+      B.rechteck(bx, by, 4 * z, 4 * z, { rand: 'tinte', breite: 2 });
+
+      // Leseweg in Schritt 1.
+      var weg = s === 1 ? B.fort(0.6) : 0;
+      if (weg > 0.01) {
+        var pk = [];
+        for (var q = 0; q < 16; q++) pk.push([bx + ((q & 3) + 0.5) * z, by + ((q >> 2) + 0.5) * z]);
+        B.pfad(pk, { farbe: 'rot', breite: 2, deck: 0.75 * weg });
+        B.pfeil(pk[14][0], pk[14][1], pk[15][0], pk[15][1], { farbe: 'rot', breite: 2, deck: weg });
+      }
+
+      // Steine gleiten auf ihr Feld.
+      var k = B.bewegt ? 1 - Math.exp(-B.dt * 16) : 1, rand = z * 0.09;
+      for (var st = 1; st <= 15; st++) {
+        var zf = feld.indexOf(st), o = ort[st];
+        o.x += ((zf & 3) - o.x) * k; o.y += ((zf >> 2) - o.y) * k;
+        var x = bx + o.x * z + rand, y = by + o.y * z + rand, gz = z - 2 * rand;
+        B.rechteck(x, y, gz, gz, { fuell: 'weiss', rand: 'tinte', breite: 1.5 });
+        B.text(String(st), x + gz / 2, y + gz / 2 + 1, { gr: gz * 0.46, fett: 720, farbe: zf === st - 1 ? 'tinte' : 'rot' });
+      }
+
+      // Liste unter dem Brett mit Bögen für die Fehlstände.
+      var S = L.streif, anzahl = fehlstaende();
+      if (listenbild.wert > 0.01) {
+        var sw = Math.min(S.w / 16, 42), sh = Math.min(sw * 0.92, 30), x0 = S.x + (S.w - 16 * sw) / 2, yk = S.y + S.h - sh - 2, luft = S.h - sh - 6;
+        if (s === 3 && letzter) B.ueberdruck(function () {
+          B.rechteck(x0 + letzter.i * sw, yk, sw, sh, { fuell: 'gelb', deck: 0.8 });
+          B.rechteck(x0 + letzter.j * sw, yk, sw, sh, { fuell: 'gelb', deck: 0.8 });
+        });
+        if (boegen.wert > 0.01) {
+          ctx.strokeStyle = B.farbe('rot'); ctx.lineWidth = 1.2; ctx.globalAlpha = 0.5 * boegen.wert; ctx.beginPath();
+          for (var i = 0; i < 16; i++) for (var j = i + 1; j < 16; j++) {
+            if (feld[i] <= feld[j]) continue;
+            var xa = x0 + (i + 0.5) * sw, xb = x0 + (j + 0.5) * sw, hoehe = luft * (0.22 + 0.78 * Math.sqrt((j - i) / 15));
+            ctx.moveTo(xa, yk - 2); ctx.quadraticCurveTo((xa + xb) / 2, yk - 2 - 2 * hoehe, xb, yk - 2);
+          }
+          ctx.stroke(); ctx.globalAlpha = 1;
+        }
+        for (var n = 0; n < 16; n++) {
+          B.rechteck(x0 + n * sw + 1, yk, sw - 2, sh, { rand: feld[n] === 16 ? 'blei' : 'tinte', breite: 1.2, deck: listenbild.wert, strich: feld[n] === 16 ? [3, 3] : null });
+          B.text(String(feld[n]), x0 + (n + 0.5) * sw, yk + sh / 2 + 1, { gr: B.klemm(sw * 0.48, 9, 16), fett: 650, farbe: feld[n] === 16 ? 'blei' : 'tinte', deck: listenbild.wert });
+        }
+      }
+
+      // Anzeigen: Vorzeichen, Feldwert der Lücke, Produkt.
+      var vz = anzahl % 2 === 0 ? 1 : -1, fw = ((luecke >> 2) + (luecke & 3)) % 2 === 0 ? 1 : -1;
+      var unter = anzahl + (anzahl === 1 ? ' Fehlstand' : ' Fehlstände');
+      if (s === 3 && letzter) unter = 'erst ' + letzter.vor + ', jetzt ' + letzter.nach;
+      anzeige(0, 'Vorzeichen', unter, vz, 'quadrat', 'weiss', zeichenanzeige.wert);
+      anzeige(1, 'Feld der Lücke', fw > 0 ? 'gelbes Feld' : 'blaues Feld', fw, 'quadrat', fw > 0 ? B.misch('papier', 'gelb', 0.75) : B.misch('papier', 'blau', 0.5), feldanzeige.wert);
+      anzeige(2, 'Produkt', vz * fw > 0 ? 'wie am Anfang' : 'unerreichbar', vz * fw, 'kreis', vz * fw > 0 ? 'gruen' : 'rot', lampe.wert);
+    }
+  };
+});
+</script>
+</body>
+</html>

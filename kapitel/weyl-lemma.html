@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Das Lemma von Weyl – Zwölf Stufen</title>
+<meta name="description" content="Durch Glätten erhält man eine harmonische Funktion, die fast überall mit der schwachen Lösung übereinstimmt.">
+<link rel="icon" href="../assets/winkel.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/buch.css">
+</head>
+<body class="kapitel" data-kapitel="weyl-lemma">
+<noscript>
+  <a href="../index.html#inhalt">Zwölf Stufen · Inhaltsverzeichnis</a>
+  <h1>Das Lemma von Weyl</h1>
+  <p>Für das bewegte Bild und den Formelsatz ist JavaScript nötig. <a href="../index.html#entstehung">Zur Rolle der KI</a></p>
+</noscript>
+
+<article>
+
+<section class="satz" data-name="Lemma von Weyl" data-legende="Ein Feld $u$ in der Ebene als Punktraster. Blaue Punkte stehen für positive Werte, rote für negative. Die Punktgrösse zeigt den Betrag.">
+<p>Sei $\Omega \subset \mathbb{R}^n$ offen und $u$ eine auf $\Omega$ lokal integrierbare Funktion mit
+$$\int_\Omega u\,\Delta\varphi\,dx = 0 \quad\text{für alle } \varphi \in C_c^\infty(\Omega).$$
+Dann gibt es eine glatte Funktion $h$ auf $\Omega$ mit $\Delta h = 0$, die fast überall mit $u$ übereinstimmt.</p>
+</section>
+
+<section>
+<p class="definition">Eine Funktion heisst lokal integrierbar auf $\Omega$, wenn sie über jede kompakte Teilmenge von $\Omega$ integrierbar ist. $C_c^\infty(\Omega)$ ist die Menge der beliebig oft differenzierbaren Funktionen, die ausserhalb einer kompakten Teilmenge von $\Omega$ verschwinden. Sie heissen Testfunktionen. Eine Funktion $u$ mit der Eigenschaft aus dem Satz heisst schwach harmonisch. Ist $u$ zweimal stetig differenzierbar, so liefert zweimalige partielle Integration $\int u\,\Delta\varphi\,dx = \int \Delta u\,\varphi\,dx$. Jede solche Funktion mit $\Delta u = 0$ ist also schwach harmonisch.</p>
+<p class="definition" data-name="Glättung">Fest gewählt wird eine Funktion $\eta \in C_c^\infty(\mathbb{R}^n)$ mit $\eta \ge 0$ und $\int \eta\,dx = 1$, die nur von $|x|$ abhängt und für $|x| \ge 1$ verschwindet. Ein Beispiel ist ein Vielfaches von $\exp\bigl(-1/(1-|x|^2)\bigr)$ im Inneren der Einheitskugel. Für $\varepsilon \gt 0$ sei $\eta_\varepsilon(x) = \varepsilon^{-n}\,\eta(x/\varepsilon)$. Diese Funktion verschwindet für $|x| \ge \varepsilon$ und hat ebenfalls das Integral $1$. Weiter sei $\Omega_\varepsilon$ die Menge der Punkte von $\Omega$, deren Abstand zum Komplement von $\Omega$ grösser als $\varepsilon$ ist. Für $x \in \Omega_\varepsilon$ heisst
+$$u_\varepsilon(x) = \int_\Omega u(y)\,\eta_\varepsilon(x-y)\,dy$$
+die Glättung von $u$ mit Radius $\varepsilon$. Sie ist ein gewichtetes Mittel von $u$ über die Kugel um $x$ mit Radius $\varepsilon$.</p>
+</section>
+
+<section class="idee">
+<p>Die Glättung einer schwach harmonischen Funktion ist glatt und im gewöhnlichen Sinn harmonisch. Harmonische Funktionen haben die Mittelwerteigenschaft und ändern sich deshalb nicht, wenn sie noch einmal geglättet werden. Zwei Glättungen dürfen ausserdem vertauscht werden. Aus diesen drei Tatsachen folgt, dass $u$ mit jeder seiner Glättungen übereinstimmt.</p>
+</section>
+
+<section>
+<div class="bemerkung" data-name="Vorausgesetzt">
+<p>Der Beweis benutzt fünf Ergebnisse der Analysis ohne Beweis.</p>
+<ul>
+<li>Die Glättung $u_\varepsilon$ ist auf $\Omega_\varepsilon$ beliebig oft differenzierbar, und Ableitungen dürfen unter das Integral gezogen werden. Für jede partielle Ableitung $\partial^\alpha$ gilt also
+$$\partial^\alpha u_\varepsilon(x) = \int_\Omega u(y)\,\partial_x^\alpha\,\eta_\varepsilon(x-y)\,dy.$$
+Auch das Integral einer stetig differenzierbaren Funktion über die Einheitssphäre darf unter dem Integral nach einem Parameter abgeleitet werden.</li>
+<li>Für jede kompakte Menge $K \subset \Omega$ gilt $\int_K |u_\varepsilon - u|\,dx \to 0$ für $\varepsilon \to 0$. Ist $u$ stetig, so konvergiert $u_\varepsilon$ auf $K$ gleichmässig gegen $u$.</li>
+<li>Satz von Fubini. Bei integrierbaren Funktionen von zwei Variablen darf die Reihenfolge der Integration vertauscht werden.</li>
+<li>Satz von Gauss für Kugeln. Ist $h$ in einer Umgebung der abgeschlossenen Kugel um $x$ mit Radius $r$ zweimal stetig differenzierbar, so gilt
+$$\int_{B_r(x)} \Delta h\,dy = \int_{\partial B_r(x)} \partial_\nu h\,dS.$$
+Dabei ist $\partial_\nu h$ die Ableitung in Richtung der äusseren Normalen.</li>
+<li>Polarkoordinaten. Für stetige $f$ gilt
+$$\int_{B_R(0)} f(z)\,dz = \int_0^R \int_{\partial B_r(0)} f\,dS\,dr, \qquad \int_{\partial B_r(x)} f\,dS = r^{n-1}\int_{S^{n-1}} f(x + r\theta)\,dS(\theta).$$</li>
+</ul>
+</div>
+</section>
+
+<section class="schritt" data-legende="Links $u$ mit der Testfunktion $y \mapsto \eta_\varepsilon(x-y)$ als gelbe Scheibe, rechts die Glättung $u_\varepsilon$. Die Scheibe lässt sich verschieben.">
+<h3>Die Glättung ist harmonisch</h3>
+<p>Sei $\varepsilon \gt 0$ und $x \in \Omega_\varepsilon$. Die Funktion $\varphi_x(y) = \eta_\varepsilon(x-y)$ ist glatt und verschwindet ausserhalb der abgeschlossenen Kugel um $x$ mit Radius $\varepsilon$. Diese Kugel ist kompakt und liegt in $\Omega$, weil der Abstand von $x$ zum Komplement grösser als $\varepsilon$ ist. Also ist $\varphi_x$ eine Testfunktion.</p>
+<p>Nach der ersten Voraussetzung ist $u_\varepsilon$ glatt, und der Laplace-Operator darf unter das Integral gezogen werden. Bei zweiten Ableitungen von $\eta_\varepsilon(x-y)$ spielt es keine Rolle, ob nach $x$ oder nach $y$ abgeleitet wird, weil das Vorzeichen zweimal wechselt. Es gilt also $\Delta_x\,\eta_\varepsilon(x-y) = \Delta_y\,\varphi_x(y)$ und damit
+$$\Delta u_\varepsilon(x) = \int_\Omega u(y)\,\Delta_y\varphi_x(y)\,dy = 0.$$
+Die Glättung $u_\varepsilon$ ist auf $\Omega_\varepsilon$ glatt und im gewöhnlichen Sinn harmonisch.</p>
+</section>
+
+<section class="schritt" data-legende="Der Wert im Mittelpunkt und das Mittel über den Kreis. Bei harmonischen Feldern sind beide gleich, solange die Kreisscheibe den Punkt $a$ nicht enthält. Bei $x^2 + y^2$ ist der Unterschied $r^2$.">
+<h3>Die Mittelwerteigenschaft</h3>
+<p class="hilfssatz">Sei $h$ auf einer offenen Menge $G$ zweimal stetig differenzierbar mit $\Delta h = 0$, und die abgeschlossene Kugel um $x$ mit Radius $R$ liege in $G$. Dann ist für jedes $r$ mit $0 \lt r \le R$ der Mittelwert von $h$ über die Sphäre $\partial B_r(x)$ gleich $h(x)$.</p>
+<p>Sei $\omega_n$ der Flächeninhalt der Einheitssphäre $S^{n-1}$. Der Mittelwert über die Sphäre mit Radius $r$ ist
+$$M(r) = \frac{1}{\omega_n r^{n-1}}\int_{\partial B_r(x)} h\,dS = \frac{1}{\omega_n}\int_{S^{n-1}} h(x + r\theta)\,dS(\theta).$$
+Im Punkt $x + r\theta$ der Sphäre ist $\theta$ die äussere Normale. Ableiten unter dem Integral und der Satz von Gauss ergeben
+$$\begin{aligned}
+M'(r) &= \frac{1}{\omega_n}\int_{S^{n-1}} \nabla h(x + r\theta)\cdot\theta\,dS(\theta) = \frac{1}{\omega_n r^{n-1}}\int_{\partial B_r(x)} \partial_\nu h\,dS \\
+&= \frac{1}{\omega_n r^{n-1}}\int_{B_r(x)} \Delta h\,dy = 0.
+\end{aligned}$$
+Also ist $M$ auf dem Intervall $(0, R]$ konstant. Für $r \to 0$ strebt $M(r)$ gegen $h(x)$, weil $h$ stetig ist. Daher ist $M(r) = h(x)$ für alle $r$ mit $0 \lt r \le R$.</p>
+</section>
+
+<section class="schritt" data-legende="Links die Glättung $u_\delta$, rechts der Unterschied $u_\delta - u$ in vergrössertem Massstab. Bei harmonischen Feldern bleibt das rechte Feld leer.">
+<h3>Harmonische Funktionen ändern sich beim Glätten nicht</h3>
+<p>Sei $h$ auf einer offenen Menge $G$ glatt mit $\Delta h = 0$, und die abgeschlossene Kugel um $x$ mit Radius $\delta$ liege in $G$. Die Glättung $h_\delta(x) = \int h(y)\,\eta_\delta(x-y)\,dy$ ist dann erklärt. Weil $\eta_\delta$ nur vom Betrag abhängt, gibt es eine Funktion $\rho_\delta$ mit $\eta_\delta(z) = \rho_\delta(|z|)$. Die Substitution $z = x - y$ und Polarkoordinaten ergeben
+$$h_\delta(x) = \int_{B_\delta(0)} h(x-z)\,\eta_\delta(z)\,dz = \int_0^\delta \rho_\delta(r)\int_{\partial B_r(0)} h(x-z)\,dS(z)\,dr.$$
+Durchläuft $z$ die Sphäre $\partial B_r(0)$, so durchläuft $x - z$ die Sphäre $\partial B_r(x)$. Das innere Integral ist nach Schritt 2 gleich $\omega_n r^{n-1}\,h(x)$. Also ist
+$$h_\delta(x) = h(x)\int_0^\delta \rho_\delta(r)\,\omega_n r^{n-1}\,dr = h(x)\int_{B_\delta(0)} \eta_\delta(z)\,dz = h(x).$$
+Das mittlere Gleichheitszeichen sind noch einmal Polarkoordinaten, diesmal für die Funktion $\eta_\delta$ selbst.</p>
+</section>
+
+<section class="schritt" data-legende="Erst mit $\varepsilon$ und dann mit $\delta$ geglättet ergibt dasselbe wie in der umgekehrten Reihenfolge. Das gilt für jedes Feld, auch für das körnige.">
+<h3>Zwei Glättungen dürfen vertauscht werden</h3>
+<p>Seien $\varepsilon, \delta \gt 0$ und $x \in \Omega_{\varepsilon+\delta}$. Jeder Punkt $y$ mit $|x - y| \le \delta$ hat zum Komplement von $\Omega$ einen Abstand grösser als $\varepsilon$ und liegt daher in $\Omega_\varepsilon$. Die Glättung von $u_\varepsilon$ mit Radius $\delta$ ist bei $x$ also erklärt, und es gilt
+$$(u_\varepsilon)_\delta(x) = \int \eta_\delta(x-y)\int u(z)\,\eta_\varepsilon(y-z)\,dz\,dy.$$
+Der Integrand ist dem Betrag nach höchstens $\max\eta_\delta\cdot\max\eta_\varepsilon\cdot|u(z)|$. Er verschwindet, sobald $|x - y| \gt \delta$ oder $|x - z| \gt \varepsilon + \delta$ ist. Die Kugel um $x$ mit Radius $\varepsilon + \delta$ ist eine kompakte Teilmenge von $\Omega$, und $u$ ist über sie integrierbar. Der Integrand ist also integrierbar, und nach dem Satz von Fubini darf zuerst über $y$ integriert werden. Mit der Substitution $v = y - z$ entsteht
+$$(u_\varepsilon)_\delta(x) = \int u(z)\,k(x-z)\,dz \quad\text{mit}\quad k(w) = \int \eta_\delta(w-v)\,\eta_\varepsilon(v)\,dv.$$
+Die Substitution $v \mapsto w - v$ zeigt, dass sich $k$ nicht ändert, wenn $\varepsilon$ und $\delta$ die Rollen tauschen. Dieselbe Rechnung mit vertauschten Rollen liefert deshalb
+$$(u_\varepsilon)_\delta(x) = (u_\delta)_\varepsilon(x) \quad\text{für alle } x \in \Omega_{\varepsilon+\delta}.$$</p>
+</section>
+
+<section class="schritt" data-legende="$\varepsilon$ läuft gegen $0$. Die rechte Spalte nähert sich der linken. Bei einem harmonischen Feld sind die beiden Felder der rechten Spalte dabei immer gleich.">
+<h3>Der Grenzübergang</h3>
+<p>Sei $\delta \gt 0$ fest und $K$ eine kompakte Teilmenge von $\Omega_\delta$. Der Abstand zum Komplement von $\Omega$ ist eine stetige Funktion. Auf $K$ ist er überall grösser als $\delta$, und er nimmt auf der kompakten Menge $K$ sein Minimum an. Es gibt daher ein $\varepsilon_0 \gt 0$ mit $K \subset \Omega_{\varepsilon+\delta}$ für alle $\varepsilon \lt \varepsilon_0$. Ist $\Omega$ der ganze Raum, so gilt das für jedes $\varepsilon$.</p>
+<p>Sei $\varepsilon \lt \varepsilon_0$ und $x \in K$. Die abgeschlossene Kugel um $x$ mit Radius $\delta$ liegt in $\Omega_\varepsilon$, und dort ist $u_\varepsilon$ nach Schritt 1 glatt und harmonisch. Schritt 3 mit $h = u_\varepsilon$ und $G = \Omega_\varepsilon$ und danach Schritt 4 ergeben
+$$u_\varepsilon(x) = (u_\varepsilon)_\delta(x) = (u_\delta)_\varepsilon(x) \quad\text{für alle } x \in K.$$</p>
+<p>Nun strebt $\varepsilon$ gegen $0$. Nach der zweiten Voraussetzung gilt $\int_K |u_\varepsilon - u|\,dx \to 0$. Die Funktion $u_\delta$ ist auf der offenen Menge $\Omega_\delta$ stetig. Dieselbe Voraussetzung, angewandt auf $u_\delta$ und $\Omega_\delta$, zeigt, dass $(u_\delta)_\varepsilon$ auf $K$ gleichmässig gegen $u_\delta$ konvergiert. Zusammen folgt
+$$\int_K |u - u_\delta|\,dx \le \int_K |u - u_\varepsilon|\,dx + \int_K |(u_\delta)_\varepsilon - u_\delta|\,dx \longrightarrow 0.$$
+Die linke Seite hängt nicht von $\varepsilon$ ab und ist deshalb gleich $0$. Also ist $u = u_\delta$ fast überall auf $K$. Die offene Menge $\Omega_\delta$ ist die Vereinigung von abzählbar vielen kompakten Mengen, zum Beispiel der abgeschlossenen Würfel mit rationalen Ecken, die in ihr liegen. Daher gilt $u = u_\delta$ fast überall auf $\Omega_\delta$.</p>
+</section>
+
+<section class="schritt" data-legende="Das Feld $\log|z-a|$ ist auf der Ebene ohne den Punkt $a$ harmonisch. Ausserhalb des Kreises um $a$ mit Radius $\delta$ stimmt es mit seiner Glättung überein. Mit kleinerem $\delta$ schrumpft der Kreis.">
+<h3>Die Glättungen fügen sich zu einer Funktion</h3>
+<p>Nach Schritt 1 ist $u_\delta$ auf $\Omega_\delta$ glatt und harmonisch. Für $0 \lt \delta' \lt \delta$ gilt $\Omega_\delta \subset \Omega_{\delta'}$. Nach Schritt 5 stimmen $u_\delta$ und $u_{\delta'}$ auf $\Omega_\delta$ beide fast überall mit $u$ überein und damit auch fast überall miteinander. Zwei stetige Funktionen, die auf einer offenen Menge fast überall gleich sind, sind dort überall gleich. Wären sie in einem Punkt verschieden, so wären sie es auf einer kleinen Kugel um diesen Punkt, und eine Kugel hat positives Volumen. Also ist $u_{\delta'} = u_\delta$ auf ganz $\Omega_\delta$.</p>
+<p>Weil $\Omega$ offen ist, liegt jeder Punkt $x \in \Omega$ in $\Omega_\delta$ für alle genügend kleinen $\delta$. Für ein solches $\delta$ sei $h(x) = u_\delta(x)$. Nach dem vorigen Absatz hängt dieser Wert nicht von der Wahl von $\delta$ ab. Die Funktion $h$ stimmt auf jeder Menge $\Omega_\delta$ mit $u_\delta$ überein. Sie ist deshalb auf ganz $\Omega$ glatt und erfüllt $\Delta h = 0$.</p>
+<p>Schliesslich ist $\Omega$ die Vereinigung der Mengen $\Omega_{1/k}$ mit $k = 1, 2, 3, \dots$, und auf jeder von ihnen gilt $u = u_{1/k} = h$ fast überall. Eine abzählbare Vereinigung von Nullmengen ist eine Nullmenge. Also ist $u = h$ fast überall auf $\Omega$.</p>
+</section>
+
+<section class="nachsatz">
+<p>Hermann Weyl veröffentlichte das Lemma 1940 in einer Arbeit über die Methode der orthogonalen Projektion in der Potentialtheorie.</p>
+<p>Der Beweis benutzt vom Laplace-Operator ausser den konstanten Koeffizienten nur die Mittelwerteigenschaft seiner Lösungen. Für die Wellengleichung gilt die entsprechende Aussage nicht. Ist $f$ auf $\mathbb{R}$ lokal integrierbar, so ist $u(x,t) = f(x-t)$ eine schwache Lösung der Wellengleichung $u_{tt} = u_{xx}$, auch wenn $f$ Sprünge hat. Das lässt sich mit den Koordinaten $x - t$ und $x + t$ nachrechnen, die auch die <a href="dalembert.html">Lösungsformel von d’Alembert</a> auf Stufe 6 tragen. Eine Welle trägt jede Unstetigkeit unverändert weiter.</p>
+<p>Differenzialoperatoren, deren schwache Lösungen von selbst glatt sind, heissen hypoelliptisch. Der Laplace-Operator ist das erste Beispiel. Der Satz gilt auch für Distributionen anstelle von lokal integrierbaren Funktionen.</p>
+</section>
+
+</article>
+
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/kapitel.js"></script>
+<script src="../assets/buch.js"></script>
+<script>
+Buch.buehne(function (B) {
+  var ctx = B.ctx;
+  var D = 2;                                    // sichtbares Fenster [-D, D] x [-D, D]
+  // Rechengitter für geglättete Felder. Es reicht um 1,2 über das Fenster hinaus,
+  // damit zwei Glättungen mit Radius bis 0,6 im Fenster ohne Randeinfluss bleiben.
+  var LG = 3.2, NG = 91, DX = 2 * LG / (NG - 1);
+  var A = [1.05, 0.85];                         // Pol des Felds log|z - a|
+  var I0 = Math.ceil((LG - D) / DX - 1e-9), I1 = Math.floor((LG + D) / DX + 1e-9);
+
+  // Bilineares Ablesen eines quadratischen Gitters über [-L, L] x [-L, L].
+  function les(g, n, L, x, y) {
+    var fx = (x + L) / (2 * L) * (n - 1), fy = (y + L) / (2 * L) * (n - 1);
+    if (fx < 0) fx = 0; else if (fx > n - 1.001) fx = n - 1.001;
+    if (fy < 0) fy = 0; else if (fy > n - 1.001) fy = n - 1.001;
+    var ix = fx | 0, iy = fy | 0, tx = fx - ix, ty = fy - iy, o = iy * n + ix;
+    return (g[o] * (1 - tx) + g[o + 1] * tx) * (1 - ty) + (g[o + n] * (1 - tx) + g[o + n + 1] * tx) * ty;
+  }
+
+  // Körniges Feld: feste Überlagerung von Wellen kurzer Wellenlänge, einmal auf ein feines Gitter gerechnet.
+  var NR = 141, LR = 3.5, rauG = new Float32Array(NR * NR);
+  (function () {
+    var z = B.zufall(11), wellen = [], i, j, k;
+    for (k = 0; k < 14; k++) {
+      var kw = 2 * Math.PI / (0.45 + 1.1 * z()), ri = 2 * Math.PI * z();
+      wellen.push([kw * Math.cos(ri), kw * Math.sin(ri), 2 * Math.PI * z(), 0.25 + 0.3 * z()]);
+    }
+    for (j = 0; j < NR; j++) for (i = 0; i < NR; i++) {
+      var x = -LR + 2 * LR * i / (NR - 1), y = -LR + 2 * LR * j / (NR - 1), s = 0;
+      for (k = 0; k < wellen.length; k++) s += wellen[k][3] * Math.sin(wellen[k][0] * x + wellen[k][1] * y + wellen[k][2]);
+      rauG[j * NR + i] = s;
+    }
+  })();
+
+  // max: Wert, der mit voller Punktgrösse gedruckt wird.
+  var FELDER = {
+    z3: { f: function (x, y) { return x * x * x - 3 * x * y * y; }, max: 11 },
+    exp: { f: function (x, y) { return Math.exp(x) * Math.cos(y); }, max: 6 },
+    log: { f: function (x, y) { var dx = x - A[0], dy = y - A[1]; return 0.5 * Math.log(dx * dx + dy * dy + 1e-12); }, max: 1.8 },
+    quad: { f: function (x, y) { return x * x + y * y; }, max: 8 },
+    rau: { f: function (x, y) { return les(rauG, NR, LR, x, y); }, max: 2.2 }
+  };
+  var VORGABE = ['z3', 'z3', 'exp', 'exp', 'rau', 'exp', 'log']; // Feld, mit dem ein Schritt beginnt
+
+  // ---- Glättung auf dem Rechengitter ----
+
+  function taste(f) {
+    var g = new Float32Array(NG * NG), i = 0;
+    for (var iy = 0; iy < NG; iy++) for (var ix = 0; ix < NG; ix++) g[i++] = f(-LG + ix * DX, -LG + iy * DX);
+    return g;
+  }
+  // Diskrete Faltung mit dem Glättungskern vom Radius eps. Der Kern ist an den
+  // Gitterpunkten abgetastet und auf Summe 1 normiert. Zwei solche Faltungen
+  // vertauschen bis auf Rundung genau.
+  function falte(g, eps) {
+    var k = Math.floor(eps / DX - 1e-9), ox = [], oy = [], ow = [], sum = 0, i, j, t;
+    for (j = -k; j <= k; j++) for (i = -k; i <= k; i++) {
+      var s2 = (i * i + j * j) * DX * DX / (eps * eps);
+      if (s2 >= 1) continue;
+      var w = Math.exp(-1 / (1 - s2)); ox.push(i); oy.push(j); ow.push(w); sum += w;
+    }
+    if (ow.length < 2) return g;
+    for (t = 0; t < ow.length; t++) ow[t] /= sum;
+    var aus = new Float32Array(NG * NG), anz = ow.length;
+    for (var y = 0; y < NG; y++) for (var x = 0; x < NG; x++) {
+      var acc = 0;
+      for (t = 0; t < anz; t++) {
+        var xx = x + ox[t], yy = y + oy[t];
+        if (xx < 0) xx = 0; else if (xx >= NG) xx = NG - 1;
+        if (yy < 0) yy = 0; else if (yy >= NG) yy = NG - 1;
+        acc += ow[t] * g[yy * NG + xx];
+      }
+      aus[y * NG + x] = acc;
+    }
+    return aus;
+  }
+  // Gitter des Felds fid, erst mit Radius p/100 und dann mit q/100 geglättet (0 = keine Glättung).
+  var speicher = {}, belegt = 0;
+  function gitter(fid, p, q) {
+    if (!p && q) { p = q; q = 0; }
+    var key = fid + '|' + p + '|' + q;
+    if (speicher[key]) return speicher[key];
+    var g;
+    if (!p) g = taste(FELDER[fid].f);
+    else if (!q) g = falte(gitter(fid, 0, 0), p / 100);
+    else g = falte(gitter(fid, p, 0), q / 100);
+    if (++belegt > 70) { speicher = {}; belegt = 0; }
+    speicher[key] = g;
+    return g;
+  }
+  function differenz(fid, p) {
+    var key = fid + '|diff|' + p;
+    if (speicher[key]) return speicher[key];
+    var g1 = gitter(fid, p, 0), g0 = gitter(fid, 0, 0), d = new Float32Array(NG * NG);
+    for (var i = 0; i < d.length; i++) d[i] = g1[i] - g0[i];
+    speicher[key] = d; belegt++;
+    return d;
+  }
+  function alsFeld(g) { return function (x, y) { return les(g, NG, LG, x, y); }; }
+  // Grösster Unterschied zweier Gitter im Fenster. Beim Feld log bleiben die
+  // Gitterpunkte ausser Betracht, die näher als `aus` am Pol liegen.
+  function groessterUnterschied(g1, g2, fid, aus) {
+    var m = 0;
+    for (var iy = I0; iy <= I1; iy++) for (var ix = I0; ix <= I1; ix++) {
+      if (fid === 'log' && Math.hypot(-LG + ix * DX - A[0], -LG + iy * DX - A[1]) <= aus + DX) continue;
+      var d = Math.abs(g1[iy * NG + ix] - g2[iy * NG + ix]); if (d > m) m = d;
+    }
+    return m;
+  }
+
+  // ---- Bedienung ----
+
+  function k2(v) { return v.toFixed(2).replace('.', ','); }
+  function zahl(v, n) { return (Math.abs(v) < 0.5 * Math.pow(10, -n) ? 0 : v).toFixed(n).replace('.', ',').replace('-', '−'); }
+  function tex(v, n) { return (Math.abs(v) < 0.5 * Math.pow(10, -n) ? 0 : v).toFixed(n).replace('.', '{,}'); }
+
+  var hoch = '<sup style="line-height:0">';
+  var feld = B.wahl('', [['z3', 'Re z' + hoch + '3</sup>'], ['exp', 'e' + hoch + 'x</sup> cos y'], ['log', 'log |z − a|'], ['quad', 'x' + hoch + '2</sup> + y' + hoch + '2</sup>'], ['rau', 'körnig']], 'z3');
+  var rEps = B.regler('ε', { min: 0.1, max: 0.6, schritt: 0.02, wert: 0.44, anzeige: k2 });
+  var rDel = B.regler('δ', { min: 0.1, max: 0.6, schritt: 0.02, wert: 0.36, anzeige: k2 });
+  var rRad = B.regler('r', { min: 0.2, max: 1.4, schritt: 0.02, wert: 0.9, anzeige: k2 });
+  var eLauf = B.lauf(0, 0.42);                  // Anteil von ε in Schritt 5, läuft von 1 nach 0
+  var nochmal = B.knopf('ε erneut gegen 0', function () { eLauf.wert = 1; eLauf.ziel = 0; });
+
+  var P = [0.3, -0.35];                         // Mittelpunkt der verschiebbaren Scheibe
+  var griff = null;                             // Feld, in dem die Scheibe liegt
+  function nachP(p) {
+    if (!griff) return;
+    P[0] = -D + (p.x - griff.x) / griff.s * 2 * D; P[1] = D - (p.y - griff.y) / griff.s * 2 * D;
+  }
+  B.bei({
+    runter: function (p) {
+      if ((B.schritt !== 1 && B.schritt !== 2) || !griff) return false;
+      if (p.x < griff.x || p.x > griff.x + griff.s || p.y < griff.y || p.y > griff.y + griff.s) return false;
+      nachP(p); return true;
+    },
+    zieh: nachP,
+    beweg: function (p) {
+      var drin = (B.schritt === 1 || B.schritt === 2) && griff && p.x >= griff.x && p.x <= griff.x + griff.s && p.y >= griff.y && p.y <= griff.y + griff.s;
+      B.cursor(drin ? 'move' : '');
+    }
+  });
+
+  // ---- Zeichnen ----
+
+  // Quadratische Felder für k Bilder; `unten` Pixel bleiben für Messwerte frei.
+  function plaetze(k, unten) {
+    var pad = B.w < 480 ? 8 : 18, x0 = pad, y0 = pad, w = B.w - 2 * pad, h = B.h - pad - unten - 4, s, lx, ly, x1, y1;
+    if (k === 1) { s = Math.max(40, Math.min(w, h)); return [{ x: x0 + (w - s) / 2, y: y0 + (h - s) / 2, s: s }]; }
+    if (k === 2) {
+      lx = 16;
+      var quer = Math.min((w - lx) / 2, h), hochkant = Math.min(w, (h - lx) / 2);
+      if (quer >= hochkant) {
+        s = Math.max(40, quer); x1 = x0 + (w - 2 * s - lx) / 2; y1 = y0 + (h - s) / 2;
+        return [{ x: x1, y: y1, s: s }, { x: x1 + s + lx, y: y1, s: s }];
+      }
+      s = Math.max(40, hochkant); x1 = x0 + (w - s) / 2; y1 = y0 + (h - 2 * s - lx) / 2;
+      return [{ x: x1, y: y1, s: s }, { x: x1, y: y1 + s + lx, s: s }];
+    }
+    lx = B.klemm(w * 0.1, 40, 76); ly = B.klemm(h * 0.09, 30, 60);
+    s = Math.max(30, Math.min((w - lx) / 2, (h - ly) / 2));
+    x1 = x0 + (w - 2 * s - lx) / 2; y1 = y0 + (h - 2 * s - ly) / 2;
+    return [{ x: x1, y: y1, s: s }, { x: x1 + s + lx, y: y1, s: s }, { x: x1, y: y1 + s + ly, s: s }, { x: x1 + s + lx, y: y1 + s + ly, s: s }];
+  }
+  function ort(q, x, y) { return [q.x + (x + D) / (2 * D) * q.s, q.y + (D - y) / (2 * D) * q.s]; }
+  function grund(q) { ctx.fillStyle = B.farbe('blatt'); ctx.fillRect(q.x, q.y, q.s, q.s); }
+  function punkte(q, f, mx) {
+    var ab = B.klemm(q.s / 46, 4.5, 8.5);
+    ctx.save(); ctx.beginPath(); ctx.rect(q.x, q.y, q.s, q.s); ctx.clip();
+    B.punktraster(q.x, q.y, q.s, q.s, function (u, v) { return f(-D + 2 * D * u, D - 2 * D * v) / mx; }, { farbe: 'blau', abstand: ab });
+    B.punktraster(q.x, q.y, q.s, q.s, function (u, v) { return -f(-D + 2 * D * u, D - 2 * D * v) / mx; }, { farbe: 'rot', abstand: ab });
+    ctx.restore();
+  }
+  function rahmen(q) { B.rechteck(q.x, q.y, q.s, q.s, { rand: 'tinte', breite: 1.5 }); }
+  function bild(q, f, mx) { grund(q); punkte(q, f, mx); rahmen(q); }
+  function schild(key, formel, q) {
+    B.marke(key, formel, q.x + 6, q.y + 6, { anker: 'l', basis: 'o', platte: true, gr: B.klemm(q.s / 13, 12, 17) });
+  }
+  // Pol des Felds log|z - a| und, wenn rad > 0, der Kreis mit Radius rad um ihn.
+  function pol(q, fid, key, rad) {
+    if (fid !== 'log') return;
+    var p = ort(q, A[0], A[1]);
+    if (rad) {
+      ctx.save(); ctx.beginPath(); ctx.rect(q.x, q.y, q.s, q.s); ctx.clip();
+      B.kreis(p[0], p[1], rad / (2 * D) * q.s, { rand: 'tinte', breite: 1.2, strich: [4, 4] });
+      ctx.restore();
+    }
+    B.kreis(p[0], p[1], 3.5, { fuell: 'weiss', rand: 'tinte', breite: 1.5 });
+    if (key) B.marke(key, 'a', p[0] + 11, p[1] - 11, { gr: 15, platte: true });
+  }
+  function pfeil(key, formel, x1, y1, x2, y2) {
+    B.pfeil(x1, y1, x2, y2, { farbe: 'tinte', breite: 1.6, kopf: 8 });
+    var quer = Math.abs(x2 - x1) > Math.abs(y2 - y1);
+    if (quer) B.marke(key, formel, (x1 + x2) / 2, Math.min(y1, y2) - 5, { basis: 'u', gr: 14 });
+    else B.marke(key, formel, x1 + 8, (y1 + y2) / 2, { anker: 'l', gr: 14 });
+  }
+  function messzeile(key, formel, unten, farbe) {
+    B.marke(key, formel, B.w / 2, B.h - unten / 2 - 2, { gr: B.klemm(B.w / 27, 13, 18), farbe: farbe || 'tinte' });
+  }
+  function haltInnen(rad) {
+    P[0] = B.klemm(P[0], -D + rad, D - rad); P[1] = B.klemm(P[1], -D + rad, D - rad);
+  }
+  function kreismittel(f, x, y, r) {
+    var s = 0, n = 96;
+    for (var k = 0; k < n; k++) { var t = (k + 0.5) * 2 * Math.PI / n; s += f(x + r * Math.cos(t), y + r * Math.sin(t)); }
+    return s / n;
+  }
+  // Drei waagrechte Balken unter dem Feld: Mittelpunkt, Kreismittel, Unterschied.
+  function balken(oben, mitte, kreis, mx) {
+    var pad = B.w < 480 ? 8 : 18, gr = 13, wl = 92, wr = 62;
+    var bx0 = pad + wl, bx1 = B.w - pad - wr, nullx = (bx0 + bx1) / 2, halb = (bx1 - bx0) / 2, zeilen = [
+      ['Mittelpunkt', mitte, 'tinte'], ['Kreismittel', kreis, 'blau'], ['Unterschied', kreis - mitte, 'rot']];
+    zeilen.forEach(function (z, i) {
+      var y = oben + 10 + i * 20, l = B.klemm(z[1] / (mx * 1.3), -1, 1) * halb;
+      B.text(z[0], pad + 2, y, { anker: 'l', gr: gr, fett: 560 });
+      if (Math.abs(l) > 0.5) B.rechteck(Math.min(nullx, nullx + l), y - 5, Math.abs(l), 10, { fuell: z[2] });
+      B.text(zahl(z[1], 3), B.w - pad - 2, y, { anker: 'r', gr: gr, fett: 700 });
+    });
+    B.linie(nullx, oben + 1, nullx, oben + 59, { farbe: 'tinte', breite: 1 });
+  }
+
+  return {
+    schritt: function (n) {
+      feld.wert = VORGABE[n] || 'z3';
+      rEps.zeige(n === 1 || n === 4); rDel.zeige(n >= 3); rRad.zeige(n === 2); nochmal.zeige(n === 5);
+      if (n === 5) { eLauf.wert = 1; eLauf.ziel = 0; }
+    },
+    zeichne: function () {
+      var s = B.schritt, fid = feld.wert, F = FELDER[fid], f = F.f, mx = F.max;
+      var e100 = Math.round(rEps.wert * 100), d100 = Math.round(rDel.wert * 100), eps = e100 / 100, del = d100 / 100;
+      var pl, q0, q1, c, i;
+      griff = null;
+
+      if (s === 0) {
+        q0 = plaetze(1, 0)[0];
+        bild(q0, f, mx); pol(q0, fid, 'pol0'); schild('s0', 'u', q0);
+        return;
+      }
+
+      if (s === 1) {
+        pl = plaetze(2, 32); q0 = pl[0]; q1 = pl[1]; griff = q0; haltInnen(eps);
+        var trifft = fid === 'log' && Math.hypot(P[0] - A[0], P[1] - A[1]) <= eps;
+        c = ort(q0, P[0], P[1]);
+        grund(q0);
+        B.kreis(c[0], c[1], eps / (2 * D) * q0.s, { fuell: 'gelb', deck: 0.85 });
+        punkte(q0, f, mx);
+        B.kreis(c[0], c[1], eps / (2 * D) * q0.s, { rand: trifft ? 'rot' : 'tinte', breite: 2 });
+        B.kreis(c[0], c[1], 3, { fuell: 'tinte' });
+        rahmen(q0); pol(q0, fid, 'pol0'); schild('s0', 'u', q0);
+        B.marke('x0', 'x', c[0] + 16, c[1] + 16, { gr: 15, platte: true });
+
+        var gE = gitter(fid, e100, 0);
+        bild(q1, alsFeld(gE), mx); pol(q1, fid, null); schild('s1', 'u_\\varepsilon', q1);
+        c = ort(q1, P[0], P[1]);
+        B.kreis(c[0], c[1], 4.5, { fuell: 'weiss', rand: 'tinte', breite: 2 });
+        if (trifft) messzeile('m1', '\\text{Die Scheibe enthält } a.\\ \\text{ Hier ist } x \\notin \\Omega_\\varepsilon.', 32, 'rot');
+        else messzeile('m1', 'u_\\varepsilon(x) = ' + tex(les(gE, NG, LG, P[0], P[1]), 3), 32);
+        return;
+      }
+
+      if (s === 2) {
+        q0 = plaetze(1, 70)[0]; griff = q0;
+        var r = rRad.wert; haltInnen(r);
+        bild(q0, f, mx); pol(q0, fid, 'pol0'); schild('s0', 'u', q0);
+        c = ort(q0, P[0], P[1]);
+        B.kreis(c[0], c[1], r / (2 * D) * q0.s, { rand: 'tinte', breite: 2.2 });
+        B.kreis(c[0], c[1], 4.5, { fuell: 'weiss', rand: 'tinte', breite: 2 });
+        B.marke('x0', 'x', c[0] + 16, c[1] + 16, { gr: 15, platte: true });
+        balken(B.h - 68, f(P[0], P[1]), kreismittel(f, P[0], P[1], r), mx);
+        return;
+      }
+
+      if (s === 3 || s === 6) {
+        pl = plaetze(2, 32); q0 = pl[0]; q1 = pl[1];
+        var gD = gitter(fid, d100, 0), g0 = gitter(fid, 0, 0);
+        bild(q0, alsFeld(gD), mx); pol(q0, fid, 'pol0', del); schild('s0', 'u_\\delta', q0);
+        bild(q1, alsFeld(differenz(fid, d100)), 0.25); pol(q1, fid, null, del); schild('s1', 'u_\\delta - u', q1);
+        messzeile('m1', '\\max |u_\\delta - u| = ' + tex(groessterUnterschied(gD, g0, fid, del), 3) +
+          (fid === 'log' ? '\\ \\text{ ausserhalb des Kreises}' : ''), 32);
+        return;
+      }
+
+      // Schritte 4 und 5: vier Felder im Quadrat.
+      pl = plaetze(4, 32);
+      var a = pl[0], b = pl[1], cc = pl[2], d = pl[3], lang = a.s >= 170;
+      if (s === 4) {
+        var gEps = gitter(fid, e100, 0), gDel = gitter(fid, d100, 0), gED = gitter(fid, e100, d100), gDE = gitter(fid, d100, e100);
+        bild(a, f, mx); bild(b, alsFeld(gEps), mx); bild(cc, alsFeld(gDel), mx); bild(d, alsFeld(gED), mx);
+        for (i = 0; i < 4; i++) pol(pl[i], fid, null);
+        schild('s0', 'u', a); schild('s1', 'u_\\varepsilon', b); schild('s2', 'u_\\delta', cc);
+        schild('s3', lang ? '(u_\\varepsilon)_\\delta = (u_\\delta)_\\varepsilon' : '(u_\\varepsilon)_\\delta', d);
+        pfeil('p0', '*\\,\\eta_\\varepsilon', a.x + a.s + 5, a.y + a.s / 2, b.x - 5, b.y + b.s / 2);
+        pfeil('p1', '*\\,\\eta_\\varepsilon', cc.x + cc.s + 5, cc.y + cc.s / 2, d.x - 5, d.y + d.s / 2);
+        pfeil('p2', '*\\,\\eta_\\delta', a.x + a.s / 2, a.y + a.s + 5, cc.x + cc.s / 2, cc.y - 5);
+        pfeil('p3', '*\\,\\eta_\\delta', b.x + b.s / 2, b.y + b.s + 5, d.x + d.s / 2, d.y - 5);
+        messzeile('m1', '\\max |(u_\\varepsilon)_\\delta - (u_\\delta)_\\varepsilon| = ' + tex(groessterUnterschied(gED, gDE, fid, 0), 3), 32);
+        return;
+      }
+
+      // Schritt 5: ε läuft gegen 0. Unterhalb einer Gitterweite ist die Glättung die Identität.
+      var ee = Math.round(rEps.wert * eLauf.wert * 50) * 2; if (ee / 100 < DX * 1.05) ee = 0;
+      var gU = gitter(fid, 0, 0), gDd = gitter(fid, d100, 0), gR1 = gitter(fid, ee, 0), gR2 = gitter(fid, d100, ee);
+      bild(a, f, mx); bild(b, alsFeld(gR1), mx); bild(cc, alsFeld(gDd), mx); bild(d, alsFeld(gR2), mx);
+      pol(a, fid, null); pol(b, fid, null, ee / 100 + del); pol(cc, fid, null, del); pol(d, fid, null, ee / 100 + del);
+      schild('s0', 'u', a); schild('s1', 'u_\\varepsilon', b); schild('s2', 'u_\\delta', cc); schild('s3', '(u_\\delta)_\\varepsilon', d);
+      pfeil('p0', '\\varepsilon \\to 0', b.x - 5, b.y + b.s / 2, a.x + a.s + 5, a.y + a.s / 2);
+      pfeil('p1', '\\varepsilon \\to 0', d.x - 5, d.y + d.s / 2, cc.x + cc.s + 5, cc.y + cc.s / 2);
+      var tol = 0.012 * mx;
+      var rechts = groessterUnterschied(gR1, gR2, fid, ee / 100 + del) <= tol, links = groessterUnterschied(gU, gDd, fid, del) <= tol;
+      var zy = (b.y + b.s + d.y) / 2;
+      B.marke('z1', rechts ? '=' : '\\neq', b.x + b.s / 2, zy, { gr: 24, farbe: rechts ? 'tinte' : 'rot' });
+      if (ee === 0) B.marke('z0', links ? '=' : '\\neq', a.x + a.s / 2, zy, { gr: 24, farbe: links ? 'tinte' : 'rot' });
+      messzeile('m1', ee === 0 ? '\\varepsilon \\to 0:\\quad u ' + (links ? '=' : '\\neq') + ' u_\\delta' : '\\varepsilon = ' + tex(ee / 100, 2), 32);
+    }
+  };
+});
+</script>
+</body>
+</html>

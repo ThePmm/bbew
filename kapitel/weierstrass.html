@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Der Approximationssatz von Weierstrass – Zwölf Stufen</title>
+<meta name="description" content="Münzwürfe mitteln eine stetige Funktion zu einem Polynom, das ihr gleichmässig nahekommt.">
+<link rel="icon" href="../assets/winkel.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/buch.css">
+</head>
+<body class="kapitel" data-kapitel="weierstrass">
+<noscript>
+  <a href="../index.html#inhalt">Zwölf Stufen · Inhaltsverzeichnis</a>
+  <h1>Der Approximationssatz von Weierstrass</h1>
+  <p>Für das bewegte Bild und den Formelsatz ist JavaScript nötig. <a href="../index.html#entstehung">Zur Rolle der KI</a></p>
+</noscript>
+
+<article>
+
+<section class="satz" data-legende="Die Funktion $f$ in Bleistift, ihr Bernstein-Polynom $B_nf$ in Blau. Ziehen mit dem Zeiger zeichnet $f$ neu. Unten steht für jedes $n$ die grösste an 81 Stellen gemessene Abweichung.">
+<p>Sei $f$ eine stetige Funktion auf $[0,1]$. Die Bernstein-Polynome
+$$B_nf(x) = \sum_{k=0}^{n} f\!\left(\tfrac{k}{n}\right)\binom{n}{k}\,x^k(1-x)^{n-k}$$
+konvergieren gleichmässig gegen $f$. Das heisst
+$$\max_{0\le x\le 1}\,\bigl|B_nf(x)-f(x)\bigr| \;\longrightarrow\; 0 \qquad\text{für } n\to\infty.$$
+Jede stetige Funktion auf $[0,1]$ lässt sich also gleichmässig und beliebig genau durch Polynome annähern.</p>
+</section>
+
+<section class="idee">
+<p>Eine Münze zeigt mit Wahrscheinlichkeit $x$ Kopf. Nach $n$ Würfen liegt der Anteil der Köpfe meist nahe bei $x$. Das Bernstein-Polynom ist der Mittelwert von $f$ über alle möglichen Anteile, gewichtet mit ihrer Wahrscheinlichkeit. Weil sich das Gewicht bei $x$ sammelt, liegt dieser Mittelwert nahe bei $f(x)$. Die Abschätzung dafür ist für alle $x$ dieselbe.</p>
+</section>
+
+<section>
+<p class="bemerkung" data-name="Vorausgesetzt">Eine stetige Funktion auf $[0,1]$ nimmt ihr Maximum an und ist gleichmässig stetig. Zu jedem $\varepsilon \gt 0$ gibt es also ein $\delta \gt 0$, sodass $|f(s)-f(t)| \lt \varepsilon$ für alle $s$, $t$ mit $|s-t| \lt \delta$ gilt. Aus der Wahrscheinlichkeitsrechnung für endlich viele Münzwürfe werden zwei Regeln benutzt. Der Erwartungswert ist linear und erhält Ungleichungen. Für unabhängige Zufallsgrössen $U$ und $V$ gilt $E(UV) = E(U)\,E(V)$.</p>
+</section>
+
+<section class="schritt" data-legende="Die gelben Balken sind die Wahrscheinlichkeiten $P(S_n = k)$ an den Stellen $k/n$. Der Zeiger wählt $x$. Die Punkte auf $f$ sind so gross wie ihr Gewicht.">
+<h3>Das Polynom ist ein Erwartungswert</h3>
+<p>Sei $x \in [0,1]$ fest. Eine Münze, die mit Wahrscheinlichkeit $x$ Kopf zeigt, wird $n$-mal unabhängig geworfen. Die Zufallsgrösse $Y_i$ ist $1$, wenn der $i$-te Wurf Kopf zeigt, und sonst $0$. Die Anzahl der Köpfe ist $S_n = Y_1 + \dots + Y_n$.</p>
+<p>Eine bestimmte Wurffolge mit genau $k$ Köpfen hat die Wahrscheinlichkeit $x^k(1-x)^{n-k}$. Es gibt $\binom{n}{k}$ solche Folgen. Also ist
+$$P(S_n = k) = \binom{n}{k}\,x^k(1-x)^{n-k}.$$
+Damit lässt sich das Bernstein-Polynom als Erwartungswert schreiben. Es ist
+$$B_nf(x) = \sum_{k=0}^{n} f\!\left(\tfrac{k}{n}\right)P(S_n = k) = E\,f\!\left(\tfrac{S_n}{n}\right).$$
+Als Funktion von $x$ ist $B_nf$ ein Polynom vom Grad höchstens $n$.</p>
+</section>
+
+<section class="schritt" data-legende="Die Klammer unter den Balken reicht von $x-\sigma$ bis $x+\sigma$ mit $\sigma = \sqrt{x(1-x)/n}$. Mit wachsendem $n$ wird sie enger.">
+<h3>Mittelwert und Varianz des Anteils</h3>
+<p>Jedes $Y_i$ hat den Erwartungswert $E(Y_i) = x$. Wegen der Linearität ist $E(S_n) = nx$, also
+$$E\!\left(\tfrac{S_n}{n}\right) = x.$$
+Für die Varianz wird zuerst ein einzelner Wurf betrachtet. Es ist
+$$E\,(Y_i-x)^2 = x\,(1-x)^2 + (1-x)\,x^2 = x(1-x).$$
+Das Quadrat der Summe zerfällt in
+$$(S_n-nx)^2 = \sum_{i}(Y_i-x)^2 + \sum_{i\ne j}(Y_i-x)(Y_j-x).$$
+Für $i \ne j$ sind $Y_i$ und $Y_j$ unabhängig. Der Erwartungswert des gemischten Produkts ist deshalb $E(Y_i-x)\cdot E(Y_j-x) = 0$. Es bleibt $E\,(S_n-nx)^2 = n\,x(1-x)$. Nach Division durch $n^2$ folgt
+$$E\!\left(\tfrac{S_n}{n}-x\right)^{2} = \frac{x(1-x)}{n} \le \frac{1}{4n}.$$
+Die Ungleichung gilt, weil $x(1-x) = \tfrac14 - \bigl(x-\tfrac12\bigr)^2$ höchstens $\tfrac14$ ist.</p>
+</section>
+
+<section class="schritt" data-legende="Das Fenster reicht von $x-\delta$ bis $x+\delta$. Rote Balken liegen ausserhalb. Ihre Summe ist höchstens $1/(4n\delta^2)$.">
+<h3>Die Ungleichung von Tschebyschow</h3>
+<p>Sei $\delta \gt 0$. Die Zufallsgrösse $A$ sei $1$, wenn $\bigl|\tfrac{S_n}{n}-x\bigr| \ge \delta$ gilt, und sonst $0$. In jedem Fall ist
+$$A \le \frac{1}{\delta^2}\left(\tfrac{S_n}{n}-x\right)^{2}.$$
+Ist nämlich $A = 1$, so ist die rechte Seite mindestens $1$. Ist $A = 0$, so ist die rechte Seite nicht negativ. Der Erwartungswert von $A$ ist die Wahrscheinlichkeit des Ereignisses. Mit Schritt 2 folgt
+$$P\!\left(\bigl|\tfrac{S_n}{n}-x\bigr| \ge \delta\right) \le \frac{1}{\delta^2}\,E\!\left(\tfrac{S_n}{n}-x\right)^{2} \le \frac{1}{4n\delta^2}.$$</p>
+</section>
+
+<section class="schritt" data-legende="Im gelben Kasten weicht $f$ um weniger als $\varepsilon$ von $f(x)$ ab. Der Regler $\varepsilon$ ändert den Kasten. Das zugehörige $\delta$ wird aus der gezeichneten Funktion berechnet.">
+<h3>Nahe und ferne Anteile trennen</h3>
+<p>Sei $\varepsilon \gt 0$. Dazu sei $\delta$ wie in der gleichmässigen Stetigkeit gewählt, und $M$ sei das Maximum von $|f|$. Weil der Erwartungswert Ungleichungen erhält, gilt
+$$\bigl|B_nf(x)-f(x)\bigr| = \Bigl|E\Bigl(f\!\left(\tfrac{S_n}{n}\right)-f(x)\Bigr)\Bigr| \le E\,\Bigl|f\!\left(\tfrac{S_n}{n}\right)-f(x)\Bigr|.$$
+Liegt der Anteil $\tfrac{S_n}{n}$ näher als $\delta$ bei $x$, so ist $\bigl|f\bigl(\tfrac{S_n}{n}\bigr)-f(x)\bigr| \lt \varepsilon$. Andernfalls ist der Betrag höchstens $2M$. Mit der Zufallsgrösse $A$ aus Schritt 3 gilt also immer
+$$\Bigl|f\!\left(\tfrac{S_n}{n}\right)-f(x)\Bigr| \le \varepsilon + 2M\cdot A.$$
+Der Erwartungswert der rechten Seite ist $\varepsilon + 2M\cdot P(A = 1)$. Mit Schritt 3 folgt
+$$\bigl|B_nf(x)-f(x)\bigr| \le \varepsilon + \frac{M}{2n\delta^2}.$$</p>
+</section>
+
+<section class="schritt" data-legende="Der gelbe Schlauch reicht um $2\varepsilon$ über und unter $f$. Unten vergleichen wir die Stichprobe im Bild mit der Garantie aus dem Beweis.">
+<h3>Die Schranke hängt nicht von x ab</h3>
+<p>Die Zahlen $\varepsilon$, $\delta$ und $M$ wurden gewählt, ohne $x$ zu benutzen. Die Abschätzung aus Schritt 4 gilt deshalb für alle $x \in [0,1]$ zugleich. Für jedes $n \ge M/(2\varepsilon\delta^2)$ ist der zweite Summand höchstens $\varepsilon$, also
+$$\max_{0\le x\le 1}\,\bigl|B_nf(x)-f(x)\bigr| \le 2\varepsilon.$$
+Weil $\varepsilon \gt 0$ beliebig war, konvergiert das Maximum gegen $0$.</p>
+</section>
+
+<section class="nachsatz">
+<p>Karl Weierstrass bewies 1885, dass sich stetige Funktionen gleichmässig durch Polynome annähern lassen. Der Beweis mit Münzwürfen stammt von Sergei Bernstein aus dem Jahr 1912. Er liefert die Polynome ausdrücklich. Für ein Intervall $[a,b]$ folgt der Satz durch die Substitution $x = a + (b-a)\,t$.</p>
+<p>Das Bild vergleicht $f$ und $B_nf$ an den 81 Stellen $0, 1/80, 2/80, \ldots, 1$ und für $1 \le n \le 200$. Zwischen den Messstellen kann der Fehler grösser sein. Die Angabe «im Raster ab» gilt für die getesteten Werte bis $200$. Die Schranke aus Schritt 5 gilt dagegen auf dem ganzen Intervall und für alle grösseren $n$.</p>
+<p>Die Konvergenz kann langsam sein. Für $f(x) = x^2$ ergibt Schritt 2 die genaue Abweichung $B_nf(x) - f(x) = x(1-x)/n$. Selbst ein Polynom wird also nur mit einem Fehler der Ordnung $1/n$ getroffen. Die Schranke $n \ge M/(2\varepsilon\delta^2)$ aus Schritt 5 ist ausserdem grob, wie der Vergleich im letzten Bild zeigt. Der Beweis verwendet von $f$ nur die Beschränktheit und die gleichmässige Stetigkeit und keine Ableitung.</p>
+</section>
+
+</article>
+
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/kapitel.js"></script>
+<script src="../assets/buch.js"></script>
+<script>
+Buch.buehne(function (B) {
+  var ctx = B.ctx;
+  var M = 200;                         // f ist durch die Werte an den Stellen i/M gegeben, dazwischen linear
+  var f = new Float64Array(M + 1), fStand = 0;
+  var NMAX = 200, KX = 160, EX = 80;   // grösstes n, Stützstellen der Kurve und der Fehlersuche
+  var gew = new Float64Array(NMAX + 1);
+
+  var ECKEN = [[0, 0.25], [0.18, 0.8], [0.4, 0.3], [0.62, 0.85], [0.82, 0.2], [1, 0.65]];
+  var VORLAGEN = {
+    zickzack: function (x) {
+      for (var i = 1; i < ECKEN.length; i++) if (x <= ECKEN[i][0]) {
+        var p = ECKEN[i - 1], q = ECKEN[i]; return p[1] + (q[1] - p[1]) * (x - p[0]) / (q[0] - p[0]);
+      }
+      return ECKEN[ECKEN.length - 1][1];
+    },
+    betrag: function (x) { return 0.2 + 1.2 * Math.abs(x - 0.5); },
+    welle: function (x) { return 0.5 + 0.3 * Math.sin(3 * Math.PI * x) + 0.08 * Math.sin(9 * Math.PI * x); }
+  };
+  function lade(name) { for (var i = 0; i <= M; i++) f[i] = VORLAGEN[name](i / M); fStand++; }
+
+  function fw(t) {
+    var u = (t < 0 ? 0 : t > 1 ? 1 : t) * M, i = Math.min(M - 1, Math.floor(u));
+    return f[i] + (f[i + 1] - f[i]) * (u - i);
+  }
+  // Binomialgewichte P(S_n = k) nach gew[0..n]. Die Rekursion startet beim
+  // grössten Gewicht, damit für grosse n nichts unter- oder überläuft.
+  function gewichte(n, x) {
+    var k;
+    if (x <= 0 || x >= 1) { for (k = 0; k <= n; k++) gew[k] = 0; gew[x <= 0 ? 0 : n] = 1; return; }
+    var k0 = Math.min(n, Math.floor((n + 1) * x)), q = x / (1 - x), s = 1;
+    gew[k0] = 1;
+    for (k = k0; k < n; k++) { gew[k + 1] = gew[k] * (n - k) / (k + 1) * q; s += gew[k + 1]; }
+    for (k = k0; k > 0; k--) { gew[k - 1] = gew[k] * k / (n - k + 1) / q; s += gew[k - 1]; }
+    for (k = 0; k <= n; k++) gew[k] /= s;
+  }
+  function bernstein(n, x) {
+    gewichte(n, x); var s = 0;
+    for (var k = 0; k <= n; k++) s += gew[k] * fw(k / n);
+    return s;
+  }
+
+  // Zwischenspeicher: Kurve für das aktuelle n, grösste Abweichung für jedes n, Stetigkeitsmodul.
+  var kurve = new Float64Array(KX + 1), kurveFuer = '';
+  var fehler = new Float64Array(NMAX + 1), fehlerStand = -1;
+  var modul = new Float64Array(M + 1), modulStand = -1, maxF = 1;
+  function rechneKurve(n) {
+    var key = n + ':' + fStand; if (key === kurveFuer) return;
+    for (var i = 0; i <= KX; i++) kurve[i] = bernstein(n, i / KX);
+    kurveFuer = key;
+  }
+  function rechneFehler() {
+    if (fehlerStand === fStand) return;
+    for (var n = 1; n <= NMAX; n++) {
+      var m = 0;
+      for (var i = 0; i <= EX; i++) { var d = Math.abs(bernstein(n, i / EX) - fw(i / EX)); if (d > m) m = d; }
+      fehler[n] = m;
+    }
+    fehlerStand = fStand;
+  }
+  // modul[j] = grösster Unterschied |f(s) - f(t)| über alle |s - t| <= j/M.
+  function rechneModul() {
+    if (modulStand === fStand) return;
+    var j, i, m = 0; maxF = 0;
+    for (i = 0; i <= M; i++) if (Math.abs(f[i]) > maxF) maxF = Math.abs(f[i]);
+    modul[0] = 0;
+    for (j = 1; j <= M; j++) {
+      for (i = 0; i + j <= M; i++) { var d = Math.abs(f[i + j] - f[i]); if (d > m) m = d; }
+      modul[j] = m;
+    }
+    modulStand = fStand;
+  }
+  function deltaZu(eps) {
+    rechneModul(); var j = 0;
+    while (j < M && modul[j + 1] < eps) j++;
+    // Ändert sich f schon über einen Rasterschritt um mindestens eps, so trägt nur noch die Steigung:
+    // f ist stückweise linear mit Steigung höchstens modul[1] * M, also genügt delta < eps / (modul[1] * M).
+    return j === 0 ? Math.min(0.5 / M, 0.999 * eps / (modul[1] * M)) : j / M;
+  }
+
+  // ---- Bedienung ----
+  var vorlage = B.wahl('Vorlage', [['zickzack', 'Zickzack'], ['betrag', 'Betrag'], ['welle', 'Welle']], 'zickzack', function (v) { lade(v); });
+  var nR = B.regler('n', { min: 1, max: NMAX, wert: 12 });
+  var epsR = B.regler('ε', { min: 0.03, max: 0.4, schritt: 0.01, wert: 0.2, anzeige: function (v) { return v.toFixed(2).replace('.', ','); } });
+  var zaehlt = false, nFliess = 1;
+  B.knopf('n hochzählen', function () { if (!B.bewegt) { nR.wert = NMAX; return; } zaehlt = true; nFliess = 1; });
+  lade('zickzack');
+
+  var xs = 0.3;                       // gewählte Stelle x
+  var W1 = null, W2 = null, grenze = 0; // Koordinaten des letzten Bildes für die Zeigerfunktionen
+  var start = null, zeichnend = false, alt = null;
+
+  function waehle(p) { if (W1 && B.schritt >= 1) xs = B.klemm(W1.inv(p.x, p.y)[0], 0, 1); }
+  function male(p) {
+    var w = W1.inv(p.x, p.y), i = Math.round(B.klemm(w[0], 0, 1) * M), y = B.klemm(w[1], 0.03, 0.97);
+    if (alt && alt.i !== i) {
+      var a = alt.i, b = i, ya = alt.y, yb = y;
+      for (var j = Math.min(a, b); j <= Math.max(a, b); j++) f[j] = ya + (yb - ya) * (j - a) / (b - a);
+    } else f[i] = y;
+    alt = { i: i, y: y }; fStand++;
+  }
+  B.bei({
+    runter: function (p) { start = { x: p.x, y: p.y }; zeichnend = false; alt = null; if (p.y >= grenze) waehle(p); return true; },
+    zieh: function (p) {
+      if (start.y >= grenze) { waehle(p); return; }
+      if (!zeichnend && Math.hypot(p.x - start.x, p.y - start.y) > 4) { zeichnend = true; zaehlt = false; male(start); }
+      if (zeichnend) male(p);
+    },
+    hoch: function () { zeichnend = false; alt = null; },
+    klick: function (p) { waehle(p); return true; },
+    beweg: function (p) { waehle(p); }
+  });
+  B.cursor('crosshair');
+
+  function komma(v, st) { return v.toFixed(st).replace('.', '{,}'); }
+
+  return {
+    schritt: function (s) { epsR.zeige(s >= 3); },
+    zeichne: function () {
+      var s = B.schritt, i, k;
+      if (zaehlt) {
+        nFliess *= 1 + 1.1 * B.dt; nR.wert = Math.min(NMAX, Math.round(nFliess));
+        if (nFliess >= NMAX || !B.bewegt) { zaehlt = false; nR.wert = NMAX; }
+      }
+      var n = nR.wert, eps = epsR.wert, delta = deltaZu(eps);
+      rechneKurve(n);
+      var zeigtFehler = s === 0 || s === 5;
+      if (zeigtFehler && !zeichnend) rechneFehler();
+
+      // Aufteilung: Funktionsbild oben, Streifen darunter, eine Zeile für Messwerte.
+      var zeile = 38, H = B.h - zeile, streifen = B.klemm(H * 0.27, 64, 150), oben = H - streifen;
+      grenze = oben;
+      W1 = B.welt({ x: [0, 1], y: [0, 1], frei: true, bereich: { x: 0, y: 0, w: B.w, h: oben }, links: 14, rechts: 14, oben: 24, unten: 8 });
+      W2 = B.welt({ x: [0, 1], y: [0, 1], frei: true, bereich: { x: 0, y: oben, w: B.w, h: streifen }, links: 14, rechts: 14, oben: 22, unten: 20 });
+      var px = W1.X(xs), fx = fw(xs), bx = bernstein(n, xs);   // danach enthält gew die Gewichte zu xs
+      var gmax = 0; for (k = 0; k <= n; k++) if (gew[k] > gmax) gmax = gew[k];
+
+      // Schlauch der Breite 2 eps um f (Schritt 5) und Kasten um (x, f(x)) (Schritt 4).
+      if (s === 5) B.ueberdruck(function () {
+        var rand = [];
+        for (i = 0; i <= M; i += 2) rand.push([W1.X(i / M), W1.Y(f[i] + 2 * eps)]);
+        for (i = M; i >= 0; i -= 2) rand.push([W1.X(i / M), W1.Y(f[i] - 2 * eps)]);
+        // Der Schlauch wird am Rand des Funktionsbilds abgeschnitten.
+        ctx.save(); ctx.beginPath(); ctx.rect(W1.x0, 0, W1.x1 - W1.x0, W1.y1); ctx.clip();
+        B.pfad(rand, { fuell: B.a('gelb', 0.5) });
+        ctx.restore();
+      });
+      if (s === 3 || s === 4) {
+        var xl = W1.X(Math.max(0, xs - delta)), xr = W1.X(Math.min(1, xs + delta));
+        if (s === 4) B.ueberdruck(function () {
+          B.rechteck(xl, W1.Y(fx + eps), xr - xl, W1.Y(fx - eps) - W1.Y(fx + eps), { fuell: B.a('gelb', 0.6) });
+        });
+        [xl, xr].forEach(function (q) { B.linie(q, s === 4 ? W1.y0 : W2.y0, q, W2.y1, { farbe: 'rot', breite: 1.2, strich: [4, 4] }); });
+      }
+
+      // Achse, f und B_n f.
+      B.linie(W1.x0, W1.y1, W1.x1, W1.y1, { farbe: 'tinte', breite: 1 });
+      var pf = []; for (i = 0; i <= M; i++) pf.push([W1.X(i / M), W1.Y(f[i])]);
+      B.pfad(pf, { farbe: 'blei', breite: 2.6 });
+      var pb = []; for (i = 0; i <= KX; i++) pb.push([W1.X(i / KX), W1.Y(kurve[i])]);
+      B.pfad(pb, { farbe: 'blau', breite: 2.4 });
+      // Die Kurven enden links und rechts im selben Punkt. Die Namen stehen deshalb in einer Ecke.
+      B.linie(W1.x0 + 2, 9, W1.x0 + 20, 9, { farbe: 'blei', breite: 2.6 });
+      B.marke('nameF', 'f', W1.x0 + 26, 9, { anker: 'l', gr: 15 });
+      B.linie(W1.x0 + 48, 9, W1.x0 + 66, 9, { farbe: 'blau', breite: 2.4 });
+      B.marke('nameB', 'B_nf', W1.x0 + 72, 9, { anker: 'l', gr: 15, farbe: 'blau' });
+
+      if (s >= 1 && s <= 4) {
+        // Stützstellen k/n auf f, so gross wie ihr Gewicht.
+        for (k = 0; k <= n; k++) {
+          var g = gew[k] / gmax; if (g < 0.004) continue;
+          var fern = s >= 3 && Math.abs(k / n - xs) >= delta;
+          B.kreis(W1.X(k / n), W1.Y(fw(k / n)), 1.2 + 4.3 * Math.sqrt(g), { fuell: fern ? 'rot' : 'tinte' });
+        }
+        // Die gewählte Stelle mit f(x) und B_n f(x).
+        B.linie(px, W1.y0, px, W2.y1, { farbe: 'tinte', breite: 1, deck: 0.55 });
+        B.linie(px, W1.Y(fx), px, W1.Y(bx), { farbe: 'rot', breite: 3 });
+        B.kreis(px, W1.Y(fx), 4.5, { fuell: 'weiss', rand: 'blei', breite: 2 });
+        B.kreis(px, W1.Y(bx), 4.5, { fuell: 'blau' });
+      }
+
+      // ---- Streifen ----
+      B.linie(W2.x0, W2.y1, W2.x1, W2.y1, { farbe: 'tinte', breite: 1 });
+      var klein = B.klemm(B.w / 44, 11, 13);
+      if (zeigtFehler) {
+        // Grösste Abweichung als Funktion von n, n logarithmisch.
+        var lg = Math.log(NMAX), emax = 1e-9;
+        for (k = 1; k <= NMAX; k++) if (fehler[k] > emax) emax = fehler[k];
+        if (s === 5) emax = Math.max(emax, 2.4 * eps);
+        var EX_ = function (m) { return W2.x0 + (W2.x1 - W2.x0) * Math.log(m) / lg; };
+        var EY = function (e) { return W2.y1 - (W2.y1 - W2.y0) * Math.min(1, e / (emax * 1.05)); };
+        if (!zeichnend && fehlerStand === fStand) {
+          var pe = []; for (k = 1; k <= NMAX; k++) pe.push([EX_(k), EY(fehler[k])]);
+          B.pfad(pe, { farbe: 'rot', breite: 2 });
+          B.linie(EX_(n), W2.y0, EX_(n), W2.y1, { farbe: 'tinte', breite: 1, deck: 0.55 });
+          B.kreis(EX_(n), EY(fehler[n]), 4.5, { fuell: 'rot' });
+        }
+        if (s === 5) {
+          B.linie(W2.x0, EY(2 * eps), W2.x1, EY(2 * eps), { farbe: 'tinte', breite: 1.2, strich: [5, 4] });
+          B.text('2ε', W2.x1 - 2, EY(2 * eps) - 9, { anker: 'r', gr: klein });
+        }
+        [1, 10, 100, 200].forEach(function (m) {
+          B.linie(EX_(m), W2.y1, EX_(m), W2.y1 + 4, { breite: 1 });
+          B.text(String(m), EX_(m), W2.y1 + 12, { gr: klein, fett: 560, anker: m === 1 ? 'l' : m === 200 ? 'r' : 'm' });
+        });
+        B.text('Grösster Fehler im Raster', W2.x0, W2.y0 - 12, { anker: 'l', gr: klein, fett: 560 });
+      } else {
+        // Gewichte P(S_n = k) als Balken an den Stellen k/n.
+        var breit = Math.max(1.5, (W2.x1 - W2.x0) / n * 0.8), hoch = W2.y1 - W2.y0;
+        B.ueberdruck(function () {
+          for (k = 0; k <= n; k++) {
+            var h = hoch * gew[k] / gmax; if (h < 0.4) continue;
+            var fernB = s >= 3 && Math.abs(k / n - xs) >= delta, mx = W2.X(k / n);
+            ctx.fillStyle = B.farbe(fernB ? 'rot' : 'gelb');
+            ctx.fillRect(Math.max(W2.x0 - breit / 2, mx - breit / 2), W2.y1 - h, breit, h);
+          }
+        });
+        if (s === 2) {
+          // Klammer von x - sigma bis x + sigma.
+          var sig = Math.sqrt(xs * (1 - xs) / n), ka = W2.X(Math.max(0, xs - sig)), kb = W2.X(Math.min(1, xs + sig)), ky = W2.y1 + 7;
+          B.pfad([[ka, ky - 4], [ka, ky], [kb, ky], [kb, ky - 4]], { farbe: 'blau', breite: 2.5 });
+          B.marke('sigma', '\\pm\\sigma', (ka + kb) / 2, ky + 3, { basis: 'o', gr: klein + 3, farbe: 'blau' });
+        } else {
+          B.text('0', W2.x0, W2.y1 + 12, { gr: klein, fett: 560, anker: 'l' });
+          B.text('1', W2.x1, W2.y1 + 12, { gr: klein, fett: 560, anker: 'r' });
+          if (xs > 0.06 && xs < 0.94) B.marke('xname', 'x', px, W2.y1 + 4, { basis: 'o', gr: klein + 3 });
+        }
+        B.text('Gewichte P(Sₙ = k) an den Stellen k/n', W2.x0, W2.y0 - 12, { anker: 'l', gr: klein, fett: 560 });
+      }
+
+      // ---- Messwerte ----
+      var gr = B.klemm(B.w / 30, 12, 17), my = B.h - zeile / 2 + 2, tex;
+      if (s === 0) tex = 'n = ' + n + ',\\qquad \\max_{\\text{Raster}}|B_nf-f| = ' + (fehlerStand === fStand ? komma(fehler[n], 3) : '\\dots');
+      else if (s === 1) tex = 'x = ' + komma(xs, 2) + ',\\quad f(x) = ' + komma(fx, 3) + ',\\quad B_nf(x) = ' + (B.w > 360 ? 'E\\,f(S_n/n) = ' : '') + komma(bx, 3);
+      else if (s === 2) tex = 'E(S_n/n) = x = ' + komma(xs, 2) + ',\\qquad \\sigma = \\sqrt{x(1-x)/n} = ' + komma(Math.sqrt(xs * (1 - xs) / n), 3);
+      else if (s === 3) {
+        var aussen = 0; for (k = 0; k <= n; k++) if (Math.abs(k / n - xs) >= delta) aussen += gew[k];
+        tex = '\\delta = ' + komma(delta, 3) + ',\\quad P(|S_n/n-x|\\ge\\delta) = ' + komma(aussen, 3) + ' \\le \\tfrac{1}{4n\\delta^2} = ' + komma(1 / (4 * n * delta * delta), 3);
+      } else if (s === 4) {
+        tex = '|B_nf(x)-f(x)| = ' + komma(Math.abs(bx - fx), 3) + ' \\le \\varepsilon + \\tfrac{M}{2n\\delta^2} = ' + komma(eps + maxF / (2 * n * delta * delta), 2);
+      } else {
+        var ab = 0; if (fehlerStand === fStand) for (k = NMAX; k >= 1; k--) { if (fehler[k] > 2 * eps) break; ab = k; }
+        var garantiert = Math.max(1, Math.ceil(maxF / (2 * eps * delta * delta)));
+        tex = (ab ? '\\text{im Raster ab } n = ' + ab : '\\text{bei } n = 200 \\text{ ausserhalb}') + ',\\qquad \\text{garantiert ab } n = ' + garantiert;
+      }
+      B.marke('werte', tex, B.w / 2, my, { gr: gr });
+    }
+  };
+});
+</script>
+</body>
+</html>

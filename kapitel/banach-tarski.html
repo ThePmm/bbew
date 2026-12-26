@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Das Paradoxon von Banach und Tarski – Zwölf Stufen</title>
+<meta name="description" content="Zwei Drehungen erzeugen eine freie Gruppe. Ihre Zerlegung überträgt sich auf die Kugel und verdoppelt sie.">
+<link rel="icon" href="../assets/winkel.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/buch.css">
+</head>
+<body class="kapitel" data-kapitel="banach-tarski">
+<noscript>
+  <a href="../index.html#inhalt">Zwölf Stufen · Inhaltsverzeichnis</a>
+  <h1>Das Paradoxon von Banach und Tarski</h1>
+  <p>Für das bewegte Bild und den Formelsatz ist JavaScript nötig. <a href="../index.html#entstehung">Zur Rolle der KI</a></p>
+</noscript>
+
+<article>
+
+<section class="satz" data-name="Satz von Banach und Tarski" data-legende="Eine Bahn zweier Drehungen auf der Sphäre. Die Farbe gibt den ersten Buchstaben des Wortes an, das den Punkt erzeugt. Die Sphäre lässt sich drehen.">
+<p>Die Vollkugel $K = \{x \in \mathbb{R}^3 : |x| \le 1\}$ lässt sich in endlich viele paarweise disjunkte Teile zerlegen, die nach Drehungen und Verschiebungen zusammen zwei disjunkte Vollkugeln vom Radius $1$ ergeben.</p>
+</section>
+
+<section>
+<p class="definition">Eine Bewegung ist eine Verkettung endlich vieler Drehungen um Geraden und Verschiebungen. Das Zeichen $\sqcup$ steht für die Vereinigung paarweise disjunkter Mengen. Zwei Mengen $A, B \subset \mathbb{R}^3$ heissen zerlegungsgleich, geschrieben $A \sim B$, wenn es Zerlegungen $A = A_1 \sqcup \dots \sqcup A_n$ und $B = B_1 \sqcup \dots \sqcup B_n$ sowie Bewegungen $g_1, \dots, g_n$ mit $g_i(A_i) = B_i$ gibt. Die Abbildung $f\colon A \to B$, die auf jedem $A_i$ mit $g_i$ übereinstimmt, ist bijektiv und heisst eine stückweise Bewegung. Eine Menge $X$ heisst verdoppelbar, wenn sie eine Zerlegung $X = Y \sqcup Z$ mit $Y \sim X$ und $Z \sim X$ besitzt.</p>
+</section>
+
+<section>
+<div class="bemerkung" data-name="Vorausgesetzt">
+<p>Der Beweis benutzt die folgenden Aussagen ohne Beweis.</p>
+<ul>
+<li>Das Auswahlaxiom besagt, dass es zu jeder Menge paarweise disjunkter nichtleerer Mengen eine Menge gibt, die mit jeder von ihnen genau einen Punkt gemeinsam hat.</li>
+<li>Eine Vereinigung abzählbar vieler abzählbarer Mengen ist abzählbar. Das Intervall $[0, 1]$ ist nicht abzählbar (siehe <a href="cantor.html">Stufe 3</a>).</li>
+<li>Die Drehungen um Geraden durch den Ursprung sind die Abbildungen $x \mapsto Rx$ mit einer orthogonalen Matrix $R$ der Determinante $1$. Verkettungen und Umkehrungen solcher Drehungen sind wieder solche Drehungen. Ist eine solche Drehung nicht die Identität, so lässt sie genau zwei Punkte der Sphäre fest.</li>
+<li>Zwei Drehungen um dieselbe Gerade mit verschiedenen Winkeln in $[0, 2\pi)$ bilden jeden Punkt ausserhalb der Geraden auf verschiedene Punkte ab.</li>
+<li>Die Zahl $\sqrt2$ ist irrational (siehe <a href="wurzel-zwei.html">Stufe 2</a>).</li>
+</ul>
+</div>
+</section>
+
+<section class="idee">
+<p>Die reduzierten Wörter aus zwei Buchstaben und ihren Inversen bilden einen Baum mit vier Ästen. Rückt ein Ast um einen Buchstaben zur Wurzel, so bedeckt er drei Äste und die Wurzel. Zwei Äste genügen deshalb für den ganzen Baum, und der Baum enthält sich selbst zweimal. Zwei geeignete Drehungen der Kugel verhalten sich genau wie die beiden Buchstaben. Das Auswahlaxiom überträgt die Zerlegung des Baums auf die Sphäre, und von dort gelangt sie auf die Vollkugel.</p>
+</section>
+
+<section class="schritt" data-legende="Die Teile von $A$ wandern nach $B$ und von dort nach $C$. In $B$ liegen zwei Zerlegungen übereinander. Ihre gemeinsame Verfeinerung macht aus zwei Schritten einen.">
+<h3>Rechnen mit Zerlegungen</h3>
+<p class="hilfssatz">Für Mengen im Raum gelten vier Regeln.<br>
+(a) Aus $A \sim B$ und $B \sim C$ folgt $A \sim C$.<br>
+(b) Ist $f\colon A \to B$ eine stückweise Bewegung und $T \subset A$, so gilt $T \sim f(T)$.<br>
+(c) Aus $A_1 \sim B_1$ und $A_2 \sim B_2$ mit $A_1 \cap A_2 = \emptyset$ und $B_1 \cap B_2 = \emptyset$ folgt $A_1 \sqcup A_2 \sim B_1 \sqcup B_2$.<br>
+(d) Ist $X$ verdoppelbar und $X' \sim X$, so ist $X'$ verdoppelbar.</p>
+<p>Für (a) sei $f\colon A \to B$ eine stückweise Bewegung mit den Teilen $A_i$ und den Bewegungen $g_i$. Ebenso sei $h\colon B \to C$ eine stückweise Bewegung mit den Teilen $B'_j$ und den Bewegungen $h_j$. Die Mengen $A_{ij} = A_i \cap f^{-1}(B'_j)$ zerlegen $A$. Auf $A_{ij}$ stimmt $h \circ f$ mit der Bewegung $h_j \circ g_i$ überein. Weil $h \circ f$ bijektiv ist, zerlegen die Bilder der $A_{ij}$ die Menge $C$. Leere Teile werden weggelassen.</p>
+<p>Die Umkehrung einer stückweisen Bewegung ist eine stückweise Bewegung mit den Bewegungen $g_i^{-1}$. Zusammen mit (a) ist $\sim$ deshalb eine Äquivalenzrelation.</p>
+<p>Regel (b) gilt, weil die Teile $T \cap A_i$ die Menge $T$ zerlegen und ihre Bilder $g_i(T \cap A_i)$ die Menge $f(T)$. Für (c) werden die Teile beider Zerlegungen zusammengenommen.</p>
+<p>Für (d) sei $f\colon X' \to X$ eine stückweise Bewegung und $X = Y \sqcup Z$ mit $Y \sim X$ und $Z \sim X$. Mit $Y' = f^{-1}(Y)$ und $Z' = f^{-1}(Z)$ ist $X' = Y' \sqcup Z'$. Nach (b) gilt $Y' \sim Y$. Aus $Y' \sim Y \sim X \sim X'$ folgt mit (a) die Beziehung $Y' \sim X'$. Dasselbe gilt für $Z'$.</p>
+</section>
+
+<section class="schritt" data-legende="Der gelb markierte Ast $W(a^{-1})$ rückt um einen Buchstaben zur Wurzel. Danach bedeckt die Markierung alles ausser dem blauen Ast $W(a)$.">
+<h3>Die Wörter verdoppeln sich</h3>
+<p>Ein Wort ist eine endliche Folge der vier Buchstaben $a$, $a^{-1}$, $b$, $b^{-1}$. Es heisst reduziert, wenn nirgends ein Buchstabe neben seinem Inversen steht. $F$ bezeichnet die Menge aller reduzierten Wörter und $e$ das leere Wort. Für einen Buchstaben $x$ sei $W(x)$ die Menge der reduzierten Wörter, die mit $x$ beginnen. Jedes Wort ist leer oder beginnt mit genau einem Buchstaben. Also gilt
+$$F = \{e\} \sqcup W(a) \sqcup W(a^{-1}) \sqcup W(b) \sqcup W(b^{-1}).$$</p>
+<p>Wird in einem Wort aus $W(a^{-1})$ der erste Buchstabe gestrichen, so bleibt ein reduziertes Wort, das nicht mit $a$ beginnt. Umgekehrt entsteht jedes reduzierte Wort $w'$, das nicht mit $a$ beginnt, auf genau eine Weise so, nämlich aus $a^{-1}w'$. Die Menge der verkürzten Wörter wird mit $a\,W(a^{-1})$ bezeichnet, weil das Streichen eines ersten Buchstabens $a^{-1}$ in der Sprache der Gruppen die Multiplikation mit $a$ von links ist. Es gilt
+$$a\,W(a^{-1}) = \{e\} \sqcup W(a^{-1}) \sqcup W(b) \sqcup W(b^{-1})$$
+und damit
+$$F = W(a) \sqcup a\,W(a^{-1}), \qquad F = W(b) \sqcup b\,W(b^{-1}).$$
+Die zweite Gleichung folgt genauso. Vier der fünf Teile von $F$ reichen also aus, um $F$ zweimal zu bilden.</p>
+<p>Für die Kugel wird eine Zerlegung gebraucht, bei der kein Wort übrig bleibt. Dazu kommt das leere Wort zusammen mit den Wörtern $a^{-1}, a^{-2}, a^{-3}, \dots$ zum ersten Teil. Hier steht $a^{-n}$ für das Wort aus $n$ Buchstaben $a^{-1}$. Es sei
+$$\begin{aligned}
+A_1 &= W(a) \sqcup \{e, a^{-1}, a^{-2}, \dots\}, & A_3 &= W(b),\\
+A_2 &= W(a^{-1}) \setminus \{a^{-1}, a^{-2}, \dots\}, & A_4 &= W(b^{-1}).
+\end{aligned}$$
+Dann ist $F = A_1 \sqcup A_2 \sqcup A_3 \sqcup A_4$. Das Streichen des ersten Buchstabens macht aus $a^{-n}$ das Wort $a^{-(n-1)}$. Die Menge $a\,A_2$ besteht deshalb aus allen reduzierten Wörtern, die nicht mit $a$ beginnen und nicht zu $\{e, a^{-1}, a^{-2}, \dots\}$ gehören. Das ist das Komplement von $A_1$. Es gilt also
+$$F = A_1 \sqcup a\,A_2 \qquad\text{und}\qquad F = A_3 \sqcup b\,A_4.$$</p>
+</section>
+
+<section class="schritt" data-legende="Jeder Buchstabe dreht den Punkt um eine der beiden Achsen. Die mittlere Zahl $q$ ist nie durch $3$ teilbar, deshalb kehrt der Punkt nicht nach $(1, 0, 0)$ zurück.">
+<h3>Zwei Drehungen ohne Relation</h3>
+<p>Es sei $\varphi$ die Drehung um die $z$-Achse und $\psi$ die Drehung um die $x$-Achse, beide um den Winkel $\arccos\frac13$. Mit dem oberen Vorzeichen für die Drehung und dem unteren für ihre Umkehrung ist
+$$\varphi^{\pm1} = \frac13\begin{pmatrix}1 & \mp2\sqrt2 & 0\\ \pm2\sqrt2 & 1 & 0\\ 0 & 0 & 3\end{pmatrix}, \qquad
+\psi^{\pm1} = \frac13\begin{pmatrix}3 & 0 & 0\\ 0 & 1 & \mp2\sqrt2\\ 0 & \pm2\sqrt2 & 1\end{pmatrix}.$$
+Ein Wort $w$ wird zu einer Drehung $\bar w$, indem $a$ durch $\varphi$ und $b$ durch $\psi$ ersetzt und das Ergebnis als Verkettung gelesen wird. Der letzte Buchstabe wirkt zuerst. Das leere Wort wird zur Identität.</p>
+<p class="hilfssatz">Für jedes nichtleere reduzierte Wort $w$ ist $\bar w$ nicht die Identität.</p>
+<p>Für einen Vektor $v = 3^{-k}\,(p,\ q\sqrt2,\ r)$ mit ganzen Zahlen $p, q, r$ ergibt die Rechnung
+$$\varphi^{\pm1} v = \frac{1}{3^{k+1}}\bigl(p \mp 4q,\ (q \pm 2p)\sqrt2,\ 3r\bigr), \qquad
+\psi^{\pm1} v = \frac{1}{3^{k+1}}\bigl(3p,\ (q \mp 2r)\sqrt2,\ r \pm 4q\bigr).$$
+Für jedes Wort $w$ der Länge $k$ hat $\bar w(1, 0, 0)$ deshalb die Gestalt $3^{-k}\,(p,\ q\sqrt2,\ r)$ mit ganzen Zahlen, die sich Buchstabe für Buchstabe aus $(1, 0, 0)$ berechnen.</p>
+<p>Die folgende Behauptung wird durch Induktion nach $k$ gezeigt. Ist $w$ reduziert, nicht leer und endet auf $a$ oder $a^{-1}$, so ist $q$ nicht durch $3$ teilbar.</p>
+<p>Für $k = 1$ ist $w = a^{\pm1}$ und $\bar w(1, 0, 0) = \frac13(1, \pm2\sqrt2, 0)$, also $q = \pm2$. Für $k \ge 2$ sei $w = s\,t\,u$ mit Buchstaben $s$, $t$ und einem Wort $u$ der Länge $k - 2$. Das Wort $w' = t\,u$ ist reduziert und endet wie $w$. Die Zahlen zu $w'$ tragen einen Strich, die zu $u$ zwei Striche. Nach Induktionsannahme ist $q'$ nicht durch $3$ teilbar. Sind $s$ und $t$ Potenzen desselben Grundbuchstabens, so haben sie denselben Exponenten, weil $w$ reduziert ist. Es gibt deshalb vier Fälle. In den ersten beiden richtet sich das Vorzeichen nach $s$.</p>
+<ul>
+<li>Für $s = a^{\pm1}$ und $t = b^{\pm1}$ ist $q = q' \pm 2p'$ und $p' = 3p''$, also $q \equiv q' \pmod 3$.</li>
+<li>Für $s = b^{\pm1}$ und $t = a^{\pm1}$ ist $q = q' \mp 2r'$ und $r' = 3r''$, also $q \equiv q' \pmod 3$.</li>
+<li>Für $s = t = a^{\varepsilon}$ mit $\varepsilon = \pm1$ ist $q = q' + 2\varepsilon p'$, $p' = p'' - 4\varepsilon q''$ und $q' = q'' + 2\varepsilon p''$. Daraus folgt $q = q' + (q' - q'') - 8q'' = 2q' - 9q''$.</li>
+<li>Für $s = t = b^{\varepsilon}$ mit $\varepsilon = \pm1$ ist $q = q' - 2\varepsilon r'$, $r' = r'' + 4\varepsilon q''$ und $q' = q'' - 2\varepsilon r''$. Daraus folgt wieder $q = 2q' - 9q''$.</li>
+</ul>
+<p>In allen Fällen ist $q$ nicht durch $3$ teilbar. Für ein solches Wort ist die zweite Koordinate von $\bar w(1, 0, 0)$ nicht null. Also ist $\bar w(1, 0, 0) \ne (1, 0, 0)$, und $\bar w$ ist nicht die Identität.</p>
+<p>Endet ein nichtleeres reduziertes Wort $w$ auf $b^{\pm1}$, so sei $s$ sein erster Buchstabe und $x$ einer der Buchstaben $a$, $a^{-1}$ mit $x \ne s^{-1}$. Das Wort $x\,w\,x^{-1}$ ist reduziert und endet auf $a^{\pm1}$. Seine Drehung $\bar x\,\bar w\,\bar x^{-1}$ ist nach dem schon Gezeigten nicht die Identität. Also ist auch $\bar w$ nicht die Identität.<span class="qed" role="img" aria-label="Ende des Hilfssatzes"></span></p>
+<p>Verschiedene reduzierte Wörter $u \ne v$ liefern verschiedene Drehungen. Zum Nachweis wird das längste gemeinsame Anfangsstück von $u$ und $v$ gestrichen. Es bleiben Wörter $u_1$ und $v_1$, die nicht beide leer sind und nicht mit demselben Buchstaben beginnen. Es sei $u_1^{-1}$ das rückwärts gelesene Wort $u_1$ mit invertierten Buchstaben. Das Wort $u_1^{-1}v_1$ ist reduziert und nicht leer, und seine Drehung ist $\bar u^{-1}\bar v$. Nach dem Hilfssatz ist sie nicht die Identität.</p>
+<p>Es sei $G$ die Menge aller Drehungen $\bar w$. Jede Verkettung der Drehungen $\varphi^{\pm1}$ und $\psi^{\pm1}$ gehört zu $G$, weil sich benachbarte inverse Buchstaben kürzen lassen, ohne die Drehung zu ändern. $G$ ist also eine Gruppe von Drehungen um Geraden durch den Ursprung, und $w \mapsto \bar w$ ist eine Bijektion von $F$ auf $G$. Für ein Wort $a^{-1}w'$ aus $W(a^{-1})$ gilt $\varphi \circ \overline{a^{-1}w'} = \bar w'$. Das Streichen des ersten Buchstabens aus Schritt 2 ist also die Verkettung mit $\varphi$ oder $\psi$. Weil es nur abzählbar viele Wörter gibt, ist $G$ abzählbar.</p>
+</section>
+
+<section class="schritt" data-legende="Die Drehung $\varphi$ trägt die gelb markierten Bahnpunkte auf alle Punkte, die nicht blau sind. Im Bild endet die Bahn nach sechs Buchstaben, deshalb bleiben die kleinsten Punkte frei.">
+<h3>Die Sphäre ohne abzählbar viele Punkte</h3>
+<p>Es sei $S = \{x : |x| = 1\}$ die Sphäre und $D$ die Menge der Punkte von $S$, die von mindestens einer Drehung $g \in G$ mit $g \ne \mathrm{id}$ festgelassen werden. Jede solche Drehung hat zwei Fixpunkte auf $S$, und $G$ ist abzählbar. Also ist $D$ abzählbar. Es sei $X = S \setminus D$.</p>
+<p>Jedes $h \in G$ bildet $D$ in sich ab. Lässt nämlich $g \ne \mathrm{id}$ den Punkt $x$ fest, so ist $h\,g\,h^{-1}$ eine von der Identität verschiedene Drehung aus $G$ mit dem Fixpunkt $h(x)$. Dasselbe gilt für $h^{-1}$. Also ist $h(D) = D$ und $h(X) = X$.</p>
+<p>Die Bahn eines Punktes $x \in X$ ist die Menge $\{g(x) : g \in G\}$. Weil $G$ eine Gruppe ist, sind zwei Bahnen gleich oder disjunkt. Nach dem Auswahlaxiom gibt es eine Menge $M \subset X$, die aus jeder Bahn genau einen Punkt enthält.</p>
+<p>Jeder Punkt $x \in X$ hat genau eine Darstellung $x = \bar w(m)$ mit $w \in F$ und $m \in M$. Der Punkt $m$ ist der Vertreter der Bahn von $x$ und damit festgelegt. Aus $\bar u(m) = \bar v(m)$ folgt, dass $\bar u^{-1}\bar v$ den Punkt $m$ festlässt. Weil $m$ nicht in $D$ liegt, ist $\bar u^{-1}\bar v$ die Identität, und nach Schritt 3 ist $u = v$.</p>
+<p>Für eine Menge $A \subset F$ sei $A\,M = \{\bar w(m) : w \in A,\ m \in M\}$. Disjunkte Mengen von Wörtern liefern demnach disjunkte Punktmengen, und es ist $F\,M = X$. Mit den Mengen $A_1, \dots, A_4$ aus Schritt 2 und $X_i = A_i\,M$ gilt
+$$X = X_1 \sqcup X_2 \sqcup X_3 \sqcup X_4.$$
+Nach Schritt 3 ist $\varphi(X_2) = (a\,A_2)\,M$ und $\psi(X_4) = (b\,A_4)\,M$. Aus den Gleichungen am Ende von Schritt 2 folgt
+$$X = X_1 \sqcup \varphi(X_2) \qquad\text{und}\qquad X = X_3 \sqcup \psi(X_4).$$
+Mit $Y = X_1 \sqcup X_2$ und $Z = X_3 \sqcup X_4$ ist $X = Y \sqcup Z$, $Y \sim X$ und $Z \sim X$. Die Menge $X$ ist verdoppelbar. Die benutzten Bewegungen sind die Identität, $\varphi$ und $\psi$.</p>
+</section>
+
+<section class="schritt" data-legende="Blick entlang der Achse $\ell$ auf die Sphäre. Jeder Punkt rückt um eine Drehung $\rho$ weiter. Frei werden nur die rot umrandeten Plätze von $D$.">
+<h3>Die fehlenden Punkte</h3>
+<p>Die Geraden durch den Ursprung und die Punkte $(\cos t, \sin t, 0)$ mit $0 \le t \le 1$ sind paarweise verschieden. Es gibt also überabzählbar viele Geraden durch den Ursprung. Jeder Punkt von $D$ liegt auf genau einer davon. Deshalb gibt es eine Gerade $\ell$ durch den Ursprung, die $D$ nicht trifft.</p>
+<p>Es sei $\rho_\theta$ die Drehung um $\ell$ mit dem Winkel $\theta \in [0, 2\pi)$. Für Punkte $d, d' \in D$ und eine Zahl $n \ge 1$ gibt es höchstens $n$ Winkel $\theta$ mit $\rho_\theta^{\,n}(d) = d'$. Weil $d$ nicht auf $\ell$ liegt, führt nämlich höchstens ein Winkel $\alpha \in [0, 2\pi)$ den Punkt $d$ in $d'$ über, und die Bedingung $n\theta \equiv \alpha \pmod{2\pi}$ hat genau $n$ Lösungen in $[0, 2\pi)$. Die Winkel, für die irgendein $\rho_\theta^{\,n}(D)$ mit $n \ge 1$ die Menge $D$ trifft, bilden somit eine abzählbare Menge. Es gibt also einen Winkel $\theta$, für den die Drehung $\rho = \rho_\theta$ die Bedingung
+$$\rho^{\,n}(D) \cap D = \emptyset \quad\text{für alle } n \ge 1$$
+erfüllt. Für $m \lt n$ ist dann $\rho^{\,m}(D) \cap \rho^{\,n}(D) = \rho^{\,m}\bigl(D \cap \rho^{\,n-m}(D)\bigr) = \emptyset$. Die Mengen $D, \rho(D), \rho^2(D), \dots$ sind paarweise disjunkt.</p>
+<p>Es sei $E = D \sqcup \rho(D) \sqcup \rho^2(D) \sqcup \dots$ Dann ist $\rho(E) = E \setminus D$ und folglich
+$$S = E \sqcup (S \setminus E) \qquad\text{und}\qquad S \setminus D = \rho(E) \sqcup (S \setminus E).$$
+Die Drehung $\rho$ auf $E$ und die Identität auf $S \setminus E$ zeigen $S \sim S \setminus D = X$. Nach Regel (d) und Schritt 4 ist die Sphäre $S$ verdoppelbar.</p>
+</section>
+
+<section class="schritt" data-legende="Schnitt durch die Vollkugel. Die Bilder des Mittelpunkts unter $\sigma$ rücken um einen Platz weiter und geben den Mittelpunkt frei.">
+<h3>Von der Sphäre zur Vollkugel</h3>
+<p>In den Schritten 4 und 5 kommen nur Drehungen um Geraden durch den Ursprung vor. Die Regeln (a), (b) und (d) gelten mit denselben Beweisen, wenn überall nur solche Drehungen zugelassen sind, denn ihre Verkettungen und Umkehrungen sind wieder solche Drehungen. Es gibt also eine Zerlegung $S = Y_S \sqcup Z_S$, bei der $Y_S$ und $Z_S$ durch Drehungen um Geraden durch den Ursprung zerlegungsgleich zu $S$ sind.</p>
+<p>Für $P \subset S$ sei $P^* = \{t\,x : x \in P,\ 0 \lt t \le 1\}$. Dann ist $S^* = K \setminus \{0\}$, und aus $P \cap Q = \emptyset$ folgt $P^* \cap Q^* = \emptyset$. Für jede Drehung $g$ um eine Gerade durch den Ursprung gilt $g(P^*) = g(P)^*$. Jede Zerlegungsgleichheit auf der Sphäre, die nur solche Drehungen benutzt, überträgt sich deshalb auf die Mengen mit Stern. Es folgt $K \setminus \{0\} = Y_S^* \sqcup Z_S^*$ mit $Y_S^* \sim K \setminus \{0\}$ und $Z_S^* \sim K \setminus \{0\}$. Die Vollkugel ohne Mittelpunkt ist verdoppelbar.</p>
+<p>Es sei $\ell'$ die Parallele zur $z$-Achse durch den Punkt $c = (\frac12, 0, 0)$ und $\sigma$ die Drehung um $\ell'$ mit dem Winkel $2\pi\sqrt2$. Für $k \ge 1$ ist $\sigma^k$ die Drehung um $\ell'$ mit dem Winkel $2\pi k\sqrt2$. Dieser Winkel ist kein Vielfaches von $2\pi$, weil $\sqrt2$ irrational ist. Also lässt $\sigma^k$ den Ursprung nicht fest, und die Punkte $0, \sigma(0), \sigma^2(0), \dots$ sind paarweise verschieden. Sie liegen auf dem Kreis um $c$ mit Radius $\frac12$ und damit in $K$, denn jeder Punkt $y$ dieses Kreises erfüllt $|y| \le |y - c| + |c| = 1$. Es sei $N$ die Menge dieser Punkte. Dann ist $\sigma(N) = N \setminus \{0\}$ und
+$$K = N \sqcup (K \setminus N) \;\sim\; \sigma(N) \sqcup (K \setminus N) = K \setminus \{0\}.$$
+Nach Regel (d) ist $K$ verdoppelbar. Es gibt also eine Zerlegung $K = Y \sqcup Z$ mit $Y \sim K$ und $Z \sim K$.</p>
+<p>Es sei $K'$ die um $(3, 0, 0)$ verschobene Vollkugel. Sie ist disjunkt zu $K$, und es gilt $Z \sim K \sim K'$. Nach Regel (c) folgt
+$$K = Y \sqcup Z \;\sim\; K \sqcup K'.$$
+Das ist die Behauptung des Satzes.</p>
+</section>
+
+<section class="nachsatz">
+<p>Stefan Banach und Alfred Tarski veröffentlichten den Satz 1924. Sie stützten sich auf Felix Hausdorff, der 1914 die Sphäre bis auf eine abzählbare Menge auf ähnliche Weise zerlegt hatte. Raphael M. Robinson zeigte 1947, dass fünf Teile genügen und vier nicht. Der Beweis hier zählt die Teile nicht.</p>
+<p>Der Satz widerspricht dem Volumen nicht. Bewegungen erhalten das Volumen, und das Volumen einer Vereinigung disjunkter messbarer Mengen ist die Summe der Volumina. Wären alle Teile messbar, so hätte die Kugel dasselbe Volumen wie zwei Kugeln. Mindestens ein Teil ist also nicht messbar. Die Teile entstehen aus der Auswahlmenge $M$ und lassen sich nicht zeichnen. Das Bild zu Schritt 4 zeigt deshalb nur eine einzige Bahn.</p>
+<p>In der Ebene gibt es kein solches Paradoxon. Banach bewies 1923, dass sich der Flächeninhalt zu einem endlich additiven, bewegungsinvarianten Mass auf allen beschränkten Teilmengen der Ebene fortsetzen lässt. Anders als die Drehgruppe des Raums ist die Gruppe der ebenen Bewegungen auflösbar und enthält keine freie Untergruppe wie $G$. Diese Aussagen werden hier nicht bewiesen.</p>
+</section>
+
+</article>
+
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/kapitel.js"></script>
+<script src="../assets/buch.js"></script>
+<script>
+Buch.buehne(function (B) {
+  var ctx = B.ctx, ALPHA = Math.acos(1 / 3);
+  // Buchstaben: 0 = a, 1 = a⁻¹, 2 = b, 3 = b⁻¹. Das Inverse von i ist i ^ 1.
+  var AST = ['blau', 'gelb', 'rot', 'gruen'], NAME = ['a', 'a^{-1}', 'b', 'b^{-1}'];
+  var STUFE = [1.25, 1, 0.8, 0.66, 0.55, 0.46, 0.38, 0.32];
+
+  // Drehung zum Buchstaben i, angewandt auf p. Mit t wird nur der Anteil t des Winkels gedreht.
+  // a ist die Drehung um die z-Achse, b die um die x-Achse, beide um arccos(1/3).
+  function dreh(i, p, t) {
+    var w = (i % 2 ? -1 : 1) * ALPHA * (t === undefined ? 1 : t), c = Math.cos(w), s = Math.sin(w);
+    return i < 2 ? [c * p[0] - s * p[1], s * p[0] + c * p[1], p[2]] : [p[0], c * p[1] - s * p[2], s * p[1] + c * p[2]];
+  }
+  function norm(p) { var l = Math.hypot(p[0], p[1], p[2]); return [p[0] / l, p[1] / l, p[2] / l]; }
+
+  // ---- Bahn eines Punktes: alle reduzierten Wörter bis zur Länge LMAX ----
+  // Ein neuer Buchstabe wird vorn angefügt und wirkt deshalb zuletzt.
+  var LMAX = 6, bahn = [];
+  (function () {
+    var schicht = [{ p: norm([0.31, 0.52, 0.80]), erst: -1, len: 0 }];
+    bahn.push(schicht[0]);
+    for (var l = 1; l <= LMAX; l++) {
+      var neu = [];
+      schicht.forEach(function (q) {
+        for (var i = 0; i < 4; i++) {
+          if (q.erst >= 0 && i === (q.erst ^ 1)) continue;
+          var e = { p: dreh(i, q.p), erst: i, len: l };
+          neu.push(e); bahn.push(e);
+        }
+      });
+      schicht = neu;
+    }
+  })();
+
+  // ---- Baum der reduzierten Wörter ----
+  // Ein neuer Buchstabe wird hinten angefügt. Die Kanten schrumpfen je Stufe um den Faktor FK.
+  var FK = 0.47, LT = 5, RICHT = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+  var ast = [[], [], [], []]; // ast[erster Buchstabe][Länge] = Knoten
+  (function () {
+    var schicht = [{ x: 0, y: 0, erst: -1, letzt: -1, vor: null }];
+    for (var l = 1; l <= LT + 1; l++) {
+      var neu = [], kante = Math.pow(FK, l - 1);
+      schicht.forEach(function (q) {
+        for (var i = 0; i < 4; i++) {
+          if (q.letzt >= 0 && i === (q.letzt ^ 1)) continue;
+          var e = { x: q.x + kante * RICHT[i][0], y: q.y + kante * RICHT[i][1], erst: q.erst < 0 ? i : q.erst, letzt: i, vor: q };
+          (ast[e.erst][l] = ast[e.erst][l] || []).push(e); neu.push(e);
+        }
+      });
+      schicht = neu;
+    }
+  })();
+
+  // ---- Zustand und Bedienung ----
+  var u = B.lauf(0, 0.8), v = B.lauf(0, 0.8);   // a auf W(a⁻¹), b auf W(b⁻¹)
+  var ruck = B.lauf(0, 0.9);                    // Verschieben in den Schritten 5 und 6
+  var gang = B.lauf(1, 2);                      // Drehung des zuletzt angefügten Buchstabens
+  var folge = [], punkte = [[1, 0, 0]], tripel = [1, 0, 0], warte = [];
+  var fuss = 36;
+  var LEGENDE_B = {
+    2: 'Der grün markierte Ast $W(b^{-1})$ rückt um einen Buchstaben zur Wurzel. Danach bedeckt die Markierung alles ausser dem roten Ast $W(b)$.',
+    4: 'Die Drehung $\\psi$ trägt die grün markierten Bahnpunkte auf alle Punkte, die nicht rot sind. Im Bild endet die Bahn nach sechs Buchstaben, deshalb bleiben die kleinsten Punkte frei.'
+  };
+
+  var zug = B.wahl('Anwenden', [['0', 'nichts'], ['a', 'a auf W(a⁻¹)'], ['b', 'b auf W(b⁻¹)']], 'a');
+  var knoepfe = ['a', 'a⁻¹', 'b', 'b⁻¹'].map(function (name, i) { return B.knopf(name, function () { warte = []; fuege(i); }); });
+  var neuKnopf = B.knopf('Neues Wort', function () { warte = []; leere(); });
+  var lage = B.wahl('', [['0', 'vorher'], ['1', 'verschoben']], '1');
+
+  function sperren() {
+    var n = folge.length, letzt = n ? folge[n - 1] : -1;
+    knoepfe.forEach(function (k, i) { k.sperre(n >= 9 || (!n && i > 1) || (n > 0 && i === (letzt ^ 1))); });
+  }
+  function leere() { folge = []; punkte = [[1, 0, 0]]; tripel = [1, 0, 0]; gang.wert = gang.ziel = 1; sperren(); }
+  // Fügt den Buchstaben i vorn an das Wort an. Das Wort bleibt reduziert und endet auf a oder a⁻¹.
+  function fuege(i) {
+    var n = folge.length;
+    if (n >= 9 || (!n && i > 1) || (n && i === (folge[n - 1] ^ 1))) return;
+    var e = i % 2 ? -1 : 1, p = tripel[0], q = tripel[1], r = tripel[2];
+    tripel = i < 2 ? [p - 4 * e * q, q + 2 * e * p, 3 * r] : [3 * p, q - 2 * e * r, r + 4 * e * q];
+    folge.push(i); punkte.push(dreh(i, punkte[n]));
+    gang.wert = 0; gang.ziel = 1; sperren();
+  }
+
+  var kam = B.kamera({
+    laenge: -0.5, breite: 0.35, abstand: Infinity, groesse: 0.46,
+    bereich: function () { return { x: 0, y: 0, w: B.w, h: Math.max(60, B.h - fuss) }; }
+  });
+
+  // ---- Gemeinsame Zeichenhilfen ----
+  function kugelGrund() {
+    var m = kam.zentrum();
+    B.kreis(m[0], m[1], kam.massstab(), { fuell: 'blatt', rand: 'tinte', breite: 1.5 });
+  }
+  // Drehachse durch den Ursprung in Richtung n. Sichtbar sind nur die Stücke ausserhalb der Sphäre.
+  function achse(n, name, key) {
+    var hinten = kam.rot(n)[2];
+    [1, -1].forEach(function (vz) {
+      var z = hinten * vz, von = 1;
+      if (z < 0) von = 1 / Math.sqrt(Math.max(1e-6, 1 - z * z)); // erst ausserhalb des Umrisses sichtbar
+      if (von < 1.24) {
+        var p0 = kam.p([n[0] * vz * von, n[1] * vz * von, n[2] * vz * von]), p1 = kam.p([n[0] * vz * 1.24, n[1] * vz * 1.24, n[2] * vz * 1.24]);
+        B.linie(p0[0], p0[1], p1[0], p1[1], { farbe: 'tinte', breite: 1.5 });
+        if (z >= 0) B.kreis(p0[0], p0[1], 2.5, { fuell: 'tinte' });
+        if (vz === 1 || hinten < -0.3) {
+          var p2 = kam.p([n[0] * vz * 1.36, n[1] * vz * 1.36, n[2] * vz * 1.36]);
+          if (vz === 1 || von >= 1.24) B.marke(key, name, p2[0], p2[1], { gr: 17 });
+        }
+      } else if (vz === 1) {
+        // Die Achse zeigt fast genau nach hinten: Beschriftung am vorderen Ende genügt.
+      }
+    });
+  }
+  // Farbschlüssel der fünf Teile am unteren Rand.
+  function schluessel() {
+    var breit = Math.min(B.w - 12, 500), gew = [1, 1.3, 1, 1.3, 0.55], sum = 5.15, x = (B.w - breit) / 2, y = B.h - 15;
+    var gr = breit < 430 ? 12.5 : 15;
+    [['blau', 'W(a)'], ['gelb', 'W(a^{-1})'], ['rot', 'W(b)'], ['gruen', 'W(b^{-1})'], ['tinte', 'e']].forEach(function (e, i) {
+      B.kreis(x + 8, y, 5, { fuell: e[0] });
+      B.marke('schl' + i, e[1], x + 18, y, { anker: 'l', gr: gr });
+      x += breit * gew[i] / sum;
+    });
+  }
+
+  // ---- Schritte 0 und 4: Bahn auf der Sphäre ----
+  function bahnBild(mitZug) {
+    var ua = mitZug ? B.ease.io(u.wert) : 0, ub = mitZug ? B.ease.io(v.wert) : 0;
+    var zeigA = mitZug && (zug.wert === 'a' || u.wert > 0), zeigB = mitZug && (zug.wert === 'b' || v.wert > 0);
+    var grund = B.klemm(kam.massstab() / 40, 3, 7.5);
+    kugelGrund();
+    if (zeigA && u.wert >= v.wert) achse([0, 0, 1], '\\varphi', 'achseA');
+    else if (zeigB) achse([1, 0, 0], '\\psi', 'achseB');
+
+    // Markierung: die gedrehten Punkte von W(a⁻¹)M oder W(b⁻¹)M.
+    function markiere(erst, drehBuchstabe, t, tinte, deck) {
+      ctx.fillStyle = B.a(tinte, deck); ctx.strokeStyle = B.farbe('tinte'); ctx.lineWidth = 0.9;
+      ctx.beginPath();
+      for (var j = 0; j < bahn.length; j++) {
+        var e = bahn[j]; if (e.erst !== erst) continue;
+        var q = kam.p(dreh(drehBuchstabe, e.p, t)); if (q[2] <= 0) continue;
+        var r = grund * B.lerp(STUFE[e.len], STUFE[e.len - 1], t) + 3;
+        ctx.moveTo(q[0] + r, q[1]); ctx.arc(q[0], q[1], r, 0, 6.2832);
+      }
+      ctx.fill(); ctx.stroke();
+    }
+    if (zeigA) markiere(1, 0, ua, 'gelb', 0.95);
+    if (zeigB) markiere(3, 2, ub, 'gruen', 0.5);
+
+    // Die Bahnpunkte selbst, nach Farbe gebündelt.
+    for (var c = -1; c < 4; c++) {
+      ctx.fillStyle = B.farbe(c < 0 ? 'tinte' : AST[c]); ctx.beginPath();
+      for (var j = 0; j < bahn.length; j++) {
+        var e = bahn[j]; if (e.erst !== c) continue;
+        var q = kam.p(e.p); if (q[2] <= 0) continue;
+        var r = grund * STUFE[e.len];
+        ctx.moveTo(q[0] + r, q[1]); ctx.arc(q[0], q[1], r, 0, 6.2832);
+      }
+      ctx.fill();
+    }
+    if (mitZug) {
+      var a = u.wert >= v.wert;
+      B.marke('formelK', a ? 'X = W(a)M \\sqcup \\varphi\\,W(a^{-1})M' : 'X = W(b)M \\sqcup \\psi\\,W(b^{-1})M',
+        B.w / 2, B.h - 46, { gr: B.klemm(B.w / 26, 13.5, 17), deck: Math.max(u.wert, v.wert) });
+    }
+    schluessel();
+  }
+
+  // ---- Schritt 2: Baum ----
+  function baumBild() {
+    var W = B.welt({ x: [-1.95, 1.95], y: [-1.95, 1.95], rand: 8, unten: fuss + 4 });
+    var sc = B.klemm(W.s / 150, 0.5, 1.5);
+    function breite(l) { return Math.max(0.8, 4.2 * Math.pow(0.6, l - 1) * sc); }
+    function radius(l) { return Math.max(0.9, 4.6 * Math.pow(0.6, l) * sc); }
+
+    // Markierung: der Ast, vom äussersten Punkt seiner Hauptrichtung aus gestreckt.
+    function markiere(erst, t, tinte, deck) {
+      var kk = Math.pow(FK, -t), z = [RICHT[erst][0] / (1 - FK), RICHT[erst][1] / (1 - FK)];
+      function X(e) { return W.X(z[0] + (e.x - z[0]) * kk); }
+      function Y(e) { return W.Y(z[1] + (e.y - z[1]) * kk); }
+      ctx.strokeStyle = ctx.fillStyle = B.a(tinte, deck); ctx.lineCap = 'round';
+      for (var l = 1; l <= LT + 1; l++) {
+        var liste = ast[erst][l];
+        if (l >= 2) {
+          ctx.lineWidth = breite(l) * kk + 6 * sc; ctx.beginPath();
+          liste.forEach(function (e) { ctx.moveTo(X(e.vor), Y(e.vor)); ctx.lineTo(X(e), Y(e)); });
+          ctx.stroke();
+        }
+        var r = radius(l) * kk + 3.4 * sc; ctx.beginPath();
+        liste.forEach(function (e) { var x = X(e), y = Y(e); ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, 6.2832); });
+        ctx.fill();
+      }
+    }
+    if (zug.wert === 'a' || u.wert > 0) markiere(1, B.ease.io(u.wert), 'gelb', 0.95);
+    if (zug.wert === 'b' || v.wert > 0) markiere(3, B.ease.io(v.wert), 'gruen', 0.45);
+
+    for (var c = 0; c < 4; c++) {
+      ctx.strokeStyle = ctx.fillStyle = B.farbe(AST[c]);
+      for (var l = 1; l <= LT; l++) {
+        ctx.lineWidth = breite(l); ctx.beginPath();
+        ast[c][l].forEach(function (e) { ctx.moveTo(W.X(e.vor.x), W.Y(e.vor.y)); ctx.lineTo(W.X(e.x), W.Y(e.y)); });
+        ctx.stroke();
+        var r = radius(l); ctx.beginPath();
+        ast[c][l].forEach(function (e) { var x = W.X(e.x), y = W.Y(e.y); ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, 6.2832); });
+        ctx.fill();
+      }
+    }
+    B.kreis(W.X(0), W.Y(0), 6 * sc, { fuell: 'tinte' });
+
+    var gr = B.klemm(W.s / 9, 12, 17), ab = 0.2;
+    B.marke('be', 'e', W.X(ab * 0.85), W.Y(-ab * 0.85), { gr: gr, platte: true });
+    B.marke('b0', 'a', W.X(1 - ab), W.Y(ab), { gr: gr, platte: true });
+    B.marke('b1', 'a^{-1}', W.X(-1 + ab * 1.15), W.Y(ab), { gr: gr, platte: true });
+    B.marke('b2', 'b', W.X(-ab), W.Y(1 - ab), { gr: gr, platte: true });
+    B.marke('b3', 'b^{-1}', W.X(-ab * 1.3), W.Y(-1 + ab), { gr: gr, platte: true });
+
+    var a = u.wert >= v.wert;
+    B.marke('formelB', a ? 'F = W(a) \\sqcup a\\,W(a^{-1})' : 'F = W(b) \\sqcup b\\,W(b^{-1})',
+      B.w / 2, B.h - 46, { gr: B.klemm(B.w / 26, 13.5, 17), deck: Math.max(u.wert, v.wert) });
+    schluessel();
+  }
+
+  // ---- Schritt 3: ein Wort Buchstabe für Buchstabe ----
+  function wortBild() {
+    if (!B.bewegt) {
+      while (warte.length) fuege(warte.shift());
+      gang.wert = gang.ziel;
+    } else if (warte.length && gang.wert >= 1 && B.ts > 0.7) fuege(warte.shift());
+    var n = folge.length, gr = B.klemm(B.w / 26, 13.5, 18);
+    kugelGrund();
+    B.grosskreis(kam, [0, 0, 1], { farbe: 'blei', breite: 1, deck: 0.7 });
+    B.grosskreis(kam, [1, 0, 0], { farbe: 'blei', breite: 1, deck: 0.7 });
+    achse([0, 0, 1], '\\varphi', 'achseA'); achse([1, 0, 0], '\\psi', 'achseB');
+
+    for (var j = 1; j <= n; j++) {
+      var bis = j === n ? B.ease.io(gang.wert) : 1, bogen = [];
+      for (var k = 0; k <= 16; k++) bogen.push(dreh(folge[j - 1], punkte[j - 1], bis * k / 16));
+      var tinte = folge[j - 1] < 2 ? 'blau' : 'rot';
+      B.kugellinie(kam, bogen, { farbe: tinte, breite: 2.6, hinten: { farbe: tinte, breite: 1.2, strich: [2, 5], deck: 0.55 } });
+      if (j < n) { var z = kam.p(punkte[j]); if (z[2] > 0) B.kreis(z[0], z[1], 3, { fuell: 'tinte' }); }
+    }
+    var s0 = kam.p(punkte[0]);
+    if (s0[2] > 0) {
+      B.kreis(s0[0], s0[1], 7, { rand: 'tinte', breite: 2 });
+      B.marke('start', '(1,0,0)', s0[0], s0[1] + 22, { gr: 14, platte: true });
+    }
+    var jetzt = n ? dreh(folge[n - 1], punkte[n - 1], B.ease.io(gang.wert)) : punkte[0], pj = kam.p(jetzt);
+    if (pj[2] > 0 && n) B.kreis(pj[0], pj[1], 6, { fuell: 'weiss', rand: 'tinte', breite: 2 });
+
+    // Messwerte: das Wort, sein Bildpunkt mit ganzen Zahlen und der Rest von q bei Teilung durch 3.
+    var y = B.h - fuss + 14;
+    B.marke('w1', 'w = ' + (n ? folge.slice().reverse().map(function (i) { return NAME[i]; }).join('\\,') : 'e'), B.w / 2, y, { gr: gr });
+    if (n) {
+      var q = tripel[1], rest = ((q % 3) + 3) % 3;
+      B.marke('w2', '\\bar w\\,(1,0,0) = \\tfrac{1}{3^{' + n + '}}\\bigl(' + tripel[0] + ',\\ ' + q + '\\sqrt2,\\ ' + tripel[2] + '\\bigr)', B.w / 2, y + gr * 1.8, { gr: gr });
+      B.marke('w3', 'q = ' + q + ' \\equiv ' + rest + ' \\pmod 3', B.w / 2, y + gr * 3.5, { gr: gr });
+    } else {
+      B.marke('w2', '\\bar w\\,(1,0,0) = (1,\\ 0,\\ 0)', B.w / 2, y + gr * 1.8, { gr: gr });
+    }
+  }
+
+  // ---- Schritt 1: zwei Zerlegungen und ihre gemeinsame Verfeinerung ----
+  var STREIFEN = [{ x: -1, y: 1 / 3, w: 0 }, { x: 0, y: -1, w: Math.PI / 2 }, { x: 1, y: 1 / 3, w: 0 }]; // Lage der drei Teile in A
+  var BALKEN = [{ x: 0, y: -1, w: 0 }, { x: 0, y: 0.5, w: Math.PI / 2 }];                                 // Lage der zwei Teile in C
+  function teileBild() {
+    var hoch = B.h > B.w * 1.12;
+    var gA = hoch ? [0, 3.5] : [-3.5, 0], gC = hoch ? [0, -3.3] : [3.3, 0];
+    var W = B.welt(hoch ? { x: [-2.6, 1.8], y: [-5.0, 5.0], rand: 8 } : { x: [-5.0, 4.5], y: [-2.5, 1.8], rand: 8 });
+    var q = 1;
+    if (B.bewegt) {
+      var z = B.ts % 6.8;
+      q = z < 1 ? 0 : z < 2.3 ? B.ease.io((z - 1) / 1.3) : z < 3.3 ? 1 : z < 4.6 ? 1 + B.ease.io((z - 3.3) / 1.3) : 2;
+    }
+    function kasten(x, y, bw, bh, w, fuell, rand, deck, luft) {
+      ctx.save(); ctx.translate(W.X(x), W.Y(y)); ctx.rotate(-w);
+      var a = W.L(bw) - 2 * luft, b = W.L(bh) - 2 * luft;
+      if (fuell) { ctx.globalAlpha = deck; ctx.fillStyle = B.farbe(fuell); ctx.fillRect(-a / 2, -b / 2, a, b); }
+      if (rand) { ctx.globalAlpha = 1; ctx.strokeStyle = B.farbe(rand); ctx.lineWidth = 1.5; ctx.strokeRect(-a / 2, -b / 2, a, b); }
+      ctx.restore();
+    }
+    var TINTEN = ['blau', 'rot', 'gelb'];
+    for (var i = 0; i < 3; i++) for (var j = 0; j < 2; j++) {
+      var xi = (i - 1) * 2 / 3, yj = j - 0.5, A = STREIFEN[i], C = BALKEN[j];
+      var pa = [gA[0] + A.x + (A.w ? -yj : 0), gA[1] + A.y + (A.w ? 0 : yj), A.w];
+      var pb = [xi, yj, 0];
+      var pc = [gC[0] + C.x + (C.w ? 0 : xi), gC[1] + C.y + (C.w ? xi : 0), C.w];
+      var von = q <= 1 ? pa : pb, nach = q <= 1 ? pb : pc, t = q <= 1 ? q : q - 1;
+      [pa, pb, pc].forEach(function (o) { kasten(o[0], o[1], 2 / 3, 1, o[2], TINTEN[i], null, j ? 0.1 : 0.2, Math.max(1.5, W.L(0.03))); });
+      kasten(B.lerp(von[0], nach[0], t), B.lerp(von[1], nach[1], t), 2 / 3, 1, B.lerp(von[2], nach[2], t), TINTEN[i], null, j ? 0.5 : 0.93, Math.max(1.5, W.L(0.03)));
+    }
+    STREIFEN.forEach(function (A) { kasten(gA[0] + A.x, gA[1] + A.y, 2 / 3, 2, A.w, null, 'tinte', 1, 0); });
+    kasten(0, 0, 2, 2, 0, null, 'tinte', 1, 0);
+    BALKEN.forEach(function (C) { kasten(gC[0] + C.x, gC[1] + C.y, 2, 1, C.w, null, 'tinte', 1, 0); });
+
+    var gr = B.klemm(W.s / 4.2, 13, 19);
+    if (hoch) {
+      B.pfeil(W.X(0), W.Y(2.0), W.X(0), W.Y(1.2)); B.pfeil(W.X(0), W.Y(-1.2), W.X(0), W.Y(-1.68));
+      B.marke('tg', 'g_i', W.X(0.42), W.Y(1.62), { gr: gr }); B.marke('th', 'h_j', W.X(0.42), W.Y(-1.44), { gr: gr });
+      B.marke('tA', 'A', W.X(-2.1), W.Y(gA[1]), { gr: gr + 2 }); B.marke('tB', 'B', W.X(-2.1), W.Y(0), { gr: gr + 2 }); B.marke('tC', 'C', W.X(-2.1), W.Y(gC[1]), { gr: gr + 2 });
+    } else {
+      B.pfeil(W.X(-2.0), W.Y(0), W.X(-1.2), W.Y(0)); B.pfeil(W.X(1.2), W.Y(0), W.X(2.1), W.Y(0));
+      B.marke('tg', 'g_i', W.X(-1.6), W.Y(0.38), { gr: gr }); B.marke('th', 'h_j', W.X(1.65), W.Y(0.38), { gr: gr });
+      B.marke('tA', 'A', W.X(gA[0]), W.Y(-2.05), { gr: gr + 2 }); B.marke('tB', 'B', W.X(0), W.Y(-2.05), { gr: gr + 2 }); B.marke('tC', 'C', W.X(gC[0]), W.Y(-2.05), { gr: gr + 2 });
+    }
+  }
+
+  // ---- Schritte 5 und 6: abzählbar viele Punkte rücken einen Platz weiter ----
+  var HOTEL5 = {
+    achse: [0, 0], achsname: '\\ell', platzname: 'D', theta: 2.399963, N: 19,
+    kreise: [{ cx: 0, cy: 0, r: 0.84, start: [0.5, 1.875] }, { cx: 0, cy: 0, r: 0.57, start: [4.1] }, { cx: 0, cy: 0, r: 0.3, start: [5.4] }]
+  };
+  var HOTEL6 = {
+    achse: [0.5, 0], achsname: "\\ell'", platzname: '0', theta: 2 * Math.PI * (Math.SQRT2 - 1), N: 19,
+    kreise: [{ cx: 0.5, cy: 0, r: 0.5, start: [Math.PI] }]
+  };
+  function hotelBild(cfg) {
+    var uu = B.ease.io(ruck.wert);
+    var W = B.welt({ x: [-1.1, 1.1], y: [-1.1, 1.1], rand: 8 }), sc = B.klemm(W.s / 250, 0.6, 1.3);
+    B.kreis(W.X(0), W.Y(0), W.L(1), { fuell: 'blatt', rand: 'tinte', breite: 1.5 });
+    cfg.kreise.forEach(function (k) { B.kreis(W.X(k.cx), W.Y(k.cy), W.L(k.r), { rand: 'blei', breite: 1, strich: [2, 5] }); });
+    B.kreis(W.X(cfg.achse[0]), W.Y(cfg.achse[1]), 3.5 * sc, { fuell: 'tinte' });
+    B.marke('hAchse', cfg.achsname, W.X(cfg.achse[0]) + 13 * sc, W.Y(cfg.achse[1]) - 13 * sc, { gr: 17, platte: true });
+    var erster = true;
+    cfg.kreise.forEach(function (k) {
+      k.start.forEach(function (w0) {
+        var px = W.X(k.cx + k.r * Math.cos(w0)), py = W.Y(k.cy + k.r * Math.sin(w0));
+        B.kreis(px, py, 10 * sc, { rand: 'rot', breite: 2 });
+        if (erster) {
+          var ax = Math.cos(w0), ay = Math.sin(w0);
+          B.marke('hPlatz', cfg.platzname, px - ax * 24 * sc, py + ay * 24 * sc + (cfg === HOTEL6 ? 20 * sc : 0), { gr: 17, platte: true });
+          erster = false;
+        }
+        for (var n = 0; n <= cfg.N; n++) {
+          var g = n + uu, w = w0 + g * cfg.theta, r = Math.max(1.4, 6.5 * Math.pow(0.9, g)) * sc;
+          B.kreis(W.X(k.cx + k.r * Math.cos(w)), W.Y(k.cy + k.r * Math.sin(w)), r, { fuell: B.misch('rot', 'blau', Math.min(1, g)) });
+        }
+      });
+    });
+  }
+
+  return {
+    schritt: function (s) {
+      zug.zeige(s === 2 || s === 4);
+      knoepfe.forEach(function (k) { k.zeige(s === 3); }); neuKnopf.zeige(s === 3);
+      lage.zeige(s === 5 || s === 6);
+      if (s === 2 || s === 4) { u.wert = u.ziel = 0; v.wert = v.ziel = 0; zug.wert = 'a'; }
+      warte = [];
+      if (s === 3) { leere(); warte = [0, 2, 0, 3, 1]; kam.laenge = -0.62; kam.breite = 0.3; }
+      if (s === 5 || s === 6) { ruck.wert = ruck.ziel = 0; lage.wert = '1'; }
+    },
+    zeichne: function () {
+      var s = B.schritt, kugel = s === 0 || s === 3 || s === 4;
+      u.ziel = zug.wert === 'a' && (!B.bewegt || B.ts > 0.9) ? 1 : 0;
+      v.ziel = zug.wert === 'b' && (!B.bewegt || B.ts > 0.9) ? 1 : 0;
+      ruck.ziel = lage.wert === '1' && (!B.bewegt || B.ts > 0.8) ? 1 : 0;
+      fuss = s === 3 ? Math.round(B.klemm(B.w / 26, 13.5, 18) * 4.3 + 22) : s === 0 ? 34 : 66;
+      kam.ziehen = kugel; kam.groesse = s === 0 ? 0.46 : 0.37;
+      kam.dreh = (s === 0 || s === 4) && !B.zeiger.innen ? 0.12 : 0;
+      B.cursor(kugel ? 'grab' : 'default');
+      // Die Legende folgt der Auswahl: für b gilt der Text mit vertauschten Farben.
+      if (s === 2 || s === 4) B.legende(zug.wert === 'b' ? LEGENDE_B[s] : document.getElementById('schritt-' + s).dataset.legende);
+
+      if (s === 0) bahnBild(false);
+      else if (s === 1) teileBild();
+      else if (s === 2) baumBild();
+      else if (s === 3) wortBild();
+      else if (s === 4) bahnBild(true);
+      else hotelBild(s === 5 ? HOTEL5 : HOTEL6);
+    }
+  };
+});
+</script>
+</body>
+</html>

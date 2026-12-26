@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Der Primzahlsatz – Zwölf Stufen</title>
+<meta name="description" content="Die Zetafunktion hat auf der Geraden Re s = 1 keine Nullstelle. Ein Integral über einen Halbkreis macht daraus die Asymptotik.">
+<link rel="icon" href="../assets/winkel.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/buch.css">
+</head>
+<body class="kapitel" data-kapitel="primzahlsatz">
+<noscript>
+  <a href="../index.html#inhalt">Zwölf Stufen · Inhaltsverzeichnis</a>
+  <h1>Der Primzahlsatz</h1>
+  <p>Für das bewegte Bild und den Formelsatz ist JavaScript nötig. <a href="../index.html#entstehung">Zur Rolle der KI</a></p>
+</noscript>
+
+<article>
+
+<section class="satz" data-name="Primzahlsatz" data-legende="Die Treppe $\pi(x)$ mit den Näherungen $x/\log x$ und $\operatorname{Li}(x)$. Unten die Quotienten $\pi(x)\log x/x$ und $\theta(x)/x$. Der Regler ändert den Bereich.">
+<p>Es sei $\pi(x)$ die Anzahl der Primzahlen $p \le x$. Dann gilt
+$$\lim_{x \to \infty} \frac{\pi(x)\,\log x}{x} = 1.$$
+Dabei ist $\log$ der natürliche Logarithmus.</p>
+</section>
+
+<section>
+<p class="definition" data-name="Bezeichnungen">Der Buchstabe $p$ bezeichnet in Summen und Produkten immer eine Primzahl. Für komplexes $s$ und reelles $x$ sei
+$$\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s}, \qquad \Phi(s) = \sum_{p} \frac{\log p}{p^s}, \qquad \theta(x) = \sum_{p \le x} \log p.$$
+Wegen $|n^{-s}| = n^{-\operatorname{Re} s}$ konvergieren beide Reihen für $\operatorname{Re} s \gt 1$ absolut und auf jeder Halbebene $\operatorname{Re} s \ge 1 + \eta$ mit $\eta \gt 0$ gleichmässig. Für $\Phi$ wird dabei $\log p \le \tfrac{2}{\eta}\,p^{\eta/2}$ benutzt. Beide Reihen sind für $\operatorname{Re} s \gt 1$ holomorph.</p>
+</section>
+
+<section class="idee">
+<p>Der Beweis folgt Donald Newman (1980) in der Anordnung von Don Zagier (1997). Die Primzahlen stecken in der Funktion $\theta$, und $\theta$ steckt über ein Integral in der Funktion $\Phi$. Diese ist durch die Zetafunktion bestimmt. Der Kern des Beweises ist die Aussage, dass $\zeta$ auf der Geraden $\operatorname{Re} s = 1$ keine Nullstelle hat. Deshalb bleibt $\Phi(s) - 1/(s-1)$ über diese Gerade hinaus holomorph. Ein Satz über Laplace-Integrale macht daraus die Konvergenz eines Integrals über $\theta(x) - x$. Diese Konvergenz erzwingt $\theta(x)/x \to 1$, und das ist der Primzahlsatz in anderer Schreibweise.</p>
+</section>
+
+<section>
+<div class="bemerkung" data-name="Vorausgesetzt">
+<p>Der Beweis benutzt die folgenden Ergebnisse ohne Beweis.</p>
+<ul>
+<li>Jede natürliche Zahl $n \ge 1$ ist auf genau eine Weise ein Produkt von Primzahlpotenzen.</li>
+<li>Integralsatz und Integralformel von Cauchy. Es sei $F$ holomorph auf einer offenen Menge, die ein beschränktes Gebiet $G$ mit stückweise glattem Rand $C$ samt diesem Rand enthält. Dann ist $\int_C F(z)\,dz = 0$, und für jeden Punkt $a$ in $G$ gilt $F(a) = \frac{1}{2\pi i}\int_C \frac{F(z)}{z-a}\,dz$. Der Rand wird im Gegenuhrzeigersinn durchlaufen.</li>
+<li>Satz von Weierstrass. Konvergiert eine Folge holomorpher Funktionen lokal gleichmässig, so ist die Grenzfunktion holomorph, und die Ableitungen konvergieren lokal gleichmässig gegen ihre Ableitung.</li>
+<li>Parameterintegrale. Es sei $h(z,t)$ für jedes $t$ holomorph in $z$ und in $t$ integrierbar. Gibt es zu jedem Punkt eine Umgebung und eine integrierbare Funktion $H$ mit $|h(z,t)| \le H(t)$ für alle $z$ der Umgebung, so ist $z \mapsto \int h(z,t)\,dt$ holomorph.</li>
+<li>Ordnung. Es sei $F$ auf einer zusammenhängenden offenen Menge meromorph und nicht identisch null. Dann gibt es zu jedem Punkt $s_0$ dieser Menge genau eine ganze Zahl $m$ und eine bei $s_0$ holomorphe Funktion $G$ mit $G(s_0) \ne 0$ und $F(s) = (s-s_0)^m\,G(s)$ in einer Umgebung von $s_0$. Die Zahl $m$ heisst Ordnung von $F$ in $s_0$. Sie ist positiv in einer Nullstelle und negativ in einem Pol. Die Nullstellen von $F$ häufen sich in dieser Menge nicht.</li>
+<li>Summe und Integral dürfen vertauscht werden, wenn alle Funktionen nichtnegativ sind oder wenn die Summe der Integrale ihrer Beträge endlich ist.</li>
+</ul>
+</div>
+</section>
+
+<section class="schritt" data-legende="Die Vorzeichen von $\zeta(s)$ rechts der Geraden $\operatorname{Re} s = 1$. Rot bedruckt ist $\operatorname{Im}\zeta \lt 0$, blau wäre $\operatorname{Re}\zeta \lt 0$. Links der Geraden konvergiert die Reihe nicht.">
+<h3>Das Euler-Produkt</h3>
+<p class="hilfssatz">Für $\operatorname{Re} s \gt 1$ gilt
+$$\zeta(s) = \prod_{p} \frac{1}{1 - p^{-s}},$$
+und $\zeta(s)$ ist dort nicht null.</p>
+<p>Es sei $\sigma = \operatorname{Re} s \gt 1$. Für jede Primzahl $p$ ist $|p^{-s}| = p^{-\sigma} \lt 1$. Die geometrische Reihe liefert
+$$\frac{1}{1 - p^{-s}} = \sum_{k=0}^{\infty} p^{-ks}$$
+mit absoluter Konvergenz. Für festes $N$ wird das Produkt dieser Reihen über alle $p \le N$ ausmultipliziert. Das ist erlaubt, weil es endlich viele absolut konvergente Reihen sind. Es entsteht die Summe der $n^{-s}$ über alle $n$, die nur Primfaktoren $p \le N$ haben. Wegen der eindeutigen Primfaktorzerlegung kommt jedes solche $n$ genau einmal vor. Die Menge dieser $n$ heisse $A_N$. Sie enthält alle $n \le N$. Daher gilt
+$$\Bigl|\,\zeta(s) - \prod_{p \le N} \frac{1}{1 - p^{-s}}\Bigr| = \Bigl|\sum_{n \notin A_N} n^{-s}\Bigr| \le \sum_{n \gt N} n^{-\sigma}.$$
+Die rechte Seite strebt für $N \to \infty$ gegen null. Für $\sigma \ge 1 + \eta$ ist sie höchstens $\sum_{n \gt N} n^{-1-\eta}$. Die Teilprodukte konvergieren deshalb auf jeder Halbebene $\operatorname{Re} s \ge 1 + \eta$ gleichmässig gegen $\zeta(s)$.</p>
+<p>Für jeden Faktor gilt $|1 - p^{-s}| \le 1 + p^{-\sigma} \le \exp(p^{-\sigma})$. Also ist
+$$\Bigl|\prod_{p \le N} (1 - p^{-s})\Bigr| \le \exp\Bigl(\sum_{p} p^{-\sigma}\Bigr) \le e^{\zeta(\sigma)}.$$
+Jedes Teilprodukt von $\prod_p (1 - p^{-s})^{-1}$ hat demnach mindestens den Betrag $e^{-\zeta(\sigma)}$. Dasselbe gilt für den Grenzwert $\zeta(s)$.</p>
+</section>
+
+<section class="schritt" data-legende="Die Fortsetzung auf $\operatorname{Re} s \gt 0$. Wo eine blaue und eine rote Grenze sich kreuzen, sind Real- und Imaginärteil zugleich null oder unbeschränkt. Das sind die Nullstellen und der Pol.">
+<h3>Fortsetzung über die Gerade hinaus</h3>
+<p class="hilfssatz">Die Funktion $\zeta(s) - \dfrac{1}{s-1}$ lässt sich holomorph auf die Halbebene $\operatorname{Re} s \gt 0$ fortsetzen.</p>
+<p>Für $\operatorname{Re} s \gt 1$ ist $\int_1^\infty x^{-s}\,dx = 1/(s-1)$. Dort gilt also
+$$\zeta(s) - \frac{1}{s-1} = \sum_{n=1}^{\infty} \frac{1}{n^s} - \sum_{n=1}^{\infty}\int_n^{n+1} \frac{dx}{x^s} = \sum_{n=1}^{\infty} \int_n^{n+1} \Bigl(\frac{1}{n^s} - \frac{1}{x^s}\Bigr)\,dx.$$
+Jeder Summand der letzten Reihe ist für alle komplexen $s$ holomorph. Für $n \le x \le n+1$ und $\sigma = \operatorname{Re} s \gt 0$ ist
+$$\frac{1}{n^s} - \frac{1}{x^s} = s\int_n^x \frac{du}{u^{s+1}}.$$
+Der Integrand hat den Betrag $u^{-\sigma-1} \le n^{-\sigma-1}$, und der Integrationsweg ist höchstens $1$ lang. Das ergibt
+$$\Bigl|\int_n^{n+1} \Bigl(\frac{1}{n^s} - \frac{1}{x^s}\Bigr)\,dx\Bigr| \le \frac{|s|}{n^{\sigma+1}}.$$
+Auf einer kompakten Teilmenge von $\operatorname{Re} s \gt 0$ ist $|s|$ nach oben beschränkt, und $\sigma$ bleibt über einer positiven Zahl. Die Reihe konvergiert dort gleichmässig. Nach dem Satz von Weierstrass ist ihre Summe auf $\operatorname{Re} s \gt 0$ holomorph.</p>
+<p>Von jetzt an bezeichnet $\zeta$ die so fortgesetzte Funktion. Sie ist auf $\operatorname{Re} s \gt 0$ holomorph bis auf einen einfachen Pol bei $s = 1$. Ihre Ordnung ist dort $-1$. Jeder Summand der Reihe und auch $1/(s-1)$ nehmen an der Stelle $\bar s$ den konjugierten Wert an. Deshalb gilt $\zeta(\bar s) = \overline{\zeta(s)}$. Die Ordnung von $\zeta$ in $1 - i\alpha$ ist also dieselbe wie in $1 + i\alpha$.</p>
+</section>
+
+<section class="schritt" data-legende="Die Treppe $\theta(x)$ bleibt unter der Geraden $4x$. Unten der Quotient $\theta(x)/x$.">
+<h3>$\theta(x)$ wächst höchstens linear</h3>
+<p class="hilfssatz">Für alle $x \gt 0$ gilt $\theta(x) \le 4x$.</p>
+<p>Für eine natürliche Zahl $n$ ist der Binomialkoeffizient $\binom{2n}{n}$ einer der Summanden von $(1+1)^{2n} = 4^n$. Eine Primzahl $p$ mit $n \lt p \le 2n$ teilt den Zähler von
+$$\binom{2n}{n} = \frac{(2n)!}{(n!)^2},$$
+aber nicht den Nenner. Sie teilt also den Binomialkoeffizienten. Wegen der eindeutigen Primfaktorzerlegung teilt ihn dann auch das Produkt aller dieser Primzahlen. Daraus folgt
+$$e^{\theta(2n) - \theta(n)} = \prod_{n \lt p \le 2n} p \;\le\; \binom{2n}{n} \;\le\; 4^n$$
+und damit $\theta(2n) - \theta(n) \le 2n\log 2$.</p>
+<p>Nun sei $x \ge 2$ reell und $n$ die grösste ganze Zahl mit $n \le x/2$. Dann ist $x \lt 2n+2$. Jede Primzahl $p$ mit $x/2 \lt p \le x$ erfüllt $n \lt p \le 2n+1$. Also gilt
+$$\begin{aligned}\theta(x) - \theta(x/2) &\le \theta(2n) - \theta(n) + \log(2n+1)\\ &\le x\log 2 + \log(x+1) \le 2x.\end{aligned}$$
+Zuletzt wurden $\log(x+1) \le x$ und $\log 2 \lt 1$ benutzt. Für $x \lt 2$ ist $\theta(x) = 0$. Die Ungleichung $\theta(x) - \theta(x/2) \le 2x$ gilt daher für alle $x \gt 0$. Anwenden auf $x$, $x/2$, $x/4$ und so weiter und Aufsummieren ergibt
+$$\theta(x) = \sum_{k=0}^{\infty} \Bigl(\theta\bigl(\tfrac{x}{2^k}\bigr) - \theta\bigl(\tfrac{x}{2^{k+1}}\bigr)\Bigr) \le 2x\sum_{k=0}^{\infty} \frac{1}{2^k} = 4x.$$
+Nur endlich viele Summanden der linken Summe sind von null verschieden.</p>
+</section>
+
+<section class="schritt" data-legende="Die Punkte $1 + i\alpha$ und $1 + 2i\alpha$ lassen sich auf der Geraden verschieben. Unten steht für jede Primzahl der Wert $(p^{i\alpha/2} + p^{-i\alpha/2})^4$. Er ist nie negativ.">
+<h3>Keine Nullstelle auf der Geraden $\operatorname{Re} s = 1$</h3>
+<p class="hilfssatz">Für $\operatorname{Re} s \ge 1$ und $s \ne 1$ ist $\zeta(s) \ne 0$. Die Funktion $\Phi(s) - \dfrac{1}{s-1}$ ist holomorph auf einer offenen Menge, die die Halbebene $\operatorname{Re} s \ge 1$ enthält.</p>
+<p>Zuerst wird $\Phi$ durch $\zeta$ ausgedrückt. Es sei $P_N(s)$ das Produkt der Faktoren $(1 - p^{-s})^{-1}$ mit $p \le N$. Nach Schritt 1 konvergiert $P_N$ für $\operatorname{Re} s \gt 1$ lokal gleichmässig gegen $\zeta$, und $\zeta$ hat dort keine Nullstelle. Nach dem Satz von Weierstrass konvergieren auch die Ableitungen, also strebt $P_N'/P_N$ gegen $\zeta'/\zeta$. Die logarithmische Ableitung eines Produkts ist die Summe der logarithmischen Ableitungen der Faktoren. Für einen Faktor ist sie
+$$\frac{d}{ds}\Bigl(-\log\bigl(1 - p^{-s}\bigr)\Bigr) = -\frac{p^{-s}\log p}{1 - p^{-s}} = -\frac{\log p}{p^s - 1}.$$
+Mit der Zerlegung $\dfrac{1}{p^s - 1} = \dfrac{1}{p^s} + \dfrac{1}{p^s(p^s-1)}$ folgt für $\operatorname{Re} s \gt 1$
+$$-\frac{\zeta'(s)}{\zeta(s)} = \sum_p \frac{\log p}{p^s - 1} = \Phi(s) + h(s), \qquad h(s) = \sum_p \frac{\log p}{p^s(p^s - 1)}.$$</p>
+<p>Die Reihe $h$ konvergiert in einer grösseren Halbebene. Für $\sigma = \operatorname{Re} s \ge \sigma_0 \gt \tfrac12$ ist $p^\sigma \ge \sqrt2$ und deshalb
+$$|p^s - 1| \ge p^\sigma - 1 \ge \bigl(1 - \tfrac{1}{\sqrt2}\bigr)\,p^\sigma.$$
+Die Summanden von $h$ sind dem Betrag nach höchstens $\bigl(1 - \tfrac{1}{\sqrt2}\bigr)^{-1}\log p \,/\, p^{2\sigma_0}$. Wegen $2\sigma_0 \gt 1$ konvergiert die Reihe dieser Schranken. Also ist $h$ auf $\operatorname{Re} s \gt \tfrac12$ holomorph.</p>
+<p>Nach Schritt 2 ist $\zeta$ auf $\operatorname{Re} s \gt 0$ meromorph. Die Gleichung $\Phi = -\zeta'/\zeta - h$ setzt $\Phi$ deshalb meromorph auf $\operatorname{Re} s \gt \tfrac12$ fort. Hat $\zeta$ in $s_0$ die Ordnung $m$, also $\zeta(s) = (s-s_0)^m G(s)$ mit $G(s_0) \ne 0$, so ist
+$$\frac{\zeta'(s)}{\zeta(s)} = \frac{m}{s - s_0} + \frac{G'(s)}{G(s)}.$$
+Die Funktion $\Phi(s) + \dfrac{m}{s-s_0}$ ist demnach bei $s_0$ holomorph. Im Pol $s_0 = 1$ ist $m = -1$. In einer Nullstelle der Ordnung $\mu$ ist $m = \mu$. An allen anderen Stellen ist $m = 0$ und $\Phi$ holomorph.</p>
+<p>Nun sei $\alpha \ne 0$ reell. Die Funktion $\zeta$ habe in $1 + i\alpha$ die Ordnung $\mu$ und in $1 + 2i\alpha$ die Ordnung $\nu$. Beide Zahlen sind ganz und nicht negativ, weil dort kein Pol liegt. Nach Schritt 2 gelten dieselben Ordnungen in $1 - i\alpha$ und $1 - 2i\alpha$. Für reelles $\varepsilon \gt 0$ mit $\varepsilon \to 0$ ergibt sich aus der eben gefundenen Gestalt von $\Phi$
+$$\begin{gathered}\varepsilon\,\Phi(1+\varepsilon) \to 1,\\ \varepsilon\,\Phi(1+\varepsilon \pm i\alpha) \to -\mu, \qquad \varepsilon\,\Phi(1+\varepsilon \pm 2i\alpha) \to -\nu.\end{gathered}$$</p>
+<p>Für jede Primzahl $p$ ist $p^{i\alpha/2} + p^{-i\alpha/2} = 2\cos\bigl(\tfrac{\alpha}{2}\log p\bigr)$ eine reelle Zahl. Ihre vierte Potenz ist nicht negativ. Nach dem binomischen Satz ist
+$$\bigl(p^{i\alpha/2} + p^{-i\alpha/2}\bigr)^4 = p^{2i\alpha} + 4p^{i\alpha} + 6 + 4p^{-i\alpha} + p^{-2i\alpha}.$$
+Multiplikation mit $\log p \,/\, p^{1+\varepsilon}$ und Summation über alle $p$ ergibt
+$$\begin{aligned}0 \le{}& \Phi(1+\varepsilon-2i\alpha) + 4\,\Phi(1+\varepsilon-i\alpha) + 6\,\Phi(1+\varepsilon)\\ &+ 4\,\Phi(1+\varepsilon+i\alpha) + \Phi(1+\varepsilon+2i\alpha).\end{aligned}$$
+Nach Multiplikation mit $\varepsilon$ und dem Grenzübergang $\varepsilon \to 0$ bleibt
+$$0 \le -\nu - 4\mu + 6 - 4\mu - \nu = 6 - 8\mu - 2\nu.$$
+Mit $\mu \ge 1$ wäre die rechte Seite negativ. Also ist $\mu = 0$, und das heisst $\zeta(1 + i\alpha) \ne 0$.</p>
+<p>Zusammen mit Schritt 1 hat $\zeta$ in $\operatorname{Re} s \ge 1$ keine Nullstelle. Die Nullstellen in $\operatorname{Re} s \gt \tfrac12$ häufen sich dort nicht. Nimmt man sie aus dieser Halbebene heraus, so bleibt eine offene Menge $U$, die $\operatorname{Re} s \ge 1$ enthält. Auf $U$ hat $\Phi$ nur den Pol bei $s = 1$, und $\Phi(s) - 1/(s-1)$ ist auf $U$ holomorph.</p>
+</section>
+
+<section class="schritt" data-legende="Der Integrationsweg $C$ aus dem Halbkreis $C_+$ und dem linken Stück $C_-$. Für $g_T$ wird $C_-$ durch den Halbkreis $C_-'$ ersetzt. Die Breite der Bänder zeigt die Schranke für den Integranden.">
+<h3>Der analytische Satz</h3>
+<p class="hilfssatz" data-name="Analytischer Satz">Die Funktion $f$ sei auf $[0,\infty)$ beschränkt und über jedes endliche Intervall integrierbar. Die für $\operatorname{Re} z \gt 0$ erklärte Funktion
+$$g(z) = \int_0^\infty f(t)\,e^{-zt}\,dt$$
+lasse sich holomorph auf eine offene Menge fortsetzen, die die abgeschlossene Halbebene $\operatorname{Re} z \ge 0$ enthält. Dann existiert der Grenzwert $\displaystyle\int_0^\infty f(t)\,dt = \lim_{T\to\infty}\int_0^T f(t)\,dt$ und ist gleich $g(0)$.</p>
+<p>Es sei $B$ eine Schranke für $|f|$. Für $\operatorname{Re} z \ge \eta \gt 0$ ist $|f(t)e^{-zt}| \le Be^{-\eta t}$, also ist $g$ dort als Parameterintegral holomorph. Für $T \gt 0$ sei
+$$g_T(z) = \int_0^T f(t)\,e^{-zt}\,dt.$$
+Diese Funktion ist auf der ganzen Ebene holomorph. Zu zeigen ist $g_T(0) \to g(0)$ für $T \to \infty$.</p>
+<p>Es sei $R \gt 0$. Die Menge der $z$ mit $|z| \le R$ und $\operatorname{Re} z \ge 0$ ist kompakt und liegt in der offenen Menge, auf der $g$ holomorph ist. Sie hat einen positiven Abstand vom Komplement dieser Menge. Es sei $\delta \gt 0$ kleiner als dieser Abstand und kleiner als $R$. Ein Punkt $z$ mit $|z| \le R$ und $-\delta \le \operatorname{Re} z \lt 0$ ist vom Punkt $i\operatorname{Im} z$ höchstens $\delta$ entfernt. Deshalb ist $g$ auf dem Gebiet aller $z$ mit $|z| \lt R$ und $\operatorname{Re} z \gt -\delta$ und auf dessen Rand $C$ holomorph.</p>
+<p>Die Funktion $\bigl(g(z) - g_T(z)\bigr)\,e^{zT}\bigl(1 + \tfrac{z^2}{R^2}\bigr)$ ist dort ebenfalls holomorph und hat in $z = 0$ den Wert $g(0) - g_T(0)$. Die Integralformel von Cauchy liefert
+$$g(0) - g_T(0) = \frac{1}{2\pi i}\int_C \bigl(g(z) - g_T(z)\bigr)\,e^{zT}\Bigl(1 + \frac{z^2}{R^2}\Bigr)\frac{dz}{z}.$$
+Auf dem Kreis $|z| = R$ lässt sich der Kern genau angeben. Für $z = Re^{i\varphi}$ ist $1 + z^2/R^2 = 1 + e^{2i\varphi} = 2\cos\varphi\; e^{i\varphi}$. Der Betrag ist $2|\cos\varphi| = 2|\operatorname{Re} z|/R$. Also gilt für $|z| = R$
+$$\Bigl|\,e^{zT}\Bigl(1 + \frac{z^2}{R^2}\Bigr)\frac{1}{z}\Bigr| = e^{T\operatorname{Re} z}\cdot\frac{2\,|\operatorname{Re} z|}{R^2}. \tag{$*$}$$</p>
+<p>Der rechte Halbkreis $C_+$ besteht aus den Punkten von $C$ mit $\operatorname{Re} z \gt 0$. Dort ist
+$$|g(z) - g_T(z)| = \Bigl|\int_T^\infty f(t)\,e^{-zt}\,dt\Bigr| \le B\int_T^\infty e^{-t\operatorname{Re} z}\,dt = \frac{B\,e^{-T\operatorname{Re} z}}{\operatorname{Re} z}.$$
+Zusammen mit $(*)$ ist der Integrand auf $C_+$ dem Betrag nach höchstens $2B/R^2$. Der Halbkreis hat die Länge $\pi R$. Sein Beitrag zu $g(0) - g_T(0)$ ist deshalb höchstens
+$$\frac{1}{2\pi}\cdot\pi R\cdot\frac{2B}{R^2} = \frac{B}{R}.$$</p>
+<p>Das Stück $C_-$ besteht aus den Punkten von $C$ mit $\operatorname{Re} z \lt 0$. Dort werden $g$ und $g_T$ getrennt behandelt. Die Funktion $g_T(z)\,e^{zT}(1 + z^2/R^2)/z$ ist überall ausser in $z = 0$ holomorph. Der Weg $C_-$ und der linke Halbkreis $C_-'$ aus den $z$ mit $|z| = R$ und $\operatorname{Re} z \lt 0$ haben dieselben Endpunkte $\pm iR$, und zwischen ihnen liegt der Nullpunkt nicht. Nach dem Integralsatz von Cauchy hat das Integral über beide Wege denselben Wert. Auf $C_-'$ ist
+$$|g_T(z)| \le B\int_0^T e^{-t\operatorname{Re} z}\,dt \le B\int_{-\infty}^T e^{t\,|\operatorname{Re} z|}\,dt = \frac{B\,e^{-T\operatorname{Re} z}}{|\operatorname{Re} z|}.$$
+Mit $(*)$ ist der Integrand wieder höchstens $2B/R^2$, und der Beitrag ist höchstens $B/R$.</p>
+<p>Es bleibt das Integral von $g(z)\,e^{zT}(1 + z^2/R^2)/z$ über $C_-$. Die Funktion $g(z)(1 + z^2/R^2)/z$ ist auf $C_-$ samt Endpunkten stetig und hängt nicht von $T$ ab. Es sei $M$ ihr grösster Betrag und $\ell$ die Länge von $C_-$. Es sei $0 \lt \eta \lt \delta$. Auf dem Teil von $C_-$ mit $\operatorname{Re} z \le -\eta$ ist $|e^{zT}| \le e^{-\eta T}$. Der Rest besteht aus zwei Kreisbögen bei $\pm iR$, die jeweils die Länge $R\arcsin(\eta/R) \le \tfrac{\pi}{2}\eta$ haben. Dort ist $|e^{zT}| \le 1$. Insgesamt gilt
+$$\Bigl|\frac{1}{2\pi i}\int_{C_-} g(z)\,e^{zT}\Bigl(1 + \frac{z^2}{R^2}\Bigr)\frac{dz}{z}\Bigr| \le \frac{M}{2\pi}\bigl(\ell\,e^{-\eta T} + \pi\eta\bigr).$$
+Für $T \to \infty$ bleibt davon höchstens $M\eta/2$. Da $\eta$ beliebig klein gewählt werden darf, strebt dieser Beitrag für $T \to \infty$ gegen null.</p>
+<p>Die drei Abschätzungen zusammen ergeben
+$$\limsup_{T \to \infty}\,|g(0) - g_T(0)| \le \frac{2B}{R}.$$
+Die Zahl $R$ war beliebig. Also strebt $g_T(0) = \int_0^T f(t)\,dt$ gegen $g(0)$.</p>
+</section>
+
+<section class="schritt" data-legende="Oben die Funktion $f = \theta(x)/x - 1$ über $x = e^t$. Unten ihr Integral von $1$ bis $x$, die gelbe Fläche. Es nähert sich einem Wert nahe $-2{,}33$.">
+<h3>Ein konvergentes Integral</h3>
+<p class="hilfssatz">Das Integral $\displaystyle\int_1^\infty \frac{\theta(x) - x}{x^2}\,dx$ konvergiert.</p>
+<p>Für $\operatorname{Re} s \gt 1$ und jede Primzahl $p$ ist $p^{-s} = s\int_p^\infty x^{-s-1}\,dx$. Einsetzen in die Reihe für $\Phi$ ergibt
+$$\Phi(s) = s\sum_p \log p\int_p^\infty \frac{dx}{x^{s+1}} = s\int_1^\infty \frac{\theta(x)}{x^{s+1}}\,dx = s\int_0^\infty e^{-st}\,\theta(e^t)\,dt.$$
+Beim zweiten Gleichheitszeichen wurden Summe und Integral vertauscht. Zu festem $x$ tragen genau die Primzahlen $p \le x$ bei, und ihre Logarithmen summieren sich zu $\theta(x)$. Die Vertauschung ist erlaubt, weil die Reihe auch mit den Beträgen $x^{-\sigma-1}$ konvergiert. Beim dritten Gleichheitszeichen wurde $x = e^t$ gesetzt.</p>
+<p>Nun sei $f(t) = \theta(e^t)\,e^{-t} - 1$ für $t \ge 0$. Nach Schritt 3 gilt $-1 \le f(t) \le 3$. Ausserdem ist $f$ stückweise stetig. Für $\operatorname{Re} z \gt 0$ ist
+$$g(z) = \int_0^\infty f(t)\,e^{-zt}\,dt = \int_0^\infty \theta(e^t)\,e^{-(z+1)t}\,dt - \frac1z = \frac{\Phi(z+1)}{z+1} - \frac1z.$$
+Nach Schritt 4 ist $\Phi(s) = \dfrac{1}{s-1} + H(s)$ mit einer auf $U$ holomorphen Funktion $H$. Mit $s = z+1$ folgt
+$$g(z) = \frac{1}{z+1}\Bigl(\frac1z + H(z+1)\Bigr) - \frac1z = \frac{H(z+1) - 1}{z+1}.$$
+Die rechte Seite ist holomorph auf der Menge aller $z$ mit $z + 1 \in U$. Diese Menge ist offen und enthält die Halbebene $\operatorname{Re} z \ge 0$. Der Punkt $z = -1$ gehört nicht zu ihr, weil $U$ in $\operatorname{Re} s \gt \tfrac12$ liegt.</p>
+<p>Damit erfüllt $f$ die Voraussetzungen des analytischen Satzes. Das Integral $\int_0^\infty \bigl(\theta(e^t)e^{-t} - 1\bigr)\,dt$ konvergiert. Die Substitution $x = e^t$ macht daraus
+$$\int_0^\infty \bigl(\theta(e^t)\,e^{-t} - 1\bigr)\,dt = \int_1^\infty \frac{\theta(x) - x}{x^2}\,dx.$$</p>
+</section>
+
+<section class="schritt" data-legende="Der Keil zwischen den Geraden $x/\lambda$ und $\lambda x$. Der Graph von $\theta$ bleibt schliesslich darin. Der Regler ändert $\lambda$.">
+<h3>$\theta(x)$ ist asymptotisch gleich $x$</h3>
+<p class="hilfssatz">Es gilt $\displaystyle\lim_{x\to\infty}\frac{\theta(x)}{x} = 1$.</p>
+<p>Die Funktion $\theta$ wächst monoton. Angenommen, es gibt ein $\lambda \gt 1$ und beliebig grosse $x$ mit $\theta(x) \ge \lambda x$. Für $x \le t \le \lambda x$ ist dann $\theta(t) \ge \theta(x) \ge \lambda x$. Mit der Substitution $t = xu$ folgt
+$$\int_x^{\lambda x} \frac{\theta(t) - t}{t^2}\,dt \ge \int_x^{\lambda x} \frac{\lambda x - t}{t^2}\,dt = \int_1^{\lambda} \frac{\lambda - u}{u^2}\,du.$$
+Die rechte Seite ist eine positive Zahl, die nicht von $x$ abhängt. Nach Schritt 6 konvergiert das Integral über $[1,\infty)$. Die Stücke von $x$ bis $\lambda x$ müssen deshalb für $x \to \infty$ gegen null streben. Das ist ein Widerspruch.</p>
+<p>Angenommen, es gibt ein $\lambda$ mit $0 \lt \lambda \lt 1$ und beliebig grosse $x$ mit $\theta(x) \le \lambda x$. Für $\lambda x \le t \le x$ ist dann $\theta(t) \le \theta(x) \le \lambda x$, und es folgt
+$$\int_{\lambda x}^{x} \frac{\theta(t) - t}{t^2}\,dt \le \int_{\lambda x}^{x} \frac{\lambda x - t}{t^2}\,dt = \int_{\lambda}^{1} \frac{\lambda - u}{u^2}\,du.$$
+Die rechte Seite ist eine negative Zahl, die nicht von $x$ abhängt. Das widerspricht aus demselben Grund der Konvergenz.</p>
+<p>Für jedes $\lambda \gt 1$ gilt also $\theta(x) \lt \lambda x$ für alle genügend grossen $x$. Für jedes $\lambda$ mit $0 \lt \lambda \lt 1$ gilt $\theta(x) \gt \lambda x$ für alle genügend grossen $x$. Das bedeutet $\theta(x)/x \to 1$.</p>
+</section>
+
+<section class="schritt" data-legende="Beide Quotienten nähern sich der $1$. Am rechten Rand steht $x = 10^7$.">
+<h3>Von $\theta$ zu $\pi$</h3>
+<p>Jeder Summand von $\theta(x)$ ist höchstens $\log x$. Also gilt
+$$\theta(x) \le \pi(x)\log x.$$
+Es sei $0 \lt \varepsilon \lt 1$. In der Summe $\theta(x)$ werden nur die Primzahlen $p \gt x^{1-\varepsilon}$ behalten. Für sie ist $\log p \ge (1-\varepsilon)\log x$. Das ergibt
+$$\theta(x) \ge (1-\varepsilon)\log x\,\bigl(\pi(x) - \pi(x^{1-\varepsilon})\bigr) \ge (1-\varepsilon)\log x\,\bigl(\pi(x) - x^{1-\varepsilon}\bigr).$$
+Beide Ungleichungen zusammen lauten nach Division durch $x$
+$$\frac{\theta(x)}{x} \;\le\; \frac{\pi(x)\log x}{x} \;\le\; \frac{1}{1-\varepsilon}\cdot\frac{\theta(x)}{x} + \frac{\log x}{x^{\varepsilon}}.$$
+Für $x \to \infty$ strebt die linke Seite nach Schritt 7 gegen $1$. Die rechte Seite strebt gegen $1/(1-\varepsilon)$, weil $\log x / x^\varepsilon$ gegen null geht. Jeder Häufungswert von $\pi(x)\log x/x$ liegt also zwischen $1$ und $1/(1-\varepsilon)$. Da $\varepsilon$ beliebig klein sein darf, ist der Grenzwert $1$.</p>
+</section>
+
+<section class="nachsatz">
+<p>Gauss kam nach eigener Angabe um 1792 auf die Vermutung, dass die Primzahlen in der Nähe von $x$ die Dichte $1/\log x$ haben. Tschebyschow zeigte um 1850, dass $\pi(x)\log x/x$ zwischen zwei positiven Konstanten bleibt. Schritt 3 ist eine Abschätzung dieser Art. Riemann verband 1859 die Primzahlen mit den Nullstellen der Zetafunktion als Funktion einer komplexen Veränderlichen. Jacques Hadamard und Charles-Jean de la Vallée Poussin bewiesen den Satz 1896 unabhängig voneinander. Beide zeigten dafür, dass $\zeta$ auf der Geraden $\operatorname{Re} s = 1$ nicht verschwindet. Paul Erdős und Atle Selberg fanden 1948 Beweise ohne Funktionentheorie. Newmans Beitrag von 1980 ist der kurze Beweis in Schritt 5. Der Faktor $1 + z^2/R^2$ im Integranden ist seine Erfindung. Ohne ihn wächst die Schranke auf dem Halbkreis bei $\pm iR$ über alle Grenzen, wie der Schalter im Bild zeigt. Newman führte den Beweis für Dirichlet-Reihen. Die Fassung des analytischen Satzes für Integrale stammt von Jacob Korevaar (1982).</p>
+<p>Der Beweis gibt keine Auskunft darüber, wie schnell der Quotient gegen $1$ strebt. Das Bild zum Satz zeigt, dass der Integrallogarithmus $\operatorname{Li}(x) = \int_2^x dt/\log t$ die Treppe weit besser trifft als $x/\log x$. Wie gut, hängt von der Lage der Nullstellen von $\zeta$ ab. Die Riemannsche Vermutung besagt, dass alle Nullstellen in $\operatorname{Re} s \gt 0$ auf der Geraden $\operatorname{Re} s = \tfrac12$ liegen. Sie ist gleichwertig zur Abschätzung $|\pi(x) - \operatorname{Li}(x)| \le c\,\sqrt{x}\,\log x$ für alle $x \ge 2$ mit einer Konstanten $c$ und ist bis heute unbewiesen. Das Bild zu Schritt 2 zeigt die ersten sechs Nullstellen. Sie liegen auf dieser Geraden.</p>
+<p>Aus Schritt 1 und dem Pol bei $s = 1$ folgt noch einmal der <a href="primzahlen.html">Satz von Euklid</a>. Gäbe es nur endlich viele Primzahlen, so bliebe das Euler-Produkt für $s \to 1$ beschränkt. Der Binomialkoeffizient $\binom{2n}{n}$ aus Schritt 3 tritt auch bei <a href="irrfahrt.html">Pólyas Irrfahrten</a> auf.</p>
+</section>
+
+</article>
+
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/kapitel.js"></script>
+<script src="../assets/buch.js"></script>
+<script>
+Buch.buehne(function (B) {
+  var ctx = B.ctx;
+  var SCHRIFT = 'Archivo, Helvetica, Arial, sans-serif';
+
+  function zahl(n) { // 1234567 wird zu 1’234’567
+    var s = String(Math.round(n)), aus = '';
+    for (var i = 0; i < s.length; i++) { if (i > 0 && (s.length - i) % 3 === 0) aus += '\u2019'; aus += s[i]; }
+    return aus;
+  }
+  function komma(x, n) { return x.toFixed(n).replace('.', ',').replace('-', '\u2212'); }
+
+  // ------------------------------------------------------------------
+  // Primzahlen bis 10^7. prim[k] ist die (k+1)-te Primzahl, th und lp sind
+  // die Teilsummen von log p und von log p / p.
+  // ------------------------------------------------------------------
+  var NMAX = 1e7, prim = null, th = null, lp = null;
+  function sieb() {
+    var h = (NMAX >> 1) + 1, s = new Uint8Array(h), w = Math.floor(Math.sqrt(NMAX)), i, j, p, n = 1;
+    for (i = 1; 2 * i + 1 <= w; i++) if (!s[i]) { p = 2 * i + 1; for (j = (p * p) >> 1; j < h; j += p) s[j] = 1; }
+    for (i = 1; i < h; i++) if (!s[i] && 2 * i + 1 <= NMAX) n++;
+    prim = new Int32Array(n); th = new Float64Array(n); lp = new Float64Array(n);
+    prim[0] = 2; var k = 1;
+    for (i = 1; i < h; i++) if (!s[i] && 2 * i + 1 <= NMAX) prim[k++] = 2 * i + 1;
+    var a = 0, b = 0;
+    for (i = 0; i < n; i++) { var l = Math.log(prim[i]); a += l; b += l / prim[i]; th[i] = a; lp[i] = b; }
+  }
+  function anz(x) { // π(x)
+    var lo = 0, hi = prim.length;
+    while (lo < hi) { var m = (lo + hi) >> 1; if (prim[m] <= x) lo = m + 1; else hi = m; }
+    return lo;
+  }
+  function theta(x) { var k = anz(x); return k ? th[k - 1] : 0; }
+  // Integral von 1 bis x über (θ(t) − t)/t². Geschlossen: Σ log p/p − θ(x)/x − log x.
+  function integral(x) { var k = anz(x); return (k ? lp[k - 1] - th[k - 1] / x : 0) - Math.log(x); }
+  // Integrallogarithmus ab 2 über die Reihe li(x) = γ + log log x + Σ (log x)^k / (k·k!).
+  function Li(x) {
+    if (x <= 2) return 0;
+    var l = Math.log(x), s = 0.5772156649015329 + Math.log(l), t = 1;
+    for (var k = 1; k < 200; k++) { t *= l / k; s += t / k; if (t / k < 1e-12 * Math.abs(s)) break; }
+    return s - 1.045163780117493;
+  }
+
+  // ------------------------------------------------------------------
+  // Zetafunktion für Re s > 0 über die alternierende Reihe mit den
+  // Gewichten von Borwein. 56 Glieder genügen für |Im s| ≤ 40.
+  // ------------------------------------------------------------------
+  var NB = 56, gew = new Float64Array(NB), LN = new Float64Array(NB);
+  (function () {
+    var d = new Float64Array(NB + 1), summe = 0, term = 1 / NB;
+    for (var i = 0; i <= NB; i++) {
+      if (i > 0) term *= 4 * (NB + i - 1) * (NB - i + 1) / ((2 * i) * (2 * i - 1));
+      summe += term; d[i] = NB * summe;
+    }
+    for (var k = 0; k < NB; k++) { gew[k] = (k & 1 ? -1 : 1) * (d[NB] - d[k]) / d[NB]; LN[k] = Math.log(k + 1); }
+  })();
+  function zeta(si, t, aus) {
+    var re = 0, im = 0;
+    for (var k = 0; k < NB; k++) { var m = gew[k] * Math.exp(-si * LN[k]), ph = t * LN[k]; re += m * Math.cos(ph); im -= m * Math.sin(ph); }
+    var a = Math.exp((1 - si) * Math.LN2), dr = 1 - a * Math.cos(t * Math.LN2), di = a * Math.sin(t * Math.LN2), q = dr * dr + di * di;
+    aus[0] = (re * dr + im * di) / q; aus[1] = (im * dr - re * di) / q;
+    return aus;
+  }
+
+  // Wertegitter auf 0 ≤ Re s ≤ 3, −6 ≤ Im s ≤ 40. Die Zeilen liegen um eine
+  // halbe Masche versetzt, damit der Pol s = 1 kein Gitterpunkt ist.
+  var NC = 121, NR = 460, DS = 0.025, DT = 0.1, T0 = -6, T1 = 40, gRe = null, gIm = null;
+  function baueGitter() {
+    gRe = new Float32Array(NC * NR); gIm = new Float32Array(NC * NR);
+    var pot = new Float64Array(NC * NB), i, j, k, c = new Float64Array(NB), s = new Float64Array(NB);
+    for (i = 0; i < NC; i++) for (k = 0; k < NB; k++) pot[i * NB + k] = gew[k] * Math.exp(-i * DS * LN[k]);
+    for (j = 0; j < NR; j++) {
+      var t = T0 + (j + 0.5) * DT;
+      for (k = 0; k < NB; k++) { c[k] = Math.cos(t * LN[k]); s[k] = Math.sin(t * LN[k]); }
+      for (i = 0; i < NC; i++) {
+        var re = 0, im = 0, o = i * NB;
+        for (k = 0; k < NB; k++) { re += pot[o + k] * c[k]; im -= pot[o + k] * s[k]; }
+        var a = Math.exp((1 - i * DS) * Math.LN2), dr = 1 - a * Math.cos(t * Math.LN2), di = a * Math.sin(t * Math.LN2), q = dr * dr + di * di;
+        gRe[j * NC + i] = (re * dr + im * di) / q; gIm[j * NC + i] = (im * dr - re * di) / q;
+      }
+    }
+  }
+  // Farbbild der Vorzeichen: blau, wo Re ζ < 0, rot, wo Im ζ < 0. Beide Farben im Überdruck.
+  var zbild = null;
+  function baueZetaBild(bw, bh) {
+    var q = Math.min(2, Math.sqrt(900000 / (bw * bh))), pw = Math.max(8, Math.round(bw * q)), ph = Math.max(8, Math.round(bh * q));
+    var c = document.createElement('canvas'); c.width = pw; c.height = ph;
+    var cc = c.getContext('2d'), img = cc.createImageData(pw, ph), d = img.data;
+    var G = B.rgb('blatt'), BL = B.rgb('blau'), RO = B.rgb('rot'), deck = 0.8, far = [];
+    for (var m = 0; m < 4; m++) {
+      var f = [0, 0, 0];
+      for (var ch = 0; ch < 3; ch++) f[ch] = G[ch] * (m & 1 ? 1 - deck * (1 - BL[ch] / 255) : 1) * (m & 2 ? 1 - deck * (1 - RO[ch] / 255) : 1);
+      far.push(f);
+    }
+    var n = 0;
+    for (var y = 0; y < ph; y++) {
+      var gy = (T1 - (T1 - T0) * (y + 0.5) / ph - T0) / DT - 0.5;
+      gy = gy < 0 ? 0 : gy > NR - 1.001 ? NR - 1.001 : gy;
+      var j = Math.floor(gy), fy = gy - j;
+      for (var x = 0; x < pw; x++, n += 4) {
+        var gx = 3 * (x + 0.5) / pw / DS; gx = gx > NC - 1.001 ? NC - 1.001 : gx;
+        var i = Math.floor(gx), fx = gx - i, a = j * NC + i;
+        var re = (gRe[a] * (1 - fx) + gRe[a + 1] * fx) * (1 - fy) + (gRe[a + NC] * (1 - fx) + gRe[a + NC + 1] * fx) * fy;
+        var im = (gIm[a] * (1 - fx) + gIm[a + 1] * fx) * (1 - fy) + (gIm[a + NC] * (1 - fx) + gIm[a + NC + 1] * fx) * fy;
+        var w = far[(re < 0 ? 1 : 0) | (im < 0 ? 2 : 0)];
+        d[n] = w[0]; d[n + 1] = w[1]; d[n + 2] = w[2]; d[n + 3] = 255;
+      }
+    }
+    cc.putImageData(img, 0, 0);
+    zbild = { canvas: c, bw: bw, bh: bh };
+  }
+  var NULLSTELLEN = [14.134725, 21.022040, 25.010858, 30.424876, 32.935062, 37.586178];
+
+  // ------------------------------------------------------------------
+  // Bedienelemente. Jede Ansicht zeigt nur ihre eigenen.
+  // ------------------------------------------------------------------
+  var bereich = B.lauf(3, 1.5);   // Zehnerlogarithmus des rechten Bildrands
+  var rBereich = B.regler('x bis', {
+    min: 1, max: 7, wert: 3, schritt: 0.02,
+    anzeige: function (v) { return zahl(Math.pow(10, v)); },
+    bei: function (v) { bereich.wert = bereich.ziel = v; }
+  });
+  var rLambda = B.regler('λ', { min: 1.02, max: 1.5, wert: 1.2, schritt: 0.01, anzeige: function (v) { return komma(v, 2); } });
+  var rAlpha = B.regler('α', { min: 0.5, max: 19.5, wert: 7.07, schritt: 0.01, anzeige: function (v) { return komma(v, 2); } });
+  var rR = B.regler('R', { min: 2, max: 8, wert: 6, schritt: 0.1, anzeige: function (v) { return komma(v, 1); } });
+  var rD = B.regler('δ', { min: 0.1, max: 1.5, wert: 0.6, schritt: 0.05, anzeige: function (v) { return komma(v, 2); } });
+  var zeitT = B.lauf(0, 1.2);
+  var rT = B.regler('T', { min: 0, max: 12, wert: 0, schritt: 0.1, anzeige: function (v) { return komma(v, 1); }, bei: function (v) { zeitT.wert = zeitT.ziel = v; } });
+  var sOhne = B.schalter('ohne den Faktor 1 + z²/R²', false);
+  var maske = B.lauf(1, 0.9);     // rechter Rand des verdeckten Teils im Zetabild, als Re s
+
+  function folge(regler, lauf, stellen) {
+    var v = Math.round(lauf.wert * stellen) / stellen;
+    if (regler.wert !== v) regler.wert = v;
+  }
+  function zeigeRegler(s) {
+    var treppe = s === 0 || s === 3 || s === 6 || s === 7 || s === 8;
+    rBereich.zeige(treppe); rLambda.zeige(s === 7); rAlpha.zeige(s === 4);
+    rR.zeige(s === 5); rD.zeige(s === 5); rT.zeige(s === 5); sOhne.zeige(s === 5);
+  }
+
+  // Schlüssel: Einträge {farbe, text, form} nebeneinander, mit Umbruch. Liefert die Höhe.
+  function schluessel(eintraege, x, y, breite, nurMessen) {
+    var gr = B.w < 480 ? 12 : 13.5, zh = gr + 7, cx = x, cy = y;
+    eintraege.forEach(function (e) {
+      ctx.font = '600 ' + gr + 'px ' + SCHRIFT;
+      var w = 22 + ctx.measureText(e.text).width;
+      if (cx > x && cx + w > x + breite) { cx = x; cy += zh; }
+      if (!nurMessen) {
+        if (e.form === 'feld') B.rechteck(cx, cy + zh / 2 - 6, 13, 12, { fuell: e.farbe, deck: 0.85 });
+        else B.linie(cx, cy + zh / 2, cx + 16, cy + zh / 2, { farbe: e.farbe, breite: 2.5, strich: e.strich });
+        B.text(e.text, cx + 22, cy + zh / 2 + 0.5, { anker: 'l', gr: gr });
+      }
+      cx += w + 18;
+    });
+    return cy + zh - y;
+  }
+  function achsen(P) {
+    B.linie(P.x, P.y, P.x, P.y + P.h, { breite: 1 });
+    B.linie(P.x, P.y + P.h, P.x + P.w, P.y + P.h, { breite: 1 });
+  }
+  function inFeld(P, f) {
+    ctx.save(); ctx.beginPath(); ctx.rect(P.x, P.y - 1, P.w + 1, P.h + 1); ctx.clip();
+    try { f(); } finally { ctx.restore(); }
+  }
+
+  // ------------------------------------------------------------------
+  // Ansicht 1: Treppen π(x) und θ(x)
+  // ------------------------------------------------------------------
+
+  // Treppe mit Sprüngen bei den Primzahlen. hoehe(k) ist der Wert nach k Primzahlen.
+  function treppe(P, X, ymax, hoehe) {
+    var K = anz(X), sx = P.w / X, sy = P.h / ymax, yb = P.y + P.h, pts = [[P.x, yb]], y = yb;
+    if (K <= 1500) {
+      for (var k = 0; k < K; k++) { var px = P.x + prim[k] * sx; pts.push([px, y]); y = yb - hoehe(k + 1) * sy; pts.push([px, y]); }
+      pts.push([P.x + P.w, y]);
+    } else {
+      for (var i = 0; i <= P.w; i++) pts.push([P.x + i, yb - hoehe(anz(X * i / P.w)) * sy]);
+    }
+    B.pfad(pts, { farbe: 'tinte', breite: K <= 400 ? 2 : 1.6 });
+  }
+  function kurve(P, X, ymax, f, farbe, von) {
+    var pts = [], n = Math.max(40, Math.floor(P.w / 2));
+    for (var i = 0; i <= n; i++) { var x = von + (X - von) * i / n; pts.push([P.x + x / X * P.w, P.y + P.h - f(x) / ymax * P.h]); }
+    B.pfad(pts, { farbe: farbe, breite: 1.8 });
+  }
+  // Halblogarithmisches Bild: waagrecht log10 x von o.u0 bis o.u1.
+  function logbild(P, o) {
+    function px(u) { return P.x + (u - o.u0) / (o.u1 - o.u0) * P.w; }
+    function py(y) { return P.y + P.h - (y - o.y0) / (o.y1 - o.y0) * P.h; }
+    var uX = Math.log(o.X) / Math.LN10;
+    if (o.band) B.ueberdruck(function () { B.rechteck(P.x, py(o.band[1]), P.w, py(o.band[0]) - py(o.band[1]), { fuell: 'gelb', deck: 0.55 }); });
+    if (o.flaeche) {
+      var fp = [[px(o.u0), py(0)]], nf = Math.max(60, Math.floor(P.w / 1.5));
+      for (var q = 0; q <= nf; q++) { var uq = o.u0 + (uX - o.u0) * q / nf; fp.push([px(uq), py(o.flaeche(Math.pow(10, uq)))]); }
+      fp.push([px(uX), py(0)]);
+      inFeld(P, function () { B.ueberdruck(function () { B.pfad(fp, { fuell: 'gelb', deck: 0.6 }); }); });
+    }
+    achsen(P);
+    for (var e = Math.ceil(o.u0); e <= o.u1; e++) {
+      B.linie(px(e), P.y + P.h, px(e), P.y + P.h + 4, { breite: 1 });
+      if (!o.ohneZahlen) B.marke('zehn' + e, e === 0 ? '1' : e === 1 ? '10' : '10^{' + e + '}', px(e), P.y + P.h + 6, { gr: 12, basis: 'o', anker: e === o.u1 ? 'r' : 'm' });
+    }
+    (o.linien || []).forEach(function (l) {
+      B.linie(P.x, py(l.y), P.x + P.w, py(l.y), { farbe: l.farbe || 'blei', breite: 1.2, strich: l.strich });
+      B.text(l.text, P.x - 6, py(l.y), { anker: 'r', gr: 12 });
+    });
+    inFeld(P, function () {
+      o.kurven.forEach(function (k) {
+        var pts = [], n = Math.max(60, Math.floor(P.w / 1.5));
+        for (var i = 0; i <= n; i++) { var u = o.u0 + (o.u1 - o.u0) * i / n; pts.push([px(u), py(k.f(Math.pow(10, u)))]); }
+        B.pfad(pts, { farbe: k.farbe, breite: 1.8 });
+      });
+      B.linie(px(uX), P.y, px(uX), P.y + P.h, { breite: 1, strich: [2, 4] });
+      o.kurven.forEach(function (k) { B.kreis(px(uX), py(k.f(o.X)), 3.5, { fuell: k.farbe }); });
+    });
+  }
+
+  function ansichtTreppe(s) {
+    folge(rBereich, bereich, 50);
+    var X = Math.max(10, Math.round(Math.pow(10, bereich.wert)));
+    var schmal = B.w < 480, links = schmal ? 50 : 62, rechts = 14, breite = B.w - links - rechts;
+    var mitPi = s === 0 || s === 8, lam = rLambda.wert;
+    var K = anz(X), thX = theta(X);
+
+    // Schlüssel über dem oberen und über dem unteren Bild.
+    var oben, unten, o2;
+    if (mitPi) {
+      oben = [{ farbe: 'tinte', text: 'π(x) = ' + zahl(K) }, { farbe: 'blau', text: 'x/log x = ' + zahl(X / Math.log(X)) }, { farbe: 'rot', text: 'Li(x) = ' + zahl(Li(X)) }];
+      unten = [{ farbe: 'tinte', text: 'π(x)·log x / x = ' + komma(K * Math.log(X) / X, 3) }, { farbe: 'gruen', text: 'θ(x)/x = ' + komma(thX / X, 4) }];
+      o2 = { u0: 1, u1: 7, y0: 0.5, y1: 1.25, X: X, linien: [{ y: 1, text: '1', strich: [4, 4] }],
+        kurven: [{ farbe: 'tinte', f: function (x) { return anz(x) * Math.log(x) / x; } }, { farbe: 'gruen', f: function (x) { return theta(x) / x; } }] };
+    } else {
+      oben = [{ farbe: 'tinte', text: 'θ(x) = ' + zahl(thX) }, { farbe: 'blau', text: 'x = ' + zahl(X) }];
+      if (s === 3) oben.push({ farbe: 'rot', text: '4x' });
+      if (s === 7) oben.push({ farbe: 'gelb', form: 'feld', text: 'x/λ bis λx' });
+      if (s === 6) {
+        oben = [{ farbe: 'tinte', text: 'f = θ(x)/x − 1 = ' + komma(thX / X - 1, 4) }, { farbe: 'gelb', form: 'feld', text: 'Fläche bis x = ' + zahl(X) }];
+        unten = [{ farbe: 'tinte', text: 'Integral von 1 bis x = ' + komma(integral(X), 4) }];
+        o2 = { u0: 0, u1: 7, y0: -2.6, y1: 0.25, X: X, linien: [{ y: 0, text: '0', strich: [4, 4] }, { y: -2, text: '\u22122', strich: [1, 5] }], kurven: [{ farbe: 'tinte', f: integral }] };
+      } else {
+        unten = [{ farbe: 'gruen', text: 'θ(x)/x = ' + komma(thX / X, 4) }];
+        o2 = { u0: 1, u1: 7, X: X, kurven: [{ farbe: 'gruen', f: function (x) { return theta(x) / x; } }] };
+        if (s === 3) { o2.y0 = 0; o2.y1 = 4.5; o2.linien = [{ y: 1, text: '1', strich: [4, 4] }, { y: 4, text: '4', farbe: 'rot' }]; }
+        else { o2.y0 = 0.45; o2.y1 = 1.6; o2.band = [1 / lam, lam]; o2.linien = [{ y: 1, text: '1', strich: [4, 4] }]; }
+      }
+    }
+    var h1 = schluessel(oben, links, 0, breite, true), h2 = schluessel(unten, links, 0, breite, true);
+    var hU = B.klemm(B.h * 0.25, 52, 190), yU = B.h - 22 - hU;
+    var P1 = { x: links, y: 8 + h1 + 6, w: breite, h: 0 }, P2 = { x: links, y: yU, w: breite, h: hU };
+    P1.h = Math.max(30, yU - h2 - 8 - 22 - P1.y);
+    schluessel(oben, links, 6, breite);
+    schluessel(unten, links, yU - h2 - 5, breite);
+
+    // Schritt 6: oben die Funktion f über derselben Achse wie ihr Integral.
+    if (s === 6) {
+      var fvon = function (x) { return theta(x) / x - 1; };
+      logbild(P1, { u0: 0, u1: 7, y0: -1.12, y1: 0.22, X: X, ohneZahlen: true, flaeche: fvon,
+        linien: [{ y: 0, text: '0', strich: [4, 4] }, { y: -1, text: '\u22121', strich: [1, 5] }], kurven: [{ farbe: 'tinte', f: fvon }] });
+      logbild(P2, o2);
+      return;
+    }
+
+    // Oberes Bild.
+    var ymax, yMarke;
+    if (mitPi) { ymax = 1.07 * Math.max(K, X / Math.log(X), Li(X)); yMarke = K; }
+    else { ymax = X * (s === 7 ? Math.max(1.25, lam * 1.06) : 1.25); yMarke = X; }
+    function Y(v) { return P1.y + P1.h - v / ymax * P1.h; }
+    if (s === 7) inFeld(P1, function () {
+      B.ueberdruck(function () { B.pfad([[P1.x, P1.y + P1.h], [P1.x + P1.w, Y(X * lam)], [P1.x + P1.w, Y(X / lam)]], { fuell: 'gelb', deck: 0.55 }); });
+    });
+    achsen(P1);
+    B.linie(P1.x - 4, Y(yMarke), P1.x, Y(yMarke), { breite: 1 });
+    B.text(zahl(yMarke), P1.x - 7, Y(yMarke), { anker: 'r', gr: schmal ? 10.5 : 12 });
+    B.text('0', P1.x, P1.y + P1.h + 5, { basis: 'o', gr: 12 });
+    B.text(zahl(X), P1.x + P1.w, P1.y + P1.h + 5, { basis: 'o', anker: 'r', gr: 12 });
+    inFeld(P1, function () {
+      if (mitPi) {
+        kurve(P1, X, ymax, function (x) { return x / Math.log(x); }, 'blau', 2);
+        kurve(P1, X, ymax, Li, 'rot', 2);
+        treppe(P1, X, ymax, function (k) { return k; });
+      } else {
+        B.linie(P1.x, P1.y + P1.h, P1.x + P1.w, Y(X), { farbe: 'blau', breite: 1.8 });
+        if (s === 3) B.linie(P1.x, P1.y + P1.h, P1.x + P1.w, Y(4 * X), { farbe: 'rot', breite: 1.8 });
+        treppe(P1, X, ymax, function (k) { return k ? th[k - 1] : 0; });
+      }
+    });
+    logbild(P2, o2);
+  }
+
+  // ------------------------------------------------------------------
+  // Ansicht 2: Vorzeichen der Zetafunktion
+  // ------------------------------------------------------------------
+  var zf = null, greif = 0; // zuletzt gezeichnetes Feld, für das Ziehen der Punkte
+  function tBei(py) { return T1 - (py - zf.y) / zf.h * (T1 - T0); }
+  B.bei({
+    runter: function (p) {
+      greif = 0; if (B.schritt !== 4 || !zf) return false;
+      var a = rAlpha.wert, x1 = zf.x + zf.w / 3;
+      [1, 2].forEach(function (k) { var y = zf.y + (T1 - k * a) / (T1 - T0) * zf.h; if (B.nah(p, x1, y, 22)) greif = k; });
+      return greif > 0;
+    },
+    zieh: function (p) { rAlpha.wert = B.klemm(tBei(p.y) / greif, 0.5, 19.5); },
+    hoch: function () { greif = 0; },
+    beweg: function (p) {
+      var nahe = false;
+      if (B.schritt === 4 && zf) {
+        var a = rAlpha.wert, x1 = zf.x + zf.w / 3;
+        [1, 2].forEach(function (k) { if (B.nah(p, x1, zf.y + (T1 - k * a) / (T1 - T0) * zf.h, 22)) nahe = true; });
+      }
+      B.cursor(nahe ? 'ns-resize' : '');
+    }
+  });
+
+  function ansichtZeta(s) {
+    if (!gRe) baueGitter();
+    var schmal = B.w < 480, links = schmal ? 34 : 44, rechts = 12, breite = B.w - links - rechts;
+    var eintraege = [{ farbe: 'blau', form: 'feld', text: 'Re ζ < 0' }, { farbe: 'rot', form: 'feld', text: 'Im ζ < 0' }];
+    var h1 = schluessel(eintraege, links, 6, breite);
+    var streifen = s === 4 ? B.klemm(B.h * 0.17, 44, 96) : 0;
+    var P = { x: links, y: 8 + h1 + 6, w: breite, h: 0 };
+    P.h = Math.max(40, B.h - P.y - 24 - (streifen ? streifen + 30 : 0));
+    zf = P;
+    function X(si) { return P.x + si / 3 * P.w; }
+    function Y(t) { return P.y + (T1 - t) / (T1 - T0) * P.h; }
+
+    if (!zbild || zbild.bw !== Math.round(P.w) || zbild.bh !== Math.round(P.h)) baueZetaBild(Math.round(P.w), Math.round(P.h));
+    ctx.drawImage(zbild.canvas, P.x, P.y, P.w, P.h);
+
+    // Verdeckter Teil links: dort ist ζ in diesem Schritt noch nicht erklärt.
+    var m = maske.wert;
+    if (m > 0.004) {
+      var mw = X(m) - P.x;
+      B.rechteck(P.x, P.y, mw, P.h, { fuell: 'papier' });
+      ctx.save(); ctx.beginPath(); ctx.rect(P.x, P.y, mw, P.h); ctx.clip();
+      ctx.strokeStyle = B.a('blei', 0.45); ctx.lineWidth = 1; ctx.beginPath();
+      for (var d = -P.h; d < mw + 10; d += 10) { ctx.moveTo(P.x + d, P.y + P.h); ctx.lineTo(P.x + d + P.h, P.y); }
+      ctx.stroke(); ctx.restore();
+      if (m > 0.8) B.marke('divergiert', 'Reihe divergiert', P.x + mw / 2, Y(22), { text: true, platte: true, gr: schmal ? 11 : 13, deck: (m - 0.8) * 5 });
+    }
+
+    // Rahmen, Achsen und die beiden Geraden.
+    B.rechteck(P.x, P.y, P.w, P.h, { rand: 'tinte', breite: 1 });
+    [[0, '0'], [0.5, '½'], [1, '1'], [2, '2'], [3, '3']].forEach(function (a) {
+      B.linie(X(a[0]), P.y + P.h, X(a[0]), P.y + P.h + 4, { breite: 1 });
+      B.text(a[1], X(a[0]), P.y + P.h + 6, { basis: 'o', gr: 12, anker: a[0] === 3 ? 'r' : 'm' });
+    });
+    [0, 10, 20, 30, 40].forEach(function (t) {
+      B.linie(P.x - 4, Y(t), P.x, Y(t), { breite: 1 });
+      B.text(String(t), P.x - 7, Y(t), { anker: 'r', gr: 12, basis: t === 40 ? 'o' : 'm' });
+    });
+    B.marke('achseRe', '\\operatorname{Re} s', X(2.5), P.y + P.h + 5, { gr: 13, basis: 'o' });
+    B.marke('achseIm', '\\operatorname{Im} s', P.x + 6, P.y + 6, { gr: 13, anker: 'l', basis: 'o', platte: true });
+    B.linie(X(0.5), P.y, X(0.5), P.y + P.h, { farbe: 'tinte', breite: 1, strich: [3, 5], deck: (1 - m) * 0.8 });
+    B.linie(X(1), P.y, X(1), P.y + P.h, { farbe: 'tinte', breite: 2 });
+    B.linie(P.x, Y(0), P.x + P.w, Y(0), { farbe: 'tinte', breite: 1, deck: 0.35 });
+
+    // Pol und Nullstellen.
+    B.rechteck(X(1) - 4.5, Y(0) - 4.5, 9, 9, { fuell: 'tinte' });
+    B.marke('pol', 'Pol', X(1) + 10, Y(0) + 4, { text: true, platte: true, gr: schmal ? 11 : 13, anker: 'l', basis: 'o' });
+    if (m < 0.45) NULLSTELLEN.forEach(function (g, i) {
+      var da = B.klemm((0.45 - m) / 0.3, 0, 1);
+      B.kreis(X(0.5), Y(g), 5, { fuell: 'weiss', rand: 'tinte', breite: 2, deck: da });
+      if (s !== 4 || !schmal) B.marke('null' + i, komma(g, 2), X(0.5) - 9, Y(g), { text: true, platte: true, gr: schmal ? 10 : 12, anker: 'r', deck: da });
+    });
+
+    // Schritt 4: die Punkte 1 + iα und 1 + 2iα und die Summanden der Ungleichung.
+    if (s === 4) {
+      var al = rAlpha.wert, z = [0, 0];
+      [1, 2].forEach(function (k) {
+        zeta(1, k * al, z);
+        B.kreis(X(1), Y(k * al), greif === k ? 8 : 6.5, { fuell: 'gelb', rand: 'tinte', breite: 2 });
+        B.marke('punkt' + k, (k === 1 ? '1+i\\alpha' : '1+2i\\alpha') + ':\\ |\\zeta| = ' + komma(Math.hypot(z[0], z[1]), 2).replace(',', '{,}'), X(1) + 13, Y(k * al), { gr: schmal ? 12 : 14, anker: 'l', platte: true });
+      });
+      var S = { x: links, y: P.y + P.h + 30, w: breite, h: streifen };
+      var n = Math.min(46, Math.floor(S.w / 9)), bw = S.w / n, jeder = Math.ceil(22 / bw);
+      B.linie(S.x, S.y + S.h, S.x + S.w, S.y + S.h, { breite: 1 });
+      B.linie(S.x, S.y, S.x + S.w, S.y, { breite: 1, strich: [1, 5], deck: 0.6 });
+      B.text('16', S.x - 6, S.y, { anker: 'r', gr: 11 }); B.text('0', S.x - 6, S.y + S.h, { anker: 'r', gr: 11 });
+      for (var i = 0; i < n; i++) {
+        var p = prim[i], c = Math.cos(al * Math.log(p) / 2), wert = c * c * c * c, bx = S.x + i * bw;
+        B.rechteck(bx + bw * 0.18, S.y + S.h * (1 - wert), bw * 0.64, S.h * wert, { fuell: 'gelb' });
+        B.linie(bx + bw * 0.18, S.y + S.h * (1 - wert), bx + bw * 0.82, S.y + S.h * (1 - wert), { breite: 1.5 });
+        if (i % jeder === 0 && bx + bw / 2 < S.x + S.w - 24) B.text(String(p), bx + bw / 2, S.y + S.h + 4, { basis: 'o', gr: 10.5 });
+      }
+      B.marke('pachse', 'p', S.x + S.w, S.y + S.h + 2, { gr: 12, anker: 'r', basis: 'o' });
+    }
+  }
+
+  // ------------------------------------------------------------------
+  // Ansicht 3: Newmans Integrationsweg
+  // ------------------------------------------------------------------
+  function ansichtWeg() {
+    folge(rT, zeitT, 10);
+    var R = rR.wert, de = Math.min(rD.wert, 0.9 * R), T = zeitT.wert, ohne = sOhne.wert;
+    var schmal = B.w < 480, messH = schmal ? 58 : 70, nebenan = B.w > B.h * 1.25, anteil = schmal ? 0.5 : 0.6;
+    // Die drei Balken stehen unter dem Weg oder, bei breiter Bühne, rechts daneben.
+    var feld = nebenan ? { x: 0, y: 0, w: B.w * anteil, h: B.h } : { x: 0, y: 0, w: B.w, h: B.h - messH };
+    var W = B.welt({ x: [-10.2, 10.2], y: [-10.2, 10.2], rand: 6, bereich: feld });
+    var SK = 20, MAXB = 2; // Bandbreite in Welteinheiten je Einheit der Schranke, und ihre Obergrenze
+
+    // Gebiet, auf dem g durch das Integral gegeben ist, und der Streifen der Fortsetzung.
+    var w0 = Math.asin(de / R), bogen = [], j;
+    B.ueberdruck(function () {
+      var p = [];
+      for (j = 0; j <= 60; j++) { var a = -Math.PI / 2 + Math.PI * j / 60; p.push(W.p([R * Math.cos(a), R * Math.sin(a)])); }
+      B.pfad(p, { fuell: 'blau', deck: 0.13 });
+      p = [];
+      for (j = 0; j <= 12; j++) { var b = Math.PI / 2 + w0 * j / 12; p.push(W.p([R * Math.cos(b), R * Math.sin(b)])); }
+      for (j = 12; j >= 0; j--) { var c = -Math.PI / 2 - w0 * j / 12; p.push(W.p([R * Math.cos(c), R * Math.sin(c)])); }
+      B.pfad(p, { fuell: 'rot', deck: 0.16 });
+    });
+    B.linie(W.X(-10.1), W.Y(0), W.X(10.1), W.Y(0), { farbe: 'blei', breite: 1 });
+    B.linie(W.X(0), W.Y(-10.1), W.X(0), W.Y(10.1), { farbe: 'blei', breite: 1 });
+
+    // Bänder: Breite proportional zur Schranke des Integranden (mit B = M = 1).
+    function band(punkte, breiten, nx, farbe) {
+      var aussen = [], k;
+      for (k = 0; k < punkte.length; k++) { var q = Math.min(MAXB, SK * breiten[k]), n = nx(k); aussen.push(W.p([punkte[k][0] + n[0] * q, punkte[k][1] + n[1] * q])); }
+      var poly = punkte.map(function (v) { return W.p(v); }).concat(aussen.reverse());
+      B.ueberdruck(function () { B.pfad(poly, { fuell: farbe, deck: 0.55 }); });
+    }
+    var dichteKreis = function (a) { // Schranke auf |z| = R beim Winkel a, geteilt durch 2π
+      var c = Math.abs(Math.cos(a));
+      return ohne ? 1 / (2 * Math.PI * R * R * Math.max(c, 1e-4)) : 1 / (Math.PI * R * R);
+    };
+    var pk = [], bk = [], N = 90;
+    for (j = 0; j <= N; j++) { var a1 = -Math.PI / 2 + Math.PI * j / N; pk.push([R * Math.cos(a1), R * Math.sin(a1)]); bk.push(dichteKreis(a1)); }
+    band(pk, bk, function (k) { return [pk[k][0] / R, pk[k][1] / R]; }, 'blau');
+    var pl = [], bl = [];
+    for (j = 0; j <= N; j++) { var a2 = Math.PI / 2 + Math.PI * j / N; pl.push([R * Math.cos(a2), R * Math.sin(a2)]); bl.push(dichteKreis(a2)); }
+    band(pl, bl, function (k) { return [pl[k][0] / R, pl[k][1] / R]; }, 'gruen');
+
+    // C_-: zwei kurze Bögen und die Strecke Re z = −δ. Gewicht e^{T Re z}·|1 + z²/R²|/|z|, geteilt durch 2π.
+    var pm = [], bm = [], nm = [], gesamt = 0, yo = Math.sqrt(R * R - de * de);
+    function gewicht(x, y) {
+      var re = 1 + (x * x - y * y) / (R * R), im = 2 * x * y / (R * R), kern = ohne ? 1 : Math.hypot(re, im);
+      return Math.exp(T * x) * kern / Math.hypot(x, y) / (2 * Math.PI);
+    }
+    for (j = 0; j <= 14; j++) { var b1 = Math.PI / 2 + w0 * j / 14; pm.push([R * Math.cos(b1), R * Math.sin(b1)]); nm.push([-1, 0]); }
+    for (j = 1; j < 80; j++) { pm.push([-de, yo - 2 * yo * j / 80]); nm.push([-1, 0]); }
+    for (j = 14; j >= 0; j--) { var b2 = -Math.PI / 2 - w0 * j / 14; pm.push([R * Math.cos(b2), R * Math.sin(b2)]); nm.push([-1, 0]); }
+    for (j = 0; j < pm.length; j++) {
+      bm.push(gewicht(pm[j][0], pm[j][1]));
+      if (j > 0) gesamt += 0.5 * (bm[j] + bm[j - 1]) * Math.hypot(pm[j][0] - pm[j - 1][0], pm[j][1] - pm[j - 1][1]);
+    }
+    band(pm, bm, function (k) { return nm[k]; }, 'rot');
+
+    // Die Wege selbst.
+    B.pfad(pl.map(function (v) { return W.p(v); }), { farbe: 'gruen', breite: 2, strich: [5, 5] });
+    B.pfad(pk.map(function (v) { return W.p(v); }), { farbe: 'blau', breite: 2.6 });
+    B.pfad(pm.map(function (v) { return W.p(v); }), { farbe: 'rot', breite: 2.6 });
+    // Umlaufsinn.
+    var pf = W.p([R * Math.cos(0.5), R * Math.sin(0.5)]), pg = W.p([R * Math.cos(0.62), R * Math.sin(0.62)]);
+    B.pfeil(pf[0], pf[1], pg[0], pg[1], { farbe: 'blau', breite: 2.6, kopf: 11 });
+    var ph = W.p([-de, 0.9]), pi2 = W.p([-de, -0.3]);
+    B.pfeil(ph[0], ph[1], pi2[0], pi2[1], { farbe: 'rot', breite: 2.6, kopf: 11 });
+
+    B.kreis(W.X(0), W.Y(0), 4.5, { fuell: 'tinte' });
+    if (W.s >= 11) B.marke('null', '0', W.X(0) + 10, W.Y(0) + 12, { gr: 14 });
+    B.kreis(W.X(0), W.Y(R), 3.5, { fuell: 'tinte' }); B.kreis(W.X(0), W.Y(-R), 3.5, { fuell: 'tinte' });
+    // Auf kleiner Bühne tragen nur die Balken die Namen der Wegstücke.
+    var klein = W.s < 11;
+    B.marke('iR', 'iR', W.X(0) + 8, W.Y(R) - 12, { gr: klein ? 12 : 14, anker: 'l' });
+    B.marke('miR', '-iR', W.X(0) + 8, W.Y(-R) + 13, { gr: klein ? 12 : 14, anker: 'l' });
+    if (!klein) {
+      B.marke('cplus', 'C_+', W.X(R * 0.74) - 14, W.Y(R * 0.74) + 14, { gr: 17, farbe: 'blau', platte: true });
+      B.marke('cminus', 'C_-', W.X(-de) + 20, W.Y(-yo * 0.55), { gr: 17, farbe: 'rot', platte: true });
+      B.marke('cstrich', "C_-'", W.X(-R * 0.74) + 16, W.Y(R * 0.74) + 14, { gr: 17, farbe: 'gruen', platte: true });
+      B.marke('delta', '-\\delta', W.X(-de), W.Y(0) + 13, { gr: 13, platte: true });
+    }
+
+    // Die drei Schranken als Balken.
+    var zeilen = [
+      { farbe: 'blau', name: 'C_+', wert: ohne ? Infinity : 1 / R, einheit: ' B' },
+      { farbe: 'gruen', name: "C_-'", wert: ohne ? Infinity : 1 / R, einheit: ' B' },
+      { farbe: 'rot', name: 'C_-', wert: gesamt, einheit: ' M' }
+    ];
+    var gr = schmal ? 12 : 13.5, zh = nebenan ? (schmal ? 28 : 34) : (messH - 8) / 3, vorn = schmal ? 30 : 44;
+    var bx = nebenan ? B.w * anteil + vorn : 46, by = nebenan ? B.h / 2 - 1.5 * zh : B.h - messH + 6;
+    var bmax = Math.max(20, (nebenan ? B.w * (1 - anteil) - vorn - 8 : B.w - 46 - 12) - (schmal ? 88 : 118));
+    zeilen.forEach(function (z, i) {
+      var y = by + i * zh + zh / 2, voll = !isFinite(z.wert), l = voll ? bmax : bmax * Math.min(1, z.wert / 0.5);
+      B.marke('balken' + i, z.name, bx - 8, y, { anker: 'r', gr: gr + 2, farbe: z.farbe });
+      B.rechteck(bx, y - 6, Math.max(1.5, l), 12, { fuell: z.farbe, deck: voll ? 0.35 : 1 });
+      B.text(voll ? 'keine Schranke' : '≤ ' + komma(z.wert, z.wert < 0.0995 ? 3 : 2) + z.einheit, bx + Math.max(1.5, l) + 8, y + 0.5, { anker: 'l', gr: gr });
+    });
+  }
+
+  return {
+    schritt: function (s) {
+      zeigeRegler(s);
+      maske.ziel = s <= 1 ? 1 : 0;
+      if (s === 1 && B.vorher !== 2) maske.wert = 1;
+      if (s === 0) bereich.ziel = 3;
+      if (s === 3) bereich.ziel = 2.5;
+      if (s === 6) bereich.ziel = 6;
+      if (s === 7) bereich.ziel = 4;
+      if (s === 8) bereich.ziel = 7;
+      if (s === 5) { zeitT.wert = 0; zeitT.ziel = 3; }
+    },
+    zeichne: function () {
+      if (!prim) sieb();
+      var s = B.schritt;
+      if (s === 1 || s === 2 || s === 4) ansichtZeta(s);
+      else if (s === 5) ansichtWeg();
+      else ansichtTreppe(s);
+    }
+  };
+});
+</script>
+</body>
+</html>

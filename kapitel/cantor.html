@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die reellen Zahlen sind nicht abzählbar – Zwölf Stufen</title>
+<meta name="description" content="Wer auf der Diagonale einer Liste jede Null mit einer Eins vertauscht und umgekehrt, erhält eine Folge, die in der Liste fehlt.">
+<link rel="icon" href="../assets/winkel.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/buch.css">
+</head>
+<body class="kapitel" data-kapitel="cantor">
+<noscript>
+  <a href="../index.html#inhalt">Zwölf Stufen · Inhaltsverzeichnis</a>
+  <h1>Die reellen Zahlen sind nicht abzählbar</h1>
+  <p>Für das bewegte Bild und den Formelsatz ist JavaScript nötig. <a href="../index.html#entstehung">Zur Rolle der KI</a></p>
+</noscript>
+
+<article>
+
+<section class="satz" data-name="Satz von Cantor" data-legende="Das Bild zeigt den Anfang einer Liste von <span style='white-space:nowrap'>0-1-Folgen</span>. Ein gefülltes Kästchen ist eine $1$, ein leeres eine $0$. Ein Klick auf ein Kästchen dreht seinen Wert um.">
+<p>Keine Folge $s_1, s_2, s_3, \dots$ von <span style='white-space:nowrap'>0-1-Folgen</span> enthält jede <span style='white-space:nowrap'>0-1-Folge</span>. Die Menge der reellen Zahlen ist deshalb nicht abzählbar.</p>
+</section>
+
+<section>
+<p class="definition">Eine <span style='white-space:nowrap'>0-1-Folge</span> ist eine unendliche Folge $a = (a_1, a_2, a_3, \dots)$, deren Glieder $0$ oder $1$ sind. Eine Menge $M$ heisst abzählbar, wenn es eine Folge $x_1, x_2, x_3, \dots$ gibt, in der jedes Element von $M$ mindestens einmal vorkommt. Die Folge darf Elemente mehrfach enthalten und auch solche, die nicht zu $M$ gehören.</p>
+</section>
+
+<section class="idee">
+<p>Eine Liste von Folgen lässt sich als Tabelle schreiben, mit der <span style='white-space:nowrap'>$n$-ten</span> Folge in Zeile $n$. Die Diagonale der Tabelle trifft jede Zeile genau einmal. Wird jeder Eintrag der Diagonale umgedreht, so entsteht eine Folge, die sich von jeder Zeile unterscheidet. Der Unterschied liegt an der Stelle, an der die Diagonale die Zeile trifft.</p>
+</section>
+
+<section>
+<p class="bemerkung" data-name="Vorausgesetzt">Der zweite Teil des Beweises benutzt drei Tatsachen über reelle Zahlen. Eine wachsende, nach oben beschränkte Folge reeller Zahlen hat einen Grenzwert. Für die geometrische Reihe gilt $\sum_{j=k+1}^{\infty} 10^{-j} = \frac19 \cdot 10^{-k}$ für jedes $k \ge 0$. Konvergente Reihen dürfen gliedweise subtrahiert werden, und eine Ungleichung zwischen ihren Gliedern überträgt sich auf die Summen.</p>
+</section>
+
+<section class="schritt" data-legende="Zeile $n$ ist die Folge $s_n$, Spalte $k$ ihre <span style='white-space:nowrap'>$k$-te</span> Stelle. Die Diagonale ist rot.">
+<h3>Die Liste als Tabelle</h3>
+<p>Sei $s_1, s_2, s_3, \dots$ eine beliebige Folge von <span style='white-space:nowrap'>0-1-Folgen</span>. Das <span style='white-space:nowrap'>$k$-te</span> Glied der Folge $s_n$ wird mit $s_{n,k}$ bezeichnet. Die Zahlen $s_{n,k}$ bilden eine Tabelle mit unendlich vielen Zeilen und Spalten. Zeile $n$ ist die Folge $s_n$. Die Einträge
+$$s_{1,1},\; s_{2,2},\; s_{3,3},\; \dots$$
+bilden die Diagonale der Tabelle. Zu jeder Zeile gehört genau ein Diagonaleintrag.</p>
+</section>
+
+<section class="schritt" data-legende="Jeder Diagonaleintrag wandert nach unten und wird dabei umgedreht. Die gelbe Zeile ist die Folge $d$.">
+<h3>Die Diagonale umdrehen</h3>
+<p>Aus der Diagonale wird eine neue Folge $d = (d_1, d_2, d_3, \dots)$ gebildet. Ihr <span style='white-space:nowrap'>$n$-tes</span> Glied ist
+$$d_n = 1 - s_{n,n}.$$
+Ist der Diagonaleintrag $0$, so ist $d_n = 1$. Ist er $1$, so ist $d_n = 0$. Jedes Glied von $d$ ist also $0$ oder $1$, und $d$ ist eine <span style='white-space:nowrap'>0-1-Folge</span>.</p>
+</section>
+
+<section class="schritt" data-legende="Zeile für Zeile wird $d$ mit $s_n$ an der Stelle $n$ verglichen. Die Einträge sind jedes Mal verschieden. Der Knopf nimmt $d$ als erste Zeile in die Liste auf.">
+<h3>Die neue Folge fehlt in der Liste</h3>
+<p>Sei $n$ eine beliebige Zeilennummer. An der Stelle $n$ hat die Folge $s_n$ den Eintrag $s_{n,n}$. Die Folge $d$ hat dort den Eintrag $1 - s_{n,n}$. Diese beiden Zahlen sind verschieden. Zwei Folgen, die sich an einer Stelle unterscheiden, sind verschieden. Also ist $d \ne s_n$. Das gilt für jedes $n$, und deshalb kommt $d$ in der Liste nicht vor.</p>
+<p>Die Liste war beliebig. Damit ist der erste Teil des Satzes bewiesen. Es hilft auch nicht, $d$ nachträglich in die Liste aufzunehmen. Die ergänzte Liste ist wieder eine Liste, und ihre eigene umgedrehte Diagonale fehlt in ihr.</p>
+</section>
+
+<section class="schritt" data-legende="Jede Zeile wird als Dezimalzahl gelesen. Umrandet ist die erste Stelle, an der sich $d$ und eine Zeile der Liste unterscheiden. Der Zeiger wählt die Zeile.">
+<h3>Von Folgen zu Zahlen</h3>
+<p>Jeder <span style='white-space:nowrap'>0-1-Folge</span> $a$ wird die reelle Zahl
+$$\varphi(a) = \sum_{k=1}^{\infty} a_k \cdot 10^{-k}$$
+zugeordnet. Das ist die Dezimalzahl $0{,}a_1 a_2 a_3 \dots$ Die Teilsummen wachsen und sind durch $\sum_{k \ge 1} 10^{-k} = \frac19$ beschränkt. Der Grenzwert existiert also.</p>
+<p>Verschiedene Folgen liefern verschiedene Zahlen. Seien $a \ne b$ zwei <span style='white-space:nowrap'>0-1-Folgen</span>, und sei $k$ die erste Stelle, an der sie sich unterscheiden. Die Bezeichnungen seien so gewählt, dass $a_k = 1$ und $b_k = 0$ ist. In der Differenz $\varphi(a) - \varphi(b)$ heben sich die Glieder vor der Stelle $k$ auf. Für $j \gt k$ ist $a_j - b_j \ge -1$. Daraus folgt</p>
+$$\begin{aligned}
+\varphi(a) - \varphi(b) &amp;= 10^{-k} + \sum_{j=k+1}^{\infty} (a_j - b_j) \cdot 10^{-j} \\
+&amp;\ge 10^{-k} - \sum_{j=k+1}^{\infty} 10^{-j} \;=\; \frac89 \cdot 10^{-k}.
+\end{aligned}$$
+<p>Die rechte Seite ist positiv, also ist $\varphi(a) \ne \varphi(b)$.</p>
+</section>
+
+<section class="schritt" data-legende="Eine Liste aller reellen Zahlen würde eine Liste aller <span style='white-space:nowrap'>0-1-Folgen</span> liefern. Die gelbe Zeile zeigt, dass es eine solche Liste nicht gibt.">
+<h3>Die reellen Zahlen sind nicht abzählbar</h3>
+<p>Angenommen, die Menge der reellen Zahlen wäre abzählbar. Dann gäbe es eine Folge $x_1, x_2, x_3, \dots$, in der jede reelle Zahl vorkommt. Aus ihr wird eine Folge $s_1, s_2, s_3, \dots$ von <span style='white-space:nowrap'>0-1-Folgen</span> gebildet. Ist $x_n = \varphi(a)$ für eine <span style='white-space:nowrap'>0-1-Folge</span> $a$, so ist $a$ nach Schritt 4 eindeutig bestimmt, und es wird $s_n = a$ gesetzt. Andernfalls sei $s_n$ die Folge aus lauter Nullen.</p>
+<p>Sei nun $a$ eine beliebige <span style='white-space:nowrap'>0-1-Folge</span>. Die Zahl $\varphi(a)$ ist reell und kommt deshalb als ein $x_n$ vor. Für dieses $n$ ist $s_n = a$. Die Folge $s_1, s_2, s_3, \dots$ enthielte also jede <span style='white-space:nowrap'>0-1-Folge</span>. Das widerspricht Schritt 3.</p>
+</section>
+
+<section class="nachsatz">
+<p>Georg Cantor bewies 1874, dass die reellen Zahlen nicht abzählbar sind, damals mit ineinanderliegenden Intervallen. Das Diagonalargument veröffentlichte er 1891.</p>
+<p>Die Abbildung $\varphi$ benutzt Dezimalzahlen, in denen nur die Ziffern $0$ und $1$ vorkommen. Im Zweiersystem wäre sie nicht injektiv, weil dort $0{,}0111\ldots$ und $0{,}1000\ldots$ dieselbe Zahl bezeichnen. Der Abstand $\frac89 \cdot 10^{-k}$ aus Schritt 4 schliesst solche Zusammenfälle aus.</p>
+<p>Eine <span style='white-space:nowrap'>0-1-Folge</span> beschreibt eine Menge natürlicher Zahlen, nämlich die Stellen mit dem Eintrag $1$. Der erste Teil des Satzes sagt deshalb auch, dass die Menge aller Teilmengen von $\mathbb{N}$ nicht abzählbar ist.</p>
+</section>
+
+</article>
+
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/kapitel.js"></script>
+<script src="../assets/buch.js"></script>
+<script>
+Buch.buehne(function (B) {
+  var ctx = B.ctx, N = 10;
+
+  // Die Zeilen der Liste entstehen aus sichtbar verschiedenen Regeln.
+  var zuf = B.zufall(11);
+  function prim(k) { if (k < 2) return 0; for (var t = 2; t * t <= k; t++) if (k % t === 0) return 0; return 1; }
+  var zaehler = (function () { var z = '', m = 1; while (z.length < N) z += (m++).toString(2); return z; })();
+  function einsen(k) { var c = 0; while (k) { c += k & 1; k >>= 1; } return c; }
+  var REGELN = [
+    function () { return 0; },                                  // lauter Nullen
+    function (k) { return k % 2 === 0 ? 1 : 0; },               // abwechselnd
+    prim,                                                       // Primzahlen
+    function (k) { return +zaehler.charAt(k - 1); },            // Binärzahlen 1, 10, 11, 100 hintereinander
+    function () { return zuf() < 0.5 ? 1 : 0; },                // Zufall
+    function (k) { return k % 3 === 1 ? 1 : 0; },               // Periode drei
+    function (k) { var r = Math.round(Math.sqrt(k)); return r * r === k ? 1 : 0; }, // Quadratzahlen
+    function (k) { return einsen(k - 1) % 2; },                 // Thue-Morse
+    function () { return 1; },                                  // lauter Einsen
+    function () { return zuf() < 0.5 ? 1 : 0; }                 // Zufall
+  ];
+  var liste = REGELN.map(function (f) { var z = []; for (var k = 1; k <= N; k++) z.push(f(k)); return z; });
+
+  function diagonale() { var d = []; for (var n = 0; n < N; n++) d.push(1 - liste[n][n]); return d; }
+
+  var uDiag = B.lauf(0, 2.5), uKlapp = B.lauf(0, 0.55), uZiffer = B.lauf(0, 2.5);
+  var aufnahme = -1;        // Fortschritt der Aufnahme von d in die Liste, -1: keine
+  var vergleich = 3;        // Zeile, die in Schritt 4 mit d verglichen wird
+  var geo = null;           // Lage der Tabelle im letzten Bild
+
+  var knopf = B.knopf('In die Liste aufnehmen', function () {
+    if (aufnahme >= 0 || uKlapp.wert < 0.99) return;
+    if (!B.bewegt) uebernimm(); else aufnahme = 0;
+  });
+  function uebernimm() {
+    liste.unshift(diagonale()); liste.pop(); aufnahme = -1;
+    uKlapp.wert = 0; // die neue Diagonale klappt von vorn herunter
+  }
+
+  function zelleBei(p) {
+    if (!geo) return null;
+    var k = Math.floor((p.x - geo.x0) / geo.c), n = Math.floor((p.y - geo.y0) / geo.c);
+    return k >= 0 && k < N && n >= 0 && n < N ? [n, k] : null;
+  }
+  B.bei({
+    klick: function (p) {
+      var z = zelleBei(p); if (!z || aufnahme >= 0) return false;
+      liste[z[0]][z[1]] = 1 - liste[z[0]][z[1]];
+      return true;
+    },
+    beweg: function (p) {
+      var z = zelleBei(p); B.cursor(z ? 'pointer' : '');
+      if (z) vergleich = z[0];
+    }
+  });
+
+  // Ein Kästchen. art 'liste' | 'diag' | 'neu', wert 0 oder 1, misch blendet von 'neu' nach 'liste'.
+  function kaestchen(x, y, c, wert, art, deck, hoehe) {
+    var luft = Math.max(1, c * 0.07), s = c - 2 * luft, h = s * (hoehe === undefined ? 1 : hoehe);
+    var yy = y + luft + (s - h) / 2;
+    ctx.globalAlpha = deck;
+    if (art === 'neu') {
+      ctx.fillStyle = wert ? B.F.gelb : B.F.weiss; ctx.fillRect(x + luft, yy, s, h);
+      ctx.strokeStyle = wert ? B.F.tinte : B.F.gelb; ctx.lineWidth = wert ? 1.2 : 2.4;
+      var i1 = ctx.lineWidth / 2; ctx.strokeRect(x + luft + i1, yy + i1, s - 2 * i1, Math.max(0, h - 2 * i1));
+    } else if (wert) {
+      ctx.fillStyle = art === 'diag' ? B.F.rot : B.F.blau; ctx.fillRect(x + luft, yy, s, h);
+    } else {
+      ctx.fillStyle = B.F.blatt; ctx.fillRect(x + luft, yy, s, h);
+      ctx.strokeStyle = art === 'diag' ? B.F.rot : B.a('tinte', 0.3); ctx.lineWidth = art === 'diag' ? 2.4 : 1;
+      var i2 = ctx.lineWidth / 2; ctx.strokeRect(x + luft + i2, yy + i2, s - 2 * i2, Math.max(0, h - 2 * i2));
+    }
+    ctx.globalAlpha = 1;
+  }
+  function ziffer(x, y, c, wert, art, deck) {
+    if (deck < 0.02) return;
+    var hell = wert && art !== 'neu';
+    B.text(String(wert), x + c / 2, y + c / 2 + 0.5, { gr: c * 0.5, fett: 650, farbe: hell ? 'weiss' : 'tinte', deck: deck });
+  }
+
+  return {
+    schritt: function (s) {
+      uDiag.ziel = s >= 1 ? 1 : 0; uKlapp.ziel = s >= 2 ? 1 : 0; uZiffer.ziel = s >= 4 ? 1 : 0;
+      knopf.zeige(s >= 2);
+    },
+    zeichne: function () {
+      var s = B.schritt, d = diagonale();
+
+      // Lage: links Zeilennamen und «0,», oben Spaltennummern, unten eine Formelzeile.
+      var obenR = 20, untenR = 44, rechtsR = 24;
+      var c = Math.min(48, (B.h - obenR - untenR) / (N + 2.3));
+      var linksR = 30 + c * 0.9;
+      c = Math.min(c, (B.w - linksR - rechtsR) / N); linksR = 30 + c * 0.9;
+      var x0 = (B.w - (linksR + N * c + rechtsR)) / 2 + linksR;
+      var y0 = obenR + (B.h - obenR - untenR - (N + 2.3) * c) / 2;
+      var yd = y0 + (N + 1.3) * c;
+      geo = { x0: x0, y0: y0, c: c };
+
+      if (aufnahme >= 0) { aufnahme += B.dt / 0.9; if (aufnahme >= 1 || !B.bewegt) uebernimm(); }
+      var rutsch = aufnahme >= 0 ? B.ease.io(aufnahme) : 0;
+      d = diagonale();
+
+      var zf = uZiffer.wert, kg = B.klemm(c * 0.52, 11, 17), xName = x0 - c * 0.9 - 8;
+
+      // Vergleich in Schritt 3: Zeile n und Spalte n unterlegen.
+      var klappFertig = uKlapp.wert >= 0.999 && aufnahme < 0;
+      var gezeigt = 0, lauf = 0;
+      if (s === 3 && klappFertig) {
+        gezeigt = B.bewegt ? Math.min(N, Math.floor(B.ts / 0.6)) : N;
+        lauf = B.bewegt && B.ts / 0.6 < N ? gezeigt + 1 : 0;
+        if (lauf) B.ueberdruck(function () {
+          B.rechteck(x0, y0 + (lauf - 1) * c, N * c, c, { fuell: 'gelb', deck: 0.45 });
+          B.rechteck(x0 + (lauf - 1) * c, y0 + lauf * c, c, yd - y0 - lauf * c, { fuell: 'gelb', deck: 0.45 });
+        });
+      }
+
+      // Spaltennummern.
+      if (c >= 15) for (var k0 = 0; k0 < N; k0++) B.text(String(k0 + 1), x0 + (k0 + 0.5) * c, y0 - 9, { gr: 10.5, fett: 600, farbe: 'blei' });
+
+      // Tabelle. Bei der Aufnahme rutschen die Zeilen um eine Zeile nach unten, die letzte verblasst.
+      for (var n = 0; n < N; n++) {
+        var y = y0 + (n + rutsch) * c, deck = n === N - 1 ? 1 - rutsch : 1;
+        for (var k = 0; k < N; k++) {
+          var art = n === k && rutsch === 0 && uDiag.wert > 0.5 ? 'diag' : 'liste';
+          kaestchen(x0 + k * c, y, c, liste[n][k], art, deck);
+          ziffer(x0 + k * c, y, c, liste[n][k], art, deck * zf);
+        }
+        B.marke('name' + n, 's_{' + (n + 1) + '}', xName, y0 + (n + 0.5) * c, { gr: kg, anker: 'r' });
+        if (zf > 0.02) B.text('0,', x0 - 5, y + c / 2 + 0.5, { anker: 'r', gr: c * 0.5, fett: 650, deck: zf * deck });
+        B.text('…', x0 + N * c + 12, y + c / 2, { gr: 13, farbe: 'blei', deck: deck });
+      }
+      B.text('⋮', xName - 6, y0 + (N + 0.45) * c, { gr: 14, farbe: 'blei' });
+
+      // Die Folge d: Kopien der Diagonaleinträge klappen um und wandern in die gelbe Zeile.
+      var staffel = 0.16, spanne = 1 + staffel * (N - 1), alleUnten = true;
+      for (var m = 0; m < N; m++) {
+        var p = aufnahme >= 0 ? 1 : B.ease.io(B.klemm(uKlapp.wert * spanne - staffel * m, 0, 1));
+        if (p < 1) alleUnten = false;
+        if (p <= 0) continue;
+        var xm = x0 + m * c;
+        var ym = aufnahme >= 0 ? B.lerp(yd, y0, rutsch) : B.lerp(y0 + m * c, yd, p);
+        var gedreht = p > 0.5, hoehe = Math.abs(Math.cos(Math.PI * p));
+        if (gedreht) { kaestchen(xm, ym, c, d[m], 'neu', 1, hoehe); if (p >= 1) ziffer(xm, ym, c, d[m], 'neu', zf); }
+        else kaestchen(xm, ym, c, liste[m][m], 'diag', 1, hoehe);
+      }
+      if (uKlapp.wert > 0.3 && aufnahme < 0) {
+        var dd = B.klemm((uKlapp.wert - 0.3) * 3, 0, 1);
+        B.marke('nameD', 'd', xName, yd + c / 2, { gr: kg, anker: 'r', deck: dd });
+        if (zf > 0.02 && alleUnten) B.text('0,', x0 - 5, yd + c / 2 + 0.5, { anker: 'r', gr: c * 0.5, fett: 650, deck: zf });
+        B.text('…', x0 + N * c + 12, yd + c / 2, { gr: 13, farbe: 'blei', deck: dd });
+      }
+
+      // Schritt 3: Verbindung vom Diagonaleintrag zum Eintrag von d, mit Ungleichheitszeichen.
+      for (var v = 0; v < gezeigt; v++) {
+        var xv = x0 + (v + 0.5) * c;
+        B.linie(xv, y0 + (v + 1) * c - c * 0.05, xv, yd + c * 0.05, { farbe: 'rot', breite: 1.5, deck: 0.75 });
+        // Ungleichheitszeichen von Hand, damit es in jeder Grösse scharf bleibt.
+        var yu = y0 + N * c + c * 0.65, ru = c * 0.27, hu = ru * 0.52;
+        B.kreis(xv, yu, ru, { fuell: 'papier', rand: 'rot', breite: 1.3 });
+        B.linie(xv - hu, yu - hu * 0.42, xv + hu, yu - hu * 0.42, { farbe: 'rot', breite: 1.4 });
+        B.linie(xv - hu, yu + hu * 0.42, xv + hu, yu + hu * 0.42, { farbe: 'rot', breite: 1.4 });
+        B.linie(xv - hu * 0.45, yu + hu * 0.95, xv + hu * 0.45, yu - hu * 0.95, { farbe: 'rot', breite: 1.4 });
+      }
+
+      // Schritte 4 und 5: erste Stelle, an der sich d und die verglichene Zeile unterscheiden.
+      var erste = -1;
+      if (s >= 4 && klappFertig) {
+        for (var q = 0; q < N && erste < 0; q++) if (liste[vergleich][q] !== d[q]) erste = q;
+        if (erste >= 0) {
+          var bx = x0 + erste * c + 1.5, br = c - 3;
+          B.rechteck(bx, y0 + vergleich * c + 1.5, br, br, { rand: 'tinte', breite: 3 });
+          B.rechteck(bx, yd + 1.5, br, br, { rand: 'tinte', breite: 3 });
+        }
+      }
+
+      // Formelzeile.
+      var gr = B.klemm(B.w / 27, 13.5, 18), zeile;
+      if (s === 0) zeile = 's_n = (s_{n,1},\\, s_{n,2},\\, s_{n,3},\\, \\dots)';
+      else if (s === 1) zeile = 's_{1,1},\\ s_{2,2},\\ s_{3,3},\\ \\dots';
+      else if (s === 2) zeile = 'd_n = 1 - s_{n,n}';
+      else if (s === 3) zeile = lauf ? 'd_{' + lauf + '} \\ne s_{' + lauf + ',' + lauf + '}' : 'd_n \\ne s_{n,n} \\ \\text{ für jedes } n';
+      else if (s === 4 && erste >= 0) zeile = '\\lvert \\varphi(d) - \\varphi(s_{' + (vergleich + 1) + '}) \\rvert \\ge \\tfrac{8}{9} \\cdot 10^{-' + (erste + 1) + '}';
+      else zeile = '\\varphi(d) = 0{,}' + d.join('') + '\\ldots';
+      B.marke('zeile', zeile, B.w / 2, B.h - 20, { gr: gr });
+    }
+  };
+});
+</script>
+</body>
+</html>

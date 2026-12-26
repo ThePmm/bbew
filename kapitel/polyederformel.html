@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eulers Polyederformel – Zwölf Stufen</title>
+<meta name="description" content="Wasser überflutet die Felder einer Landkarte. Die gebrochenen und die stehenden Deiche bilden je einen Baum.">
+<link rel="icon" href="../assets/winkel.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/buch.css">
+</head>
+<body class="kapitel" data-kapitel="polyederformel">
+<noscript>
+  <a href="../index.html#inhalt">Zwölf Stufen · Inhaltsverzeichnis</a>
+  <h1>Eulers Polyederformel</h1>
+  <p>Für das bewegte Bild und den Formelsatz ist JavaScript nötig. <a href="../index.html#entstehung">Zur Rolle der KI</a></p>
+</noscript>
+
+<article>
+
+<section class="satz" data-name="Eulers Polyederformel" data-legende="Eine Insel aus Feldern, begrenzt von Deichen. Das Meer ringsum ist die äussere Fläche und zählt als Fläche mit.">
+<p>Ein zusammenhängender ebener Graph mit $V$ Ecken, $E$ Kanten und $F$ Flächen erfüllt
+$$V - E + F = 2.$$
+Die unbeschränkte äussere Fläche wird mitgezählt.</p>
+</section>
+
+<section>
+<p class="definition" data-name="Ebener Graph">Ein ebener Graph besteht aus endlich vielen Punkten der Ebene, den Ecken, und endlich vielen Kanten. Es gibt mindestens eine Ecke. Jede Kante ist ein Streckenzug ohne Selbstüberschneidung, der zwei verschiedene Ecken verbindet und durch keine weitere Ecke läuft. Zwei Kanten treffen sich höchstens in gemeinsamen Endpunkten. Der Graph heisst zusammenhängend, wenn je zwei Ecken durch einen Weg aus Kanten verbunden sind. Ein Kreis ist ein geschlossener Weg aus verschiedenen Kanten, der keine Ecke zweimal besucht. Zwei Punkte, die nicht auf dem Graphen liegen, gehören zur selben Fläche, wenn ein Streckenzug sie verbindet, der den Graphen nicht trifft.</p>
+</section>
+
+<section class="idee">
+<p>Ein Teil der Kanten verbindet alle Ecken, ohne einen Kreis zu schliessen. Diese Kanten sind im Bild die Deiche, die stehen bleiben. Alle anderen Deiche brechen. Das Meer erreicht durch die Breschen jedes Feld, und zwar auf genau einem Weg. Die Breschen bilden deshalb selbst einen Baum, dessen Knoten die Flächen sind. Jede Kante gehört zu genau einem der beiden Bäume, und die Kanten eines Baums lassen sich zählen.</p>
+</section>
+
+<section>
+<p class="bemerkung" data-name="Vorausgesetzt">Der Beweis benutzt vier Tatsachen über Streckenzüge in der Ebene. Sie werden hier nicht bewiesen.</p>
+<ul>
+<li><strong>Flächen und Seiten.</strong> Es gibt nur endlich viele Flächen. Jeder Punkt einer Kante, der keine Ecke ist, hat zwei Seiten, und auf jeder Seite liegt eine Fläche. Entlang der Kante sind es immer dieselben beiden Flächen, sie können auch übereinstimmen. Ein Streckenzug, der die Kante in einem solchen Punkt quer durchstösst, wechselt dort zwischen diesen beiden Flächen. Der Punkt lässt sich von jedem Punkt dieser Flächen aus durch einen Streckenzug ohne Selbstüberschneidung erreichen, der sonst ganz in der Fläche verläuft. Zwei solche Punkte lassen sich auf dieselbe Weise miteinander verbinden, wenn dieselbe Fläche an beide grenzt. Grenzt eine Fläche an beide Seiten eines Punktes, so lassen sich auch diese beiden Seiten so verbinden.</li>
+<li><strong>Jordanscher Kurvensatz für Streckenzüge.</strong> Ein geschlossener Streckenzug $C$ ohne Selbstüberschneidung teilt den Rest der Ebene in ein Inneres und ein Äusseres. Jeder Streckenzug von einem Punkt des Inneren zu einem Punkt des Äusseren trifft $C$. Ein Streckenzug, der $C$ in genau einem Punkt trifft und dort quer durchstösst, hat seine Endpunkte auf verschiedenen Seiten von $C$.</li>
+<li><strong>Bäume trennen nicht.</strong> Ein ebener Graph, der keinen Kreis enthält, hat nur eine Fläche.</li>
+<li><strong>Allgemeine Lage.</strong> Ein Streckenzug, der einen Teilgraphen nicht trifft, bleibt auch nach einer genügend kleinen Verschiebung seiner Eckpunkte von diesem Teilgraphen getrennt. Die Verschiebung lässt sich so wählen, dass der Streckenzug danach durch keine Ecke des Graphen geht, die Kanten nur in endlich vielen Punkten trifft und sie dort quer durchstösst.</li>
+</ul>
+</section>
+
+<section class="schritt" data-legende="Die dicken Deiche bilden einen Spannbaum. Er erreicht jede Ecke und schliesst keinen Kreis.">
+<h3>Ein Spannbaum und seine Kantenzahl</h3>
+<p>Ein Baum ist ein zusammenhängender Graph ohne Kreis.</p>
+<p class="hilfssatz">Ein Baum mit $n$ Ecken hat $n - 1$ Kanten.</p>
+<p>Ein Baum mit einer Ecke hat keine Kante. Sei nun $n \ge 2$. Unter allen Wegen im Baum, die keine Ecke zweimal besuchen, wird einer mit möglichst vielen Kanten gewählt. Er ende in der Ecke $b$. Von $b$ geht ausser der letzten Kante des Wegs keine weitere Kante aus. Eine solche Kante würde nämlich entweder zu einer Ecke des Wegs führen und einen Kreis schliessen oder zu einer neuen Ecke führen und den Weg verlängern. Wird $b$ zusammen mit dieser einen Kante entfernt, so bleibt der Rest ohne Kreis. Er bleibt auch zusammenhängend, weil ein Weg zwischen zwei anderen Ecken nicht durch $b$ führen kann, ohne umzukehren. Der Rest ist ein Baum mit $n - 1$ Ecken. Nach Induktion hat er $n - 2$ Kanten, der ganze Baum also $n - 1$.</p>
+<p>Im gegebenen Graphen wird nun, solange er einen Kreis enthält, eine Kante dieses Kreises gestrichen. Der Graph bleibt dabei zusammenhängend, weil jeder Weg über die gestrichene Kante stattdessen den Rest des Kreises nehmen kann. Nach endlich vielen Streichungen ist kein Kreis mehr vorhanden. Übrig bleibt ein Baum $T$, der alle $V$ Ecken enthält. Er heisst Spannbaum und hat nach dem Hilfssatz
+$$V - 1$$
+Kanten.</p>
+</section>
+
+<section class="schritt" data-legende="Jede Kante ausserhalb des Spannbaums erhält eine rote Verbindung zwischen ihren beiden Seiten. Der rote Ring ist der Knoten der äusseren Fläche.">
+<h3>Der Graph der Breschen</h3>
+<p>Zu jeder Kante $e$, die nicht zu $T$ gehört, wird eine Bresche gezeichnet. Das ist eine Verbindung zwischen den beiden Flächen, die auf den zwei Seiten von $e$ liegen. So entsteht ein neuer Graph $T^*$. Seine Knoten sind die $F$ Flächen, seine Kanten sind die Breschen. Er hat so viele Kanten, wie es Kanten ausserhalb von $T$ gibt, also
+$$E - (V - 1).$$</p>
+<p>In $T^*$ dürfen zunächst zwei Breschen dieselben beiden Flächen verbinden, und eine Bresche darf eine Fläche mit sich selbst verbinden. Beides gilt als Kreis. Die nächsten beiden Schritte zeigen, dass $T^*$ zusammenhängend ist und keinen Kreis enthält.</p>
+</section>
+
+<section class="schritt" data-legende="Das Wasser dringt vom Meer durch eine Bresche nach der anderen. Jede Bresche flutet ein trockenes Feld.">
+<h3>Das Wasser erreicht jede Fläche</h3>
+<p>Seien $f$ und $g$ zwei Flächen, $p$ ein Punkt von $f$ und $q$ ein Punkt von $g$. Der Baum $T$ ist für sich genommen ein ebener Graph ohne Kreis. Weil Bäume nicht trennen, gibt es einen Streckenzug von $p$ nach $q$, der $T$ nicht trifft. Er trifft keine Ecke, denn alle Ecken gehören zu $T$.</p>
+<p>Die Eckpunkte dieses Streckenzugs lassen sich ein wenig verschieben, ohne dass er $T$ berührt. Nach der vorausgesetzten Tatsache über die allgemeine Lage trifft er danach die übrigen Kanten nur in endlich vielen Punkten und durchstösst sie dort quer. Zwischen zwei solchen Punkten bleibt er in einer Fläche. An jedem dieser Punkte wechselt er zwischen den beiden Flächen, die auf den Seiten einer Kante ausserhalb von $T$ liegen. Diese beiden Flächen sind in $T^*$ durch eine Bresche verbunden. Die Flächen, die der Streckenzug nacheinander durchläuft, bilden also einen Weg in $T^*$ von $f$ nach $g$. Damit ist $T^*$ zusammenhängend.</p>
+</section>
+
+<section class="schritt" data-legende="Ein Klick auf einen Deich schaltet ihn um. Ein Kreis aus stehenden Deichen hält Felder trocken. Zerfallen die stehenden Deiche, so schliessen die Breschen einen Kreis.">
+<h3>Das Wasser läuft nie im Kreis</h3>
+<p>Angenommen, $T^*$ enthält einen Kreis. Er durchläuft verschiedene Flächen $f_1, \dots, f_k$ und benutzt die Breschen verschiedener Kanten $e_1, \dots, e_k$ ausserhalb von $T$. Dabei liegt $e_i$ zwischen $f_i$ und $f_{i+1}$ und $e_k$ zwischen $f_k$ und $f_1$.</p>
+<p>Auf jeder Kante $e_i$ wird ein Punkt $m_i$ gewählt, der keine Ecke ist. Innerhalb der Fläche $f_i$ werden die Punkte $m_{i-1}$ und $m_i$ durch einen Streckenzug ohne Selbstüberschneidung verbunden, für $i = 1$ sind es $m_k$ und $m_1$. Im Fall $k = 1$ erreicht dieses Stück den Punkt $m_1$ von beiden Seiten der Kante. Die Stücke liegen in verschiedenen Flächen und treffen sich deshalb nur in den Punkten $m_i$. Zusammen bilden sie einen geschlossenen Streckenzug $C$ ohne Selbstüberschneidung. Er trifft den Graphen nur in den Punkten $m_1, \dots, m_k$.</p>
+<p>Die Kante $e_1$ trifft $C$ genau im Punkt $m_1$ und durchstösst $C$ dort quer. Nach dem Jordanschen Kurvensatz liegen ihre Endecken $u$ und $v$ auf verschiedenen Seiten von $C$. Der Baum $T$ enthält einen Weg von $u$ nach $v$. Keine Kante dieses Wegs trifft $C$, denn $C$ trifft den Graphen nur auf den Kanten $e_1, \dots, e_k$, und diese gehören nicht zu $T$. Das widerspricht dem Jordanschen Kurvensatz, nach dem jeder Streckenzug von einer Seite auf die andere $C$ trifft. Also enthält $T^*$ keinen Kreis.</p>
+</section>
+
+<section class="schritt" data-legende="Jede Kante gehört zu genau einem der beiden Bäume. Der Baum der Deiche hat $V - 1$ Kanten, der rote Baum der Breschen $F - 1$.">
+<h3>Zwei Bäume zählen</h3>
+<p>Nach den Schritten 3 und 4 ist $T^*$ zusammenhängend und ohne Kreis, also ein Baum mit $F$ Knoten. Nach dem Hilfssatz aus Schritt 1 hat er $F - 1$ Kanten. Nach Schritt 2 hat er zugleich $E - (V - 1)$ Kanten. Daraus folgt
+$$E - (V - 1) = F - 1,$$
+und Umstellen ergibt $V - E + F = 2$.</p>
+</section>
+
+<section class="nachsatz">
+<p>Der Name Polyederformel kommt vom wichtigsten Anwendungsfall. Wird ein konvexes Polyeder von einem Punkt dicht vor einer Seitenfläche aus auf die Ebene dieser Fläche projiziert, so entsteht ein zusammenhängender ebener Graph mit geraden Kanten. Ecken und Kanten bleiben erhalten. Die Seitenflächen werden zu den Flächen des Graphen, und die Seitenfläche, durch die projiziert wird, wird zur äusseren Fläche. Die Formel gilt deshalb mit denselben Zahlen für das Polyeder. Dass die Projektion diese Eigenschaften hat, wird hier nicht bewiesen. Das Bild zeigt den Würfel und das Dodekaeder in dieser Darstellung.</p>
+<p>Euler teilte die Formel 1750 in einem Brief an Goldbach mit. Der Beweis mit den zwei Bäumen stammt von Karl Georg Christian von Staudt aus dem Jahr 1847.</p>
+<p>Die Zahl $2$ gehört zur Ebene und zur Kugel. Auf einem Torus ergibt dieselbe Zählung $0$, wenn der Graph ihn in verformte Kreisscheiben zerlegt. Diese Zahl einer Fläche heisst Euler-Charakteristik. Im <a href="gauss-bonnet.html">Satz von Gauss–Bonnet</a> auf Stufe 12 bestimmt sie die gesamte Krümmung.</p>
+</section>
+
+</article>
+
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/kapitel.js"></script>
+<script src="../assets/buch.js"></script>
+<script>
+Buch.buehne(function (B) {
+  var ctx = B.ctx, rz = B.zufall(23);
+  var RING = 1.26, RANDWELT = 1.42;
+
+  // ---- Karte: Ecken P, Kanten als Eckenpaare, daraus Flächen und Seiten ----
+
+  // Bestimmt die Flächen eines zusammenhängenden ebenen Graphen mit geraden Kanten.
+  // Halbkante h = 2e + r läuft für r = 0 von kanten[e][0] nach kanten[e][1].
+  // Jede Fläche wird so umlaufen, dass sie links der Halbkanten liegt.
+  function baue(P, kanten) {
+    var nb = P.map(function () { return []; });
+    function wink(i, j) { return Math.atan2(P[j][1] - P[i][1], P[j][0] - P[i][0]); }
+    kanten.forEach(function (k, e) { nb[k[0]].push({ zu: k[1], e: e }); nb[k[1]].push({ zu: k[0], e: e }); });
+    nb.forEach(function (l, i) { l.sort(function (p, q) { return wink(i, p.zu) - wink(i, q.zu); }); });
+    var fl = [], F = [], aussen = -1;
+    for (var i = 0; i < 2 * kanten.length; i++) fl.push(-1);
+    for (var h0 = 0; h0 < fl.length; h0++) {
+      if (fl[h0] >= 0) continue;
+      var ecken = [], h = h0, wache = 0;
+      do {
+        fl[h] = F.length;
+        var e = h >> 1, von = kanten[e][h & 1], nach = kanten[e][1 - (h & 1)];
+        ecken.push(von);
+        var l = nb[nach], idx = 0; while (l[idx].e !== e) idx++;
+        var w = l[(idx + l.length - 1) % l.length];
+        h = 2 * w.e + (kanten[w.e][0] === nach ? 0 : 1);
+      } while (h !== h0 && wache++ < 1000);
+      var fa = 0, cx = 0, cy = 0;
+      for (var a = 0; a < ecken.length; a++) {
+        var p = P[ecken[a]], q = P[ecken[(a + 1) % ecken.length]], kr = p[0] * q[1] - q[0] * p[1];
+        fa += kr; cx += (p[0] + q[0]) * kr; cy += (p[1] + q[1]) * kr;
+      }
+      if (fa < 0) aussen = F.length;
+      F.push({ ecken: ecken, inhalt: fa / 2, mitte: [cx / (3 * fa), cy / (3 * fa)] });
+    }
+    var seite = kanten.map(function (k, e) { return [fl[2 * e], fl[2 * e + 1]]; });
+    var mk = kanten.map(function (k) { return [(P[k[0]][0] + P[k[1]][0]) / 2, (P[k[0]][1] + P[k[1]][1]) / 2]; });
+    return { P: P, kanten: kanten, F: F, seite: seite, mk: mk, aussen: aussen };
+  }
+
+  function wuerfel() {
+    var a = 0.72, b = 0.29, P = [[-a, -a], [a, -a], [a, a], [-a, a], [-b, -b], [b, -b], [b, b], [-b, b]], k = [];
+    for (var i = 0; i < 4; i++) { k.push([i, (i + 1) % 4]); k.push([4 + i, 4 + (i + 1) % 4]); k.push([i, 4 + i]); }
+    return baue(P, k);
+  }
+  function dodekaeder() {
+    var P = [], k = [], R = [1, 0.7, 0.45, 0.2];
+    for (var ring = 0; ring < 4; ring++) for (var j = 0; j < 5; j++) {
+      var w = Math.PI / 2 + j * 2 * Math.PI / 5 + (ring >= 2 ? Math.PI / 5 : 0);
+      P.push([R[ring] * Math.cos(w), R[ring] * Math.sin(w)]);
+    }
+    for (var i = 0; i < 5; i++) {
+      k.push([i, (i + 1) % 5]); k.push([i, 5 + i]); k.push([5 + i, 10 + i]); k.push([5 + (i + 1) % 5, 10 + i]);
+      k.push([10 + i, 15 + i]); k.push([15 + i, 15 + (i + 1) % 5]);
+    }
+    return baue(P, k);
+  }
+  function mische(liste) {
+    for (var i = liste.length - 1; i > 0; i--) { var j = Math.floor(rz() * (i + 1)), t = liste[i]; liste[i] = liste[j]; liste[j] = t; }
+    return liste;
+  }
+  // Zufallskarte: Delaunay-Zerlegung zufälliger Punkte, danach werden Kanten gestrichen,
+  // solange die verschmolzenen Felder konvex bleiben. Konvexe Felder halten die Breschenwege im Feld.
+  function zufallskarte() {
+    for (var versuch = 0; versuch < 120; versuch++) {
+      var P = [], n = 0;
+      while (P.length < 12 && n++ < 4000) {
+        var x = rz() * 2 - 1, y = rz() * 2 - 1;
+        if (x * x + y * y > 0.94) continue;
+        if (P.every(function (p) { return Math.hypot(p[0] - x, p[1] - y) > 0.5; })) P.push([x, y]);
+      }
+      if (P.length < 9) continue;
+      var mx = 0, my = 0, rmax = 0;
+      P.forEach(function (p) { mx += p[0] / P.length; my += p[1] / P.length; });
+      P.forEach(function (p) { p[0] -= mx; p[1] -= my; rmax = Math.max(rmax, Math.hypot(p[0], p[1])); });
+      P.forEach(function (p) { p[0] /= rmax; p[1] /= rmax; });
+      var kset = {}, N = P.length;
+      for (var i = 0; i < N; i++) for (var j = i + 1; j < N; j++) for (var k = j + 1; k < N; k++) {
+        var ax = P[i][0], ay = P[i][1], bx = P[j][0], by = P[j][1], cx = P[k][0], cy = P[k][1];
+        var d = 2 * (ax * (by - cy) + bx * (cy - ay) + cx * (ay - by));
+        if (Math.abs(d) < 1e-9) continue;
+        var ux = ((ax * ax + ay * ay) * (by - cy) + (bx * bx + by * by) * (cy - ay) + (cx * cx + cy * cy) * (ay - by)) / d;
+        var uy = ((ax * ax + ay * ay) * (cx - bx) + (bx * bx + by * by) * (ax - cx) + (cx * cx + cy * cy) * (bx - ax)) / d;
+        var r2 = (ax - ux) * (ax - ux) + (ay - uy) * (ay - uy), leer = true;
+        for (var m = 0; m < N && leer; m++) {
+          if (m === i || m === j || m === k) continue;
+          if ((P[m][0] - ux) * (P[m][0] - ux) + (P[m][1] - uy) * (P[m][1] - uy) < r2 - 1e-9) leer = false;
+        }
+        if (leer) { kset[i + '-' + j] = [i, j]; kset[j + '-' + k] = [j, k]; kset[i + '-' + k] = [i, k]; }
+      }
+      var kanten = Object.keys(kset).map(function (s) { return kset[s]; });
+      var reihen = mische(kanten.slice());
+      reihen.forEach(function (kante) {
+        if (rz() > 0.8) return;
+        var G = baue(P, kanten), e = kanten.indexOf(kante), fa = G.seite[e][0], fb = G.seite[e][1];
+        if (fa === G.aussen || fb === G.aussen) return;
+        function ab(f, start) { var q = f.ecken.indexOf(start); return f.ecken.slice(q).concat(f.ecken.slice(0, q)); }
+        var A = ab(G.F[fa], kante[1]), Bz = ab(G.F[fb], kante[0]), V = A.concat(Bz.slice(1, Bz.length - 1)), konvex = true;
+        for (var t = 0; t < V.length && konvex; t++) {
+          var p = P[V[t]], q = P[V[(t + 1) % V.length]], r = P[V[(t + 2) % V.length]];
+          var kr = (q[0] - p[0]) * (r[1] - q[1]) - (q[1] - p[1]) * (r[0] - q[0]);
+          if (kr / (Math.hypot(q[0] - p[0], q[1] - p[1]) * Math.hypot(r[0] - q[0], r[1] - q[1])) < 0.16) konvex = false;
+        }
+        if (konvex) kanten.splice(e, 1);
+      });
+      var K = baue(P, kanten), gut = K.F.length >= 6 && K.F.length <= 10;
+      K.F.forEach(function (f, nr) {
+        if (nr === K.aussen) return;
+        var u = 0;
+        for (var t = 0; t < f.ecken.length; t++) { var p = P[f.ecken[t]], q = P[f.ecken[(t + 1) % f.ecken.length]]; u += Math.hypot(p[0] - q[0], p[1] - q[1]); }
+        if (4 * Math.PI * f.inhalt / (u * u) < 0.42) gut = false;
+      });
+      if (gut) return K;
+    }
+    return wuerfel();
+  }
+
+  // ---- Zustand ----
+
+  var K = null, steht = [], offen = [], nass = [];
+  var baum = B.lauf(0, 6), dual = B.lauf(0, 1.6), flut = B.lauf(0, 1.6);
+
+  // Wählt einen zufälligen Spannbaum und eine Reihenfolge, in der die übrigen Deiche brechen.
+  function neuerBaum() {
+    var E = K.kanten.length, V = K.P.length, folge = [], uf = [], i;
+    for (i = 0; i < E; i++) folge.push(i);
+    for (i = 0; i < V; i++) uf.push(i);
+    function wurzel(a) { while (uf[a] !== a) a = uf[a] = uf[uf[a]]; return a; }
+    K.imBaum = [];
+    mische(folge).forEach(function (e) {
+      var a = wurzel(K.kanten[e][0]), b = wurzel(K.kanten[e][1]);
+      K.imBaum[e] = a !== b; if (a !== b) uf[a] = b;
+    });
+    K.baumfolge = []; K.baumNr = [];
+    var gesehen = [true], schlange = [0];
+    while (schlange.length) {
+      var u = schlange.shift();
+      K.kanten.forEach(function (k, e) {
+        if (!K.imBaum[e]) return;
+        var w = k[0] === u ? k[1] : k[1] === u ? k[0] : -1;
+        if (w < 0 || gesehen[w]) return;
+        gesehen[w] = true; K.baumNr[e] = K.baumfolge.length; K.baumfolge.push({ e: e, von: u, nach: w }); schlange.push(w);
+      });
+    }
+    K.flutNr = []; K.flutFl = []; K.flutZahl = 0;
+    for (i = 0; i < E; i++) K.flutNr.push(-1);
+    for (i = 0; i < K.F.length; i++) K.flutFl.push(-1);
+    var wasser = []; wasser[K.aussen] = true;
+    for (;;) {
+      var kand = [];
+      for (i = 0; i < E; i++) {
+        if (K.imBaum[i] || K.flutNr[i] >= 0) continue;
+        if (!!wasser[K.seite[i][0]] !== !!wasser[K.seite[i][1]]) kand.push(i);
+      }
+      if (!kand.length) break;
+      var e = kand[Math.floor(rz() * kand.length)], neu = wasser[K.seite[e][0]] ? K.seite[e][1] : K.seite[e][0];
+      K.flutNr[e] = K.flutZahl; K.flutFl[neu] = K.flutZahl; K.flutZahl++; wasser[neu] = true;
+    }
+    steht = K.imBaum.slice();
+    offen = K.kanten.map(function () { return 0; });
+    nass = K.F.map(function (f, nr) { return nr === K.aussen ? 1 : 0; });
+    baum.wert = 0; dual.wert = 0; flut.wert = 0;
+  }
+  function setzeKarte(art) {
+    K = art === 'w' ? wuerfel() : art === 'd' ? dodekaeder() : zufallskarte();
+    neuerBaum();
+  }
+
+  B.wahl('Karte', [['w', 'Würfel'], ['d', 'Dodekaeder'], ['z', 'Zufall']], 'd', setzeKarte);
+  B.knopf('Anderer Baum', function () { neuerBaum(); });
+  setzeKarte('d');
+
+  // Felder, die das Meer durch gebrochene Deiche erreicht.
+  function erreichbar(ohne) {
+    var wasser = [], schlange = [K.aussen]; wasser[K.aussen] = true;
+    while (schlange.length) {
+      var f = schlange.pop();
+      for (var e = 0; e < K.kanten.length; e++) {
+        if (steht[e] || e === ohne) continue;
+        var g = K.seite[e][0] === f ? K.seite[e][1] : K.seite[e][1] === f ? K.seite[e][0] : -1;
+        if (g >= 0 && !wasser[g]) { wasser[g] = true; schlange.push(g); }
+      }
+    }
+    return wasser;
+  }
+  // Liegt die Bresche der Kante e auf einem Rundweg des Wassers?
+  function imRundweg(e) {
+    var a = K.seite[e][0], b = K.seite[e][1], ges = [], schlange = [a]; ges[a] = true;
+    while (schlange.length) {
+      var f = schlange.pop();
+      for (var k = 0; k < K.kanten.length; k++) {
+        if (steht[k] || k === e) continue;
+        var g = K.seite[k][0] === f ? K.seite[k][1] : K.seite[k][1] === f ? K.seite[k][0] : -1;
+        if (g >= 0 && !ges[g]) { ges[g] = true; schlange.push(g); }
+      }
+    }
+    return !!ges[b];
+  }
+  function teileStehend() {
+    var uf = K.P.map(function (p, i) { return i; }), n = K.P.length;
+    function wurzel(a) { while (uf[a] !== a) a = uf[a] = uf[uf[a]]; return a; }
+    K.kanten.forEach(function (k, e) { if (!steht[e]) return; var a = wurzel(k[0]), b = wurzel(k[1]); if (a !== b) { uf[a] = b; n--; } });
+    return n;
+  }
+
+  var W = null;
+  B.bei({
+    klick: function (p) {
+      if (B.schritt !== 4 || !W) return false;
+      var best = -1, dmin = 16;
+      K.kanten.forEach(function (k, e) {
+        var a = W.p(K.P[k[0]]), b = W.p(K.P[k[1]]), dx = b[0] - a[0], dy = b[1] - a[1];
+        var t = B.klemm(((p.x - a[0]) * dx + (p.y - a[1]) * dy) / (dx * dx + dy * dy), 0, 1);
+        var d = Math.hypot(p.x - a[0] - t * dx, p.y - a[1] - t * dy);
+        if (d < dmin) { dmin = d; best = e; }
+      });
+      if (best < 0) return false;
+      steht[best] = !steht[best];
+      return true;
+    }
+  });
+
+  function polygon(f) {
+    var e = K.F[f].ecken, p = W.p(K.P[e[0]]);
+    ctx.moveTo(p[0], p[1]);
+    for (var i = 1; i < e.length; i++) { p = W.p(K.P[e[i]]); ctx.lineTo(p[0], p[1]); }
+    ctx.closePath();
+  }
+  // Knotenpunkt einer Fläche für die Bresche der Kante e. Das Meer ist als Ring gezeichnet.
+  function knoten(f, e) {
+    if (f !== K.aussen) return K.F[f].mitte;
+    var m = K.mk[e], l = Math.hypot(m[0], m[1]) || 1;
+    return [m[0] / l * RING, m[1] / l * RING];
+  }
+  function dichte(u, v) {
+    var w = W.inv(u * B.w, v * B.h), r = Math.hypot(w[0], w[1]);
+    return 0.27 * B.klemm((RANDWELT - r) / (RANDWELT - 1.12), 0, 1);
+  }
+
+  return {
+    schritt: function (s, vorher) {
+      if (vorher === 4 && s !== 4 && K) steht = K.imBaum.slice();
+    },
+    zeichne: function () {
+      var s = B.schritt, V = K.P.length, E = K.kanten.length, F = K.F.length, e, f;
+      W = B.welt({ x: [-RANDWELT, RANDWELT], y: [-RANDWELT, RANDWELT], rand: 4, unten: 38 });
+      baum.tempo = (V - 1) / 1.3; baum.ziel = s >= 1 ? V - 1 : 0;
+      dual.ziel = s >= 2 ? 1 : 0;
+      flut.ziel = s >= 3 ? K.flutZahl + 0.6 : 0;
+
+      // Zielwerte für Breschen und Wasserstand.
+      var zielOffen = [], zielNass = [], wasser = null;
+      if (s >= 4) wasser = erreichbar(-1);
+      for (e = 0; e < E; e++) zielOffen[e] = s >= 4 ? (steht[e] ? 0 : 1) : (s === 3 && K.flutNr[e] >= 0 && K.flutNr[e] < flut.wert ? 1 : 0);
+      for (f = 0; f < F; f++) zielNass[f] = f === K.aussen ? 1 : s >= 4 ? (wasser[f] ? 1 : 0) : (s === 3 && K.flutFl[f] >= 0 && K.flutFl[f] + 0.4 < flut.wert ? 1 : 0);
+      var st = B.bewegt ? B.dt * 3.4 : 1;
+      for (e = 0; e < E; e++) offen[e] += B.klemm(zielOffen[e] - offen[e], -st, st);
+      for (f = 0; f < F; f++) nass[f] += B.klemm(zielNass[f] - nass[f], -st, st);
+
+      // Wasser: das Meer und alle gefluteten Felder im selben Punktraster.
+      var raster = { farbe: 'blau', abstand: B.klemm(W.L(1) * 0.034, 4.5, 8) };
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, B.w, B.h); polygon(K.aussen);
+      for (f = 0; f < F; f++) if (f !== K.aussen && nass[f] > 0.999) polygon(f);
+      ctx.clip('evenodd');
+      B.punktraster(0, 0, B.w, B.h, dichte, raster);
+      ctx.restore();
+      for (f = 0; f < F; f++) {
+        if (f === K.aussen || nass[f] <= 0.001 || nass[f] > 0.999) continue;
+        ctx.save(); ctx.beginPath(); polygon(f); ctx.clip();
+        B.punktraster(0, 0, B.w, B.h, dichte, { farbe: 'blau', abstand: raster.abstand, max: 0.72 * Math.sqrt(nass[f]) });
+        ctx.restore();
+      }
+      // Felder, die in Schritt 4 trocken bleiben.
+      if (s === 4) B.ueberdruck(function () {
+        for (var q = 0; q < F; q++) {
+          if (q === K.aussen || wasser[q]) continue;
+          ctx.beginPath(); polygon(q); ctx.fillStyle = B.a('gelb', 0.6 * (1 - nass[q])); ctx.fill();
+        }
+      });
+
+      // Deiche.
+      var blass = B.klemm(baum.wert / (V - 1), 0, 1), dick = B.klemm(W.L(1) * 0.021, 3, 4.6), duenn = B.klemm(W.L(1) * 0.012, 1.8, 2.4);
+      for (e = 0; e < E; e++) {
+        var a = W.p(K.P[K.kanten[e][0]]), b = W.p(K.P[K.kanten[e][1]]);
+        var stehtJetzt = s >= 4 ? steht[e] : K.imBaum[e];
+        if (!stehtJetzt) {
+          var luecke = 0.36 * offen[e], h1 = 0.5 - luecke / 2, stil = { farbe: B.misch('tinte', 'blei', blass), breite: B.lerp(duenn, duenn * 0.75, blass) };
+          B.linie(a[0], a[1], a[0] + (b[0] - a[0]) * h1, a[1] + (b[1] - a[1]) * h1, stil);
+          B.linie(b[0], b[1], b[0] + (a[0] - b[0]) * h1, b[1] + (a[1] - b[1]) * h1, stil);
+        } else {
+          B.linie(a[0], a[1], b[0], b[1], { farbe: 'tinte', breite: duenn });
+          var teil = s >= 4 ? 1 : B.klemm(baum.wert - K.baumNr[e], 0, 1);
+          if (teil > 0) {
+            var bf = K.baumfolge[K.baumNr[e]], von = s >= 4 || !bf ? a : W.p(K.P[bf.von]), nach = s >= 4 || !bf ? b : W.p(K.P[bf.nach]);
+            B.linie(von[0], von[1], von[0] + (nach[0] - von[0]) * teil, von[1] + (nach[1] - von[1]) * teil, { farbe: 'tinte', breite: dick });
+          }
+        }
+      }
+
+      // Breschen als roter Graph auf den Flächen.
+      var rotDeck = s >= 3 ? 1 : dual.wert;
+      if (rotDeck > 0.01) {
+        var mitteX = W.X(0), mitteY = W.Y(0);
+        for (e = 0; e < E; e++) {
+          if (s >= 4 ? steht[e] : K.imBaum[e]) continue;
+          var p1 = W.p(knoten(K.seite[e][0], e)), pm = W.p(K.mk[e]), p2 = W.p(knoten(K.seite[e][1], e));
+          if (s === 4 && imRundweg(e)) B.ueberdruck(function () { B.pfad([p1, pm, p2], { farbe: 'gelb', breite: 9, deck: 0.9 }); });
+          B.pfad([p1, pm, p2], { farbe: 'rot', breite: 2, deck: rotDeck });
+        }
+        B.kreis(mitteX, mitteY, W.L(RING), { rand: 'rot', breite: 2, deck: rotDeck });
+        for (f = 0; f < F; f++) {
+          if (f === K.aussen) continue;
+          var c = W.p(K.F[f].mitte);
+          B.kreis(c[0], c[1], B.klemm(W.L(1) * 0.022, 3, 5), { fuell: 'rot', deck: rotDeck });
+        }
+      }
+
+      // Ecken.
+      for (var i = 0; i < V; i++) { var pe = W.p(K.P[i]); B.kreis(pe[0], pe[1], B.klemm(W.L(1) * 0.024, 3, 5), { fuell: 'tinte' }); }
+
+      // Zählzeile.
+      var zeile, nStehend = 0;
+      for (e = 0; e < E; e++) if (steht[e]) nStehend++;
+      if (s === 0) zeile = 'V = ' + V + ',\\quad E = ' + E + ',\\quad F = ' + F + ',\\quad V - E + F = ' + (V - E + F);
+      else if (s === 1) zeile = 'V - 1 = ' + (V - 1) + '\\text{ Deiche stehen}';
+      else if (s === 2) zeile = 'E - (V - 1) = ' + (E - V + 1) + '\\text{ Deiche brechen}';
+      else if (s === 3) zeile = '\\text{geflutet: }' + Math.min(K.flutZahl, Math.max(0, Math.floor(flut.wert - 0.4))) + '\\text{ von } F - 1 = ' + (F - 1) + '\\text{ Feldern}';
+      else if (s === 4) {
+        var trocken = 0; for (f = 0; f < F; f++) if (!wasser[f]) trocken++;
+        zeile = '\\text{stehend } ' + nStehend + ',\\quad \\text{gebrochen } ' + (E - nStehend) + ',\\quad \\text{trocken } ' + trocken;
+        var teile = teileStehend(), kreis = nStehend > V - teile, text;
+        if (!kreis && teile === 1) text = 'Die stehenden Deiche bilden einen Baum. Das Wasser erreicht jedes Feld auf genau einem Weg. Ein Klick auf einen Deich schaltet ihn um.';
+        else if (kreis && teile === 1) text = 'Die stehenden Deiche schliessen einen Kreis. ' + (trocken === 1 ? 'Ein Feld bleibt' : trocken + ' Felder bleiben') + ' trocken.';
+        else if (!kreis) text = 'Die stehenden Deiche zerfallen in ' + teile + ' Teile. Die Breschen schliessen auf den gelb markierten Wegen einen Kreis.';
+        else text = 'Die stehenden Deiche schliessen einen Kreis und zerfallen in ' + teile + ' Teile. Felder bleiben trocken, und die Breschen schliessen einen Kreis.';
+        B.legende(text);
+      } else zeile = '(V - 1) + (F - 1) = ' + (V - 1) + ' + ' + (F - 1) + ' = ' + E + ' = E';
+      B.marke('zeile', zeile, B.w / 2, B.h - 17, { gr: B.klemm(B.w / 27, 13.5, 19) });
+    }
+  };
+});
+</script>
+</body>
+</html>

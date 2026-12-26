@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Der Kunstgalerie-Satz – Zwölf Stufen</title>
+<meta name="description" content="Ein Vieleck wird in Dreiecke zerlegt und mit drei Farben gefärbt. Die seltenste Farbe bewacht den ganzen Saal.">
+<link rel="icon" href="../assets/winkel.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/buch.css">
+</head>
+<body class="kapitel" data-kapitel="kunstgalerie">
+<noscript>
+  <a href="../index.html#inhalt">Zwölf Stufen · Inhaltsverzeichnis</a>
+  <h1>Der Kunstgalerie-Satz</h1>
+  <p>Für das bewegte Bild und den Formelsatz ist JavaScript nötig. <a href="../index.html#entstehung">Zur Rolle der KI</a></p>
+</noscript>
+
+<article>
+
+<section class="satz" data-name="Satz von Chvátal" data-legende="Der Grundriss eines Saals als einfaches Vieleck. Die Ecken lassen sich verschieben.">
+<p>Jedes einfache Vieleck mit $n$ Ecken lässt sich von $\lfloor n/3 \rfloor$ Wächtern vollständig überblicken, die in Ecken stehen. Für jedes $n \ge 3$ gibt es ein Vieleck mit $n$ Ecken, das nicht mit weniger Wächtern auskommt.</p>
+</section>
+
+<section>
+<p class="definition">Ein einfaches Vieleck ist ein geschlossener Streckenzug ohne Selbstüberschneidung zusammen mit dem Gebiet, das er einschliesst. Die Ecken sind die Endpunkte seiner Strecken. An einer Ecke darf der Rand auch gerade weiterlaufen, weil solche Ecken beim Zerlegen entlang einer Diagonale entstehen können. Ein Wächter im Punkt $g$ sieht den Punkt $x$, wenn die Strecke von $g$ nach $x$ ganz im Vieleck liegt. Eine Diagonale ist eine Strecke zwischen zwei Ecken, die bis auf ihre Endpunkte im Inneren des Vielecks verläuft.</p>
+</section>
+
+<section class="idee">
+<p>Das Vieleck wird durch Diagonalen in Dreiecke zerlegt. Die Ecken lassen sich dann mit drei Farben so färben, dass jedes Dreieck alle drei Farben trägt. Wächter in allen Ecken einer Farbe sehen jedes Dreieck. Eine der drei Farben kommt höchstens $n/3$-mal vor.</p>
+</section>
+
+<section>
+<p class="bemerkung" data-name="Vorausgesetzt">Ein einfacher geschlossener Streckenzug teilt die Ebene in ein beschränktes Inneres und ein unbeschränktes Äusseres. Das ist der Jordansche Kurvensatz für Vielecke. Eine Diagonale zerlegt ein einfaches Vieleck mit $n$ Ecken in zwei einfache Vielecke. Die Endpunkte der Diagonale gehören zu beiden Teilen, deshalb haben die Teile zusammen $n + 2$ Ecken.</p>
+</section>
+
+<section class="schritt" data-legende="Die Ecke $v$ liegt am weitesten links, $u$ und $w$ sind ihre Nachbarn. Die rote Strecke ist eine Diagonale.">
+<h3>Eine Diagonale finden</h3>
+<p class="hilfssatz">Jedes einfache Vieleck mit mehr als drei Ecken hat eine Diagonale.</p>
+<p>Sei $v$ die Ecke, die am weitesten links liegt. Gibt es mehrere solche Ecken, so sei $v$ die unterste. Ihre Nachbarn auf dem Rand seien $u$ und $w$. Kein Punkt des Vielecks liegt links von $v$, und kein Nachbar liegt senkrecht unter $v$. Der Innenwinkel bei $v$ ist deshalb kleiner als $\pi$, und in der Nähe von $v$ stimmt das Vieleck mit dem Dreieck $uvw$ überein.</p>
+<p>Sei $g$ die Gerade durch $u$ und $w$ oder eine Parallele dazu, die das Dreieck $uvw$ trifft. Sie schneidet vom Dreieck ein Teildreieck mit der Spitze $v$ ab. Angenommen, eine Kante des Vielecks dringt in das Innere dieses Teildreiecks ein. Die Kanten $vu$ und $vw$ kann sie nicht kreuzen, und die Gerade $g$ trifft sie höchstens einmal. Von einem Punkt im Inneren aus erreicht sie $g$ deshalb höchstens in einer Richtung. In der anderen Richtung endet sie im Inneren des Teildreiecks, und an ihrem Ende liegt eine Ecke des Vielecks. Enthält das Innere des Teildreiecks keine Ecke, so dringt also keine Kante ein. Das Innere des Teildreiecks trifft dann den Rand nicht. In der Nähe von $v$ liegt es im Inneren des Vielecks, also liegt es ganz darin.</p>
+<p>Im ersten Fall liegt weder im Inneren des Dreiecks $uvw$ noch auf der Seite $uw$ eine weitere Ecke. Mit $g$ als Gerade durch $u$ und $w$ zeigt die Überlegung, dass keine Kante in das Dreieck eindringt. Das Dreieck gehört ganz zum Vieleck. Eine Kante, die $uw$ zwischen $u$ und $w$ trifft, dringt nicht ein und verläuft deshalb entlang $uw$. Weil zwischen $u$ und $w$ keine Ecke liegt, ist sie die Strecke $uw$ selbst. Dann wäre das Vieleck das Dreieck $uvw$, es hat aber mehr als drei Ecken. Also trifft $uw$ den Rand nur in $u$ und $w$ und ist eine Diagonale.</p>
+<p>Im zweiten Fall gibt es solche Ecken. Unter ihnen sei $z$ eine mit dem grössten Abstand von der Geraden durch $u$ und $w$. Sei nun $g$ die Parallele durch $z$. Im Inneren des abgeschnittenen Teildreiecks liegt keine Ecke, denn sie hätte einen grösseren Abstand als $z$. Also dringt keine Kante in das Teildreieck ein. Die Strecke $vz$ verläuft bis auf ihre Endpunkte in seinem Inneren und ist deshalb eine Diagonale.</p>
+</section>
+
+<section class="schritt" data-legende="Jedes Teilvieleck wird nach demselben Verfahren weiter geteilt, bis nur Dreiecke übrig sind.">
+<h3>In Dreiecke zerlegen</h3>
+<p class="hilfssatz">Jedes einfache Vieleck mit $n$ Ecken lässt sich durch Diagonalen, die sich nicht kreuzen, in $n - 2$ Dreiecke zerlegen.</p>
+<p>Für $n = 3$ ist nichts zu tun. Sei $n \gt 3$, und die Aussage gelte für alle Vielecke mit weniger Ecken. Nach Schritt 1 hat das Vieleck eine Diagonale. Sie zerlegt es in zwei Vielecke mit $n_1$ und $n_2$ Ecken, und es ist $n_1 + n_2 = n + 2$. Beide Zahlen sind mindestens $3$, also ist jede höchstens $n - 1$. Nach Annahme zerfallen die Teile in $n_1 - 2$ und $n_2 - 2$ Dreiecke. Eine Diagonale eines Teils ist auch eine Diagonale des ganzen Vielecks. Zusammen entstehen
+$$(n_1 - 2) + (n_2 - 2) = n - 2$$
+Dreiecke.</p>
+</section>
+
+<section class="schritt" data-legende="Die Färbung breitet sich von Dreieck zu Dreieck aus. Sind zwei Ecken eines Dreiecks gefärbt, so steht die Farbe der dritten fest.">
+<h3>Drei Farben</h3>
+<p class="hilfssatz">Die Ecken eines so zerlegten Vielecks lassen sich mit drei Farben färben, sodass jedes Dreieck der Zerlegung drei verschiedene Farben trägt.</p>
+<p>Für $n = 3$ erhält jede Ecke eine eigene Farbe. Sei $n \gt 3$, und die Aussage gelte für alle zerlegten Vielecke mit weniger Ecken. Die Zerlegung enthält mindestens eine Diagonale. Ihre Endpunkte seien $x$ und $y$. Die Diagonale teilt das Vieleck in zwei kleinere Vielecke. Die übrigen Diagonalen kreuzen die gewählte nicht, also liegt jede in einem der beiden Teile. Jedes Teil ist deshalb durch seine Diagonalen in Dreiecke zerlegt. Nach Annahme hat jedes Teil eine Färbung der verlangten Art.</p>
+<p>In beiden Teilen liegen $x$ und $y$ in einem gemeinsamen Dreieck und tragen deshalb verschiedene Farben. Im zweiten Teil werden die drei Farben so umbenannt, dass $x$ und $y$ dieselben Farben tragen wie im ersten Teil. Danach passen beide Färbungen zusammen und färben das ganze Vieleck.</p>
+</section>
+
+<section class="schritt" data-legende="Die Wächter stehen in den Ecken der seltensten Farbe. Jeder überblickt die Dreiecke, die an seine Ecke stossen.">
+<h3>Die seltenste Farbe bewacht den Saal</h3>
+<p>Die drei Farben kommen zusammen $n$-mal vor. Eine Farbe kommt deshalb höchstens $n/3$-mal vor. Ihre Anzahl ist eine ganze Zahl, also höchstens $\lfloor n/3 \rfloor$. In jede Ecke dieser Farbe wird ein Wächter gestellt.</p>
+<p>Jedes Dreieck der Zerlegung hat eine Ecke dieser Farbe. Ein Dreieck ist konvex, deshalb sieht ein Wächter in einer seiner Ecken das ganze Dreieck. Die Dreiecke überdecken das Vieleck. Jeder Punkt des Vielecks wird also von einem Wächter gesehen.</p>
+</section>
+
+<section class="schritt" data-legende="Ein Kamm mit $k$ Zinken. Jede Spitze ist nur aus ihrem gelben Keil sichtbar, und die Keile berühren sich nicht.">
+<h3>Der Kamm braucht so viele Wächter</h3>
+<p>Ein Kamm mit $k$ Zinken zeigt, dass die Schranke nicht kleiner sein kann. Die Zinke $i$ hat die Spitze $T_i = (4i - 2,\, 3)$ und die Fusspunkte $(4i - 3,\, 1)$ und $(4i - 1,\, 1)$. Benachbarte Fusspunkte verschiedener Zinken sind waagrecht verbunden. Die äusseren Flanken der ersten und der letzten Zinke laufen geradlinig weiter bis zur Grundlinie auf der Höhe $0$. Das Vieleck hat $k$ Spitzen, $2(k-1)$ Fusspunkte und zwei Ecken auf der Grundlinie. Das sind $3k$ Ecken.</p>
+<p>Ein Punkt $x$ sieht die Spitze $T_i$ nur, wenn die Strecke von $T_i$ nach $x$ zwischen den beiden Flanken der Zinke beginnt. Der Punkt $x$ liegt dann im Keil, den die verlängerten Flanken bilden. Auf der Höhe $y$ reicht dieser Keil von
+$$4i - 2 - \tfrac{1}{2}(3 - y) \quad\text{bis}\quad 4i - 2 + \tfrac{1}{2}(3 - y).$$
+Im Kamm ist $y \ge 0$, der Keil ist dort also höchstens $3$ breit. Die Spitzen liegen im Abstand $4$. Zwei verschiedene Keile haben im Kamm keinen gemeinsamen Punkt. Ein Wächter sieht deshalb höchstens eine Spitze, und für $k$ Spitzen sind $k = n/3$ Wächter nötig.</p>
+<p>Für $n = 3k + 1$ und $n = 3k + 2$ mit $k \ge 2$ erhält die Grundlinie eine oder zwei zusätzliche Ecken, indem sie leicht nach aussen geknickt wird. Die Keile bleiben getrennt, und es gilt weiterhin $\lfloor n/3 \rfloor = k$. Für $n = 3, 4, 5$ ist $\lfloor n/3 \rfloor = 1$, und ohne Wächter geht es nie.</p>
+</section>
+
+<section class="nachsatz">
+<p>Victor Klee stellte die Frage 1973. Václav Chvátal bewies den Satz 1975 mit einer längeren Induktion. Der Beweis mit drei Farben stammt von Steve Fisk und erschien 1978.</p>
+<p>Die Schranke $\lfloor n/3 \rfloor$ gilt für den ungünstigsten Saal. Ein konvexes Vieleck kommt mit einem Wächter aus, wie viele Ecken es auch hat. Für ein gegebenes Vieleck die kleinste Zahl von Wächtern zu bestimmen, ist NP-schwer (Lee und Lin, 1986).</p>
+<p>Das Bild zerlegt den Saal genau nach Schritt 1 und Schritt 2. Eine Färbung der Ecken einer Zerlegung in Dreiecke trägt auch den Beweis des <a href="brouwer.html">Fixpunktsatzes von Brouwer</a> auf Stufe 8.</p>
+</section>
+
+</article>
+
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/kapitel.js"></script>
+<script src="../assets/buch.js"></script>
+<script>
+Buch.buehne(function (B) {
+  var ctx = B.ctx, TINTEN = ['blau', 'rot', 'gelb'], XMAX = 12, YMAX = 8, E = 1e-7;
+  var wuerfel = B.zufall(7);
+
+  // ---------- Geometrie ----------
+  function orient(a, b, c) { return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]); }
+  function lang(a, b) { return Math.hypot(b[0] - a[0], b[1] - a[1]); }
+  function aufStrecke(a, b, p) {
+    return Math.abs(orient(a, b, p)) < E &&
+      p[0] >= Math.min(a[0], b[0]) - E && p[0] <= Math.max(a[0], b[0]) + E &&
+      p[1] >= Math.min(a[1], b[1]) - E && p[1] <= Math.max(a[1], b[1]) + E;
+  }
+  // Strecken ab und cd haben einen gemeinsamen Punkt (Berührung zählt mit).
+  function schneiden(a, b, c, d) {
+    var o1 = orient(a, b, c), o2 = orient(a, b, d), o3 = orient(c, d, a), o4 = orient(c, d, b);
+    if (((o1 > E && o2 < -E) || (o1 < -E && o2 > E)) && ((o3 > E && o4 < -E) || (o3 < -E && o4 > E))) return true;
+    return aufStrecke(a, b, c) || aufStrecke(a, b, d) || aufStrecke(c, d, a) || aufStrecke(c, d, b);
+  }
+  function imDreieck(a, b, c, p) {
+    var d1 = orient(a, b, p), d2 = orient(b, c, p), d3 = orient(c, a, p);
+    return (d1 >= -E && d2 >= -E && d3 >= -E) || (d1 <= E && d2 <= E && d3 <= E);
+  }
+  function innen(Q, p) {
+    var drin = false;
+    for (var i = 0, j = Q.length - 1; i < Q.length; j = i++) {
+      if ((Q[i][1] > p[1]) !== (Q[j][1] > p[1]) &&
+          p[0] < (Q[j][0] - Q[i][0]) * (p[1] - Q[i][1]) / (Q[j][1] - Q[i][1]) + Q[i][0]) drin = !drin;
+    }
+    return drin;
+  }
+  function abstandStrecke(p, a, b) {
+    var dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy;
+    var t = l2 ? B.klemm(((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l2, 0, 1) : 0;
+    return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy);
+  }
+  // Einfaches Vieleck mit etwas Luft: echte Ecken, keine Ecke zu nah an einer fremden Kante.
+  function zulaessig(P) {
+    var n = P.length, i, j;
+    for (i = 0; i < n; i++) {
+      var a = P[i], b = P[(i + 1) % n], c = P[(i + 2) % n];
+      if (lang(a, b) < 0.4) return false;
+      if (Math.abs(orient(a, b, c)) < 0.07 * lang(a, b) * lang(b, c)) return false;
+      for (j = 0; j < n; j++) {
+        if (j === i || j === (i + 1) % n) continue;
+        if (abstandStrecke(P[j], a, b) < 0.2) return false;
+      }
+    }
+    for (i = 0; i < n; i++) for (j = i + 2; j < n; j++) {
+      if (i === 0 && j === n - 1) continue;
+      if (schneiden(P[i], P[(i + 1) % n], P[j], P[(j + 1) % n])) return false;
+    }
+    return true;
+  }
+
+  // ---------- Zerlegung nach Schritt 1 und 2 ----------
+  function istDiagonale(P, poly, a, b) {
+    var m = poly.length;
+    if (a === b || (a + 1) % m === b || (b + 1) % m === a) return false;
+    var p = P[poly[a]], q = P[poly[b]], i;
+    for (i = 0; i < m; i++) {
+      var i2 = (i + 1) % m;
+      if (i !== a && i !== b && aufStrecke(p, q, P[poly[i]])) return false;
+      if (i === a || i === b || i2 === a || i2 === b) continue;
+      if (schneiden(p, q, P[poly[i]], P[poly[i2]])) return false;
+    }
+    return innen(poly.map(function (k) { return P[k]; }), [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]);
+  }
+  function findeDiagonale(P, poly) {
+    var m = poly.length, iv = 0, i;
+    for (i = 1; i < m; i++) {
+      var p = P[poly[i]], q = P[poly[iv]];
+      if (p[0] < q[0] - E || (Math.abs(p[0] - q[0]) <= E && p[1] < q[1])) iv = i;
+    }
+    var iu = (iv + m - 1) % m, iw = (iv + 1) % m, u = P[poly[iu]], v = P[poly[iv]], w = P[poly[iw]];
+    var iz = -1, weit = -1;
+    for (i = 0; i < m; i++) {
+      if (i === iu || i === iv || i === iw) continue;
+      var z = P[poly[i]];
+      if (imDreieck(u, v, w, z)) { var ab = Math.abs(orient(u, w, z)); if (ab > weit) { weit = ab; iz = i; } }
+    }
+    var a = iz < 0 ? iu : iv, b = iz < 0 ? iw : iz;
+    var erg = { v: poly[iv], u: poly[iu], w: poly[iw], z: iz < 0 ? -1 : poly[iz] };
+    if (!istDiagonale(P, poly, a, b)) {
+      // Numerischer Grenzfall: irgendeine gültige Diagonale nehmen.
+      erg.z = -2; a = -1;
+      for (i = 0; i < m && a < 0; i++) for (var j = i + 2; j < m; j++) if (istDiagonale(P, poly, i, j)) { a = i; b = j; break; }
+    }
+    erg.a = Math.min(a, b); erg.b = Math.max(a, b);
+    return erg;
+  }
+  function zerlege(P) {
+    var start = [], i; for (i = 0; i < P.length; i++) start.push(i);
+    var schlange = [start], dreiecke = [], diag = [], erst = null;
+    while (schlange.length) {
+      var poly = schlange.shift();
+      if (poly.length === 3) { dreiecke.push(poly); continue; }
+      var d = findeDiagonale(P, poly); if (!erst) erst = d;
+      if (d.a < 0) { for (i = 1; i < poly.length - 1; i++) dreiecke.push([poly[0], poly[i], poly[i + 1]]); continue; }
+      diag.push([poly[d.a], poly[d.b]]);
+      schlange.push(poly.slice(d.a, d.b + 1));
+      schlange.push(poly.slice(d.b).concat(poly.slice(0, d.a + 1)));
+    }
+    return { dreiecke: dreiecke, diag: diag, erst: erst };
+  }
+  // Färbung entlang des Baums benachbarter Dreiecke.
+  function faerbe(n, dreiecke) {
+    var farbe = [], folge = [], anlass = [], karte = {}, besucht = [], schlange = [0], i, k;
+    for (i = 0; i < n; i++) farbe.push(-1);
+    function schluessel(x, y) { return Math.min(x, y) + '_' + Math.max(x, y); }
+    dreiecke.forEach(function (t, ti) {
+      for (var q = 0; q < 3; q++) { var s = schluessel(t[q], t[(q + 1) % 3]); (karte[s] = karte[s] || []).push(ti); }
+    });
+    for (k = 0; k < 3; k++) { farbe[dreiecke[0][k]] = k; folge.push(dreiecke[0][k]); anlass.push(0); }
+    besucht[0] = true;
+    while (schlange.length) {
+      var ti = schlange.shift(), t = dreiecke[ti];
+      for (k = 0; k < 3; k++) {
+        var x = t[k], y = t[(k + 1) % 3];
+        karte[schluessel(x, y)].forEach(function (tj) {
+          if (besucht[tj]) return; besucht[tj] = true;
+          var s = dreiecke[tj], dritte = s[0] !== x && s[0] !== y ? s[0] : (s[1] !== x && s[1] !== y ? s[1] : s[2]);
+          farbe[dritte] = 3 - farbe[x] - farbe[y]; folge.push(dritte); anlass.push(tj); schlange.push(tj);
+        });
+      }
+    }
+    return { farbe: farbe, folge: folge, anlass: anlass };
+  }
+  function baue(P) {
+    var z = zerlege(P), f = faerbe(P.length, z.dreiecke), anz = [0, 0, 0];
+    f.farbe.forEach(function (c) { if (c >= 0) anz[c]++; });
+    var wahl = anz[0] <= anz[1] && anz[0] <= anz[2] ? 0 : (anz[1] <= anz[2] ? 1 : 2), waechter = [];
+    f.farbe.forEach(function (c, i) { if (c === wahl) waechter.push(i); });
+    // Eine Diagonale ist Grenze, wenn die beiden anliegenden Dreiecke verschiedenen Wächtern gehören.
+    var grenze = z.diag.map(function (d) {
+      var g = z.dreiecke.filter(function (t) { return t.indexOf(d[0]) >= 0 && t.indexOf(d[1]) >= 0; })
+        .map(function (t) { return t.filter(function (v) { return f.farbe[v] === wahl; })[0]; });
+      return g.length < 2 || g[0] !== g[1];
+    });
+    return { grenze: grenze, dreiecke: z.dreiecke, diag: z.diag, erst: z.erst, farbe: f.farbe, folge: f.folge, anlass: f.anlass, anz: anz, wahl: wahl, waechter: waechter };
+  }
+
+  // ---------- Säle ----------
+  function kammPunkte(k) {
+    var pts = [[0.5, 0], [4 * k - 0.5, 0]];
+    for (var i = k; i >= 1; i--) {
+      pts.push([4 * i - 2, 3]);
+      if (i > 1) { pts.push([4 * i - 3, 1]); pts.push([4 * i - 5, 1]); }
+    }
+    return pts;
+  }
+  function kammSaal() { return kammPunkte(4).map(function (p) { return [0.4 + 0.7 * p[0], 1.6 + 1.6 * p[1]]; }); }
+  function winkelSaal() {
+    return [[1, 1], [5, 1], [5, 2.5], [8, 2.5], [8, 1], [11, 1], [11, 5], [9, 5], [9, 7], [6, 7], [6, 4.2], [2.4, 4.2], [2.4, 7], [1, 7]];
+  }
+  function zufallsSaal() {
+    for (var versuch = 0; versuch < 80; versuch++) {
+      var n = wuerfel.ganz(9, 15), pts = [], w0 = wuerfel() * 2 * Math.PI;
+      for (var i = 0; i < n; i++) {
+        var w = w0 + (i + 0.15 + 0.7 * wuerfel()) / n * 2 * Math.PI, r = 0.32 + 0.68 * wuerfel();
+        pts.push([6 + 5.5 * r * Math.cos(w), 4 + 3.6 * r * Math.sin(w)]);
+      }
+      if (zulaessig(pts)) return pts;
+    }
+    return winkelSaal();
+  }
+
+  var P = winkelSaal(), modell = baue(P), greif = -1, W = null;
+  var saal = B.wahl('Saal', [['winkel', 'Winkelsaal'], ['kamm', 'Kamm'], ['zufall', 'Zufall']], 'winkel', function (v) {
+    P = v === 'kamm' ? kammSaal() : v === 'zufall' ? zufallsSaal() : winkelSaal();
+    modell = baue(P);
+  });
+  var zinken = B.regler('Zinken', { min: 2, max: 6, wert: 4 }); zinken.zeige(false);
+
+  function eckeBei(p) {
+    if (!W || B.schritt === 5) return -1;
+    var best = -1, weit = 22;
+    P.forEach(function (q, i) { var d = Math.hypot(p.x - W.X(q[0]), p.y - W.Y(q[1])); if (d < weit) { weit = d; best = i; } });
+    return best;
+  }
+  B.bei({
+    runter: function (p) { greif = eckeBei(p); return greif >= 0; },
+    zieh: function (p) {
+      if (greif < 0 || !W) return;
+      var w = W.inv(p.x, p.y), alt = P[greif];
+      P[greif] = [B.klemm(w[0], 0.2, XMAX - 0.2), B.klemm(w[1], 0.2, YMAX - 0.2)];
+      if (zulaessig(P)) modell = baue(P); else P[greif] = alt;
+    },
+    hoch: function () { greif = -1; },
+    beweg: function (p) { B.cursor(eckeBei(p) >= 0 ? 'move' : ''); }
+  });
+
+  function schwerpunkt() {
+    var x = 0, y = 0; P.forEach(function (p) { x += p[0]; y += p[1]; });
+    return [x / P.length, y / P.length];
+  }
+  // Name einer Ecke, vom Schwerpunkt weg nach aussen gerückt.
+  function eckenname(key, tex, i, sp) {
+    var p = P[i], dx = W.X(p[0]) - W.X(sp[0]), dy = W.Y(p[1]) - W.Y(sp[1]), l = Math.hypot(dx, dy) || 1;
+    B.marke(key, tex, W.X(p[0]) + dx / l * 19, W.Y(p[1]) + dy / l * 19, { gr: 18, platte: true });
+  }
+
+  function zeichneSaal() {
+    var s = B.schritt, n = P.length, M = modell, i;
+    W = B.welt({ x: [0, XMAX], y: [0, YMAX], rand: 16, unten: 82 });
+    var pts = P.map(W.p), sp = schwerpunkt();
+    B.pfad(pts, { fuell: B.a('weiss', 0.55) });
+
+    // Schritt 4: jeder Wächter überblickt die Dreiecke an seiner Ecke.
+    if (s === 4) {
+      B.ueberdruck(function () {
+        M.waechter.forEach(function (g, gi) {
+          var deck = B.bewegt ? B.klemm((B.ts - 0.3 - 0.45 * gi) / 0.5, 0, 1) : 1;
+          if (deck <= 0) return;
+          M.dreiecke.forEach(function (t) {
+            if (t.indexOf(g) < 0) return;
+            B.pfad(t.map(function (k) { return pts[k]; }), { fuell: 'gelb', deck: 0.8 * deck });
+          });
+        });
+      });
+    }
+
+    // Schritt 1: Dreieck uvw und die gefundene Diagonale.
+    var e = M.erst;
+    if (s === 1 && e) {
+      var u = pts[e.u], v = pts[e.v], w = pts[e.w], an = B.fort(0.6);
+      B.ueberdruck(function () { B.pfad([u, v, w], { fuell: 'gelb', deck: 0.7 * an }); });
+      if (e.z >= 0) {
+        // Parallele zu uw durch z, soweit sie im Dreieck liegt.
+        var zw = P[e.z], uw = P[e.u], vw = P[e.v], ww = P[e.w];
+        var t = Math.abs(orient(uw, ww, zw)) / Math.abs(orient(uw, ww, vw));
+        var p1 = W.p([uw[0] + (vw[0] - uw[0]) * t, uw[1] + (vw[1] - uw[1]) * t]);
+        var p2 = W.p([ww[0] + (vw[0] - ww[0]) * t, ww[1] + (vw[1] - ww[1]) * t]);
+        B.linie(p1[0], p1[1], p2[0], p2[1], { farbe: 'tinte', breite: 1.2, strich: [4, 5], deck: an });
+        B.linie(u[0], u[1], w[0], w[1], { farbe: 'tinte', breite: 1.2, strich: [4, 5], deck: an });
+      }
+    }
+
+    // Diagonalen.
+    var nDiag = s < 2 ? 0 : (s === 2 && B.bewegt ? Math.min(M.diag.length, Math.floor(B.ts / 0.28)) : M.diag.length);
+    for (i = 0; i < nDiag; i++) {
+      var d = M.diag[i];
+      var stark = s === 4 && M.grenze[i];
+      B.linie(pts[d[0]][0], pts[d[0]][1], pts[d[1]][0], pts[d[1]][1], { farbe: 'tinte', breite: stark ? 2 : 1.1, deck: s === 2 || stark ? 0.9 : (s === 4 ? 0.3 : 0.55) });
+    }
+
+    // Schritt 3: das Dreieck, das gerade seine dritte Farbe erhält.
+    var nFarb = s < 3 ? 0 : (s === 3 && B.bewegt ? Math.min(n, 3 + Math.floor(Math.max(0, B.ts - 0.4) / 0.26)) : n);
+    if (s === 3 && nFarb > 0 && nFarb < n) {
+      var td = M.dreiecke[M.anlass[nFarb - 1]];
+      B.pfad(td.map(function (k) { return pts[k]; }), { fuell: B.a('blei', 0.28) });
+    }
+
+    B.pfad(pts, { zu: true, farbe: 'tinte', breite: 2.2 });
+    if (s === 1 && e && e.a >= 0) {
+      var dd = M.diag[0];
+      B.linie(pts[dd[0]][0], pts[dd[0]][1], pts[dd[1]][0], pts[dd[1]][1], { farbe: 'rot', breite: 3, deck: B.fort(0.5, 0.35) });
+    }
+
+    // Ecken.
+    var gefaerbt = {}; for (i = 0; i < nFarb; i++) gefaerbt[M.folge[i]] = true;
+    for (i = 0; i < n; i++) {
+      var p = pts[i], c = M.farbe[i];
+      if (gefaerbt[i] && c >= 0) {
+        var wacht = s === 4 && c === M.wahl;
+        if (wacht) B.kreis(p[0], p[1], 13, { rand: 'tinte', breite: 2 });
+        B.kreis(p[0], p[1], wacht ? 8.5 : 6.5, { fuell: TINTEN[c], rand: 'tinte', breite: 1.5, deck: s === 4 && !wacht ? 0.45 : 1 });
+      } else {
+        B.kreis(p[0], p[1], greif === i ? 6.5 : 4.5, { fuell: 'weiss', rand: 'tinte', breite: 1.8 });
+      }
+    }
+
+    if (s === 1 && e) {
+      eckenname('v', 'v', e.v, sp); eckenname('u', 'u', e.u, sp); eckenname('w', 'w', e.w, sp);
+      if (e.z >= 0) eckenname('z', 'z', e.z, sp);
+      B.legende(e.z === -1
+        ? 'Im Dreieck $uvw$ liegt keine weitere Ecke. Die rote Strecke $uw$ ist eine Diagonale.'
+        : e.z >= 0
+          ? 'Im Dreieck $uvw$ liegen weitere Ecken. Die Ecke $z$ ist am weitesten von $uw$ entfernt, und die rote Strecke $vz$ ist eine Diagonale.'
+          : 'Die rote Strecke ist eine Diagonale.');
+    }
+
+    // Zahlen unter dem Saal.
+    var gr = B.klemm(B.w / 26, 15, 19), y1 = B.h - 56, y2 = B.h - 22, k3 = Math.floor(n / 3);
+    if (s <= 1) B.marke('zeile', 'n = ' + n + ',\\qquad \\lfloor n/3 \\rfloor = ' + k3, B.w / 2, (y1 + y2) / 2, { gr: gr });
+    else if (s === 2) B.marke('zeile', nDiag + '\\text{ Diagonalen},\\quad ' + (nDiag + 1) + '\\text{ Teile}', B.w / 2, (y1 + y2) / 2, { gr: gr });
+    else {
+      var zaehl = [0, 0, 0]; for (i = 0; i < nFarb; i++) zaehl[M.farbe[M.folge[i]]]++;
+      for (i = 0; i < 3; i++) {
+        var x = B.w / 2 + (i - 1) * 70 - 12, klein = s === 4 && i !== M.wahl;
+        B.kreis(x, y1, 7.5, { fuell: TINTEN[i], rand: 'tinte', breite: 1.5, deck: klein ? 0.45 : 1 });
+        B.text(String(zaehl[i]), x + 15, y1 + 1, { anker: 'l', gr: 17, fett: 700, deck: klein ? 0.45 : 1 });
+      }
+      B.marke('zeile', s === 3
+        ? zaehl.join(' + ') + ' = ' + (zaehl[0] + zaehl[1] + zaehl[2])
+        : M.waechter.length + '\\text{ Wächter} \\le \\lfloor ' + n + '/3 \\rfloor = ' + k3, B.w / 2, y2, { gr: gr });
+    }
+  }
+
+  function zeichneKamm() {
+    var k = zinken.wert, pk = kammPunkte(k), i;
+    // Das Bild ist in der Höhe gestreckt. Die Keile bleiben dabei getrennt, weil eine Streckung Geraden auf Geraden abbildet.
+    var hoch = B.klemm((B.h - 132) / Math.max(1, B.w - 32) * (4 * k) / 3.6, 1, 2.4);
+    var Wk = B.welt({ x: [0, 4 * k], y: [-0.3 * hoch, 3.3 * hoch], rand: 16, oben: 34, unten: 82 });
+    W = { X: Wk.X, Y: function (y) { return Wk.Y(y * hoch); }, p: function (v) { return [Wk.X(v[0]), Wk.Y(v[1] * hoch)]; }, inv: Wk.inv };
+    var pts = pk.map(W.p);
+    B.pfad(pts, { fuell: B.a('weiss', 0.55) });
+    B.ueberdruck(function () {
+      for (i = 1; i <= k; i++) {
+        var deck = B.bewegt ? B.klemm((B.ts - 0.3 - 0.3 * (i - 1)) / 0.5, 0, 1) : 1;
+        B.pfad([W.p([4 * i - 2, 3]), W.p([4 * i - 3.5, 0]), W.p([4 * i - 0.5, 0])], { fuell: 'gelb', deck: 0.85 * deck });
+      }
+    });
+    for (i = 1; i <= k; i++) {
+      // Verlängerte Flanken vom Fusspunkt bis zur Grundlinie.
+      if (i > 1) B.linie(W.X(4 * i - 3), W.Y(1), W.X(4 * i - 3.5), W.Y(0), { farbe: 'tinte', breite: 1.1, strich: [3, 5] });
+      if (i < k) B.linie(W.X(4 * i - 1), W.Y(1), W.X(4 * i - 0.5), W.Y(0), { farbe: 'tinte', breite: 1.1, strich: [3, 5] });
+    }
+    B.pfad(pts, { zu: true, farbe: 'tinte', breite: 2.2 });
+    for (i = 1; i <= k; i++) {
+      B.kreis(W.X(4 * i - 2), W.Y(3), 6, { fuell: 'rot', rand: 'tinte', breite: 1.5 });
+      B.marke('spitze' + i, 'T_{' + i + '}', W.X(4 * i - 2), W.Y(3) - 19, { gr: 16 });
+    }
+    var gr = B.klemm(B.w / 26, 15, 19);
+    B.marke('zeile', 'k = ' + k + '\\text{ Spitzen},\\qquad n = 3k = ' + (3 * k), B.w / 2, B.h - 39, { gr: gr });
+  }
+
+  return {
+    schritt: function (s) { zinken.zeige(s === 5); saal.zeige(s !== 5); greif = -1; },
+    zeichne: function () { if (B.schritt === 5) zeichneKamm(); else zeichneSaal(); }
+  };
+});
+</script>
+</body>
+</html>

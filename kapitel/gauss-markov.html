@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Der Satz von Gauss–Markov – Zwölf Stufen</title>
+<meta name="description" content="Jeder lineare erwartungstreue Schätzer ist die Methode der kleinsten Quadrate plus ein Anteil, der nur Streuung beiträgt.">
+<link rel="icon" href="../assets/winkel.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/buch.css">
+</head>
+<body class="kapitel" data-kapitel="gauss-markov">
+<noscript>
+  <a href="../index.html#inhalt">Zwölf Stufen · Inhaltsverzeichnis</a>
+  <h1>Der Satz von Gauss–Markov</h1>
+  <p>Für das bewegte Bild und den Formelsatz ist JavaScript nötig. <a href="../index.html#entstehung">Zur Rolle der KI</a></p>
+</noscript>
+
+<article>
+
+<section class="satz" data-name="Satz von Gauss–Markov" data-legende="Oben eine Stichprobe mit ihrer Geraden nach der Methode der kleinsten Quadrate. Daneben die Schätzwerte aus vielen Stichproben, ein Punkt pro Stichprobe. Die Tabelle nennt gemessene Varianzen und in Klammern die berechneten.">
+<p>Im linearen Modell $y = X\beta + \varepsilon$ sei $X$ eine bekannte $n \times p$-Matrix vom Rang $p$, $\beta \in \mathbb{R}^p$ unbekannt und $\varepsilon$ ein Zufallsvektor mit $\operatorname{E}\varepsilon = 0$ und $\operatorname{Cov}\varepsilon = \sigma^2 I_n$. Dann ist der Kleinste-Quadrate-Schätzer
+$$\hat\beta = (X^{\mathsf T}X)^{-1}X^{\mathsf T}y$$
+erwartungstreu. Für jeden linearen erwartungstreuen Schätzer $\tilde\beta = Cy$ ist die Matrix
+$$\operatorname{Cov}\tilde\beta - \operatorname{Cov}\hat\beta$$
+positiv semidefinit. Insbesondere gilt $\operatorname{Var}(a^{\mathsf T}\tilde\beta) \ge \operatorname{Var}(a^{\mathsf T}\hat\beta)$ für jeden Vektor $a \in \mathbb{R}^p$.</p>
+</section>
+
+<section>
+<p class="definition" data-name="Begriffe">Ein linearer Schätzer für $\beta$ ist ein Zufallsvektor $Cy$ mit einer festen $p \times n$-Matrix $C$. Die Matrix darf von $X$ abhängen, aber nicht von $y$. Der Schätzer heisst erwartungstreu, wenn $\operatorname{E}(Cy) = \beta$ für jedes $\beta \in \mathbb{R}^p$ gilt. Die Kovarianzmatrix eines Zufallsvektors $v$ ist
+$$\operatorname{Cov} v = \operatorname{E}\big[(v - \operatorname{E}v)(v - \operatorname{E}v)^{\mathsf T}\big].$$
+Eine symmetrische Matrix $A$ heisst positiv semidefinit, wenn $a^{\mathsf T}Aa \ge 0$ für alle Vektoren $a$ gilt.</p>
+<p class="bemerkung" data-name="Vorausgesetzt">Der Erwartungswert ist linear. Für eine feste Matrix $M$ und einen festen Vektor $b$ gilt $\operatorname{E}(Mv + b) = M\operatorname{E}v + b$. Dasselbe gilt eintragsweise für Zufallsmatrizen, also $\operatorname{E}(MZN) = M\operatorname{E}(Z)N$ für feste Matrizen $M$ und $N$.</p>
+</section>
+
+<section class="idee">
+<p>Jeder lineare erwartungstreue Schätzer ist der Kleinste-Quadrate-Schätzer plus ein Zusatz. Der Zusatz hängt nur von den Fehlern ab und nicht von $\beta$. Er ist mit dem Kleinste-Quadrate-Schätzer unkorreliert. Deshalb addieren sich die beiden Kovarianzmatrizen, und der Zusatz kann die Streuung nur vergrössern.</p>
+</section>
+
+<section class="schritt" data-legende="Die grauen Strecken sind die Fehler $\varepsilon_i$. Sie heben jeden Messpunkt von der wahren Geraden ab. Jede Stichprobe hat andere Fehler und deshalb eine andere blaue Gerade.">
+<h3>Drei Rechenregeln</h3>
+<p>Für eine feste Matrix $M$ und einen festen Vektor $b$ ist $Mv + b - \operatorname{E}(Mv + b) = M(v - \operatorname{E}v)$. Einsetzen in die Definition der Kovarianzmatrix ergibt
+$$\operatorname{Cov}(Mv + b) = \operatorname{E}\big[M(v - \operatorname{E}v)(v - \operatorname{E}v)^{\mathsf T}M^{\mathsf T}\big] = M\,(\operatorname{Cov}v)\,M^{\mathsf T}.$$
+Mit $M = I$ und $b = X\beta$ folgt daraus $\operatorname{Cov}y = \operatorname{Cov}\varepsilon = \sigma^2 I_n$. Mit der einzeiligen Matrix $M = a^{\mathsf T}$ folgt $\operatorname{Var}(a^{\mathsf T}v) = a^{\mathsf T}(\operatorname{Cov}v)\,a$.</p>
+<p>Die Matrix $X^{\mathsf T}X$ ist invertierbar. Aus $X^{\mathsf T}Xc = 0$ folgt nämlich $c^{\mathsf T}X^{\mathsf T}Xc = \lVert Xc\rVert^2 = 0$, also $Xc = 0$. Die Spalten von $X$ sind linear unabhängig, weil $X$ den Rang $p$ hat. Also ist $c = 0$. Die Matrix $X^{\mathsf T}X$ ist symmetrisch, und ihre Inverse ist es deshalb auch.</p>
+</section>
+
+<section class="schritt" data-legende="Der Ring ist das Mittel aller bisherigen Schätzwerte. Er liegt auf dem wahren Wert im Achsenkreuz.">
+<h3><span>Erwartungstreue heisst $CX = I$</span></h3>
+<p>Für einen linearen Schätzer gilt $\operatorname{E}(Cy) = C\operatorname{E}y = CX\beta$. Er ist genau dann erwartungstreu, wenn $CX\beta = \beta$ für alle $\beta \in \mathbb{R}^p$ gilt. Zwei Matrizen, die auf allen Vektoren dasselbe bewirken, sind gleich. Die Bedingung lautet also
+$$CX = I_p.$$</p>
+<p>Zum Kleinste-Quadrate-Schätzer gehört die Matrix $C_0 = (X^{\mathsf T}X)^{-1}X^{\mathsf T}$. Für sie ist $C_0X = (X^{\mathsf T}X)^{-1}X^{\mathsf T}X = I_p$. Der Schätzer $\hat\beta = C_0y$ ist also linear und erwartungstreu. Seine Kovarianzmatrix ist nach Schritt 1
+$$\operatorname{Cov}\hat\beta = C_0\,\sigma^2 I_n\,C_0^{\mathsf T} = \sigma^2 (X^{\mathsf T}X)^{-1}X^{\mathsf T}X\,(X^{\mathsf T}X)^{-1} = \sigma^2 (X^{\mathsf T}X)^{-1}.$$</p>
+</section>
+
+<section class="schritt" data-legende="Rot ist ein zweiter linearer erwartungstreuer Schätzer. Die Strecke verbindet die beiden Schätzwerte derselben Stichprobe. Sie ist der Zusatz $D\varepsilon$.">
+<h3><span>Die Zerlegung $C = C_0 + D$</span></h3>
+<p>Sei nun $\tilde\beta = Cy$ irgendein linearer erwartungstreuer Schätzer. Die Matrix $D = C - C_0$ misst, worin er sich vom Kleinste-Quadrate-Schätzer unterscheidet. Nach Schritt 2 gilt $CX = I_p$ und $C_0X = I_p$, also
+$$DX = CX - C_0X = 0.$$
+Damit ist $Dy = DX\beta + D\varepsilon = D\varepsilon$ und
+$$\tilde\beta = \hat\beta + D\varepsilon.$$
+Der Zusatz enthält den Parameter $\beta$ nicht mehr. Er besteht nur aus Fehlern.</p>
+</section>
+
+<section class="schritt" data-legende="Gelb sind die Zusätze $D\varepsilon$ für sich, um den wahren Wert gezeichnet. Die Ellipsen gehören zu den drei Kovarianzmatrizen. Die rote Matrix ist die Summe der blauen und der gelben.">
+<h3>Die Kovarianzen addieren sich</h3>
+<p>Nach Schritt 1 ist $\operatorname{Cov}\tilde\beta = \sigma^2 CC^{\mathsf T}$. Einsetzen von $C = C_0 + D$ ergibt
+$$CC^{\mathsf T} = C_0C_0^{\mathsf T} + C_0D^{\mathsf T} + DC_0^{\mathsf T} + DD^{\mathsf T}.$$
+Die gemischten Glieder verschwinden. Es ist $DC_0^{\mathsf T} = DX\,(X^{\mathsf T}X)^{-1} = 0$, weil $DX = 0$ gilt. Das andere gemischte Glied ist die Transponierte davon, also ebenfalls null. Mit $C_0C_0^{\mathsf T} = (X^{\mathsf T}X)^{-1}$ aus Schritt 2 bleibt
+$$\operatorname{Cov}\tilde\beta = \operatorname{Cov}\hat\beta + \sigma^2 DD^{\mathsf T}.$$</p>
+</section>
+
+<section class="schritt" data-legende="Die Balken sind die Schatten der beiden Ellipsen in einer Richtung. Der rote ist in jeder Richtung mindestens so lang wie der blaue. Die Richtung folgt dem Zeiger.">
+<h3>Der Zusatz kann nur schaden</h3>
+<p>Für jeden Vektor $a \in \mathbb{R}^p$ ist
+$$a^{\mathsf T}DD^{\mathsf T}a = \lVert D^{\mathsf T}a\rVert^2 \ge 0.$$
+Die Matrix $DD^{\mathsf T}$ ist also positiv semidefinit, und nach Schritt 4 ist es auch $\operatorname{Cov}\tilde\beta - \operatorname{Cov}\hat\beta$. Mit der Regel $\operatorname{Var}(a^{\mathsf T}v) = a^{\mathsf T}(\operatorname{Cov}v)\,a$ aus Schritt 1 folgt
+$$\operatorname{Var}(a^{\mathsf T}\tilde\beta) = \operatorname{Var}(a^{\mathsf T}\hat\beta) + \sigma^2\lVert D^{\mathsf T}a\rVert^2 \ge \operatorname{Var}(a^{\mathsf T}\hat\beta).$$
+Sei nun $\sigma \gt 0$. Gleichheit für alle $a$ verlangt dann $D^{\mathsf T}a = 0$ für alle $a$, also $D = 0$ und $\tilde\beta = \hat\beta$. Der Kleinste-Quadrate-Schätzer ist in diesem Fall der einzige lineare erwartungstreue Schätzer mit der kleinsten Kovarianzmatrix.</p>
+</section>
+
+<section class="nachsatz">
+<p>Der Satz verlangt keine Normalverteilung. Die Fehler brauchen nur den Erwartungswert null, dieselbe Varianz und keine Korrelation untereinander. Im Bild lässt sich die Fehlerverteilung umschalten, ohne dass sich an den berechneten Varianzen etwas ändert.</p>
+<p>Der Satz vergleicht nur lineare erwartungstreue Schätzer. Ein verzerrter Schätzer kann einen kleineren mittleren quadratischen Fehler haben, wie das <a href="james-stein.html">Paradox von Stein</a> auf Stufe 10 zeigt. Bei Fehlern mit schweren Rändern kann auch ein nichtlinearer Schätzer genauer sein.</p>
+<p>Die Ellipsen im Bild enthalten alle Punkte $b$ mit $(b - \beta)^{\mathsf T}\Sigma^{-1}(b - \beta) \le 4$ für die jeweilige Kovarianzmatrix $\Sigma$. Der Schatten einer solchen Ellipse in Richtung eines Einheitsvektors $a$ hat die halbe Länge $2\sqrt{a^{\mathsf T}\Sigma a}$. Das ist das Doppelte der Standardabweichung von $a^{\mathsf T}$ mal Schätzer. Die Aussage des Satzes bedeutet deshalb, dass die blaue Ellipse ganz in der roten liegt. Beim Konkurrenten «Hälftenmittel» gehen die blaue und die rote Gerade jeder Stichprobe durch den Schwerpunkt der Messpunkte. Die Zusätze $D\varepsilon$ liegen deshalb alle auf einer Geraden, und $DD^{\mathsf T}$ ist nicht invertierbar. Die gelbe Ellipse entartet dort zu einer Strecke.</p>
+<p>Gauss bewies den Satz in seiner Abhandlung «Theoria combinationis observationum erroribus minimis obnoxiae», deren erster Teil 1821 vorgelegt wurde. Der Name Markov kam später über dessen Lehrbuch der Wahrscheinlichkeitsrechnung dazu.</p>
+</section>
+
+</article>
+
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/kapitel.js"></script>
+<script src="../assets/buch.js"></script>
+<script>
+Buch.buehne(function (B) {
+  var ctx = B.ctx, rng = B.zufall(11);
+  var XS = [-2, -1, 0, 1, 2, 3, 4, 5], N = XS.length, BETA = [1, 0.5], GRENZE = 2500;
+
+  // Zeilen der Matrix (XᵀWX)⁻¹XᵀW für die Gerade y = b0 + b1·x. Ohne Gewichte ist das C0.
+  function kq(gew) {
+    var s0 = 0, s1 = 0, s2 = 0;
+    XS.forEach(function (x, i) { var w = gew ? gew[i] : 1; s0 += w; s1 += w * x; s2 += w * x * x; });
+    var det = s0 * s2 - s1 * s1;
+    return [
+      XS.map(function (x, i) { return (gew ? gew[i] : 1) * (s2 - s1 * x) / det; }),
+      XS.map(function (x, i) { return (gew ? gew[i] : 1) * (s0 * x - s1) / det; })
+    ];
+  }
+  // Drei lineare erwartungstreue Konkurrenten. Jeder gibt für fehlerfreie Daten die wahre Gerade zurück, also CX = I.
+  function konkurrent(art) {
+    var c0, c1;
+    if (art === 'gew') return kq([1, 1, 1, 1, 2, 4, 8, 16]);
+    if (art === 'end') {
+      // Gerade durch den ersten und den letzten Messpunkt.
+      c1 = XS.map(function (x, i) { return i === 0 ? -1 / (XS[N - 1] - XS[0]) : i === N - 1 ? 1 / (XS[N - 1] - XS[0]) : 0; });
+      c0 = c1.map(function (v, i) { return (i === 0 ? 1 : 0) - XS[0] * v; });
+      return [c0, c1];
+    }
+    // Gerade durch die Schwerpunkte der linken und der rechten Hälfte.
+    var h = N / 2, xl = 0, xr = 0, xm = 0;
+    XS.forEach(function (x, i) { if (i < h) xl += x / h; else xr += x / h; xm += x / N; });
+    c1 = XS.map(function (x, i) { return (i < h ? -1 / h : 1 / h) / (xr - xl); });
+    c0 = c1.map(function (v) { return 1 / N - xm * v; });
+    return [c0, c1];
+  }
+  // CCᵀ als [s00, s01, s11].
+  function gram(C) {
+    var s = [0, 0, 0];
+    for (var i = 0; i < N; i++) { s[0] += C[0][i] * C[0][i]; s[1] += C[0][i] * C[1][i]; s[2] += C[1][i] * C[1][i]; }
+    return s;
+  }
+  function mal(s, f) { return [s[0] * f, s[1] * f, s[2] * f]; }
+  function zahl(v) { return (v >= 0.0995 ? v.toFixed(3) : v.toFixed(4)).replace('.', ','); }
+
+  var C0 = kq(null), C, D, sig, kovK, kovC, kovD, halb, pkt, st, alt, akt, uhr = 0;
+  var NAMEN = { end: 'Endpunkte', halb: 'Hälftenmittel', gew: 'Gewichte' };
+
+  function fehler() {
+    var art = wahlF.wert;
+    if (art === 'g') return sig * (rng() - 0.5) * Math.sqrt(12);
+    if (art === 's') return sig * (-Math.log(1 - rng()) - 1);
+    return sig * rng.normal();
+  }
+  function ziehe() {
+    var y = [], b = [0, 0], c = [0, 0];
+    for (var i = 0; i < N; i++) {
+      y.push(BETA[0] + BETA[1] * XS[i] + fehler());
+      b[0] += C0[0][i] * y[i]; b[1] += C0[1][i] * y[i]; c[0] += C[0][i] * y[i]; c[1] += C[1][i] * y[i];
+    }
+    akt = { y: y, b: b, c: c };
+    if (pkt.length < GRENZE) pkt.push(akt);
+    alt.push(akt); if (alt.length > 22) alt.shift();
+    st.n++;
+    st.b[0] += b[0]; st.b[1] += b[1]; st.bb[0] += b[0] * b[0]; st.bb[1] += b[1] * b[1];
+    st.c[0] += c[0]; st.c[1] += c[1]; st.cc[0] += c[0] * c[0]; st.cc[1] += c[1] * c[1];
+  }
+  function neu() {
+    C = konkurrent(wahlK.wert);
+    D = [C[0].map(function (v, i) { return v - C0[0][i]; }), C[1].map(function (v, i) { return v - C0[1][i]; })];
+    sig = 0.8;
+    kovK = mal(gram(C0), sig * sig); kovC = mal(gram(C), sig * sig); kovD = mal(gram(D), sig * sig);
+    // Der Ausschnitt der Schätzwert-Ebene richtet sich nach dem breitesten der drei Konkurrenten.
+    var m0 = 0, m1 = 0;
+    ['end', 'halb', 'gew'].forEach(function (k) { var g = gram(konkurrent(k)); m0 = Math.max(m0, g[0]); m1 = Math.max(m1, g[2]); });
+    halb = [3.1 * sig * Math.sqrt(m0), 3.1 * sig * Math.sqrt(m1)];
+    pkt = []; alt = []; st = { n: 0, b: [0, 0], bb: [0, 0], c: [0, 0], cc: [0, 0] };
+    for (var i = 0; i < 320; i++) ziehe();
+  }
+
+  var wahlK = B.wahl('Konkurrent', [['end', 'Endpunkte'], ['halb', 'Hälftenmittel'], ['gew', 'Gewichte']], 'end', neu);
+  var wahlF = B.wahl('Fehler', [['n', 'normal'], ['g', 'gleichverteilt'], ['s', 'schief']], 'n', neu);
+  neu();
+
+  // Punkte der Ellipse zᵀΣ⁻¹z = 4 um den Mittelpunkt, als Bildpunkte.
+  function ellipse(kov, PX, PY) {
+    var l11 = Math.sqrt(kov[0]), l21 = kov[1] / l11, l22 = Math.sqrt(Math.max(0, kov[2] - l21 * l21)), pk = [];
+    for (var j = 0; j <= 72; j++) {
+      var t = j / 72 * 2 * Math.PI, c = 2 * Math.cos(t), s = 2 * Math.sin(t);
+      pk.push([PX(BETA[0] + l11 * c), PY(BETA[1] + l21 * c + l22 * s)]);
+    }
+    return pk;
+  }
+
+  return {
+    zeichne: function () {
+      // Niedrige Bühnen (schmale Fenster) bekommen beide Felder nebeneinander und eine engere Tabelle.
+      var s = B.schritt, kompakt = B.h < 340, fuss = kompakt ? 46 : 64, quer = B.w >= 600 || kompakt, hh = B.h - fuss;
+      if (B.dt > 0) { uhr += B.dt; if (uhr > 0.55) { uhr = 0; for (var k = 0; k < 8; k++) ziehe(); } }
+
+      var PL = quer ? { x: 0, y: 0, w: B.w * 0.46, h: hh } : { x: 0, y: 0, w: B.w, h: hh * 0.42 };
+      var PR = quer ? { x: B.w * 0.52, y: 0, w: B.w * 0.48, h: hh } : { x: 0, y: hh * 0.46, w: B.w, h: hh * 0.54 };
+      var kl = kompakt ? 11 : B.klemm(B.w / 50, 11.5, 13.5);
+
+      // ---- Links: Daten und Geraden ----
+      var W = B.welt({ x: [-3, 6], y: [-0.4 - 2.7 * sig, 3.9 + 2.7 * sig], frei: true, bereich: PL, links: 6, rechts: 6, oben: 24, unten: kompakt ? 10 : 20 });
+      function gerade(b, o) { B.linie(W.X(-3), W.Y(b[0] - 3 * b[1]), W.X(6), W.Y(b[0] + 6 * b[1]), o); }
+      B.text('Stichprobe', PL.x + 6, PL.y + 10, { anker: 'l', gr: kl + 1, fett: 680 });
+      B.linie(W.x0, W.y1, W.x1, W.y1, { farbe: 'blei', breite: 1 });
+      XS.forEach(function (x) { B.linie(W.X(x), W.y1, W.X(x), W.y1 + 5, { farbe: 'tinte', breite: 1.2 }); });
+      ctx.save(); ctx.beginPath(); ctx.rect(W.x0, W.y0, W.x1 - W.x0, W.y1 - W.y0); ctx.clip();
+      B.ueberdruck(function () {
+        alt.forEach(function (e) {
+          gerade(e.b, { farbe: 'blau', breite: 1.2, deck: 0.13 });
+          if (s >= 3) gerade(e.c, { farbe: 'rot', breite: 1.2, deck: 0.13 });
+        });
+      });
+      gerade(BETA, { farbe: 'tinte', breite: 1.3, strich: [5, 5] });
+      if (s === 1) XS.forEach(function (x, i) { B.linie(W.X(x), W.Y(BETA[0] + BETA[1] * x), W.X(x), W.Y(akt.y[i]), { farbe: 'blei', breite: 2.5 }); });
+      if (s >= 3) gerade(akt.c, { farbe: 'rot', breite: 2.4 });
+      gerade(akt.b, { farbe: 'blau', breite: 2.4 });
+      XS.forEach(function (x, i) { B.kreis(W.X(x), W.Y(akt.y[i]), 4.2, { fuell: 'weiss', rand: 'tinte', breite: 1.6 }); });
+      ctx.restore();
+
+      // ---- Rechts: Ebene der Schätzwerte ----
+      var rl = kompakt ? 4 : 8, ro = 26, ru = kompakt ? 6 : 20, pw = PR.w - 2 * rl, ph = PR.h - ro - ru, cx = PR.x + rl + pw / 2, cy = PR.y + ro + ph / 2;
+      var kx = pw / 2 / halb[0], ky = ph / 2 / halb[1];
+      function PX(v) { return cx + (v - BETA[0]) * kx; }
+      function PY(v) { return cy - (v - BETA[1]) * ky; }
+      B.text('Schätzwerte', PR.x + rl - 2, PR.y + 10, { anker: 'l', gr: kl + 1, fett: 680 });
+      B.text(kompakt ? 'n = ' + st.n : st.n + ' Stichproben', PR.x + PR.w - rl, PR.y + 10, { anker: 'r', gr: kl, fett: 520 });
+      B.linie(cx - pw / 2, cy, cx + pw / 2, cy, { farbe: 'blei', breite: 1 });
+      B.linie(cx, cy - ph / 2, cx, cy + ph / 2, { farbe: 'blei', breite: 1 });
+      B.text('Achsenabschnitt', cx + pw / 2, cy + ph / 2 + (kompakt ? -8 : 11), { anker: 'r', gr: kl, fett: 520 });
+      B.text('Steigung', cx + 6, cy - ph / 2 + 7, { anker: 'l', gr: kl, fett: 520 });
+
+      ctx.save(); ctx.beginPath(); ctx.rect(cx - pw / 2, cy - ph / 2, pw, ph); ctx.clip();
+      B.ueberdruck(function () {
+        var i, e;
+        if (s === 4) {
+          ctx.fillStyle = B.F.gelb; ctx.globalAlpha = 0.8;
+          for (i = 0; i < pkt.length; i++) { e = pkt[i]; ctx.fillRect(PX(BETA[0] + e.c[0] - e.b[0]) - 1.3, PY(BETA[1] + e.c[1] - e.b[1]) - 1.3, 2.6, 2.6); }
+        }
+        if (s >= 3) {
+          ctx.fillStyle = B.F.rot; ctx.globalAlpha = 0.55;
+          for (i = 0; i < pkt.length; i++) { e = pkt[i]; ctx.fillRect(PX(e.c[0]) - 1.3, PY(e.c[1]) - 1.3, 2.6, 2.6); }
+        }
+        ctx.fillStyle = B.F.blau; ctx.globalAlpha = 0.6;
+        for (i = 0; i < pkt.length; i++) { e = pkt[i]; ctx.fillRect(PX(e.b[0]) - 1.3, PY(e.b[1]) - 1.3, 2.6, 2.6); }
+        ctx.globalAlpha = 1;
+      });
+
+      if (s === 4) {
+        B.pfad(ellipse(kovD, PX, PY), { farbe: 'gelb', breite: 3, zu: true });
+        B.pfad(ellipse(kovC, PX, PY), { farbe: 'rot', breite: 2.2, zu: true });
+        B.pfad(ellipse(kovK, PX, PY), { farbe: 'blau', breite: 2.2, zu: true });
+      }
+      if (s === 3) {
+        // Die beiden Schätzwerte der gezeigten Stichprobe und der Zusatz dazwischen.
+        var bx = PX(akt.b[0]), by = PY(akt.b[1]), qx = PX(akt.c[0]), qy = PY(akt.c[1]);
+        B.linie(bx, by, qx, qy, { farbe: 'tinte', breite: 2 });
+        B.kreis(qx, qy, 5.5, { fuell: 'rot', rand: 'tinte', breite: 1.5 });
+        B.kreis(bx, by, 5.5, { fuell: 'blau', rand: 'tinte', breite: 1.5 });
+        B.marke('zusatz', 'D\\varepsilon', (bx + qx) / 2 + 16, (by + qy) / 2 - 14, { gr: 16, platte: true });
+      } else if (s < 3) {
+        B.kreis(PX(akt.b[0]), PY(akt.b[1]), 5.5, { fuell: 'blau', rand: 'tinte', breite: 1.5 });
+      }
+      if (s === 2 || s === 3) {
+        B.kreis(PX(st.b[0] / st.n), PY(st.b[1] / st.n), 9, { rand: 'tinte', breite: 2.2 });
+        if (s === 3) B.kreis(PX(st.c[0] / st.n), PY(st.c[1] / st.n), 13, { rand: 'rot', breite: 2.2 });
+      }
+      ctx.restore();
+
+      if (s === 5) {
+        // Schatten der beiden Ellipsen in einer Richtung u der Bildebene.
+        var z = B.zeiger, imFeld = z.innen && Math.abs(z.x - cx) < pw / 2 && Math.abs(z.y - cy) < ph / 2 && Math.hypot(z.x - cx, z.y - cy) > 12;
+        var phi = imFeld ? Math.atan2(z.y - cy, z.x - cx) : 0.35 * B.t + 0.5, ux = Math.cos(phi), uy = Math.sin(phi);
+        var bild = function (kov) { return [kov[0] * kx * kx, -kov[1] * kx * ky, kov[2] * ky * ky]; };
+        var sK = bild(kovK), sC = bild(kovC);
+        var schatten = function (q) { return 2 * Math.sqrt(q[0] * ux * ux + 2 * q[1] * ux * uy + q[2] * uy * uy); };
+        var hK = schatten(sK), hC = schatten(sC);
+        var ber = function (q, h) { return [2 * 2 * (q[0] * ux + q[1] * uy) / h, 2 * 2 * (q[1] * ux + q[2] * uy) / h]; }; // Berührpunkt der Tangente senkrecht zu u
+        // Die Balken liegen ausserhalb beider Ellipsen: Abstand = halbe Breite der roten Ellipse quer zu u.
+        var nx = -uy, ny = ux, ab = 2 * Math.sqrt(sC[0] * nx * nx + 2 * sC[1] * nx * ny + sC[2] * ny * ny) + 12, mx = cx + nx * ab, my = cy + ny * ab;
+        ctx.save(); ctx.beginPath(); ctx.rect(PR.x, PR.y + 18, PR.w, PR.h - 18); ctx.clip();
+        B.pfad(ellipse(kovC, PX, PY), { farbe: 'rot', breite: 2.2, zu: true });
+        B.pfad(ellipse(kovK, PX, PY), { farbe: 'blau', breite: 2.2, zu: true });
+        [[sC, hC, 'rot', 0], [sK, hK, 'blau', 7]].forEach(function (g) {
+          var t = ber(g[0], g[1]), ox = mx + nx * g[3], oy = my + ny * g[3];
+          [1, -1].forEach(function (v) {
+            B.linie(cx + v * t[0], cy + v * t[1], ox + v * g[1] * ux, oy + v * g[1] * uy, { farbe: g[2], breite: 1, strich: [3, 4], deck: 0.8 });
+          });
+          B.linie(ox - g[1] * ux, oy - g[1] * uy, ox + g[1] * ux, oy + g[1] * uy, { farbe: g[2], breite: 5 });
+        });
+        B.pfeil(cx, cy, cx + ux * 34, cy + uy * 34, { farbe: 'tinte', breite: 2 });
+        ctx.restore();
+        B.marke('richtung', 'a', cx + ux * 48, cy + uy * 48, { gr: 17, platte: true });
+      }
+      if (s === 4) B.marke('summe', '\\sigma^2CC^{\\mathsf T} = \\sigma^2(X^{\\mathsf T}X)^{-1} + \\sigma^2DD^{\\mathsf T}', cx, cy + ph / 2 - 14, { gr: B.klemm(pw / 22, 12, 17), platte: true });
+
+      // ---- Tabelle der Varianzen ----
+      var schmal = B.w < 600, t0 = B.h - fuss + (kompakt ? 8 : 12), x0 = 6, x1 = B.w * (schmal ? 0.36 : 0.3), x2 = B.w * (schmal ? 0.7 : 0.62), zh = kompakt ? 14 : 17;
+      var vb = [st.bb[0] / st.n - Math.pow(st.b[0] / st.n, 2), st.bb[1] / st.n - Math.pow(st.b[1] / st.n, 2)];
+      var vc = [st.cc[0] / st.n - Math.pow(st.c[0] / st.n, 2), st.cc[1] / st.n - Math.pow(st.c[1] / st.n, 2)];
+      B.text('Varianz', x0, t0, { anker: 'l', gr: kl, fett: 520, farbe: 'blei' });
+      B.text('Achsenabschnitt', x1, t0, { anker: 'l', gr: kl, fett: 520, farbe: 'blei' });
+      B.text('Steigung', x2, t0, { anker: 'l', gr: kl, fett: 520, farbe: 'blei' });
+      B.text('Kleinste Quadrate', x0, t0 + zh, { anker: 'l', gr: kl, fett: 680, farbe: 'blau' });
+      B.text(zahl(vb[0]) + ' (' + zahl(kovK[0]) + ')', x1, t0 + zh, { anker: 'l', gr: kl, fett: 620, farbe: 'blau' });
+      B.text(zahl(vb[1]) + ' (' + zahl(kovK[2]) + ')', x2, t0 + zh, { anker: 'l', gr: kl, fett: 620, farbe: 'blau' });
+      if (s >= 3) {
+        B.text(NAMEN[wahlK.wert], x0, t0 + 2 * zh, { anker: 'l', gr: kl, fett: 680, farbe: 'rot' });
+        B.text(zahl(vc[0]) + ' (' + zahl(kovC[0]) + ')', x1, t0 + 2 * zh, { anker: 'l', gr: kl, fett: 620, farbe: 'rot' });
+        B.text(zahl(vc[1]) + ' (' + zahl(kovC[2]) + ')', x2, t0 + 2 * zh, { anker: 'l', gr: kl, fett: 620, farbe: 'rot' });
+      }
+    }
+  };
+});
+</script>
+</body>
+</html>

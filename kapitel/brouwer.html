@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Der Fixpunktsatz von Brouwer – Zwölf Stufen</title>
+<meta name="description" content="Ein Weg führt zu einem dreifarbigen Dreieck. In immer feineren Netzen kann man sich so einem Fixpunkt nähern.">
+<link rel="icon" href="../assets/winkel.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/buch.css">
+</head>
+<body class="kapitel" data-kapitel="brouwer">
+<noscript>
+  <a href="../index.html#inhalt">Zwölf Stufen · Inhaltsverzeichnis</a>
+  <h1>Der Fixpunktsatz von Brouwer</h1>
+  <p>Für das bewegte Bild und den Formelsatz ist JavaScript nötig. <a href="../index.html#entstehung">Zur Rolle der KI</a></p>
+</noscript>
+
+<article>
+
+<section class="satz" data-name="Fixpunktsatz von Brouwer" data-legende="Jeder Punkt wandert zu seinem Bild $f(x)$. Die gestrichelte Linie ist das Bild des Dreiecksrands. Der weisse Griff ist das Bild des Schwerpunkts $m$ und lässt sich verschieben.">
+<p>Sei $\Delta$ ein abgeschlossenes Dreieck in der Ebene und $f \colon \Delta \to \Delta$ eine stetige Abbildung. Dann gibt es einen Punkt $x \in \Delta$ mit $f(x) = x$.</p>
+</section>
+
+<section>
+<p class="definition" data-name="Baryzentrische Koordinaten">Die Ecken von $\Delta$ seien $e_1$, $e_2$, $e_3$. Jeder Punkt $x \in \Delta$ lässt sich auf genau eine Weise als $x = x_1 e_1 + x_2 e_2 + x_3 e_3$ mit $x_1, x_2, x_3 \ge 0$ und $x_1 + x_2 + x_3 = 1$ schreiben. Die Zahlen $x_i$ heissen baryzentrische Koordinaten von $x$. Sie hängen stetig von $x$ ab. Die Ecke $e_i$ hat die Koordinate $x_i = 1$. Die Seite gegenüber von $e_i$ besteht aus den Punkten mit $x_i = 0$. Die Koordinaten des Bildpunkts $f(x)$ heissen $f_1(x)$, $f_2(x)$, $f_3(x)$.</p>
+<p class="definition" data-name="Triangulierung">Eine Triangulierung von $\Delta$ ist eine Zerlegung in endlich viele kleine Dreiecke, von denen je zwei entweder keinen Punkt, genau eine Ecke oder genau eine ganze Kante gemeinsam haben. Benutzt wird die folgende Eigenschaft. Jede Kante im Inneren von $\Delta$ gehört zu genau zwei kleinen Dreiecken, jede Kante auf dem Rand zu genau einem. Der Beweis des Satzes braucht nur die regelmässige Unterteilung der Feinheit $n$. Sie entsteht, wenn jede Seite in $n$ gleiche Teile geteilt wird und durch die Teilpunkte Parallelen zu den Seiten gezogen werden. Sie besteht aus $n^2$ kleinen Dreiecken, deren Seiten $n$-mal kürzer sind als die von $\Delta$. Für sie ist die Eigenschaft unmittelbar zu sehen.</p>
+</section>
+
+<section class="idee">
+<p>Hätte $f$ keinen Fixpunkt, so würde jeder Punkt von mindestens einer Ecke weggeschoben. Diese Ecke gibt dem Punkt eine von drei Farben. Ein Abzählargument zeigt, dass jede noch so feine Triangulierung ein kleines Dreieck mit allen drei Farben enthält. Dort wird in drei verschiedene Richtungen geschoben, obwohl die Ecken beliebig nah beieinander liegen. Im Grenzwert ist das nur an einem Punkt möglich, der gar nicht bewegt wird.</p>
+</section>
+
+<section>
+<p class="bemerkung" data-name="Vorausgesetzt">Der Satz von Bolzano–Weierstrass besagt, dass jede Folge von Punkten in $\Delta$ eine Teilfolge besitzt, die gegen einen Punkt von $\Delta$ konvergiert.</p>
+</section>
+
+<section class="schritt" data-legende="Eine Färbung, wie sie das Lemma verlangt. Dreifarbige Dreiecke sind gelb. Ein Klick auf eine Ecke ändert ihre Farbe. Die Anzahl der gelben Dreiecke bleibt ungerade.">
+<h3>Das Lemma von Sperner</h3>
+<p class="hilfssatz" data-name="Lemma von Sperner">Die Ecken einer Triangulierung von $\Delta$ seien mit den Farben $1$, $2$, $3$ gefärbt. Die Ecke $e_i$ habe die Farbe $i$. Jede Ecke auf der Seite zwischen $e_i$ und $e_j$ habe die Farbe $i$ oder $j$. Dann ist die Anzahl der kleinen Dreiecke, deren Ecken alle drei Farben tragen, ungerade. Insbesondere gibt es mindestens eines.</p>
+<p>Die Ecken im Inneren von $\Delta$ dürfen beliebig gefärbt sein. Ein kleines Dreieck, dessen Ecken alle drei Farben tragen, heisst dreifarbig. Eine Kante der Triangulierung, deren Endpunkte die Farben $1$ und $2$ tragen, heisst Tür. Im Bild ist die Farbe $1$ blau, die Farbe $2$ rot und die Farbe $3$ grün.</p>
+</section>
+
+<section class="schritt" data-legende="Türen sind die dick gezogenen Kanten zwischen Blau und Rot. Die Zahl in jedem Dreieck zählt seine Türen. Dreifarbige Dreiecke haben genau eine.">
+<h3>Türen zählen</h3>
+<p>Sei $Z$ die Anzahl der Paare aus einem kleinen Dreieck und einer Tür auf seinem Rand. Diese Zahl wird auf zwei Arten bestimmt.</p>
+<p>Zuerst wird nach Dreiecken gezählt. Ein dreifarbiges Dreieck hat genau eine Tür, nämlich die Kante zwischen seinen Ecken der Farben $1$ und $2$. Ein Dreieck mit den Eckenfarben $1, 1, 2$ oder $1, 2, 2$ hat genau zwei Türen. Jedem anderen Dreieck fehlt die Farbe $1$ oder die Farbe $2$, und es hat keine Tür. Ist $D$ die Anzahl der dreifarbigen Dreiecke, so ist $Z - D$ gerade.</p>
+<p>Dann wird nach Türen gezählt. Eine Tür im Inneren von $\Delta$ gehört zu zwei kleinen Dreiecken, eine Tür auf dem Rand zu einem. Ist $R$ die Anzahl der Türen auf dem Rand, so ist $Z - R$ gerade.</p>
+<p>Also ist $D - R$ gerade, und es genügt zu zeigen, dass $R$ ungerade ist. Auf der Seite zwischen $e_2$ und $e_3$ kommen nur die Farben $2$ und $3$ vor, auf der Seite zwischen $e_1$ und $e_3$ nur $1$ und $3$. Dort liegt keine Tür. Auf der Seite von $e_1$ nach $e_2$ kommen nur die Farben $1$ und $2$ vor. Die Türen sind dort genau die Kanten, an denen die Farbe wechselt. Die Seite beginnt mit der Farbe $1$ und endet mit der Farbe $2$, also wechselt die Farbe ungerade oft. Damit ist $R$ ungerade und $D$ ebenfalls. Das Lemma ist bewiesen.</p>
+</section>
+
+<section class="schritt" data-legende="Von jeder Tür am unteren Rand startet ein Weg. Dunkle Wege enden in einem dreifarbigen Dreieck, graue verlassen das Dreieck durch eine andere Randtür.">
+<h3>Der Weg durch die Türen</h3>
+<p>Das Bild zeigt dieselbe Zählung als Weg. Ein Weg betritt $\Delta$ von aussen durch eine Tür auf der Seite $e_1 e_2$. Hat das betretene Dreieck eine zweite Tür, so geht der Weg durch sie in das Nachbardreieck oder nach draussen. Weil kein Dreieck mehr als zwei Türen hat, ist der Weg dadurch festgelegt.</p>
+<p>Der Weg betritt kein Dreieck zweimal durch dieselbe Tür. Zu jedem Paar aus einem Dreieck und der Tür, durch die es betreten wurde, lässt sich nämlich der Schritt davor eindeutig angeben. Käme ein solches Paar zweimal vor, so kämen auch alle Paare davor zweimal vor, zuletzt der Eintritt von aussen. Dieser hat aber keinen Schritt davor. Weil es nur endlich viele Paare gibt, endet der Weg.</p>
+<p>Er endet entweder in einem Dreieck ohne zweite Tür, und das ist ein dreifarbiges Dreieck. Oder er verlässt $\Delta$ durch eine Tür auf der Seite $e_1 e_2$. Rückwärts durchlaufen ist ein solcher Weg der Weg, der bei der Austrittstür beginnt. Die Austrittstür ist nicht die Eintrittstür. Sonst wäre der Weg rückwärts durchlaufen derselbe Weg. In seiner Mitte läge dann ein Dreieck, das durch dieselbe Tür betreten und verlassen wird, oder eine Tür mit demselben Dreieck auf beiden Seiten. Beides kommt nicht vor. Die Wege der zweiten Art verbinden also die Randtüren paarweise. Die Anzahl der Randtüren ist ungerade. Mindestens ein Weg endet deshalb in einem dreifarbigen Dreieck.</p>
+</section>
+
+<section class="schritt" data-legende="Die Farbe einer Ecke nennt die Ecke von $\Delta$, von der $f$ sie wegschiebt. Die kurzen Striche zeigen die Richtung zu $f(x)$. Abbildung, Griff und Feinheit lassen sich ändern.">
+<h3>Eine Färbung aus der Abbildung</h3>
+<p>Angenommen, $f$ hat keinen Fixpunkt. Für jeden Punkt $x \in \Delta$ gilt
+$$f_1(x) + f_2(x) + f_3(x) = 1 = x_1 + x_2 + x_3.$$
+Wäre $f_i(x) \ge x_i$ für alle drei $i$, so müsste dreimal Gleichheit gelten, und $x$ wäre ein Fixpunkt. Es gibt also ein $i$ mit $f_i(x) \lt x_i$. Der Punkt $x$ erhält als Farbe das kleinste solche $i$. Anschaulich schiebt $f$ den Punkt von der Ecke seiner Farbe weg.</p>
+<p>Hat $x$ die Farbe $i$, so ist $x_i \gt f_i(x) \ge 0$. Ein Punkt mit $x_i = 0$ hat also nie die Farbe $i$. Daraus folgen die Bedingungen des Lemmas. Die Ecke $e_i$ hat nur die Koordinate $x_i$ ungleich null und erhält die Farbe $i$. Ein Punkt auf der Seite zwischen $e_i$ und $e_j$ hat die dritte Koordinate null und erhält die Farbe $i$ oder $j$. Die Ecken jeder Triangulierung sind damit so gefärbt, wie es das Lemma verlangt.</p>
+</section>
+
+<section class="schritt" data-legende="Bei feinerer Unterteilung nähern sich dreifarbige Dreiecke der Fixpunktmenge. Die Kreise markieren numerisch gefundene Näherungen.">
+<h3>Immer feinere Dreiecke</h3>
+<p>Für jedes $n \ge 1$ enthält die regelmässige Unterteilung der Feinheit $n$ nach dem Lemma ein dreifarbiges Dreieck. Seine Ecken mit den Farben $1$, $2$, $3$ seien $a^{(n)}$, $b^{(n)}$, $c^{(n)}$. Nach der Färberegel gilt
+$$f_1\big(a^{(n)}\big) \lt a^{(n)}_1, \qquad f_2\big(b^{(n)}\big) \lt b^{(n)}_2, \qquad f_3\big(c^{(n)}\big) \lt c^{(n)}_3.$$</p>
+<p>Nach dem Satz von Bolzano–Weierstrass hat die Folge der $a^{(n)}$ eine Teilfolge, die gegen einen Punkt $x^* \in \Delta$ konvergiert. Die Abstände von $a^{(n)}$ zu $b^{(n)}$ und zu $c^{(n)}$ sind höchstens $d/n$, wobei $d$ die längste Seite von $\Delta$ ist. Entlang derselben Teilfolge konvergieren deshalb auch $b^{(n)}$ und $c^{(n)}$ gegen $x^*$.</p>
+<p>Die Funktionen $f_i$ und die Koordinaten sind stetig. Im Grenzwert werden aus den strikten Ungleichungen die schwachen Ungleichungen
+$$f_1(x^*) \le x^*_1, \qquad f_2(x^*) \le x^*_2, \qquad f_3(x^*) \le x^*_3.$$
+Beide Seiten haben zusammengezählt die Summe $1$. Also gilt dreimal Gleichheit, und $x^*$ ist ein Fixpunkt. Das widerspricht der Annahme. Die Abbildung $f$ hat einen Fixpunkt.</p>
+</section>
+
+<section class="nachsatz">
+<p>Der Satz gilt auch für die Kreisscheibe $K$. Dazu wird $\Delta$ so gewählt, dass der Mittelpunkt von $K$ im Inneren von $\Delta$ liegt. Wird jeder Strahl vom Mittelpunkt aus so gestreckt, dass der Kreisrand auf den Dreiecksrand fällt, so entsteht eine stetige Abbildung $h$ von $K$ auf $\Delta$ mit stetiger Umkehrung. Ist $g \colon K \to K$ stetig, so hat $h \circ g \circ h^{-1}$ einen Fixpunkt $y$ in $\Delta$, und $h^{-1}(y)$ ist ein Fixpunkt von $g$.</p>
+<p>Ein einzelnes dreifarbiges Dreieck muss noch keinen Fixpunkt enthalten. Der letzte Schritt gibt die Teilfolge nicht an und sagt deshalb nicht, wo der Fixpunkt liegt. Der Weg durch die Türen ist dagegen ein Rechenverfahren. Er findet für jede Feinheit ein dreifarbiges Dreieck, und jeder Häufungspunkt dieser Dreiecke ist ein Fixpunkt.</p>
+<p>Die Abbildungen im Bild entstehen aus einer Abbildung der Ebene, gefolgt vom Übergang zum nächstgelegenen Punkt des Dreiecks. Dieser Übergang ist stetig. Ein Fixpunkt kann deshalb auch auf dem Rand liegen, und der Wirbel kann mehrere Fixpunkte haben. Die Suche im Bild startet an ausgewählten Gitterpunkten und verfeinert die besten Treffer. Dabei können Fixpunkte unentdeckt bleiben.</p>
+<p>Emanuel Sperner veröffentlichte das Lemma 1928. Knaster, Kuratowski und Mazurkiewicz leiteten daraus 1929 den Fixpunktsatz her. Brouwer hatte ihn um 1910 mit anderen Mitteln für jede Dimension bewiesen. Der hier gezeigte Beweis überträgt sich auf jede Dimension, wenn Simplizes an die Stelle der Dreiecke treten.</p>
+</section>
+
+</article>
+
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/kapitel.js"></script>
+<script src="../assets/buch.js"></script>
+<script>
+Buch.buehne(function (B) {
+  var ctx = B.ctx, H = Math.sqrt(3) / 2;
+  var ECK = [[0, 0], [1, 0], [0.5, H]], MITTE = [0.5, H / 3], UMKREIS = 1 / Math.sqrt(3);
+  var TINTEN = ['blau', 'rot', 'gruen'];
+  var wuerfel = B.zufall(11);
+
+  // ---------------- Die Abbildung f ----------------
+  var art = 'dreh';
+  var griff = { dreh: [0.62, 0.36], falt: [0.66, 0.2], wirbel: [0.42, 0.33] }; // Bild des Schwerpunkts, je Abbildung
+
+  function bary(p) { var x3 = p[1] / H, x2 = p[0] - 0.5 * x3; return [1 - x2 - x3, x2, x3]; }
+  // Nächstgelegener Punkt des Dreiecks. Diese Abbildung ist stetig.
+  function aufDreieck(p) {
+    var b = bary(p);
+    if (b[0] >= 0 && b[1] >= 0 && b[2] >= 0) return p;
+    var best = null, bd = Infinity;
+    for (var i = 0; i < 3; i++) {
+      var a = ECK[i], c = ECK[(i + 1) % 3], dx = c[0] - a[0], dy = c[1] - a[1];
+      var t = B.klemm(((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy), 0, 1);
+      var q = [a[0] + t * dx, a[1] + t * dy], d = (p[0] - q[0]) * (p[0] - q[0]) + (p[1] - q[1]) * (p[1] - q[1]);
+      if (d < bd) { bd = d; best = q; }
+    }
+    return best;
+  }
+  function f(p) {
+    var g = griff[art], ux = p[0] - MITTE[0], uy = p[1] - MITTE[1], w, s, c, sn;
+    if (art === 'dreh') { w = 1.0; s = 0.62; }
+    else if (art === 'falt') { ux = -Math.abs(ux); w = 0.5; s = 0.85; }
+    else { var r = Math.hypot(ux, uy) / UMKREIS; w = 0.4 + 2.6 * (1 - r) * (1 - r); s = 0.95; }
+    c = Math.cos(w); sn = Math.sin(w);
+    return aufDreieck([g[0] + s * (c * ux - sn * uy), g[1] + s * (sn * ux + c * uy)]);
+  }
+
+  // Fixpunkte für die Markierung im Bild: grobe Suche auf einem Gitter, dann Verfeinern durch Probieren in acht Richtungen.
+  var fix = [], fixSchluessel = '';
+  function rest(p) { var q = f(p); return Math.hypot(q[0] - p[0], q[1] - p[1]); }
+  function sucheFixpunkte() {
+    var key = art + griff[art][0].toFixed(4) + griff[art][1].toFixed(4);
+    if (key === fixSchluessel) return; fixSchluessel = key;
+    var N = 40, kand = [], a, b, i, j;
+    for (b = 0; b <= N; b++) for (a = 0; a <= N - b; a++) { var p = [a / N + 0.5 * b / N, H * b / N]; kand.push([rest(p), p]); }
+    kand.sort(function (x, y) { return x[0] - y[0]; });
+    fix = [];
+    for (i = 0; i < kand.length && i < 40; i++) {
+      var q = kand[i][1].slice(), wert = kand[i][0], h = 1 / N, RICHT = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
+      while (h > 1e-7) {
+        var besser = false;
+        for (j = 0; j < 8; j++) {
+          var t = aufDreieck([q[0] + h * RICHT[j][0], q[1] + h * RICHT[j][1]]), wt = rest(t);
+          if (wt < wert) { wert = wt; q = t; besser = true; }
+        }
+        if (!besser) h /= 2;
+      }
+      if (wert > 1e-5) continue;
+      var neu = true;
+      for (j = 0; j < fix.length; j++) if (Math.hypot(fix[j][0] - q[0], fix[j][1] - q[1]) < 0.02) neu = false;
+      if (neu) fix.push(q);
+    }
+  }
+
+  // ---------------- Triangulierung, Färbung, Türen, Wege ----------------
+  var netz = null, netzSchluessel = '', frei = [], freiN = 0, freiStand = 0;
+  var modus = 'f';   // 'frei': beliebige Färbung nach den Regeln des Lemmas, 'f': Färbung aus der Abbildung
+
+  function erlaubt(a, b, n) {
+    if (a === 0 && b === 0) return [0]; if (a === n) return [1]; if (b === n) return [2];
+    if (b === 0) return [0, 1]; if (a === 0) return [0, 2]; if (a + b === n) return [1, 2];
+    return [0, 1, 2];
+  }
+  function faerbeFrei(n) {
+    frei = []; freiN = n; freiStand++;
+    for (var b = 0; b <= n; b++) for (var a = 0; a <= n - b; a++) frei[b * (n + 1) + a] = wuerfel.wahl(erlaubt(a, b, n));
+  }
+  // Farbe aus f: kleinstes i mit f_i(x) < x_i. Die Koordinaten der Gitterpunkte sind exakt, damit Randpunkte sicher x_i = 0 haben.
+  function farbeAusF(a, b, n) {
+    var x = [(n - a - b) / n, a / n, b / n], fx = bary(f([a / n + 0.5 * b / n, H * b / n])), i;
+    for (i = 0; i < 3; i++) if (fx[i] < x[i] - 1e-9) return i;
+    for (i = 0; i < 3; i++) if (x[i] > 0) return i;
+    return 0;
+  }
+
+  function baue(n) {
+    var key = modus + n + (modus === 'frei' ? 'v' + freiStand : art + griff[art][0].toFixed(4) + griff[art][1].toFixed(4));
+    if (key === netzSchluessel) return; netzSchluessel = key;
+    if (modus === 'frei' && freiN !== n) { faerbeFrei(n); netzSchluessel = modus + n + 'v' + freiStand; }
+    var pos = [], farb = [], dreiecke = [], kanten = new Map(), a, b, i;
+    function idx(p, q) { return q * (n + 1) + p; }
+    for (b = 0; b <= n; b++) for (a = 0; a <= n - b; a++) {
+      i = idx(a, b); pos[i] = [a / n + 0.5 * b / n, H * b / n];
+      farb[i] = modus === 'frei' ? frei[i] : farbeAusF(a, b, n);
+    }
+    function dreieck(v) {
+      var t = { v: v, k: [], tuer: [false, false, false], zahl: 0, drei: false, mx: 0, my: 0 }, ti = dreiecke.length, e;
+      for (e = 0; e < 3; e++) {
+        var p = v[e], q = v[(e + 1) % 3], kk = p < q ? p * 4096 + q : q * 4096 + p, ka = kanten.get(kk);
+        if (!ka) { ka = { p: p, q: q, d: [], tuer: (farb[p] === 0 && farb[q] === 1) || (farb[p] === 1 && farb[q] === 0) }; kanten.set(kk, ka); }
+        ka.d.push(ti); t.k[e] = ka; t.tuer[e] = ka.tuer; if (ka.tuer) t.zahl++;
+        t.mx += pos[p][0] / 3; t.my += pos[p][1] / 3;
+      }
+      t.drei = farb[v[0]] !== farb[v[1]] && farb[v[1]] !== farb[v[2]] && farb[v[0]] !== farb[v[2]];
+      dreiecke.push(t);
+    }
+    for (b = 0; b < n; b++) for (a = 0; a < n - b; a++) {
+      dreieck([idx(a, b), idx(a + 1, b), idx(a, b + 1)]);
+      if (a + b <= n - 2) dreieck([idx(a + 1, b), idx(a + 1, b + 1), idx(a, b + 1)]);
+    }
+    // Wege: von jeder Randtür durch die Türen, bis ein Dreieck keine zweite hat oder der Weg wieder hinausführt.
+    var wege = [], rand = [], D = 0;
+    dreiecke.forEach(function (t) { if (t.drei) D++; });
+    kanten.forEach(function (ka) { if (ka.tuer && ka.d.length === 1) rand.push(ka); });
+    rand.sort(function (x, y) { return pos[x.p][0] - pos[y.p][0]; });
+    var benutzt = new Set();
+    function mitte(ka) { return [(pos[ka.p][0] + pos[ka.q][0]) / 2, (pos[ka.p][1] + pos[ka.q][1]) / 2]; }
+    rand.forEach(function (start) {
+      if (benutzt.has(start)) return;
+      var m = mitte(start), pk = [[m[0], m[1] - 0.11], m], ti = start.d[0], durch = start, endet = 'ziel', schutz = 0;
+      while (schutz++ < dreiecke.length + 3) {
+        var t = dreiecke[ti], weiter = null, e;
+        pk.push([t.mx, t.my]);
+        for (e = 0; e < 3; e++) if (t.k[e].tuer && t.k[e] !== durch) weiter = t.k[e];
+        if (!weiter) break;
+        var mm = mitte(weiter); pk.push(mm);
+        if (weiter.d.length === 1) { pk.push([mm[0], mm[1] - 0.11]); benutzt.add(weiter); endet = 'aus'; break; }
+        ti = weiter.d[0] === ti ? weiter.d[1] : weiter.d[0]; durch = weiter;
+      }
+      var lang = 0, i2; for (i2 = 1; i2 < pk.length; i2++) lang += Math.hypot(pk[i2][0] - pk[i2 - 1][0], pk[i2][1] - pk[i2 - 1][1]);
+      wege.push({ pk: pk, endet: endet, lang: lang });
+    });
+    netz = { n: n, pos: pos, farb: farb, dreiecke: dreiecke, kanten: kanten, wege: wege, rand: rand, D: D };
+  }
+
+  // ---------------- Bedienung ----------------
+  var selbst = false;  // die Feinheit läuft in Schritt 5 von selbst hoch
+  var rn = B.regler('Feinheit n', { min: 2, max: 40, wert: 5, bei: function () { selbst = false; weg.wert = B.schritt === 3 ? 0 : weg.wert; } });
+  var wa = B.wahl('Abbildung', [['dreh', 'Drehstreckung'], ['falt', 'Faltung'], ['wirbel', 'Wirbel']], 'dreh', function (v) { art = v; });
+  var neu = B.knopf('Zufällig färben', function () { faerbeFrei(nJetzt()); weg.wert = 0; });
+  var weg = B.lauf(0, 0.42);  // Fortschritt der Wege, 0 bis 1
+  var W = null, greif = false;
+
+  function nJetzt() { return modus === 'frei' ? Math.min(rn.wert, 12) : rn.wert; }
+  function griffOrt() { return aufDreieck(griff[art]); }
+
+  B.bei({
+    runter: function (p) {
+      if (!W || modus !== 'f') return false;
+      var g = W.p(griffOrt()); greif = B.nah(p, g[0], g[1], 26); return greif;
+    },
+    zieh: function (p) { if (greif) griff[art] = aufDreieck(W.inv(p.x, p.y)); },
+    hoch: function () { greif = false; },
+    beweg: function (p) {
+      if (!W) return;
+      if (modus === 'f') { var g = W.p(griffOrt()); B.cursor(B.nah(p, g[0], g[1], 26) ? 'move' : ''); }
+      else B.cursor('pointer');
+    },
+    klick: function (p) {
+      if (!W || modus !== 'frei' || !netz) return false;
+      var n = netz.n, best = -1, bd = W.L(0.5 / n), a, b;
+      for (b = 0; b <= n; b++) for (a = 0; a <= n - b; a++) {
+        var q = W.p(netz.pos[b * (n + 1) + a]), d = Math.hypot(q[0] - p.x, q[1] - p.y);
+        if (d < bd) { bd = d; best = b * (n + 1) + a; }
+      }
+      if (best < 0) return false;
+      var bb = Math.floor(best / (n + 1)), aa = best - bb * (n + 1), er = erlaubt(aa, bb, n);
+      frei[best] = er[(er.indexOf(frei[best]) + 1) % er.length]; freiStand++; weg.wert = 0;
+      return true;
+    }
+  });
+
+  function zeichneWeg(w, anteil, dick) {
+    var ziel = w.lang * anteil, weit = 0, pk = [W.p(w.pk[0])], i;
+    for (i = 1; i < w.pk.length; i++) {
+      var l = Math.hypot(w.pk[i][0] - w.pk[i - 1][0], w.pk[i][1] - w.pk[i - 1][1]);
+      if (weit + l >= ziel) { var t = l > 0 ? (ziel - weit) / l : 1; pk.push(W.p([B.lerp(w.pk[i - 1][0], w.pk[i][0], t), B.lerp(w.pk[i - 1][1], w.pk[i][1], t)])); break; }
+      pk.push(W.p(w.pk[i])); weit += l;
+    }
+    var am = w.endet === 'ziel';
+    B.pfad(pk, { farbe: am ? 'tinte' : 'blei', breite: am ? dick : dick * 0.8 });
+    var e = pk[pk.length - 1];
+    if (am) B.kreis(e[0], e[1], dick * 1.5, { fuell: 'tinte' });
+  }
+
+  return {
+    schritt: function (s, vorher) {
+      var gruppe = function (k) { return k === 0 ? 0 : k <= 3 ? 1 : k; };
+      modus = s >= 1 && s <= 3 ? 'frei' : 'f';
+      if (gruppe(s) !== gruppe(vorher) || s === vorher) {
+        if (s >= 1 && s <= 3) rn.wert = 5;
+        if (s === 4) rn.wert = 12;
+        if (s === 5) { rn.wert = B.bewegt ? 12 : 40; selbst = B.bewegt; }
+      }
+      if (s !== 5) selbst = false;
+      weg.ziel = s >= 3 ? 1 : 0;
+      if (s === 3) weg.wert = 0; else if (s > 3) weg.wert = 1;
+      rn.zeige(s >= 1); wa.zeige(modus === 'f'); neu.zeige(modus === 'frei');
+    },
+    zeichne: function () {
+      var s = B.schritt, i;
+      if (selbst) {
+        var nn = Math.round(B.lerp(12, 40, B.ease.io(B.klemm((B.ts - 0.6) / 6, 0, 1))));
+        if (!B.bewegt) nn = 40;
+        if (nn !== rn.wert) rn.wert = nn;
+        if (nn === 40) selbst = false;
+      }
+      W = B.welt({ x: [-0.07, 1.07], y: [-0.15, H + 0.06], rand: 8, unten: 40 });
+      var umriss = ECK.map(W.p), text = '';
+
+      if (s === 0) {
+        // Die Abbildung in Bewegung: Punkte eines Gitters wandern zu ihren Bildern.
+        var rb = [], k;
+        for (i = 0; i < 3; i++) for (k = 0; k < 50; k++) {
+          var t0 = k / 50, a0 = ECK[i], c0 = ECK[(i + 1) % 3];
+          rb.push(W.p(f([B.lerp(a0[0], c0[0], t0), B.lerp(a0[1], c0[1], t0)])));
+        }
+        B.pfad(rb, { zu: true, farbe: 'blei', breite: 1.3, strich: [4, 4] });
+        B.pfad(umriss, { zu: true, farbe: 'tinte', breite: 2 });
+        var m = 7, takt = (B.t * 0.45) % 1.7, gang = B.bewegt ? B.ease.io(B.klemm(takt / 1.1, 0, 1)) : 1, aa, bb;
+        for (bb = 0; bb <= m; bb++) for (aa = 0; aa <= m - bb; aa++) {
+          var p = [aa / m + 0.5 * bb / m, H * bb / m], q = f(p), P = W.p(p), Z = W.p([B.lerp(p[0], q[0], gang), B.lerp(p[1], q[1], gang)]);
+          B.linie(P[0], P[1], Z[0], Z[1], { farbe: 'blau', breite: 1, deck: 0.35 });
+          B.kreis(P[0], P[1], 2, { fuell: 'blei' });
+          B.kreis(Z[0], Z[1], 3.6, { fuell: 'blau' });
+        }
+        text = '';
+      } else {
+        baue(nJetzt());
+        var n = netz.n, zelle = W.L(1 / n), grob = n <= 14;
+        // Dreifarbige Dreiecke.
+        ctx.fillStyle = B.F.gelb;
+        netz.dreiecke.forEach(function (t) {
+          if (!t.drei) return;
+          ctx.beginPath();
+          for (var e = 0; e < 3; e++) { var q = W.p(netz.pos[t.v[e]]); if (e) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); }
+          ctx.closePath(); ctx.fill();
+        });
+        // Kanten, Türen dick.
+        var zeigeTueren = s === 2 || s === 3;
+        ctx.strokeStyle = B.a('tinte', grob ? 0.55 : 0.3); ctx.lineWidth = grob ? 1 : 0.6; ctx.beginPath();
+        netz.kanten.forEach(function (ka) { var p = W.p(netz.pos[ka.p]), q = W.p(netz.pos[ka.q]); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); });
+        ctx.stroke();
+        if (zeigeTueren) {
+          ctx.strokeStyle = B.F.tinte; ctx.lineWidth = B.klemm(zelle * 0.075, 2, 5); ctx.beginPath();
+          netz.kanten.forEach(function (ka) { if (!ka.tuer) return; var p = W.p(netz.pos[ka.p]), q = W.p(netz.pos[ka.q]); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); });
+          ctx.stroke();
+        }
+        B.pfad(umriss, { zu: true, farbe: 'tinte', breite: 2 });
+        // Türenzahl je Dreieck.
+        if (s === 2 && zelle > 34) netz.dreiecke.forEach(function (t) {
+          B.text(String(t.zahl), W.X(t.mx), W.Y(t.my), { gr: B.klemm(zelle * 0.2, 10, 15), fett: 700, deck: t.zahl ? 1 : 0.35 });
+        });
+        // Wege.
+        if (weg.wert > 0.001) {
+          netz.wege.forEach(function (w) { zeichneWeg(w, weg.wert, grob ? 2.6 : 1.5); });
+        }
+        if (s >= 2) netz.rand.forEach(function (ka) {
+          var mx = W.X((netz.pos[ka.p][0] + netz.pos[ka.q][0]) / 2);
+          if (weg.wert < 0.001) B.pfeil(mx, W.Y(-0.11), mx, W.Y(-0.02), { farbe: 'tinte', breite: 1.6, kopf: 7 });
+        });
+        // Richtung zu f(x) an jeder Ecke.
+        if (modus === 'f' && n <= 16) {
+          netz.pos.forEach(function (p, j) {
+            if (!p) return;
+            var q = f(p), dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy);
+            if (l < 1e-9) return;
+            var k = Math.min(l, 0.42 / n) / l, P = W.p(p), Z = W.p([p[0] + dx * k, p[1] + dy * k]);
+            B.linie(P[0], P[1], Z[0], Z[1], { farbe: TINTEN[netz.farb[j]], breite: 2 });
+          });
+        }
+        // Ecken in ihren Farben.
+        var rad = B.klemm(zelle * 0.15, 1.7, 7);
+        for (var c = 0; c < 3; c++) {
+          ctx.fillStyle = B.farbe(TINTEN[c]); ctx.beginPath();
+          netz.pos.forEach(function (p, j) { if (!p || netz.farb[j] !== c) return; var q = W.p(p); ctx.moveTo(q[0] + rad, q[1]); ctx.arc(q[0], q[1], rad, 0, 6.2832); });
+          ctx.fill();
+        }
+        var enden = netz.wege.filter(function (w) { return w.endet === 'ziel'; }).length;
+        if (s === 1) text = 'Dreifarbige Dreiecke: ' + netz.D;
+        else if (s === 2) text = 'Türen am Rand: ' + netz.rand.length + ', dreifarbige Dreiecke: ' + netz.D;
+        else if (s === 3) text = netz.wege.length + (netz.wege.length === 1 ? ' Weg, ' : ' Wege, ') + enden + (enden === 1 ? ' endet' : ' enden') + ' in einem dreifarbigen Dreieck';
+        else text = 'Feinheit n = ' + n + ', dreifarbige Dreiecke: ' + netz.D;
+      }
+
+      // Namen der Ecken.
+      B.marke('e1', 'e_1', umriss[0][0] - 12, umriss[0][1] + 13, { gr: 16 });
+      B.marke('e2', 'e_2', umriss[1][0] + 12, umriss[1][1] + 13, { gr: 16 });
+      B.marke('e3', 'e_3', umriss[2][0] + 16, umriss[2][1] - 2, { gr: 16 });
+
+      // Schwerpunkt, Griff und Fixpunkte.
+      if (modus === 'f') {
+        var g = W.p(griffOrt()), mm = W.p(MITTE);
+        if (s === 5) {
+          sucheFixpunkte();
+          fix.forEach(function (q, j) {
+            var P = W.p(q);
+            B.kreis(P[0], P[1], 12, { rand: 'tinte', breite: 2.2 });
+            B.linie(P[0] - 18, P[1], P[0] - 7, P[1], { breite: 2 }); B.linie(P[0] + 7, P[1], P[0] + 18, P[1], { breite: 2 });
+            B.linie(P[0], P[1] - 18, P[0], P[1] - 7, { breite: 2 }); B.linie(P[0], P[1] + 7, P[0], P[1] + 18, { breite: 2 });
+            if (j === 0) B.marke('fix', 'f(x) \\approx x', P[0] + 22, P[1] - 22, { gr: 16, anker: 'l', platte: true });
+          });
+        }
+        B.pfeil(mm[0], mm[1], g[0], g[1], { farbe: 'tinte', breite: 1.5, kopf: 8, deck: 0.8 });
+        B.kreis(mm[0], mm[1], 3.5, { fuell: 'tinte' });
+        B.kreis(g[0], g[1], greif ? 9 : 7, { fuell: 'weiss', rand: 'tinte', breite: 2 });
+        if (s === 0 || s === 4) {
+          B.marke('m', 'm', mm[0] - 14, mm[1] + 14, { gr: 16, platte: true });
+          B.marke('fm', 'f(m)', g[0] + 13, g[1] - 15, { gr: 16, anker: 'l', platte: true });
+        }
+      }
+      if (text) B.marke('text', text, B.w / 2, B.h - 18, { text: true, gr: B.klemm(B.w / 34, 13, 16) });
+    }
+  };
+});
+</script>
+</body>
+</html>

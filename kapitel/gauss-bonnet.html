@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Der Satz von Gauss–Bonnet – Zwölf Stufen</title>
+<meta name="description" content="Ein Vektor, der parallel um ein Flächenstück getragen wird, dreht sich um die eingeschlossene Krümmung.">
+<link rel="icon" href="../assets/winkel.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/buch.css">
+</head>
+<body class="kapitel" data-kapitel="gauss-bonnet">
+<noscript>
+  <a href="../index.html#inhalt">Zwölf Stufen · Inhaltsverzeichnis</a>
+  <h1>Der Satz von Gauss–Bonnet</h1>
+  <p>Für das bewegte Bild und den Formelsatz ist JavaScript nötig. <a href="../index.html#entstehung">Zur Rolle der KI</a></p>
+</noscript>
+
+<article>
+
+<section class="satz" data-name="Satz von Gauss–Bonnet" data-legende="Rot bedruckt sind Stellen mit positiver Krümmung, blau solche mit negativer. Der Regler drückt eine Beule in die Fläche. Die Summe der Winkeldefekte $\delta_v$ des Netzes bleibt dabei gleich.">
+<p>Sei $S \subset \mathbb{R}^3$ eine kompakte, orientierte, glatte Fläche ohne Rand mit der Gauss-Krümmung $K$. Dann gilt
+$$\int_S K\,dA = 2\pi\,\chi(S).$$
+Dabei ist $\chi(S) = V - E + F$ die Euler-Charakteristik, berechnet aus den Anzahlen der Ecken, Kanten und Dreiecke einer Triangulierung von $S$.</p>
+</section>
+
+<section>
+<p class="hilfssatz" data-name="Lokale Fassung">Sei $R \subset S$ ein kompaktes Gebiet, das zu einer Kreisscheibe homöomorph ist und im Definitionsbereich eines orthonormalen Tangentialrahmens liegt. Sein Rand sei stückweise glatt mit den Aussenwinkeln $\varepsilon_1, \dots, \varepsilon_m$ und der geodätischen Krümmung $\kappa_g$. Dann gilt
+$$\int_R K\,dA + \int_{\partial R} \kappa_g\,ds + \sum_{j=1}^{m} \varepsilon_j = 2\pi.$$</p>
+</section>
+
+<section>
+<p class="definition">Das Einheitsnormalenfeld $n$ legt die Orientierung von $S$ fest. Die Weingarten-Abbildung im Punkt $p$ ist $L_p = -dn_p$, eine lineare Abbildung der Tangentialebene $T_pS$ in sich. Die Gauss-Krümmung ist $K(p) = \det L_p$. In zwei Dimensionen ändert das Vorzeichen die Determinante nicht, also ist auch $K(p) = \det dn_p$. Für eine nach der Bogenlänge parametrisierte Kurve $\gamma$ auf $S$ mit der Tangente $T = \gamma'$ ist die geodätische Krümmung
+$$\kappa_g = \langle T',\, n \times T\rangle.$$
+Der Vektor $n \times T$ entsteht aus $T$ durch eine Vierteldrehung nach links in der Tangentialebene. Der Rand eines Gebiets wird so durchlaufen, dass $n \times T$ ins Gebiet zeigt. Der Aussenwinkel $\varepsilon_j \in (-\pi, \pi)$ an einer Ecke ist der Winkel, um den die Tangente dort springt. Eine Drehung nach links zählt positiv.</p>
+</section>
+
+<section class="idee">
+<p>Auf einem kleinen Flächenstück lässt sich ein Paar zueinander senkrechter Einheitsvektorfelder wählen. Eine 1-Form $\omega$ misst, wie stark sich dieser Rahmen von Punkt zu Punkt dreht. Ihre äussere Ableitung ist bis aufs Vorzeichen die Krümmung. Der Satz von Stokes macht daraus eine Aussage über den Rand des Flächenstücks, und dort erscheint die geodätische Krümmung. Auf einer geschlossenen Fläche heben sich die Randbeiträge benachbarter Dreiecke auf. Übrig bleibt eine Abzählung von Ecken, Kanten und Dreiecken.</p>
+</section>
+
+<section>
+<div class="bemerkung" data-name="Vorausgesetzt">
+<p>Der Beweis rechnet mit Differenzialformen auf Flächen, also mit der äusseren Ableitung $d$, dem Keilprodukt und der Regel $d(df) = 0$. Vier Ergebnisse werden ohne Beweis benutzt.</p>
+<ul>
+<li>Satz von Stokes. Sei $R \subset S$ ein kompaktes Gebiet mit stückweise glattem Rand und $\alpha$ eine glatte 1-Form auf einer Umgebung von $R$. Wird der Rand so durchlaufen, dass $R$ links liegt, so gilt $\int_{\partial R} \alpha = \int_R d\alpha$.</li>
+<li>Umlaufsatz von Hopf. Sei $R$ homöomorph zu einer Kreisscheibe mit einfach geschlossener, stückweise glatter Randkurve, und sei $(e_1, e_2)$ ein orthonormaler Rahmen mit $e_1 \times e_2 = n$ auf einer Umgebung von $R$. Auf jedem glatten Randstück sei $\varphi$ eine stetige Wahl des Winkels von $e_1$ zur Tangente $T$. Dann ist $\int_{\partial R} d\varphi + \sum_j \varepsilon_j = 2\pi$. Das Integral ist die Summe der Zuwächse von $\varphi$ über die Randstücke.</li>
+<li>Triangulierungen. Eine Triangulierung zerlegt $S$ in endlich viele Dreiecke mit glatten Kanten. Jedes ist homöomorph zu einem ebenen Dreieck. Die Kanten eines Dreiecks schliessen an jeder Ecke einen Innenwinkel zwischen $0$ und $2\pi$ ein, und die Innenwinkel aller Dreiecke an einer Ecke ergeben zusammen $2\pi$. Zwei Dreiecke haben eine gemeinsame Kante, eine gemeinsame Ecke oder keinen gemeinsamen Punkt, und jede Kante gehört zu genau zwei Dreiecken. Zu jeder Überdeckung von $S$ durch offene Mengen gibt es eine Triangulierung, in der jedes Dreieck ganz in einer dieser Mengen liegt.</li>
+<li>Die Zahl $V - E + F$ ist für alle Triangulierungen von $S$ dieselbe.</li>
+</ul>
+</div>
+</section>
+
+<section class="schritt" data-legende="Ein Rahmen auf der Kugel. Das Feld $e_1$ (blau) zeigt nach Süden, das Feld $e_2$ (rot) nach Osten. An den beiden Polen ist dieser Rahmen nicht erklärt.">
+<h3>Ein Rahmen und seine Formen</h3>
+<p>Um jeden Punkt von $S$ gibt es eine offene Menge $U \subset S$ mit glatten Tangentialfeldern $e_1$ und $e_2$, die in jedem Punkt orthonormal sind und $e_1 \times e_2 = n$ erfüllen. Sie entstehen aus den Koordinatenfeldern einer lokalen Parametrisierung durch das Verfahren von Gram–Schmidt, wenn nötig nach einem Vorzeichenwechsel von $e_2$. Ein solches Paar heisst hier ein Rahmen auf $U$.</p>
+<p>Die dualen 1-Formen sind $\theta^1(v) = \langle v, e_1\rangle$ und $\theta^2(v) = \langle v, e_2\rangle$ für Tangentialvektoren $v$. Die Flächenform ist $dA = \theta^1 \wedge \theta^2$.</p>
+<p>Die Felder $e_1$, $e_2$ und $n$ sind Abbildungen von $U$ nach $\mathbb{R}^3$. Ihre Differenziale sind 1-Formen mit Werten in $\mathbb{R}^3$. Aus ihnen entstehen drei gewöhnliche 1-Formen,
+$$\omega = \langle de_1, e_2\rangle,\qquad \omega_{13} = \langle de_1, n\rangle,\qquad \omega_{23} = \langle de_2, n\rangle.$$
+Ableiten von $\langle e_1, e_1\rangle = 1$ ergibt $\langle de_1, e_1\rangle = 0$. Ableiten von $\langle e_1, e_2\rangle = 0$ ergibt $\langle de_2, e_1\rangle = -\omega$. Auf dieselbe Weise folgen $\langle de_2, e_2\rangle = 0$, $\langle dn, n\rangle = 0$, $\langle dn, e_1\rangle = -\omega_{13}$ und $\langle dn, e_2\rangle = -\omega_{23}$. Zerlegt nach der Orthonormalbasis $(e_1, e_2, n)$ heisst das
+$$de_1 = \omega\,e_2 + \omega_{13}\,n,\qquad de_2 = -\omega\,e_1 + \omega_{23}\,n,\qquad dn = -\omega_{13}\,e_1 - \omega_{23}\,e_2.$$
+Die Form $\omega$ heisst Zusammenhangsform des Rahmens. Sie gibt an, wie schnell sich $e_1$ innerhalb der Tangentialebene auf $e_2$ zu dreht.</p>
+</section>
+
+<section class="schritt" data-legende="Für das gelbe Feld $R$ stimmt das Randintegral von $\omega$ mit dem negativen Integral der Krümmung überein. Die beiden weissen Ecken lassen sich verschieben.">
+<h3>Die Strukturgleichung</h3>
+<p>Jede Komponente von $e_1$ ist eine glatte Funktion auf $U$, also ist $d(de_1) = 0$. Für eine 1-Form $\alpha$ und eine vektorwertige Funktion $f$ gilt die Produktregel $d(\alpha f) = d\alpha\,f - \alpha \wedge df$. Angewandt auf $de_1 = \omega\,e_2 + \omega_{13}\,n$ ergibt sie
+$$0 = d\omega\,e_2 - \omega \wedge de_2 + d\omega_{13}\,n - \omega_{13} \wedge dn.$$
+Einsetzen von $de_2$ und $dn$ aus Schritt 1 liefert wegen $\omega \wedge \omega = 0$ und $\omega_{13} \wedge \omega_{13} = 0$
+$$0 = \bigl(d\omega + \omega_{13} \wedge \omega_{23}\bigr)\,e_2 + \bigl(d\omega_{13} - \omega \wedge \omega_{23}\bigr)\,n.$$
+Der Koeffizient von $e_2$ verschwindet. Das ist die Gleichung $d\omega = -\,\omega_{13} \wedge \omega_{23}$.</p>
+<p>Die rechte Seite ist die Krümmung. Nach Schritt 1 ist $dn(v) = -\omega_{13}(v)\,e_1 - \omega_{23}(v)\,e_2$ für jeden Tangentialvektor $v$. Bezüglich der Basis $(e_1, e_2)$ hat $dn$ deshalb die Matrix
+$$-\begin{pmatrix} \omega_{13}(e_1) & \omega_{13}(e_2) \\ \omega_{23}(e_1) & \omega_{23}(e_2) \end{pmatrix}.$$
+Ihre Determinante ist
+$$K = \omega_{13}(e_1)\,\omega_{23}(e_2) - \omega_{13}(e_2)\,\omega_{23}(e_1) = (\omega_{13} \wedge \omega_{23})(e_1, e_2).$$
+Eine 2-Form $\beta$ auf der Fläche ist durch ihren Wert auf dem Paar $(e_1, e_2)$ bestimmt, denn $\beta = \beta(e_1, e_2)\,\theta^1 \wedge \theta^2$. Daraus folgt $\omega_{13} \wedge \omega_{23} = K\,dA$ und
+$$d\omega = -K\,dA.$$</p>
+<p class="bemerkung" data-name="Beispiel">Auf der Einheitskugel mit der Poldistanz $\vartheta$ und der Länge $\lambda$ zeige $e_1$ nach Süden und $e_2$ nach Osten. Eine direkte Rechnung ergibt $\omega = \cos\vartheta\,d\lambda$ und $dA = \sin\vartheta\,d\vartheta \wedge d\lambda$. Also ist $d\omega = -\sin\vartheta\,d\vartheta \wedge d\lambda = -dA$, in Übereinstimmung mit $K = 1$.</p>
+</section>
+
+<section class="schritt" data-legende="Ein Punkt läuft um den Rand von $R$. Der Winkel $\varphi$ von $e_1$ zur Tangente $T$ ändert sich auf keinem der vier Randstücke. Die geodätische Krümmung stammt hier allein aus $\omega$.">
+<h3>Geodätische Krümmung im Rahmen</h3>
+<p>Sei $\gamma$ eine nach der Bogenlänge parametrisierte Kurve in $U$. Ihre Tangente lässt sich als $T = \cos\varphi\,e_1 + \sin\varphi\,e_2$ schreiben, mit einer glatten Funktion $\varphi$ längs der Kurve. Wegen $n \times e_1 = e_2$ und $n \times e_2 = -e_1$ ist $n \times T = -\sin\varphi\,e_1 + \cos\varphi\,e_2$. Ableiten nach der Bogenlänge ergibt
+$$T' = \varphi'\,\bigl(-\sin\varphi\,e_1 + \cos\varphi\,e_2\bigr) + \cos\varphi\,e_1' + \sin\varphi\,e_2'.$$
+Dabei ist $e_i' = de_i(\gamma')$. Nach Schritt 1 gilt $\langle e_1', e_2\rangle = \omega(\gamma')$ und $\langle e_2', e_1\rangle = -\omega(\gamma')$, während $\langle e_1', e_1\rangle$ und $\langle e_2', e_2\rangle$ verschwinden. Das Skalarprodukt von $T'$ mit $n \times T$ ist deshalb
+$$\kappa_g = \varphi' + \cos^2\!\varphi\;\omega(\gamma') + \sin^2\!\varphi\;\omega(\gamma') = \varphi' + \omega(\gamma').$$
+Als Gleichung zwischen 1-Formen längs der Kurve lautet das
+$$\kappa_g\,ds = d\varphi + \omega.$$
+Die geodätische Krümmung ist damit die Summe zweier Drehgeschwindigkeiten. Der erste Summand misst, wie sich die Tangente gegenüber dem Rahmen dreht. Der zweite misst, wie sich der Rahmen selbst dreht.</p>
+</section>
+
+<section class="schritt" data-legende="Krümmung, geodätische Krümmung und die vier Aussenwinkel des Feldes ergeben zusammen $2\pi$.">
+<h3>Die lokale Formel</h3>
+<p>Sei $R \subset U$ ein Gebiet wie in der lokalen Fassung. Auf jedem glatten Randstück gilt Schritt 3. Die Summe über alle Randstücke ist
+$$\int_{\partial R} \kappa_g\,ds = \int_{\partial R} d\varphi + \int_{\partial R} \omega.$$
+Nach dem Umlaufsatz ist $\int_{\partial R} d\varphi = 2\pi - \sum_j \varepsilon_j$. Der Satz von Stokes und Schritt 2 ergeben
+$$\int_{\partial R} \omega = \int_R d\omega = -\int_R K\,dA.$$
+Einsetzen liefert die lokale Fassung,
+$$\int_R K\,dA + \int_{\partial R} \kappa_g\,ds + \sum_j \varepsilon_j = 2\pi.$$
+In dieser Gleichung kommt der Rahmen nicht mehr vor. Krümmung, geodätische Krümmung und Aussenwinkel sind ohne ihn erklärt.</p>
+<p class="bemerkung" data-name="Probe">Auf der Einheitskugel sei $R$ das Feld zwischen den Breitenkreisen $\vartheta_1 \lt \vartheta_2$ und zwei Meridianen im Längenabstand $\lambda_0$. Seine Fläche ist $\lambda_0(\cos\vartheta_1 - \cos\vartheta_2)$. Die Meridiane sind Grosskreise und haben $\kappa_g = 0$. Auf den Breitenkreisen ist $\varphi$ konstant, also $\kappa_g\,ds = \omega = \cos\vartheta\,d\lambda$. Der südliche Rand wird nach Osten durchlaufen und trägt $\lambda_0\cos\vartheta_2$ bei. Der nördliche wird nach Westen durchlaufen und trägt $-\lambda_0\cos\vartheta_1$ bei. Die vier Aussenwinkel sind rechte Winkel. Die Summe ist
+$$\lambda_0(\cos\vartheta_1 - \cos\vartheta_2) + \lambda_0(\cos\vartheta_2 - \cos\vartheta_1) + 4\cdot\tfrac{\pi}{2} = 2\pi.$$</p>
+</section>
+
+<section class="schritt" data-legende="Der rote Pfeil wird parallel um ein Dreieck aus Grosskreisbögen getragen. Er kommt um den Winkelüberschuss gedreht zurück. Die Ecken lassen sich verschieben.">
+<h3>Paralleltransport</h3>
+<p>Ein tangentiales Einheitsvektorfeld $X$ längs einer Kurve $\gamma$ heisst parallel, wenn seine Ableitung $X'$ keinen Anteil in der Tangentialebene hat. Von der Fläche aus gesehen dreht sich $X$ dann nicht. Mit $X = \cos\psi\,e_1 + \sin\psi\,e_2$ ergibt dieselbe Rechnung wie in Schritt 3
+$$\langle X',\, n \times X\rangle = \psi' + \omega(\gamma').$$
+Der Anteil von $X'$ in Richtung $X$ verschwindet ohnehin, weil $X$ die Länge $1$ hat. Das Feld ist also genau dann parallel, wenn längs der Kurve $d\psi = -\omega$ gilt.</p>
+<p>Wird $X$ einmal parallel um den Rand von $R$ getragen, so ändert sich sein Winkel zum Rahmen um
+$$\Delta\psi = -\int_{\partial R} \omega = \int_R K\,dA.$$
+Der Rahmen ist am Ende des Umlaufs derselbe wie am Anfang. Der Vektor kommt deshalb um den Winkel $\int_R K\,dA$ nach links gedreht zurück. Das Integral der Krümmung über ein Flächenstück ist also die Drehung, die ein Vektor beim parallelen Umlauf um dessen Rand erfährt.</p>
+<p>Eine Kurve mit $\kappa_g = 0$ heisst Geodätische. Nach Schritt 3 ist das genau dann der Fall, wenn ihre Tangente parallel ist. Auf der Einheitskugel sind die Grosskreise Geodätische. Ein Kugeldreieck liegt in einer offenen Halbkugel, und auf dieser gibt es einen Rahmen. Für ein Dreieck aus Grosskreisbögen mit den Innenwinkeln $\alpha$, $\beta$, $\gamma$ sind die Aussenwinkel $\pi - \alpha$, $\pi - \beta$, $\pi - \gamma$. Die lokale Formel mit $K = 1$ und $\kappa_g = 0$ ergibt die Fläche $\alpha + \beta + \gamma - \pi$. Das ist der <a href="kugeldreieck.html">Satz von Girard</a>.</p>
+</section>
+
+<section class="schritt" data-legende="Eine grobe Triangulierung derselben Fläche mit ihren Ecken, Kanten und Dreiecken.">
+<h3>Von den Dreiecken zur ganzen Fläche</h3>
+<p>Die Rahmenbereiche $U$ aus Schritt 1 überdecken $S$. Es gibt deshalb eine Triangulierung von $S$, in der jedes Dreieck in einem Rahmenbereich liegt. Sie habe $V$ Ecken, $E$ Kanten und $F$ Dreiecke. Für jedes Dreieck $D$ mit den Innenwinkeln $\iota_1$, $\iota_2$, $\iota_3$ gilt die lokale Formel. Die Aussenwinkel sind $\varepsilon_j = \pi - \iota_j$, also
+$$\int_D K\,dA + \int_{\partial D} \kappa_g\,ds = \iota_1 + \iota_2 + \iota_3 - \pi.$$
+Diese Gleichung wird über alle $F$ Dreiecke summiert.</p>
+<p>Die Krümmungsintegrale ergeben zusammen $\int_S K\,dA$.</p>
+<p>Jede Kante gehört zu genau zwei Dreiecken. Beide werden so umlaufen, dass ihr Inneres links liegt. Die gemeinsame Kante wird deshalb in den beiden Randintegralen in entgegengesetzter Richtung durchlaufen. Beim Umkehren der Richtung wechselt $T$ das Vorzeichen, während $T'$ gleich bleibt. Die geodätische Krümmung $\langle T', n \times T\rangle$ wechselt also das Vorzeichen, und die beiden Beiträge der Kante heben sich auf. Dafür ist wesentlich, dass $\kappa_g$ ohne Rahmen erklärt ist, denn die beiden Dreiecke können in verschiedenen Rahmenbereichen liegen.</p>
+<p>Um jede Ecke herum füllen die Winkel der anliegenden Dreiecke die Tangentialebene genau einmal aus. Sie ergeben zusammen $2\pi$. Die Summe aller Innenwinkel ist daher $2\pi V$.</p>
+<p>Insgesamt folgt $\int_S K\,dA = 2\pi V - \pi F$. Jedes Dreieck hat drei Kanten, und jede Kante liegt in zwei Dreiecken, also ist $3F = 2E$. Damit ist $-\pi F = 2\pi F - 3\pi F = 2\pi F - 2\pi E$ und
+$$\int_S K\,dA = 2\pi\,(V - E + F) = 2\pi\,\chi(S).$$</p>
+</section>
+
+<section class="nachsatz">
+<p>Gauss behandelte 1827 in den <em>Disquisitiones generales circa superficies curvas</em> Dreiecke aus Geodätischen. Ihr Winkelüberschuss ist das Integral der Krümmung. Bonnet ergänzte 1848 den Randterm mit der geodätischen Krümmung.</p>
+<p>Die linke Seite des Satzes hängt von der Gestalt der Fläche ab, die rechte nur von ihrer Topologie. Wird die Fläche verbeult, so verschiebt sich die Krümmung, aber ihre Summe bleibt. Jede Fläche vom Typ der Kugel hat die Gesamtkrümmung $4\pi$, weil dort $\chi = 2$ ist, wie <a href="polyederformel.html">Eulers Polyederformel</a> auf Stufe 3 zeigt. Jeder Torus hat die Gesamtkrümmung $0$. Ein Torus hat deshalb Stellen mit negativer Krümmung, sobald er Stellen mit positiver hat.</p>
+<p>Der vierte Punkt unter «Vorausgesetzt» folgt für Triangulierungen, die fein genug für Schritt 6 sind, aus dem Beweis selbst, denn die linke Seite hängt von keiner Triangulierung ab. Für beliebige Triangulierungen ist er ein Satz der Topologie.</p>
+<p>Das Bild rechnet mit einem Netz aus ebenen Dreiecken. Dort sitzt die Krümmung in den Ecken. Der Winkeldefekt $\delta_v$ einer Ecke ist $2\pi$ minus die Summe der anliegenden Dreieckswinkel. Die Abzählung aus Schritt 6 zeigt, dass die Summe aller Defekte genau $2\pi(V - E + F)$ ist.</p>
+</section>
+
+</article>
+
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/kapitel.js"></script>
+<script src="../assets/buch.js"></script>
+<script>
+Buch.buehne(function (B) {
+  var ctx = B.ctx, PI = Math.PI, TAU = 2 * Math.PI;
+  function dot(p, q) { return p[0] * q[0] + p[1] * q[1] + p[2] * q[2]; }
+  function kreuz(p, q) { return [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]]; }
+  function norm(p) { var l = Math.hypot(p[0], p[1], p[2]) || 1; return [p[0] / l, p[1] / l, p[2] / l]; }
+  function komb(a, P, b, Q) { return [a * P[0] + b * Q[0], a * P[1] + b * Q[1], a * P[2] + b * Q[2]]; }
+  function k01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function komma(x, n) { var r = +x.toFixed(n); if (r === 0) r = 0; return r.toFixed(n).replace('.', '{,}'); }
+  function grad(w) { return Math.round(w * 180 / PI) + '^\\circ'; }
+  // Dreht v um die Einheitsachse k um den Winkel w (Formel von Rodrigues).
+  function drehe(v, k, w) {
+    var c = Math.cos(w), s = Math.sin(w), kv = kreuz(k, v), d = dot(k, v) * (1 - c);
+    return [v[0] * c + kv[0] * s + k[0] * d, v[1] * c + kv[1] * s + k[1] * d, v[2] * c + kv[2] * s + k[2] * d];
+  }
+
+  var ROT = B.rgb('rot'), BLAU = B.rgb('blau'), GELB = B.rgb('gelb'), TINTE = B.farbe('tinte');
+  var NETZLINIE = B.a('tinte', 0.13);
+  function unten() { return B.h < 340 ? 56 : 70; } // Höhe des Streifens für die beiden Formelzeilen
+
+  // ------------------------------------------------------------------
+  // Netze: Kugel und Ellipsoid aus einem verfeinerten Ikosaeder, Torus aus einem Gitter.
+  // Die grobe Triangulierung für Schritt 6 besteht aus Kanten des feinen Netzes.
+  // ------------------------------------------------------------------
+
+  function schluessel(a, b) { return a < b ? a * 65536 + b : b * 65536 + a; }
+
+  function ikosphaere(stufen) {
+    var t = (1 + Math.sqrt(5)) / 2;
+    var P = [[-1, t, 0], [1, t, 0], [-1, -t, 0], [1, -t, 0], [0, -1, t], [0, 1, t], [0, -1, -t], [0, 1, -t], [t, 0, -1], [t, 0, 1], [-t, 0, -1], [-t, 0, 1]].map(norm);
+    var Fl = [[0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11], [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8],
+              [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9], [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1]];
+    var ketten = null, grob = null, mitten;
+    function mitte(a, b) {
+      var k = schluessel(a, b);
+      if (mitten[k] === undefined) { mitten[k] = P.length; P.push(norm(komb(1, P[a], 1, P[b]))); }
+      return mitten[k];
+    }
+    for (var s = 0; s < stufen; s++) {
+      var neu = []; mitten = {};
+      Fl.forEach(function (f) {
+        var a = mitte(f[0], f[1]), b = mitte(f[1], f[2]), c = mitte(f[2], f[0]);
+        neu.push([f[0], a, c], [f[1], b, a], [f[2], c, b], [a, b, c]);
+      });
+      if (ketten) ketten = ketten.map(function (k) { var r = [k[0]]; for (var i = 1; i < k.length; i++) r.push(mitte(k[i - 1], k[i]), k[i]); return r; });
+      Fl = neu;
+      if (s === 0) {
+        // Das einmal verfeinerte Ikosaeder dient als grobe Triangulierung.
+        var gesehen = {}; ketten = [];
+        Fl.forEach(function (f) {
+          for (var i = 0; i < 3; i++) { var a = f[i], b = f[(i + 1) % 3], k = schluessel(a, b); if (!gesehen[k]) { gesehen[k] = 1; ketten.push([a, b]); } }
+        });
+        grob = { V: P.length, E: ketten.length, F: Fl.length };
+      }
+    }
+    var gk = {}, ge = {};
+    ketten.forEach(function (k) { ge[k[0]] = 1; ge[k[k.length - 1]] = 1; for (var i = 1; i < k.length; i++) gk[schluessel(k[i - 1], k[i])] = 1; });
+    return { P: P, Fl: Fl, gk: gk, ge: ge, grob: grob };
+  }
+
+  function torusgitter() {
+    var nu = 36, nv = 20, R = 0.78, r = 0.36, P = [], N = [], Fl = [], gk = {}, ge = {}, i, j;
+    for (i = 0; i < nu; i++) for (j = 0; j < nv; j++) {
+      var u = TAU * i / nu, v = TAU * j / nv, cu = Math.cos(u), su = Math.sin(u), cv = Math.cos(v), sv = Math.sin(v);
+      P.push([(R + r * cv) * cu, r * sv, (R + r * cv) * su]); N.push([cv * cu, sv, cv * su]);
+      if (i % 4 === 0 && j % 4 === 0) ge[i * nv + j] = 1;
+    }
+    for (i = 0; i < nu; i++) for (j = 0; j < nv; j++) {
+      var i2 = (i + 1) % nu, j2 = (j + 1) % nv, a = i * nv + j, b = i2 * nv + j, c = i2 * nv + j2, d = i * nv + j2;
+      Fl.push([a, b, c], [a, c, d]);
+      if (j % 4 === 0) gk[schluessel(a, b)] = 1;
+      if (i % 4 === 0) gk[schluessel(a, d)] = 1;
+      if ((i - j) % 4 === 0) gk[schluessel(a, c)] = 1;
+    }
+    return { P: P, N: N, Fl: Fl, gk: gk, ge: ge, grob: { V: 45, E: 135, F: 90 } };
+  }
+
+  function macheNetz(art) {
+    var roh, P0, N0, mitte;
+    if (art === 'torus') { roh = torusgitter(); P0 = roh.P; N0 = roh.N; mitte = P0[4 * 20 + 3]; }
+    else {
+      roh = ikosphaere(3);
+      var ax = art === 'ellipsoid' ? [1.2, 0.72, 0.9] : [1, 1, 1], d0 = norm([0.3, 0.42, 0.86]);
+      P0 = roh.P.map(function (p) { return [p[0] * ax[0], p[1] * ax[1], p[2] * ax[2]]; });
+      N0 = roh.P.map(function (p) { return norm([p[0] / ax[0], p[1] / ax[1], p[2] / ax[2]]); });
+      mitte = [d0[0] * ax[0], d0[1] * ax[1], d0[2] * ax[2]];
+    }
+    var Fl = roh.Fl;
+    // Alle Dreiecke so ordnen, dass sie von aussen gesehen gegen den Uhrzeigersinn laufen.
+    Fl.forEach(function (f) {
+      var nf = kreuz(komb(1, P0[f[1]], -1, P0[f[0]]), komb(1, P0[f[2]], -1, P0[f[0]]));
+      if (dot(nf, komb(1, komb(1, N0[f[0]], 1, N0[f[1]]), 1, N0[f[2]])) < 0) { var t = f[1]; f[1] = f[2]; f[2] = t; }
+    });
+    var n = P0.length, m = Fl.length;
+    return {
+      art: art, P0: P0, N0: N0, F: Fl, mitte: mitte, grob: roh.grob,
+      gk: Fl.map(function (f) { var r = []; for (var i = 0; i < 3; i++) { var a = f[i], b = f[(i + 1) % 3]; if (roh.gk[schluessel(a, b)]) r.push(a, b); } return r; }),
+      ge: Fl.map(function (f) { return f.filter(function (v) { return roh.ge[v]; }); }),
+      P: P0.map(function (p) { return p.slice(); }),
+      X: new Float32Array(n), Y: new Float32Array(n), Z: new Float32Array(n),
+      tk: new Float32Array(m), areal: new Float32Array(m), kr: new Float32Array(m), tiefe: new Float32Array(m), sicht: new Int32Array(m),
+      summe: 0, beule: -1
+    };
+  }
+
+  // Drückt die Beule ins Netz und rechnet die Krümmung neu: Winkeldefekt der Ecke geteilt durch ihren Flächenanteil.
+  function verforme(N, staerke) {
+    if (N.beule === staerke) return;
+    N.beule = staerke;
+    var torus = N.art === 'torus', beta = (torus ? 0.2 : 0.52) * staerke, sig = torus ? 0.22 : 0.3, P = N.P, n = P.length, i;
+    for (i = 0; i < n; i++) {
+      var p0 = N.P0[i], d2 = Math.pow(p0[0] - N.mitte[0], 2) + Math.pow(p0[1] - N.mitte[1], 2) + Math.pow(p0[2] - N.mitte[2], 2);
+      var h = beta * Math.exp(-d2 / (2 * sig * sig));
+      P[i][0] = p0[0] - h * N.N0[i][0]; P[i][1] = p0[1] - h * N.N0[i][1]; P[i][2] = p0[2] - h * N.N0[i][2];
+    }
+    var ws = new Float64Array(n), ar = new Float64Array(n);
+    N.F.forEach(function (f, fi) {
+      var a = P[f[0]], b = P[f[1]], c = P[f[2]], ab = komb(1, b, -1, a), ac = komb(1, c, -1, a), bc = komb(1, c, -1, b);
+      var lab = Math.hypot(ab[0], ab[1], ab[2]), lac = Math.hypot(ac[0], ac[1], ac[2]), lbc = Math.hypot(bc[0], bc[1], bc[2]);
+      var w0 = Math.acos(B.klemm(dot(ab, ac) / (lab * lac), -1, 1)), w1 = Math.acos(B.klemm(-dot(ab, bc) / (lab * lbc), -1, 1)), w2 = PI - w0 - w1;
+      var kz = kreuz(ab, ac), fl = 0.5 * Math.hypot(kz[0], kz[1], kz[2]);
+      ws[f[0]] += w0; ws[f[1]] += w1; ws[f[2]] += w2;
+      ar[f[0]] += fl / 3; ar[f[1]] += fl / 3; ar[f[2]] += fl / 3; N.areal[fi] = fl;
+    });
+    N.summe = 0;
+    var Kv = new Float64Array(n);
+    for (i = 0; i < n; i++) { Kv[i] = (TAU - ws[i]) / ar[i]; N.summe += TAU - ws[i]; }
+    N.F.forEach(function (f, fi) {
+      var K = (Kv[f[0]] + Kv[f[1]] + Kv[f[2]]) / 3;
+      N.tk[fi] = (K < 0 ? -1 : 1) * Math.min(1, Math.sqrt(Math.abs(K) / 5));
+    });
+  }
+
+  var netze = {}, netz = null;
+  function richte() {
+    var art = form.wert;
+    if (!netze[art]) netze[art] = macheNetz(art);
+    netz = netze[art]; verforme(netz, beule.wert / 100);
+  }
+
+  // Zeichnet das Netz von hinten nach vorn. grobDeck blendet die grobe Triangulierung ein.
+  function zeichneNetz(grobDeck) {
+    var N = netz, P = N.P, n = P.length, X = N.X, Y = N.Y, Z = N.Z, Fl = N.F, i, f, q, j;
+    var cl = Math.cos(kam.laenge), sl = Math.sin(kam.laenge), cb = Math.cos(kam.breite), sb = Math.sin(kam.breite);
+    var m = kam.massstab(), c = kam.zentrum();
+    for (i = 0; i < n; i++) {
+      var p = P[i], x1 = p[0] * cl + p[2] * sl, z1 = -p[0] * sl + p[2] * cl;
+      X[i] = c[0] + m * x1; Y[i] = c[1] - m * (p[1] * cb - z1 * sb); Z[i] = p[1] * sb + z1 * cb;
+    }
+    var anz = 0;
+    for (f = 0; f < Fl.length; f++) {
+      q = Fl[f];
+      var kr = (X[q[1]] - X[q[0]]) * (Y[q[2]] - Y[q[0]]) - (X[q[2]] - X[q[0]]) * (Y[q[1]] - Y[q[0]]);
+      if (kr >= 0) continue; // vom Betrachter abgewandt
+      N.kr[f] = -kr; N.tiefe[f] = Z[q[0]] + Z[q[1]] + Z[q[2]]; N.sicht[anz++] = f;
+    }
+    var folge = N.sicht.subarray(0, anz);
+    folge.sort(function (a, b) { return N.tiefe[a] - N.tiefe[b]; });
+    for (i = 0; i < anz; i++) {
+      f = folge[i]; q = Fl[f];
+      var nz = Math.min(1, N.kr[f] / (2 * N.areal[f] * m * m)), sch = 0.8 + 0.2 * nz;
+      var t = N.tk[f], ink = t > 0 ? ROT : BLAU, k = Math.abs(t) * 0.92;
+      var r = 240 * sch * (1 - k * (1 - ink[0] / 255)), g = 241 * sch * (1 - k * (1 - ink[1] / 255)), b = 237 * sch * (1 - k * (1 - ink[2] / 255));
+      var ton = 'rgb(' + (r | 0) + ',' + (g | 0) + ',' + (b | 0) + ')';
+      ctx.beginPath(); ctx.moveTo(X[q[0]], Y[q[0]]); ctx.lineTo(X[q[1]], Y[q[1]]); ctx.lineTo(X[q[2]], Y[q[2]]); ctx.closePath();
+      ctx.fillStyle = ton; ctx.fill();
+      ctx.strokeStyle = ton; ctx.lineWidth = 1; ctx.stroke();      // schliesst die Haarfugen zwischen den Dreiecken
+      ctx.strokeStyle = NETZLINIE; ctx.lineWidth = 0.6; ctx.stroke();
+      if (grobDeck > 0.01) {
+        var gk = N.gk[f], ge = N.ge[f];
+        if (gk.length || ge.length) {
+          ctx.globalAlpha = grobDeck; ctx.strokeStyle = TINTE; ctx.fillStyle = TINTE; ctx.lineWidth = 2.1;
+          for (j = 0; j < gk.length; j += 2) { ctx.beginPath(); ctx.moveTo(X[gk[j]], Y[gk[j]]); ctx.lineTo(X[gk[j + 1]], Y[gk[j + 1]]); ctx.stroke(); }
+          for (j = 0; j < ge.length; j++) { ctx.beginPath(); ctx.arc(X[ge[j]], Y[ge[j]], 3.2, 0, TAU); ctx.fill(); }
+          ctx.globalAlpha = 1;
+        }
+      }
+    }
+  }
+
+  // ------------------------------------------------------------------
+  // Kugel mit Längen und Breiten: Rahmen, Feld R, Paralleltransport.
+  // Poldistanz th, Länge l; die Polachse ist die y-Achse.
+  // ------------------------------------------------------------------
+
+  function ort(th, l) { return [Math.sin(th) * Math.sin(l), Math.cos(th), Math.sin(th) * Math.cos(l)]; }
+  function sued(th, l) { return [Math.cos(th) * Math.sin(l), -Math.sin(th), Math.cos(th) * Math.cos(l)]; } // e_1
+  function ost(l) { return [Math.cos(l), 0, -Math.sin(l)]; }                                              // e_2
+
+  var th1 = 0.72, th2 = 1.5, la = -0.62, dl = 1.2;                         // Feld R: th1 < th < th2, la < l < la + dl
+  var E3 = [norm([-0.55, 0.62, 0.56]), norm([0.66, 0.3, 0.69]), norm([-0.1, -0.55, 0.83])]; // Dreieck für den Paralleltransport
+  var greif = null, modus = 'flaeche', kamZiel = null;
+
+  var proben = [];
+  (function () {
+    for (var it = 1; it <= 8; it++) {
+      var th = it * PI / 9, nl = Math.max(6, Math.round(20 * Math.sin(th)));
+      for (var il = 0; il < nl; il++) { var l = TAU * (il + (it % 2) * 0.5) / nl; proben.push({ p: ort(th, l), e1: sued(th, l), e2: ost(l) }); }
+    }
+  })();
+
+  function griffe() {
+    if (modus === 'rahmen' && B.schritt >= 2) return [{ id: 'nw', p: ort(th1, la) }, { id: 'so', p: ort(th2, la + dl) }];
+    if (modus === 'transport') return E3.map(function (p, i) { return { id: i, p: p }; });
+    return [];
+  }
+  function treffer(p) {
+    var t = null;
+    griffe().forEach(function (g) { var q = kam.p(g.p); if (q[2] > 0 && B.nah(p, q[0], q[1], 24)) t = g.id; });
+    return t;
+  }
+  // Längenabstand in [0, 2π), auf einen Bereich begrenzt, der beide Pole und den vollen Umlauf meidet.
+  function spanne(d) {
+    d -= TAU * Math.floor(d / TAU);
+    if (d > TAU - 0.9) d = d > TAU - 0.45 ? 0.3 : TAU - 0.9;
+    return Math.max(0.3, d);
+  }
+  B.bei({
+    runter: function (p) { greif = treffer(p); return greif !== null; },
+    zieh: function (p) {
+      var q = kam.aufKugel(p.x, p.y); if (!q) return; q = norm(q);
+      if (greif === 'nw' || greif === 'so') {
+        var th = Math.acos(B.klemm(q[1], -1, 1)), l = Math.atan2(q[0], q[2]);
+        if (greif === 'so') { th2 = B.klemm(th, th1 + 0.3, PI - 0.3); dl = spanne(l - la); }
+        else { var lb = la + dl; th1 = B.klemm(th, 0.3, th2 - 0.3); dl = spanne(lb - l); la = lb - dl; }
+      } else {
+        var alt = E3[greif]; E3[greif] = q;
+        if (Math.abs(dot(E3[0], kreuz(E3[1], E3[2]))) < 0.14) E3[greif] = alt;
+      }
+    },
+    hoch: function () { greif = null; },
+    beweg: function (p) { B.cursor(treffer(p) !== null ? 'move' : 'grab'); }
+  });
+
+  var kam = B.kamera({ laenge: -0.15, breite: 0.5, abstand: Infinity, groesse: 0.38,
+    bereich: function () { return { x: 0, y: 0, w: B.w, h: B.h - unten() }; } });
+  var form = B.wahl('Fläche', [['kugel', 'Kugel'], ['ellipsoid', 'Ellipsoid'], ['torus', 'Torus']], 'kugel', function () { richte(); });
+  var beule = B.regler('Beule', { min: 0, max: 100, wert: 50, anzeige: function (v) { return v + ' %'; }, bei: function () { richte(); } });
+  richte();
+
+  var grobAn = B.lauf(0, 2.5), feldAn = B.lauf(0, 2.5);
+
+  // Führt die Kamera nach einem Schrittwechsel sanft in eine Ansicht, in der das Wesentliche vorn liegt.
+  function gleite() {
+    if (!kamZiel) return;
+    if (kam.gezogen) { kamZiel = null; return; }
+    var f = B.bewegt ? 1 - Math.exp(-5 * B.dt) : 1, fertig = true;
+    if (kamZiel.laenge !== undefined) {
+      var d = kamZiel.laenge - kam.laenge; d -= TAU * Math.round(d / TAU);
+      kam.laenge += d * f; if (Math.abs(d) > 0.004) fertig = false;
+    }
+    var e = kamZiel.breite - kam.breite; kam.breite += e * f; if (Math.abs(e) > 0.004) fertig = false;
+    if (fertig) kamZiel = null;
+  }
+
+  var c1 = 1, c2 = 0, lm = 0;       // Kosinus der beiden Breiten und Längenmitte von R, pro Bild gesetzt
+  var na, nb, nc;                    // Ebenen der drei Dreiecksseiten
+  function farbeFeld(x, y, z, aus, tiefe) {
+    var sch = 1 - 0.13 * (1 - tiefe) * (1 - tiefe), r = 240 * sch, g = 241 * sch, b = 237 * sch;
+    if (feldAn.wert > 0.01) {
+      var e = 1.6 * kam.pixel / (tiefe > 0.2 ? tiefe : 0.2), w = k01(0.5 + (c1 - y) / e) * k01(0.5 + (y - c2) / e);
+      if (w > 0) {
+        var l = Math.atan2(x, z) - lm; l -= TAU * Math.round(l / TAU);
+        w *= k01(0.5 + (dl / 2 - Math.abs(l)) * Math.sqrt(1 - y * y) / e);
+        var k = 0.7 * feldAn.wert * w;
+        r *= 1 - k * (1 - GELB[0] / 255); g *= 1 - k * (1 - GELB[1] / 255); b *= 1 - k * (1 - GELB[2] / 255);
+      }
+    }
+    aus[0] = r; aus[1] = g; aus[2] = b;
+  }
+  function farbeDreieck(x, y, z, aus, tiefe) {
+    var sch = 1 - 0.13 * (1 - tiefe) * (1 - tiefe), r = 240 * sch, g = 241 * sch, b = 237 * sch;
+    var e = 1.6 * kam.pixel / (tiefe > 0.2 ? tiefe : 0.2);
+    var k = 0.7 * k01(0.5 + (na[0] * x + na[1] * y + na[2] * z) / e) * k01(0.5 + (nb[0] * x + nb[1] * y + nb[2] * z) / e) * k01(0.5 + (nc[0] * x + nc[1] * y + nc[2] * z) / e);
+    aus[0] = r * (1 - k * (1 - GELB[0] / 255)); aus[1] = g * (1 - k * (1 - GELB[1] / 255)); aus[2] = b * (1 - k * (1 - GELB[2] / 255));
+  }
+
+  // Pfeil vom Kugelpunkt p in die Tangentialrichtung v; nur auf der Vorderseite.
+  function raumpfeil(p, v, lang, o) {
+    var a = kam.p(p); if (a[2] <= 0.04) return null;
+    var b = kam.p(komb(1, p, lang, v));
+    B.pfeil(a[0], a[1], b[0], b[1], o);
+    return b;
+  }
+  // Bogen in der Tangentialebene bei p, von der Richtung u aus gegen v hin, zwischen den Winkeln a0 und a1.
+  function tangentenbogen(p, u, v, a0, a1, r, o) {
+    var pk = [], n = 18;
+    for (var i = 0; i <= n; i++) { var a = a0 + (a1 - a0) * i / n; pk.push(komb(1, p, r, komb(Math.cos(a), u, Math.sin(a), v))); }
+    B.kugellinie(kam, pk, o);
+  }
+  function griffkreis(p, an) {
+    var q = kam.p(p); if (q[2] > 0) B.kreis(q[0], q[1], an ? 8 : 6, { fuell: 'weiss', rand: 'tinte', breite: 2 });
+  }
+
+  function zeilen(z1, z2) {
+    var gr = B.klemm(B.w / 30, 12.5, 18), y = B.h - unten() + 22;
+    B.marke('zeile1', z1, B.w / 2, y, { gr: gr });
+    if (z2) B.marke('zeile2', z2, B.w / 2, y + gr * 1.72, { gr: gr });
+  }
+
+  function bildFlaeche(s) {
+    zeichneNetz(grobAn.wert);
+    var V = netz.P.length, F = netz.F.length, E = 3 * F / 2, chi = V - E + F, G = netz.grob;
+    var defekt = '\\sum_v \\delta_v = ' + komma(netz.summe, 3) + ' = 2\\pi\\cdot ' + chi;
+    if (s === 6) zeilen('V - E + F = ' + G.V + ' - ' + G.E + ' + ' + G.F + ' = ' + (G.V - G.E + G.F), '3F = 2E = ' + (2 * G.E) + ',\\qquad ' + defekt);
+    else zeilen(defekt, 'V - E + F = ' + V + ' - ' + E + ' + ' + F + ' = ' + chi);
+  }
+
+  function bildRahmen(s) {
+    c1 = Math.cos(th1); c2 = Math.cos(th2); lm = la + dl / 2;
+    B.kugelbild(kam, farbeFeld);
+    var mitte = kam.zentrum(), radius = kam.massstab(), i, j;
+    B.kreis(mitte[0], mitte[1], radius, { rand: 'tinte', breite: 1.5 });
+
+    // Gradnetz in Bleistift.
+    for (i = 1; i <= 5; i++) { var kreis = []; for (j = 0; j <= 72; j++) kreis.push(ort(i * PI / 6, j * TAU / 72)); B.kugellinie(kam, kreis, { farbe: 'blei', breite: 1, deck: 0.35 }); }
+    for (i = 0; i < 12; i++) { var meridian = []; for (j = 2; j <= 34; j++) meridian.push(ort(j * PI / 36, i * TAU / 12)); B.kugellinie(kam, meridian, { farbe: 'blei', breite: 1, deck: 0.35 }); }
+
+    // Der Rahmen an vielen Punkten. Ab Schritt 2 tritt er hinter das Feld zurück.
+    var blass = s === 1 ? 1 : 0.38;
+    proben.forEach(function (q) {
+      var z = kam.rot(q.p)[2]; if (z < 0.12) return;
+      var deck = blass * B.klemm((z - 0.12) * 5, 0, 1);
+      raumpfeil(q.p, q.e1, 0.085, { farbe: 'blau', breite: 1.4, kopf: 5, deck: deck });
+      raumpfeil(q.p, q.e2, 0.085, { farbe: 'rot', breite: 1.4, kopf: 5, deck: deck });
+    });
+    [[0, 1, 0], [0, -1, 0]].forEach(function (pol) { var q = kam.p(pol); if (q[2] > 0) B.kreis(q[0], q[1], 5, { fuell: 'papier', rand: 'tinte', breite: 1.6 }); });
+
+    if (s === 1) {
+      // Ein Rahmen gross und beschriftet, nahe der Bildmitte.
+      var v = kam.unrot([0.12, 0.1, 1]), thv = B.klemm(Math.acos(B.klemm(v[1], -1, 1)), 0.5, PI - 0.5), lv = Math.atan2(v[0], v[2]);
+      var pv = ort(thv, lv), s1 = raumpfeil(pv, sued(thv, lv), 0.3, { farbe: 'blau', breite: 2.6, kopf: 10 }), s2 = raumpfeil(pv, ost(lv), 0.3, { farbe: 'rot', breite: 2.6, kopf: 10 });
+      if (s1) B.marke('e1', 'e_1', s1[0] - 14, s1[1] + 10, { gr: 17, platte: true });
+      if (s2) B.marke('e2', 'e_2', s2[0] + 12, s2[1] - 14, { gr: 17, platte: true });
+      zeilen('e_1 \\times e_2 = n', '\\omega = \\langle de_1, e_2\\rangle = \\cos\\vartheta\\,d\\lambda');
+      return;
+    }
+
+    // Rand von R in Umlaufrichtung: Süd, Ost, Nord, West.
+    var lb = la + dl, n = 40, seiten = [[], [], [], []];
+    for (i = 0; i <= n; i++) {
+      var f = i / n;
+      seiten[0].push(ort(th2, la + dl * f)); seiten[1].push(ort(th2 + (th1 - th2) * f, lb));
+      seiten[2].push(ort(th1, lb - dl * f)); seiten[3].push(ort(th1 + (th2 - th1) * f, la));
+    }
+    seiten.forEach(function (pk) {
+      B.kugellinie(kam, pk, { farbe: 'tinte', breite: 2.2 });
+      var a = kam.p(pk[19]), b = kam.p(pk[21]);
+      if (a[2] > 0.05 && b[2] > 0.05) B.pfeil(a[0], a[1], b[0], b[1], { farbe: 'tinte', breite: 2.2, kopf: 9 });
+    });
+    var gR = kam.p(ort((th1 + th2) / 2, lm));
+    if (gR[2] > 0.2 && s !== 3) B.marke('R', 'R', gR[0], gR[1], { gr: 19 });
+    griffkreis(ort(th1, la), greif === 'nw'); griffkreis(ort(th2, lb), greif === 'so');
+
+    var flaeche = dl * (c1 - c2);
+    if (s === 2) {
+      zeilen('\\int_{\\partial R}\\omega = -' + komma(flaeche, 2) + ' = -\\int_R K\\,dA', '\\omega = \\cos\\vartheta\\,d\\lambda,\\qquad K = 1');
+    } else if (s === 3) {
+      // Ein Punkt umläuft den Rand; an ihm die Tangente T, der Rahmen und der Winkel phi.
+      var tau = B.bewegt ? (B.ts * 0.22) % 4 : 0.5, kante = Math.floor(tau), fr = tau - kante;
+      var th = [th2, th2 + (th1 - th2) * fr, th1, th1 + (th2 - th1) * fr][kante], l = [la + dl * fr, lb, lb - dl * fr, la][kante];
+      var p = ort(th, l), e1 = sued(th, l), e2 = ost(l), phi = [PI / 2, PI, 3 * PI / 2, TAU][kante];
+      var T = komb(Math.cos(phi), e1, Math.sin(phi), e2), kg = [c2 / Math.sin(th2), 0, -c1 / Math.sin(th1), 0][kante];
+      if (kam.p(p)[2] > 0.05) {
+        tangentenbogen(p, e1, e2, 0, phi, 0.085, { farbe: 'tinte', breite: 1.6 });
+        var q1 = raumpfeil(p, e1, 0.24, { farbe: 'blau', breite: 2.4, kopf: 9 }), q2 = raumpfeil(p, e2, 0.24, { farbe: 'rot', breite: 2.4, kopf: 9 });
+        var qT = raumpfeil(p, T, 0.34, { farbe: 'tinte', breite: 2.8, kopf: 11 }), pp = kam.p(p);
+        B.kreis(pp[0], pp[1], 4, { fuell: 'tinte' });
+        if (q1 && kante !== 3) B.marke('e1', 'e_1', q1[0] - 12, q1[1] + 12, { gr: 16, platte: true });
+        if (q2 && kante !== 0) B.marke('e2', 'e_2', q2[0] + 12, q2[1] - 13, { gr: 16, platte: true });
+        if (qT) B.marke('T', 'T', qT[0] + (qT[0] - pp[0]) * 0.16, qT[1] + (qT[1] - pp[1]) * 0.16, { gr: 17, platte: true });
+      }
+      zeilen('\\varphi = ' + grad(phi) + ',\\qquad \\kappa_g = ' + komma(kg, 2), '\\kappa_g\\,ds = d\\varphi + \\omega');
+    } else {
+      // Aussenwinkel an den vier Ecken: Verlängerung der ankommenden Tangente und Bogen zur abgehenden.
+      var ecken = [[th2, lb, PI / 2], [th1, lb, PI], [th1, la, 3 * PI / 2], [th2, la, 0]];
+      ecken.forEach(function (ek, nr) {
+        var p0 = ort(ek[0], ek[1]), u = sued(ek[0], ek[1]), w = ost(ek[1]), ein = komb(Math.cos(ek[2]), u, Math.sin(ek[2]), w);
+        if (kam.p(p0)[2] < 0.1) return;
+        B.kugellinie(kam, [p0, komb(1, p0, 0.17, ein)], { farbe: 'tinte', breite: 1.3, strich: [3, 4] });
+        tangentenbogen(p0, u, w, ek[2], ek[2] + PI / 2, 0.1, { farbe: 'rot', breite: 2.2 });
+        if (nr === 0) { var m = kam.p(komb(1, p0, 0.2, komb(Math.cos(ek[2] + PI / 4), u, Math.sin(ek[2] + PI / 4), w))); B.marke('eps', '\\varepsilon_j', m[0], m[1], { gr: 16, platte: true }); }
+      });
+      zeilen('\\int_R K\\,dA + \\int_{\\partial R}\\kappa_g\\,ds + \\sum_j \\varepsilon_j',
+        '= ' + komma(flaeche, 2) + ' - ' + komma(flaeche, 2) + ' + ' + komma(TAU, 2) + ' = 2\\pi');
+    }
+  }
+
+  function bildTransport() {
+    var A = E3[0], Bq = E3[1], C = E3[2], i, j;
+    na = norm(kreuz(Bq, C)); if (dot(na, A) < 0) na = komb(-1, na, 0, na);
+    nb = norm(kreuz(C, A)); if (dot(nb, Bq) < 0) nb = komb(-1, nb, 0, nb);
+    nc = norm(kreuz(A, Bq)); if (dot(nc, C) < 0) nc = komb(-1, nc, 0, nc);
+    B.kugelbild(kam, farbeDreieck);
+    var mitte = kam.zentrum(), radius = kam.massstab();
+    B.kreis(mitte[0], mitte[1], radius, { rand: 'tinte', breite: 1.5 });
+
+    // Die drei Seiten als Grosskreisbögen; der Pfeil X wird von Seite zu Seite weitergedreht.
+    var ecken = [A, Bq, C, A], X = norm(komb(1, Bq, -dot(A, Bq), A)), X0 = X, seiten = [];
+    for (i = 0; i < 3; i++) {
+      var P = ecken[i], Q = ecken[i + 1], ax = norm(kreuz(P, Q)), w = Math.acos(B.klemm(dot(P, Q), -1, 1));
+      seiten.push({ P: P, ax: ax, w: w, X: X }); X = drehe(X, ax, w);
+      var bogen = []; for (j = 0; j <= 24; j++) bogen.push(drehe(P, ax, w * j / 24));
+      B.kugellinie(kam, bogen, { farbe: 'tinte', breite: 2 });
+    }
+    var X3 = X, umlauf = dot(A, kreuz(Bq, C)) > 0 ? 1 : -1;
+    var lauf = B.bewegt ? Math.min(3, (B.ts * 0.42) % 4.3) : 3;
+
+    for (i = 0; i < 3; i++) for (j = 0; j < 6; j++) {
+      if (i + j / 6 > lauf || (i === 0 && j === 0)) continue;
+      var sj = seiten[i];
+      raumpfeil(drehe(sj.P, sj.ax, sj.w * j / 6), drehe(sj.X, sj.ax, sj.w * j / 6), 0.2, { farbe: 'blau', breite: 1.5, kopf: 6, deck: 0.8 });
+    }
+    raumpfeil(A, X0, 0.27, { farbe: 'tinte', breite: 2.4, kopf: 10 });
+    var winkel = Math.atan2(dot(kreuz(X0, X3), A), dot(X0, X3));
+    if (lauf >= 3) {
+      tangentenbogen(A, X0, kreuz(A, X0), 0, winkel, 0.15, { farbe: 'rot', breite: 2 });
+      raumpfeil(A, X3, 0.27, { farbe: 'rot', breite: 2.8, kopf: 11 });
+    } else {
+      var sk = seiten[Math.floor(lauf)], fk = lauf - Math.floor(lauf);
+      raumpfeil(drehe(sk.P, sk.ax, sk.w * fk), drehe(sk.X, sk.ax, sk.w * fk), 0.27, { farbe: 'rot', breite: 2.8, kopf: 11 });
+    }
+    for (i = 0; i < 3; i++) griffkreis(E3[i], greif === i);
+
+    function innen(P, Q, S) {
+      var t1 = norm(komb(1, Q, -dot(P, Q), P)), t2 = norm(komb(1, S, -dot(P, S), P));
+      return Math.acos(B.klemm(dot(t1, t2), -1, 1));
+    }
+    var ueber = innen(A, Bq, C) + innen(Bq, C, A) + innen(C, A, Bq) - PI, drehung = umlauf * winkel;
+    drehung -= TAU * Math.floor(drehung / TAU);
+    zeilen('\\text{Drehung des Pfeils} = ' + grad(drehung), '\\alpha + \\beta + \\gamma - \\pi = ' + grad(ueber));
+  }
+
+  return {
+    schritt: function (n) {
+      var neu = n === 0 || n === 6 ? 'flaeche' : n === 5 ? 'transport' : 'rahmen';
+      form.zeige(neu === 'flaeche'); beule.zeige(neu === 'flaeche');
+      grobAn.ziel = n === 6 ? 1 : 0; feldAn.ziel = n >= 2 && n <= 4 ? 1 : 0;
+      if (neu !== modus || n === 0) {
+        if (neu === 'flaeche') kamZiel = { breite: 0.5 };
+        else if (neu === 'rahmen') kamZiel = { laenge: -(la + dl / 2) - 0.25, breite: 0.3 };
+        else { var G = norm(komb(1, komb(1, E3[0], 1, E3[1]), 1, E3[2])); kamZiel = { laenge: -Math.atan2(G[0], G[2]), breite: Math.asin(B.klemm(G[1], -1, 1)) * 0.9 }; }
+      }
+      modus = neu;
+    },
+    zeichne: function () {
+      var s = B.schritt;
+      gleite();
+      kam.groesse = modus === 'flaeche' ? 0.38 : 0.46;
+      kam.dreh = modus === 'flaeche' && !B.zeiger.innen ? 0.16 : 0;
+      if (modus === 'flaeche') bildFlaeche(s);
+      else if (modus === 'rahmen') bildRahmen(s);
+      else bildTransport();
+    }
+  };
+});
+</script>
+</body>
+</html>

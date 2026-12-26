@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>e ist irrational – Zwölf Stufen</title>
+<meta name="description" content="Eine Folge verschachtelter Intervalle schliesst e ein und lässt für keinen Bruch Platz.">
+<link rel="icon" href="../assets/winkel.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/buch.css">
+</head>
+<body class="kapitel" data-kapitel="e-irrational">
+<noscript>
+  <a href="../index.html#inhalt">Zwölf Stufen · Inhaltsverzeichnis</a>
+  <h1>e ist irrational</h1>
+  <p>Für das bewegte Bild und den Formelsatz ist JavaScript nötig. <a href="../index.html#entstehung">Zur Rolle der KI</a></p>
+</noscript>
+
+<article>
+
+<section class="satz" data-legende="Jede Zeile zeigt ein Intervall und seine Teilung. Das gelbe Teilstück ist das nächste Intervall, die blaue Linie ist $e$. Der Regler wählt die Stufe $n$.">
+<p>Die Zahl
+$$e = \sum_{k=0}^{\infty} \frac{1}{k!} = 1 + 1 + \frac{1}{2} + \frac{1}{6} + \dots$$
+ist irrational.</p>
+</section>
+
+<section class="idee">
+<p>Es wird eine Folge ineinanderliegender Intervalle $I_1, I_2, I_3, \dots$ gebaut. Die Endpunkte von $I_n$ sind zwei benachbarte Vielfache von $1/n!$. Die Zahl $e$ liegt im Inneren jedes dieser Intervalle. Ein Bruch mit dem Nenner $q$ ist dagegen selbst ein Vielfaches von $1/q!$ und hat im Inneren von $I_q$ keinen Platz.</p>
+</section>
+
+<section>
+<p class="bemerkung" data-name="Vorausgesetzt">Eine wachsende, nach oben beschränkte Folge reeller Zahlen konvergiert. Für $0 \lt x \lt 1$ gilt die geometrische Reihe $x + x^2 + x^3 + \dots = \dfrac{x}{1-x}$.</p>
+</section>
+
+<section class="schritt" data-legende="Zeile $n$ zeigt für $n \ge 2$ das Intervall $I_{n-1}$, in $n$ gleiche Teile zerlegt. Das zweite Teilstück ist $I_n$ und füllt die nächste Zeile. Die erste Zeile zeigt $[1, 4]$ in drei Teilen mit $I_1$ in der Mitte.">
+<h3>Die Intervalle</h3>
+<p>Es sei $I_1 = [2, 3]$. Für $n \ge 2$ wird $I_{n-1}$ in $n$ gleich lange Teile zerlegt, und $I_n$ ist das zweite Teilstück von links. Die Länge von $I_n$ ist damit $1/n!$.</p>
+<p class="hilfssatz" data-name="Behauptung">Es ist $I_n = \left[\dfrac{a_n}{n!},\, \dfrac{a_n + 1}{n!}\right]$ mit den ganzen Zahlen $a_1 = 2$ und $a_n = n\,a_{n-1} + 1$.</p>
+<p>Für $n = 1$ stimmt das. Gilt die Behauptung für $n - 1$, so lässt sich $I_{n-1}$ auf den Nenner $n!$ bringen. Es ist
+$$\begin{aligned} I_{n-1} &= \left[\frac{a_{n-1}}{(n-1)!},\, \frac{a_{n-1} + 1}{(n-1)!}\right]\\ &= \left[\frac{n\,a_{n-1}}{n!},\, \frac{n\,a_{n-1} + n}{n!}\right]. \end{aligned}$$
+Die $n$ Teilstücke haben die Länge $1/n!$. Das zweite reicht von $(n\,a_{n-1} + 1)/n!$ bis $(n\,a_{n-1} + 2)/n!$. Das ist die Behauptung für $n$.</p>
+</section>
+
+<section class="schritt" data-legende="Das linke Ende von $I_n$ liegt um $1/n!$ rechts vom linken Ende von $I_{n-1}$. Die roten Strecken sind diese Zuwächse.">
+<h3>Das linke Ende ist eine Teilsumme</h3>
+<p>Teilen der Gleichung $a_n = n\,a_{n-1} + 1$ durch $n!$ ergibt
+$$\frac{a_n}{n!} = \frac{a_{n-1}}{(n-1)!} + \frac{1}{n!}.$$
+Das linke Ende wandert also in jedem Schritt um $1/n!$ nach rechts. Am Anfang steht $a_1/1! = 2 = \frac{1}{0!} + \frac{1}{1!}$. Mit vollständiger Induktion folgt
+$$\frac{a_n}{n!} = s_n := \sum_{k=0}^{n} \frac{1}{k!}.$$
+Das Intervall ist demnach $I_n = \left[s_n,\, s_n + \tfrac{1}{n!}\right]$.</p>
+</section>
+
+<section class="schritt" data-legende="Die unterste Zeile vergrössert $I_n$. Die Zahl $e$ liegt im grünen ersten $n$-tel, also weder am linken noch am rechten Ende.">
+<h3>Die Zahl e liegt im Inneren</h3>
+<p>Die Teilsummen $s_n$ wachsen, weil jeder Summand positiv ist. Für $m \gt n$ besteht $s_m - s_n$ aus den Summanden $1/(n+j)!$ mit $1 \le j \le m - n$. Im Nenner stehen hinter $n!$ noch $j$ Faktoren, die alle mindestens $n + 1$ sind. Also gilt
+$$\begin{aligned} \frac{1}{(n+j)!} &= \frac{1}{n!\,(n+1)(n+2)\cdots(n+j)}\\ &\le \frac{1}{n!}\cdot\frac{1}{(n+1)^{j}}. \end{aligned}$$
+Für $j = 2$ ist die Ungleichung echt, der Abstand beträgt dort $d_n = \dfrac{1}{n!\,(n+1)^2(n+2)} \gt 0$. Die geometrische Reihe mit $x = 1/(n+1)$ hat die Summe $1/n$. Für alle $m \ge n + 2$ folgt
+$$s_m - s_n \le \frac{1}{n!}\cdot\frac{1}{n} - d_n.$$</p>
+<p>Die Folge der Teilsummen ist demnach beschränkt. Sie konvergiert, und $e$ ist ihr Grenzwert. Im Grenzwert $m \to \infty$ bleibt die Abschätzung erhalten. Zusammen mit $e \gt s_{n+1} \gt s_n$ ergibt sich
+$$0 \lt e - s_n \lt \frac{1}{n\cdot n!} \le \frac{1}{n!}.$$
+Für jedes $n \ge 1$ gilt also $s_n \lt e \lt s_n + \dfrac{1}{n!}$. Die Zahl $e$ liegt im Inneren von $I_n$ und ist keiner der beiden Endpunkte.</p>
+</section>
+
+<section class="schritt" data-legende="Der Regler $q$ wählt einen Nenner. Der grüne Bruch $p/q$ in der Nähe von $e$ ist ein Vielfaches von $1/q!$ und liegt spätestens in Stufe $q$ nicht mehr im Inneren des Intervalls.">
+<h3>Kein Bruch liegt im Inneren aller Intervalle</h3>
+<p>Angenommen, es wäre $e = p/q$ mit ganzen Zahlen $p$ und $q \ge 1$. Erweitern mit $(q-1)!$ ergibt
+$$e = \frac{p\,(q-1)!}{q!} = \frac{m}{q!}$$
+mit der ganzen Zahl $m = p\,(q-1)!$. Nach Schritt 3 mit $n = q$ gilt aber
+$$\frac{a_q}{q!} \lt e \lt \frac{a_q + 1}{q!}.$$
+Wegen $e = m/q!$ ergibt Multiplizieren mit $q!$ die Ungleichung $a_q \lt m \lt a_q + 1$.
+Zwischen zwei aufeinanderfolgenden ganzen Zahlen liegt keine ganze Zahl. Die Annahme ist falsch, und $e$ ist irrational.</p>
+</section>
+
+<section class="nachsatz">
+<p>Leonhard Euler bewies die Irrationalität von $e$ im Jahr 1737 mit Kettenbrüchen. Der Beweis über die Reihe stammt von Joseph Fourier aus dem Jahr 1815. Die geometrische Fassung mit verschachtelten Intervallen hat Jonathan Sondow 2006 veröffentlicht.</p>
+<p>Der Beweis liefert mehr als die Irrationalität. Ein Bruch $p/q$ ist ein Vielfaches von $1/q!$, und die beiden Vielfachen, die $e$ am nächsten liegen, sind die Endpunkte von $I_q$. Vom linken Endpunkt ist $e$ mehr als $1/(q+1)!$ entfernt, weil das der erste Summand von $e - s_q$ ist. Vom rechten Endpunkt ist $e$ nach Schritt 3 mehr als $\frac{1}{q!} - \frac{1}{q\cdot q!}$ entfernt, und das ist für $q \ge 2$ mindestens $1/(q+1)!$. Für alle ganzen $p$ und alle $q \ge 2$ gilt deshalb
+$$\left| e - \frac{p}{q} \right| \gt \frac{1}{(q+1)!}.$$</p>
+<p>Die Längen $1/n!$ der Intervalle gehen gegen null. Die Zahl $e$ ist deshalb der einzige Punkt, der in allen Intervallen liegt.</p>
+</section>
+
+</article>
+
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/kapitel.js"></script>
+<script src="../assets/buch.js"></script>
+<script>
+Buch.buehne(function (B) {
+  var ctx = B.ctx, NMAX = 12, E = Math.E;
+  var fak = [1], a = [1, 2], rest = [0], k;
+  for (k = 1; k <= NMAX + 1; k++) fak[k] = fak[k - 1] * k;
+  for (k = 2; k <= NMAX + 1; k++) a[k] = k * a[k - 1] + 1;
+  // rest[k] = (e - s_k) * k!, direkt als Reihe summiert. Die Differenz e - s_k
+  // wäre für grosse k wegen Auslöschung zu ungenau.
+  for (k = 1; k <= NMAX + 1; k++) {
+    var su = 0, pr = 1;
+    for (var j = 1; j <= 40; j++) { pr /= (k + j); su += pr; }
+    rest[k] = su;
+  }
+
+  // Zeile k zeigt für k >= 2 das Intervall I_{k-1} in k Teilen. Zeile 1 zeigt [1, 4] mit I_1 = [2, 3] in der Mitte.
+  function teile(k) { return k >= 2 ? k : 3; }
+  function ePos(k) { return k >= 2 ? rest[k - 1] : (E - 1) / 3; }
+  function bruchPos(k, p, q) { return k >= 2 ? (p * fak[k - 1] - a[k - 1] * q) / q : (p / q - 1) / 3; }
+  // Erste Stufe, in der p/q nicht mehr im Inneren von I_k liegt. Gerechnet wird mit ganzen Zahlen.
+  function ausstieg(p, q) {
+    for (var s = 1; s <= q; s++) { var l = p * fak[s], lo = a[s] * q; if (!(l > lo && l < lo + q)) return s; }
+    return q;
+  }
+  function glatt(t) { return t * t * (3 - 2 * t); }
+  function dez(x, st) { return x.toFixed(st).replace('.', '{,}'); }
+  function bruch(z, n) { return '\\tfrac{' + z + '}{' + n + '!}'; }
+
+  var z = B.lauf(4, 1.3), lupe = B.lauf(0, 1.7);
+  var n = B.regler('n', { min: 1, max: NMAX, wert: 4, bei: function (v) { z.ziel = v; } });
+  var q = B.regler('q', { min: 1, max: 12, wert: 4, bei: function () { zumBruch(); } });
+  B.knopf('Von vorn', function () { if (B.bewegt) z.wert = 1; z.ziel = n.wert; });
+  q.zeige(false);
+
+  function naechster() { var qq = q.wert; return { p: Math.round(E * qq), q: qq }; }
+  function zumBruch() { var b = naechster(), s = ausstieg(b.p, b.q); n.wert = s; z.ziel = s; }
+
+  // Zeichnet eine Zeile zwischen xa und xb in der Höhe y. normal und lupe sind Deckkräfte der beiden Darstellungen.
+  function zeile(kk, xa, xb, y, deck, normal, lup) {
+    var br = xb - xa, m = teile(kk), band = 14, i;
+    if (deck <= 0.01) return;
+    if (normal > 0.01) {
+      B.ueberdruck(function () { B.rechteck(xa + br / m, y - band / 2, br / m, band, { fuell: 'gelb', deck: 0.95 * deck * normal }); });
+      for (i = 1; i < m; i++) B.linie(xa + br * i / m, y - 7, xa + br * i / m, y + 7, { farbe: 'rot', breite: 1.6, deck: deck * normal });
+    }
+    if (lup > 0.01 && kk >= 2) {
+      var nn = kk - 1, wb = br / nn;
+      B.ueberdruck(function () { B.rechteck(xa, y - band / 2, wb, band, { fuell: 'gruen', deck: 0.55 * deck * lup }); });
+      B.marke('schranke', '\\tfrac{1}{' + nn + '}\\cdot\\tfrac{1}{' + nn + '!}', xa + Math.min(wb / 2, br - 30), y + 26, { farbe: 'gruen', gr: 18, deck: deck * lup, anker: wb / 2 < 34 ? 'l' : 'm' });
+    }
+    B.linie(xa, y, xb, y, { breite: 1.6, deck: deck });
+    B.linie(xa, y - 10, xa, y + 10, { breite: 1.6, deck: deck });
+    B.linie(xb, y - 10, xb, y + 10, { breite: 1.6, deck: deck });
+    var xe = xa + br * ePos(kk);
+    B.linie(xe, y - 15, xe, y + 15, { farbe: 'blau', breite: 2.6, deck: deck });
+  }
+
+  return {
+    schritt: function (s, vorher) {
+      q.zeige(s === 4);
+      lupe.ziel = s === 3 ? 1 : 0;
+      if (s === 4) zumBruch();
+      else { z.ziel = n.wert; if (s === 1 && vorher !== 1 && B.bewegt) z.wert = 1; }
+    },
+    zeichne: function () {
+      var s = B.schritt, X0 = Math.max(16, B.w * 0.05), X1 = B.w - X0, W = X1 - X0;
+      var fuss = 70, yF = B.h - fuss - 38, gap = B.klemm((yF - 30) / 2.6, 54, 200), eng = gap < 84;
+      var zs = z.wert + lupe.wert, boden = Math.floor(zs + 1e-9), t = zs - boden, tg = glatt(B.klemm(t, 0, 1));
+      var zeff = boden + tg, oben = boden + (t > 0.001 ? 1 : 0), reihen = [], kk;
+      function slot(i) { return yF + (i - zeff) * gap; }
+
+      for (kk = 1; kk <= oben; kk++) {
+        var r = { k: kk, xa: X0, xb: X1, y: slot(kk), g: 1 };
+        if (kk > boden) {
+          var m0 = teile(boden);
+          r.xa = B.lerp(X0 + W / m0, X0, tg); r.xb = B.lerp(X0 + 2 * W / m0, X1, tg);
+          r.y = B.lerp(slot(boden), slot(kk), tg); r.g = tg;
+        }
+        r.deck = B.klemm((r.y - 14) / 34, 0, 1);
+        r.normal = glatt(B.klemm(z.wert - (kk - 1), 0, 1));
+        r.lupe = Math.max(0, r.g - r.normal);
+        reihen.push(r);
+      }
+
+      // Trichter vom gelben Teilstück zur nächsten Zeile und der Faden von e.
+      for (var i = 1; i < reihen.length; i++) {
+        var o = reihen[i - 1], u = reihen[i], mo = teile(o.k), d = Math.min(o.deck, u.deck);
+        if (d <= 0.01 || u.y - o.y < 4) continue;
+        var g0 = o.xa + (o.xb - o.xa) / mo, g1 = o.xa + 2 * (o.xb - o.xa) / mo;
+        (function (o, u, g0, g1, d) {
+          B.ueberdruck(function () { B.pfad([[g0, o.y + 7], [g1, o.y + 7], [u.xb, u.y - 10], [u.xa, u.y - 10]], { fuell: 'gelb', deck: 0.13 * d }); });
+          B.linie(g0, o.y + 7, u.xa, u.y - 10, { farbe: 'blei', breite: 1, deck: 0.7 * d });
+          B.linie(g1, o.y + 7, u.xb, u.y - 10, { farbe: 'blei', breite: 1, deck: 0.7 * d });
+          B.linie(o.xa + (o.xb - o.xa) * ePos(o.k), o.y + 15, u.xa + (u.xb - u.xa) * ePos(u.k), u.y - 15, { farbe: 'blau', breite: 1.2, deck: 0.75 * d });
+        })(o, u, g0, g1, d);
+      }
+
+      var jetzt = B.klemm(Math.round(z.wert), 1, NMAX), b = naechster(), raus = ausstieg(b.p, b.q);
+      reihen.forEach(function (r) {
+        zeile(r.k, r.xa, r.xb, r.y, r.deck, r.normal, r.lupe);
+        var br = r.xb - r.xa, voll = r.g > 0.98;
+
+        // Zuwachs 1/k! am linken Ende (Schritt 2).
+        if (s === 2 && r.k >= 2 && r.normal > 0.5) {
+          B.linie(r.xa, r.y, r.xa + br / r.k, r.y, { farbe: 'rot', breite: 4.5, deck: r.deck });
+          if (br / r.k > 30 && voll) B.marke('plus' + r.k, '+\\tfrac{1}{' + r.k + '!}', r.xa + br / (2 * r.k), r.y - 21, { farbe: 'rot', gr: 13, deck: r.deck, platte: true });
+        }
+
+        // Bruch p/q (Schritt 4).
+        var bx = null;
+        if (s === 4 && r.normal > 0.5) {
+          var pos = bruchPos(r.k, b.p, b.q);
+          if (pos > -0.02 && pos < 1.02) {
+            bx = r.xa + br * pos;
+            B.pfad([[bx, r.y + 9], [bx - 7, r.y + 21], [bx + 7, r.y + 21]], { fuell: 'gruen', deck: r.deck });
+            B.linie(bx, r.y - 9, bx, r.y + 9, { farbe: 'gruen', breite: 2.4, deck: r.deck });
+            if (r.k === raus && voll) {
+              B.kreis(bx, r.y, 13, { rand: 'gruen', breite: 2 });
+            }
+          }
+        }
+
+        // Namen und Endpunkte der Zeilen.
+        if (voll && r.deck > 0.4) {
+          var name = r.lupe > 0.5 ? 'Intervall ' + (r.k - 1) + ', vergrössert' : 'Stufe ' + r.k;
+          // Der Name steht rechts, weil der Faden von e in der linken Hälfte verläuft.
+          B.text(name, r.xb - 2, r.y - 21, { anker: 'r', gr: 12, farbe: 'tinte', fett: 620, deck: 0.75 * r.deck });
+          if (r.k >= (eng ? jetzt : jetzt - 1) && s !== 3 || r.lupe > 0.5) {
+            var li = r.k >= 2 ? bruch(a[r.k - 1], r.k - 1) : '1', re = r.k >= 2 ? bruch(a[r.k - 1] + 1, r.k - 1) : '4';
+            var frei = function (x) { return bx === null || Math.abs(bx - x) > 40; };
+            var klein = r.k > 9 && B.w < 480;
+            if (!klein && frei(r.xa) && !(r.lupe > 0.5)) B.marke('li' + r.k, li, r.xa, r.y + 26, { anker: 'l', gr: 17, deck: r.deck });
+            if (!klein && frei(r.xb)) B.marke('re' + r.k, re, r.xb, r.y + 26, { anker: 'r', gr: 17, deck: r.deck });
+          }
+          if (r.k === jetzt || r.lupe > 0.5) B.marke('e' + (r.lupe > 0.5 ? 'L' : ''), 'e', r.xa + br * ePos(r.k) + 9, r.y - 22, { farbe: 'blau', gr: 17, deck: r.deck });
+        }
+      });
+
+      // Zwei Zeilen mit Zahlen am unteren Rand.
+      var gr = B.klemm(B.w / 26, 13, 18), yA = B.h - fuss + 24, yB = B.h - 15, zA, zB;
+      zB = dez(a[jetzt] / fak[jetzt], 10) + ' \\lt e \\lt ' + dez((a[jetzt] + 1) / fak[jetzt], 10);
+      if (s === 2) {
+        var glieder = jetzt === 1 ? '1 + 1' : jetzt <= 4 ? '1 + 1' + [2, 3, 4].slice(0, jetzt - 1).map(function (i) { return ' + \\tfrac{1}{' + i + '!}'; }).join('')
+          : '1 + 1 + \\tfrac{1}{2!} + \\dots + \\tfrac{1}{' + jetzt + '!}';
+        zA = bruch(a[jetzt], jetzt) + ' = ' + glieder;
+      } else if (s === 3) {
+        zA = '(e - s_{' + jetzt + '})\\cdot ' + jetzt + '! = ' + dez(rest[jetzt], 4) + '\\ldots \\lt \\tfrac{1}{' + jetzt + '} = ' + dez(1 / jetzt, 4);
+      } else if (s === 4) {
+        var am = b.p * fak[raus] === a[raus] * b.q || b.p * fak[raus] === (a[raus] + 1) * b.q;
+        zA = '\\tfrac{' + b.p + '}{' + b.q + '} = ' + bruch(b.p * fak[b.q - 1], b.q);
+        zB = '\\text{in Stufe ' + raus + (am ? ' ein Endpunkt von ' : ' ausserhalb von ') + '}I_{' + raus + '}';
+      } else {
+        zA = 'I_{' + jetzt + '} = \\left[' + bruch(a[jetzt], jetzt) + ',\\ ' + bruch(a[jetzt] + 1, jetzt) + '\\right]';
+      }
+      B.marke('zeileA', zA, B.w / 2, yA, { gr: s === 3 ? gr : gr * 1.25 });
+      B.marke('zeileB', zB, B.w / 2, yB, { gr: gr });
+    }
+  };
+});
+</script>
+</body>
+</html>

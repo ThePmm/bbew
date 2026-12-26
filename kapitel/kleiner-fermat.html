@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Der kleine Satz von Fermat – Zwölf Stufen</title>
+<meta name="description" content="Ist p eine Primzahl, so hat jede mehrfarbige Kette aus p Perlen genau p verschiedene Drehstellungen.">
+<link rel="icon" href="../assets/winkel.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/buch.css">
+</head>
+<body class="kapitel" data-kapitel="kleiner-fermat">
+<noscript>
+  <a href="../index.html#inhalt">Zwölf Stufen · Inhaltsverzeichnis</a>
+  <h1>Der kleine Satz von Fermat</h1>
+  <p>Für das bewegte Bild und den Formelsatz ist JavaScript nötig. <a href="../index.html#entstehung">Zur Rolle der KI</a></p>
+</noscript>
+
+<article>
+
+<section class="satz" data-name="Kleiner Satz von Fermat" data-legende="Alle Ketten aus $p$ Perlen in $a$ Farben. Farbenzahl und Länge lassen sich unten wählen.">
+<p>Für jede Primzahl $p$ und jede natürliche Zahl $a \ge 1$ ist $a^p - a$ durch $p$ teilbar.</p>
+</section>
+
+<section>
+<p class="definition">Eine Kette besteht hier aus $p$ Perlen auf $p$ nummerierten Plätzen, die im Kreis angeordnet sind. Jede Perle hat eine von $a$ Farben. Zwei Ketten sind gleich, wenn auf jedem Platz dieselbe Farbe sitzt. Die Drehung $D$ schiebt jede Perle einen Platz weiter. $D^j$ bezeichnet die $j$-fache Drehung. Die Drehung $D^p$ bringt jede Perle an ihren Platz zurück. Das Zurückdrehen um $j$ Plätze wird $D^{-j}$ geschrieben. Für $0 \le j \le p$ bewirkt es dasselbe wie $D^{p-j}$.</p>
+</section>
+
+<section class="idee">
+<p>Die Zahl $a^p$ zählt alle Ketten, und $a$ zählt die einfarbigen. Drehen ordnet die Ketten in Klassen. Eine einfarbige Kette bleibt beim Drehen, wie sie ist. Jede andere Kette nimmt beim Drehen genau $p$ verschiedene Gestalten an, weil $p$ eine Primzahl ist. Die $a^p - a$ mehrfarbigen Ketten zerfallen deshalb in Gruppen von je $p$ Stück.</p>
+</section>
+
+<section class="schritt" data-legende="Die einfarbigen Ketten sind umrandet. Alle anderen tragen mindestens zwei Farben.">
+<h3>Ketten zählen</h3>
+<p>Auf jedem der $p$ Plätze kann jede der $a$ Farben sitzen. Es gibt deshalb $a^p$ Ketten. Genau $a$ davon sind einfarbig, eine für jede Farbe. Die Zahl der mehrfarbigen Ketten ist $a^p - a$.</p>
+</section>
+
+<section class="schritt" data-legende="Die Ketten ordnen sich zu Klassen. Eine Drehung aller Perlen um einen Platz führt jede Klasse in sich selbst über.">
+<h3>Drehen ordnet die Ketten in Klassen</h3>
+<p>Die Klasse einer Kette $s$ besteht aus allen Ketten, die aus $s$ durch Drehen entstehen. Das sind
+$$s,\; Ds,\; D^2 s,\; \dots,\; D^{p-1} s.$$
+Weitere kommen nicht hinzu, denn $D^p s = s$. Die Ketten in dieser Liste müssen nicht alle verschieden sein.</p>
+<p>Zwei Klassen sind entweder gleich oder haben keine gemeinsame Kette. Liegt nämlich eine Kette in der Klasse von $s$ und in der Klasse von $t$, so ist $D^i s = D^j t$ für geeignete $i$ und $j$. Dann entsteht $t = D^{i-j} s$ aus $s$ durch Drehen, und beide Klassen enthalten dieselben Ketten. Die Klassen teilen also die Menge aller Ketten lückenlos und ohne Überschneidung auf.</p>
+</section>
+
+<section class="schritt" data-legende="Die umkreiste Klasse ist daneben vergrössert gezeichnet. Die Zahl $d$ ist die kleinste Drehung, die ihre Ketten festhält. Ein Klick wählt eine andere Klasse.">
+<h3>Die kleinste Drehung, die eine Kette festhält</h3>
+<p>Sei $s$ eine Kette und $d$ die kleinste positive Zahl mit $D^d s = s$. Eine solche Zahl gibt es, und sie ist höchstens $p$, weil $D^p s = s$ gilt.</p>
+<p>Die Zahl $d$ teilt $p$. Zum Nachweis wird $p$ mit Rest durch $d$ geteilt. Es ist $p = qd + r$ mit $0 \le r \lt d$. Aus $D^d s = s$ folgt durch Zurückdrehen $D^{-d} s = s$ und durch Wiederholen $D^{-qd} s = s$. Damit ist
+$$D^r s = D^{p}\, D^{-qd} s = D^p s = s.$$
+Die Drehung um $r$ Plätze hält $s$ fest, und $r$ ist kleiner als $d$. Weil $d$ die kleinste positive Zahl dieser Art ist, bleibt nur $r = 0$. Also ist $p = qd$.</p>
+<p>Eine Primzahl hat nur die Teiler $1$ und $p$. Es ist deshalb $d = 1$ oder $d = p$.</p>
+</section>
+
+<section class="schritt" data-legende="Jede Klasse besteht aus einer einzigen einfarbigen Kette oder aus genau $p$ verschiedenen Ketten.">
+<h3>Eine Klasse hat eine oder $p$ Ketten</h3>
+<p>Im Fall $d = 1$ ist $Ds = s$. Jede Perle hat dann dieselbe Farbe wie die Perle auf dem Platz davor, und die Kette ist einfarbig. Ihre Klasse besteht nur aus ihr selbst.</p>
+<p>Im Fall $d = p$ sind die Ketten $s, Ds, \dots, D^{p-1}s$ paarweise verschieden. Wäre nämlich $D^i s = D^j s$ mit $0 \le i \lt j \lt p$, so würde Zurückdrehen um $i$ Plätze $D^{j-i} s = s$ ergeben. Die Zahl $j - i$ liegt zwischen $1$ und $p-1$. Das widerspricht $d = p$. Die Klasse von $s$ hat also genau $p$ Ketten.</p>
+</section>
+
+<section class="schritt" data-legende="Die mehrfarbigen Ketten bilden Klassen zu je $p$ Stück. Ihre Anzahl $a^p - a$ ist ein Vielfaches von $p$.">
+<h3>Abzählen</h3>
+<p>Die Klasse einer mehrfarbigen Kette enthält nur mehrfarbige Ketten, denn Drehen ändert die Farben nicht. Nach Schritt 2 teilen die Klassen die $a^p - a$ mehrfarbigen Ketten ohne Überschneidung auf. Nach Schritt 4 hat jede dieser Klassen genau $p$ Ketten. Ist $k$ die Zahl der Klassen, so gilt
+$$a^p - a = k \cdot p.$$
+Damit ist $a^p - a$ durch $p$ teilbar.</p>
+</section>
+
+<section class="nachsatz">
+<p>Pierre de Fermat teilte den Satz 1640 in einem Brief mit und gab keinen Beweis an. Leonhard Euler schrieb <a href="https://scholarlycommons.pacific.edu/euler-works/54/">seinen Beweis</a> 1736. Er erschien 1741 im Druck. Der Beweis mit Perlenketten wurde mehrfach gefunden. Eine Fassung veröffentlichte <a href="https://doi.org/10.2307/2309563">Solomon Golomb 1956</a>.</p>
+<p>Die Voraussetzung, dass $p$ eine Primzahl ist, wird nur am Ende von Schritt 3 gebraucht. Im Bild lässt sich die Länge auf $4$ oder $6$ stellen. Dann gibt es Klassen mehrfarbiger Ketten, deren Grösse ein echter Teiler der Länge ist, und die Rechnung in Schritt 5 geht nicht mehr auf. Bei zwei Farben und der Länge $4$ ist $2^4 - 2 = 14$ nicht durch $4$ teilbar.</p>
+<p>Ist $a$ nicht durch $p$ teilbar, so teilt $p$ sogar $a^{p-1} - 1$. Das folgt aus $a^p - a = a\,(a^{p-1} - 1)$ und dem Lemma von Euklid, nach dem eine Primzahl, die ein Produkt teilt, einen der Faktoren teilt.</p>
+<p>Schritt 3 ist ein Sonderfall des <a href="lagrange.html">Satzes von Lagrange</a> auf Stufe 3. Die Drehungen, die eine Kette festhalten, bilden eine Untergruppe der Gruppe aller $p$ Drehungen, und ihre Anzahl teilt $p$.</p>
+</section>
+
+</article>
+
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/kapitel.js"></script>
+<script src="../assets/buch.js"></script>
+<script>
+Buch.buehne(function (B) {
+  var ctx = B.ctx, PERLEN = ['blau', 'gelb', 'rot'], BAND = 58;
+  var a = 2, n = 5;      // Zahl der Farben und Länge der Kette
+  var D = null;          // Ketten und Klassen zur aktuellen Wahl
+  var gewaehlt = 0;      // Klasse, die rechts gross gezeigt wird
+  var orte = [];         // Mittelpunkte der Klassen im letzten Bild, für die Auswahl per Klick
+  var u = B.lauf(0, 0.8); // 0: alle Ketten im Raster, 1: nach Klassen geordnet
+
+  // Bildunterschriften der Schritte, um sie nach einer nicht primen Länge wiederherzustellen.
+  var UNTERSCHRIFT = [document.querySelector('section.satz').dataset.legende]
+    .concat(Array.prototype.map.call(document.querySelectorAll('section.schritt'), function (e) { return e.dataset.legende; }));
+
+  function prim(m) { for (var t = 2; t * t <= m; t++) if (m % t === 0) return false; return m > 1; }
+
+  function rechne() {
+    var N = Math.pow(a, n), hoch = Math.pow(a, n - 1), ketten = [], klassen = [], platz = {}, c, j;
+    // (Ds)_i = s_{i-1}: Die Ziffer des letzten Platzes wandert nach vorn.
+    function dreh(code) { return (code % hoch) * a + Math.floor(code / hoch); }
+    for (c = 0; c < N; c++) {
+      var bahn = [c], x = dreh(c);
+      while (x !== c) { bahn.push(x); x = dreh(x); }
+      var kleinste = Math.min.apply(null, bahn);
+      if (kleinste !== c) continue;
+      klassen.push({ glieder: bahn, d: bahn.length });
+    }
+    klassen.sort(function (p, q) { return (p.d === 1 ? 0 : p.d) - (q.d === 1 ? 0 : q.d) || p.glieder[0] - q.glieder[0]; });
+    klassen.forEach(function (k, ki) { k.glieder.forEach(function (code, gj) { platz[code] = { klasse: ki, j: gj }; }); });
+    for (c = 0; c < N; c++) ketten.push({ code: c, klasse: platz[c].klasse, j: platz[c].j });
+    var groessen = {}; klassen.forEach(function (k) { groessen[k.d] = (groessen[k.d] || 0) + 1; });
+    D = { N: N, ketten: ketten, klassen: klassen, groessen: groessen, prim: prim(n) };
+    gewaehlt = 0;
+    for (j = 0; j < klassen.length; j++) if (klassen[j].d > 1 && klassen[j].d < n) { gewaehlt = j; break; }
+    if (klassen[gewaehlt].d === 1) for (j = 0; j < klassen.length; j++) if (klassen[j].d > 1) { gewaehlt = j; break; }
+  }
+
+  var farbwahl = B.wahl('Farben', [[2, '2'], [3, '3']], 2, function (v) {
+    a = +v; if (a === 3 && n > 5) { n = 5; laengenwahl.wert = 5; } rechne();
+  });
+  var laengenwahl = B.wahl('Länge', [[3, '3'], [4, '4'], [5, '5'], [6, '6'], [7, '7']], 5, function (v) {
+    n = +v; if (a === 3 && n > 5) { a = 2; farbwahl.wert = 2; } rechne();
+  });
+  rechne();
+
+  B.bei({
+    klick: function (p) {
+      if (u.wert < 0.9) return false;
+      var best = -1, weit = 1e9;
+      orte.forEach(function (o, i) { var d = Math.hypot(p.x - o[0], p.y - o[1]); if (d < o[2] && d < weit) { weit = d; best = i; } });
+      if (best < 0) return false;
+      gewaehlt = best; return true;
+    },
+    beweg: function (p) {
+      var ueber = u.wert >= 0.9 && orte.some(function (o) { return Math.hypot(p.x - o[0], p.y - o[1]) < o[2]; });
+      B.cursor(ueber ? 'pointer' : '');
+    }
+  });
+
+  // Quadratisches Raster für anz Felder im Rechteck (x, y, w, h).
+  function raster(anz, x, y, w, h) {
+    var mitte = Math.max(1, Math.round(Math.sqrt(anz * w / h))), best = null;
+    for (var sp = Math.max(1, mitte - 2); sp <= mitte + 2; sp++) {
+      var ze = Math.ceil(anz / sp), z = Math.min(w / sp, h / ze);
+      if (!best || z > best.zelle) best = { spalten: sp, zeilen: ze, zelle: z };
+    }
+    best.x0 = x + (w - best.spalten * best.zelle) / 2; best.y0 = y + (h - best.zeilen * best.zelle) / 2;
+    return best;
+  }
+  function feld(r, k) { return [r.x0 + (k % r.spalten + 0.5) * r.zelle, r.y0 + (Math.floor(k / r.spalten) + 0.5) * r.zelle]; }
+
+  // Zeichnet eine Kette mit Aussenradius r. geist: nur Umrisse, für wiederholte Ketten.
+  function kette(cx, cy, r, code, dreh, deck, geist) {
+    var sn = Math.sin(Math.PI / n), rb = r / (1 + sn), b = Math.max(0.9, 0.82 * rb * sn);
+    if (deck <= 0.01) return;
+    if (rb > 5) {
+      ctx.globalAlpha = deck * 0.7; ctx.strokeStyle = B.F.blei; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(cx, cy, rb, 0, 6.2832); ctx.stroke();
+    }
+    ctx.globalAlpha = deck;
+    for (var i = 0, rest = code; i < n; i++, rest = Math.floor(rest / a)) {
+      var w = 2 * Math.PI * i / n + dreh - Math.PI / 2, x = cx + rb * Math.cos(w), y = cy + rb * Math.sin(w);
+      ctx.beginPath(); ctx.arc(x, y, b, 0, 6.2832);
+      if (geist) { ctx.fillStyle = B.F.papier; ctx.fill(); ctx.strokeStyle = B.F.blei; ctx.lineWidth = 1; ctx.stroke(); }
+      else { ctx.fillStyle = B.F[PERLEN[rest % a]]; ctx.fill(); }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  // Masse einer Blüte aus n Ketten in einem Kreis vom Radius rho.
+  function bluete(rho) { var sn = Math.sin(Math.PI / n), dc = rho / (1 + sn); return { dc: dc, r: 0.84 * dc * sn }; }
+
+  function groessenText() {
+    var teile = [];
+    Object.keys(D.groessen).map(Number).sort(function (p, q) { return q - p; }).forEach(function (d, nr) {
+      var anz = D.groessen[d];
+      teile.push(anz + (nr === 0 ? (anz === 1 ? '\\text{ Klasse mit }' : '\\text{ Klassen mit }') : '\\text{ mit }') + d +
+        (nr === 0 || d === 1 ? (d === 1 ? '\\text{ Kette}' : '\\text{ Ketten}') : ''));
+    });
+    return teile.join(',\\ ');
+  }
+  function summenText() {
+    var teile = [];
+    Object.keys(D.groessen).map(Number).sort(function (p, q) { return q - p; }).forEach(function (d) {
+      if (d > 1) teile.push(D.groessen[d] + '\\cdot' + d);
+    });
+    return a + '^{' + n + '} - ' + a + ' = ' + (D.N - a) + ' = ' + teile.join(' + ');
+  }
+
+  return {
+    zeichne: function () {
+      var s = B.schritt, N = D.N, K = D.klassen.length, i, j;
+      u.ziel = s >= 2 ? 1 : 0;
+      var lupe = B.ease.io(B.klemm(u.wert * 1.4, 0, 1));
+      var quer = B.w > B.h * 1.05, hoehe = B.h - BAND, rand = 10;
+
+      // Flächen: Raster der Ketten am Anfang, Raster der Klassen und Lupe am Ende.
+      var rA = raster(N, rand, rand, B.w - 2 * rand, hoehe - 2 * rand), rB, lx, ly, lw, lh;
+      if (quer) { lw = B.w * 0.36; lh = hoehe; lx = B.w - lw; ly = 0; rB = raster(K, rand, rand, B.w - lw - 2 * rand, hoehe - 2 * rand); }
+      else { lh = hoehe * 0.4; lw = B.w; lx = 0; ly = hoehe - lh; rB = raster(K, rand, rand, B.w - 2 * rand, hoehe - lh - 2 * rand); }
+      var rho = 0.44 * rB.zelle, bl = bluete(rho);
+
+      // Schrittweise Drehung in Schritt 2: Jede Klasse geht dabei in sich über.
+      var alpha = 0;
+      if (s === 2 && B.bewegt && u.wert >= 1) {
+        var takt = 2.6, zeit = Math.max(0, B.ts - 1.6);
+        alpha = (Math.floor(zeit / takt) + B.ease.io(B.klemm((zeit % takt - 1.3) / 0.9, 0, 1))) * 2 * Math.PI / n;
+      }
+
+      // Klassen: Mittelpunkte merken, Wiederholungen als Umrisse.
+      orte = [];
+      for (i = 0; i < K; i++) {
+        var m = feld(rB, i), kl = D.klassen[i]; orte.push([m[0], m[1], rB.zelle * 0.5]);
+        var hell = s === 3 && i !== gewaehlt ? 0.3 : 1;
+        if (kl.d > 1 && kl.d < n) {
+          for (j = kl.d; j < n; j++) {
+            var wg = 2 * Math.PI * j / n - Math.PI / 2 + alpha;
+            kette(m[0] + bl.dc * Math.cos(wg), m[1] + bl.dc * Math.sin(wg), bl.r, kl.glieder[j % kl.d], alpha, lupe * hell, true);
+          }
+        }
+        if (i === gewaehlt && lupe > 0.5) B.kreis(m[0], m[1], rB.zelle * 0.49, { rand: 'tinte', breite: 1.5, deck: (lupe - 0.5) * 2 });
+      }
+
+      // Ketten: vom Platz im Raster zum Platz in ihrer Klasse.
+      var r0 = 0.38 * rA.zelle;
+      for (i = 0; i < N; i++) {
+        var kt = D.ketten[i], k2 = D.klassen[kt.klasse], von = feld(rA, i), mz = feld(rB, kt.klasse);
+        var p = B.ease.io(B.klemm(u.wert * 1.5 - 0.5 * kt.klasse / K, 0, 1));
+        var wz = 2 * Math.PI * kt.j / n - Math.PI / 2 + alpha, ab = k2.d === 1 ? 0 : bl.dc;
+        var zx = mz[0] + ab * Math.cos(wz), zy = mz[1] + ab * Math.sin(wz);
+        var x = B.lerp(von[0], zx, p), y = B.lerp(von[1], zy, p), r = B.lerp(r0, bl.r, p);
+        var deck = s === 3 && kt.klasse !== gewaehlt ? 0.3 : 1;
+        kette(x, y, r, kt.code, alpha * p, deck, false);
+        if (k2.d === 1 && s === 1) B.kreis(x, y, r + 2.5, { rand: 'tinte', breite: 1.6, deck: B.fort(0.5) });
+      }
+
+      // Lupe: die gewählte Klasse gross, mit den Namen ihrer Ketten.
+      if (lupe > 0.02) {
+        if (quer) B.linie(lx, 14, lx, hoehe - 14, { farbe: 'tinte', breite: 1.2, deck: lupe });
+        else B.linie(14, ly, B.w - 14, ly, { farbe: 'tinte', breite: 1.2, deck: lupe });
+        var g = D.klassen[gewaehlt], cx = lx + lw / 2, cy = ly + lh / 2;
+        var schrift = B.klemm(Math.min(lw, lh) / 16, 11, 16), aussen = Math.min(lw, lh) / 2 - schrift * 2.1 - 4;
+        var rhoL = Math.max(20, aussen), gb = bluete(rhoL);
+        for (j = 0; j < n; j++) {
+          var wl = 2 * Math.PI * j / n - Math.PI / 2, ca = Math.cos(wl + alpha), sa = Math.sin(wl + alpha);
+          if (g.d === 1) { if (j === 0) kette(cx, cy, gb.r * 1.5, g.glieder[0], alpha, lupe, false); }
+          else kette(cx + gb.dc * ca, cy + gb.dc * sa, gb.r, g.glieder[j % g.d], alpha, lupe, j >= g.d);
+          if (g.d > 1) {
+            var name = j === 0 ? 's' : (j === 1 ? 'Ds' : 'D^{' + j + '}s');
+            B.marke('name' + j, name, cx + (rhoL + schrift * 1.05) * Math.cos(wl), cy + (rhoL + schrift * 1.05) * Math.sin(wl), { gr: schrift, deck: lupe });
+          }
+        }
+        if (g.d === 1) B.marke('name0', 's = Ds', cx, cy + gb.r * 1.5 + schrift * 1.4, { gr: schrift, deck: lupe });
+      }
+
+      // Zeile unter dem Bild.
+      var gr = B.klemm(B.w / 30, 13, 19), zeile, teilbar = (N - a) % n === 0, g3 = D.klassen[gewaehlt];
+      if (s === 0 || s === 5) {
+        zeile = s === 5 ? summenText() : a + '^{' + n + '} - ' + a + ' = ' + (N - a) + (teilbar ? ' = ' + ((N - a) / n) + '\\cdot' + n : '');
+        if (!teilbar) zeile += ',\\quad ' + n + '\\nmid ' + (N - a);
+      } else if (s === 1) zeile = a + '^{' + n + '} = ' + N + '\\text{ Ketten},\\quad ' + a + '\\text{ einfarbig}';
+      else if (s === 3) zeile = 'd = ' + g3.d + '\\text{ teilt }' + n;
+      else zeile = groessenText();
+      B.marke('zeile', zeile, B.w / 2, B.h - BAND / 2, { gr: gr });
+
+      if (!D.prim) {
+        B.legende('Die Länge $' + n + '$ ist keine Primzahl. Es gibt Klassen mit weniger als $' + n + '$ Ketten' +
+          (teilbar ? '.' : ', und $' + a + '^{' + n + '} - ' + a + ' = ' + (N - a) + '$ ist nicht durch $' + n + '$ teilbar.'));
+      } else B.legende(UNTERSCHRIFT[s] || '');
+    }
+  };
+});
+</script>
+</body>
+</html>

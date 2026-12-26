@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Das Paradox von Stein – Zwölf Stufen</title>
+<meta name="description" content="Ab drei Dimensionen lässt sich der mittlere quadratische Fehler für jeden Wert des unbekannten Vektors senken.">
+<link rel="icon" href="../assets/winkel.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/buch.css">
+</head>
+<body class="kapitel" data-kapitel="james-stein">
+<noscript>
+  <a href="../index.html#inhalt">Zwölf Stufen · Inhaltsverzeichnis</a>
+  <h1>Das Paradox von Stein</h1>
+  <p>Für das bewegte Bild und den Formelsatz ist JavaScript nötig. <a href="../index.html#entstehung">Zur Rolle der KI</a></p>
+</noscript>
+
+<article>
+
+<section class="satz" data-name="Satz von James und Stein" data-legende="Blau sind Ziehungen von $X$, rot die geschrumpften Schätzwerte $\delta(X)$. Der Punkt $\theta$ lässt sich verschieben.">
+<p>Sei $p \ge 3$, und sei $X$ ein normalverteilter Zufallsvektor in $\mathbb{R}^p$ mit unbekanntem Erwartungswert $\theta$ und der Einheitsmatrix als Kovarianz. Der Schätzer
+$$\delta(X) = \Bigl(1 - \frac{p-2}{\|X\|^2}\Bigr)\,X$$
+hat den erwarteten quadratischen Fehler
+$$\mathbb{E}\,\|\delta(X) - \theta\|^2 = p - (p-2)^2\;\mathbb{E}\,\frac{1}{\|X\|^2}.$$
+Dieser Wert ist für jedes $\theta$ kleiner als $p = \mathbb{E}\,\|X - \theta\|^2$, der erwartete quadratische Fehler des Schätzers $X$.</p>
+</section>
+
+<section>
+<p class="definition" data-name="Bezeichnungen">Ein Schätzer ist eine Funktion von $\mathbb{R}^p$ nach $\mathbb{R}^p$, die der Beobachtung $X$ einen Schätzwert für $\theta$ zuordnet. Sein Risiko an der Stelle $\theta$ ist der erwartete quadratische Fehler. Die Dichte von $X$ ist das Produkt
+$$f_\theta(x) = \prod_{j=1}^{p}\varphi(x_j - \theta_j), \qquad \varphi(t) = \frac{1}{\sqrt{2\pi}}\,e^{-t^2/2}.$$
+Am Ursprung setzen wir $\delta(0) = 0$. Die Wahl hat keinen Einfluss auf das Risiko, denn $P(X = 0) = 0$.</p>
+</section>
+
+<section>
+<p class="bemerkung" data-name="Vorausgesetzt">Der Beweis benutzt drei Ergebnisse der Integrationsrechnung ohne Beweis.</p>
+<ul>
+<li>Der Satz von Fubini. Ist $F$ über $\mathbb{R}^p$ integrierbar, so existiert das Integral über die Variable $x_i$ für fast alle Werte der übrigen Variablen. Das Integral von $F$ über $\mathbb{R}^p$ ist das Integral dieser inneren Integrale über die übrigen Variablen.</li>
+<li>Die Integration in Polarkoordinaten. Für jede messbare Funktion $\psi \ge 0$ auf $(0, \infty)$ gilt $\int_{\mathbb{R}^p}\psi(\|x\|)\,dx = \sigma_p\int_0^\infty \psi(r)\,r^{p-1}\,dr$. Dabei ist $\sigma_p$ der Flächeninhalt der Einheitssphäre in $\mathbb{R}^p$.</li>
+<li>Die Ungleichung von Cauchy und Schwarz in der Form $\mathbb{E}\,|UV| \le \sqrt{\mathbb{E}\,U^2\;\mathbb{E}\,V^2}$.</li>
+</ul>
+</section>
+
+<section class="idee">
+<p>Der Schätzer $\delta$ verschiebt $X$ in Richtung des Ursprungs um die Strecke $(p-2)/\|X\|$. Bei kleinen Werten von $\|X\|$ kann er dabei über den Ursprung hinausschiessen. Das Risiko von $\delta$ enthält einen gemischten Term, in dem $X - \theta$ mit dieser Verschiebung multipliziert wird. Eine partielle Integration gegen die Normaldichte verwandelt den gemischten Term in die Divergenz der Verschiebung. Die Divergenz von $x/\|x\|^2$ ist $(p-2)/\|x\|^2$ und damit ab $p = 3$ positiv. Das drückt das Risiko unter $p$.</p>
+</section>
+
+<section class="schritt" data-legende="Nur die Ziehungen von $X$. Ihr mittlerer quadratischer Abstand zu $\theta$ nähert sich $p$.">
+<h3>Das Risiko von X</h3>
+<p>Die Koordinaten $X_j - \theta_j$ sind standardnormalverteilt und haben die Varianz $1$. Also ist
+$$\mathbb{E}\,\|X - \theta\|^2 = \sum_{j=1}^{p}\mathbb{E}\,(X_j - \theta_j)^2 = p.$$
+Das Risiko des Schätzers $X$ ist für jedes $\theta$ gleich $p$.</p>
+</section>
+
+<section class="schritt" data-legende="Die blaue und die rote Fläche sind gleich gross, wenn Flächen unter der Achse negativ zählen. Der Griff verschiebt $\theta_i$ und den Abstand $\rho$ der Geraden vom Ursprung.">
+<h3>Partielle Integration gegen die Normaldichte</h3>
+<p class="hilfssatz">Sei $h$ eine stetig differenzierbare Funktion von $\mathbb{R}$ nach $\mathbb{R}$, und seien $h$ und $h'$ beschränkt. Dann gilt für jede reelle Zahl $a$
+$$\int_{-\infty}^{\infty}(t-a)\,h(t)\,\varphi(t-a)\,dt = \int_{-\infty}^{\infty}h'(t)\,\varphi(t-a)\,dt.$$</p>
+<p>Die Normaldichte erfüllt $\frac{d}{dt}\,\varphi(t-a) = -(t-a)\,\varphi(t-a)$. Partielle Integration auf dem Intervall $[-r, r]$ ergibt deshalb
+$$\begin{aligned}\int_{-r}^{r}(t-a)\,h(t)\,\varphi(t-a)\,dt ={}& \Bigl[-h(t)\,\varphi(t-a)\Bigr]_{-r}^{r}\\ &+ \int_{-r}^{r}h'(t)\,\varphi(t-a)\,dt.\end{aligned}$$
+Für $r \to \infty$ verschwindet der Randterm, weil $h$ beschränkt ist und $\varphi(\pm r - a)$ gegen null geht. Beide Integrale konvergieren, weil $h$ und $h'$ beschränkt sind und die Funktionen $\varphi(t-a)$ und $|t-a|\,\varphi(t-a)$ über $\mathbb{R}$ integrierbar sind.</p>
+<p>Das Bild zeigt den Hilfssatz für die Funktion $h(t) = t/(t^2 + \rho^2)$ mit $\rho \gt 0$. Sie tritt im nächsten Schritt auf.</p>
+</section>
+
+<section class="schritt" data-legende="Die Punkte zeigen die Grösse von $1/\|x\|^2$. Singulär ist nur der Ursprung, und jede Gerade in Richtung $x_i$ mit Abstand $\rho \gt 0$ verfehlt ihn.">
+<h3>Die Identität von Stein</h3>
+<p>Für $x \ne 0$ sei $g_i(x) = x_i/\|x\|^2$. Behauptet wird
+$$\mathbb{E}\,\bigl[(X_i - \theta_i)\,g_i(X)\bigr] = \mathbb{E}\,\bigl[\partial_i g_i(X)\bigr].$$
+Dabei ist
+$$\partial_i g_i(x) = \frac{1}{\|x\|^2} - \frac{2x_i^2}{\|x\|^4}.$$</p>
+<p>Zuerst wird gezeigt, dass beide Erwartungswerte existieren. Es ist $|g_i(x)| \le 1/\|x\|$. Weil $2x_i^2/\|x\|^4$ zwischen $0$ und $2/\|x\|^2$ liegt, ist auch $|\partial_i g_i(x)| \le 1/\|x\|^2$. Die Dichte $f_\theta$ ist durch $(2\pi)^{-p/2}$ beschränkt, und ausserhalb der Einheitskugel ist $1/\|x\|^2 \le 1$. In Polarkoordinaten folgt
+$$\begin{aligned}\mathbb{E}\,\frac{1}{\|X\|^2} &\le 1 + (2\pi)^{-p/2}\int_{\|x\| \le 1}\frac{dx}{\|x\|^2}\\[.4em] &= 1 + (2\pi)^{-p/2}\,\sigma_p\int_0^1 r^{p-3}\,dr.\end{aligned}$$
+Das letzte Integral ist genau für $p \ge 3$ endlich und hat dann den Wert $1/(p-2)$. An dieser Stelle geht die Voraussetzung $p \ge 3$ ein. Damit ist $\partial_i g_i(X)$ integrierbar. Mit der Ungleichung von Cauchy und Schwarz gilt ausserdem
+$$\mathbb{E}\,\bigl|(X_i - \theta_i)\,g_i(X)\bigr| \le \sqrt{\mathbb{E}\,(X_i - \theta_i)^2\;\,\mathbb{E}\,\frac{1}{\|X\|^2}} \lt \infty.$$</p>
+<p>Nun werden alle Koordinaten ausser $x_i$ festgehalten. Sei $\rho^2$ die Summe ihrer Quadrate. Für $\rho \gt 0$ ist $g_i$ als Funktion von $t = x_i$ gleich
+$$h(t) = \frac{t}{t^2 + \rho^2}.$$
+Diese Funktion ist auf ganz $\mathbb{R}$ stetig differenzierbar. Es gilt $|h(t)| \le 1/(2\rho)$ und $|h'(t)| = |\rho^2 - t^2|/(t^2 + \rho^2)^2 \le 1/\rho^2$. Der Hilfssatz aus Schritt 2 gilt also mit $a = \theta_i$ auf jeder solchen Geraden. Die Wahlen der übrigen Koordinaten mit $\rho = 0$ bilden eine Nullmenge. Beide Seiten des Hilfssatzes werden mit der Dichte der übrigen Koordinaten multipliziert und über diese integriert. Nach dem Satz von Fubini entstehen dabei die beiden Erwartungswerte über $\mathbb{R}^p$. Das ist die behauptete Identität.</p>
+</section>
+
+<section class="schritt" data-legende="Die Pfeile zeigen die Verschiebung durch $\delta$ für Punkte, deren übrige Koordinaten die typische Länge $\sqrt{p-2}$ haben.">
+<h3>Die Divergenz der Verschiebung</h3>
+<p>Sei $g(x) = x/\|x\|^2$ das Vektorfeld mit den Komponenten $g_i$. Summation der Identität aus Schritt 3 über $i = 1, \dots, p$ ergibt
+$$\mathbb{E}\,\bigl[(X - \theta)\cdot g(X)\bigr] = \mathbb{E}\,\Bigl[\,\sum_{i=1}^{p}\partial_i g_i(X)\Bigr].$$
+Die Summe rechts ist die Divergenz von $g$. Sie hat den Wert
+$$\sum_{i=1}^{p}\Bigl(\frac{1}{\|x\|^2} - \frac{2x_i^2}{\|x\|^4}\Bigr) = \frac{p}{\|x\|^2} - \frac{2\,\|x\|^2}{\|x\|^4} = \frac{p-2}{\|x\|^2}.$$
+Also gilt
+$$\mathbb{E}\,\bigl[(X - \theta)\cdot g(X)\bigr] = (p-2)\;\mathbb{E}\,\frac{1}{\|X\|^2}.$$</p>
+</section>
+
+<section class="schritt" data-legende="Die Mittelwerte der quadratischen Fehler über alle bisherigen Ziehungen. Der blaue nähert sich $p$, der rote dem Wert aus dem Satz.">
+<h3>Das Risiko des geschrumpften Schätzers</h3>
+<p>Der Schätzer aus dem Satz ist $\delta(X) = X - (p-2)\,g(X)$. Ausmultiplizieren ergibt
+$$\begin{aligned}\|\delta(X) - \theta\|^2 ={}& \|X - \theta\|^2\\ &- 2(p-2)\,(X - \theta)\cdot g(X)\\ &+ (p-2)^2\,\|g(X)\|^2,\end{aligned}$$
+und es ist $\|g(x)\|^2 = 1/\|x\|^2$. Alle drei Summanden sind nach den Schritten 1 und 3 integrierbar. Mit den Schritten 1 und 4 folgt
+$$\begin{aligned}\mathbb{E}\,\|\delta(X) - \theta\|^2 &= p - 2(p-2)^2\;\mathbb{E}\,\frac{1}{\|X\|^2} + (p-2)^2\;\mathbb{E}\,\frac{1}{\|X\|^2}\\[.4em] &= p - (p-2)^2\;\mathbb{E}\,\frac{1}{\|X\|^2}.\end{aligned}$$
+Der Erwartungswert von $1/\|X\|^2$ ist positiv und nach Schritt 3 endlich. Für $p \ge 3$ ist das Risiko von $\delta$ deshalb für jedes $\theta$ kleiner als $p$.</p>
+</section>
+
+<section class="schritt" data-legende="Das Risiko von $\delta$ in Abhängigkeit von $\|\theta\|$. Gestrichelt ist die obere Schranke aus diesem Schritt.">
+<h3>Die Grösse des Gewinns</h3>
+<p>Für positive Zahlen $s$ und $m$ gilt
+$$\frac{1}{s} - \frac{1}{m} + \frac{s - m}{m^2} = \frac{(s-m)^2}{s\,m^2} \ge 0.$$
+Mit $s = \|X\|^2$ und $m = \mathbb{E}\,\|X\|^2 = p + \|\theta\|^2$ hat der dritte Summand den Erwartungswert null. Es folgt
+$$\mathbb{E}\,\frac{1}{\|X\|^2} \ge \frac{1}{p + \|\theta\|^2}.$$
+Das Risiko von $\delta$ ist also höchstens
+$$p - \frac{(p-2)^2}{p + \|\theta\|^2}.$$
+Der Gewinn gegenüber $X$ beträgt also mindestens $(p-2)^2/(p + \|\theta\|^2)$. Er ist im Ursprung am grössten und nimmt mit wachsendem $\|\theta\|$ ab, wie die rote Kurve im Bild zeigt. Diese Monotonie wird hier nicht bewiesen.</p>
+<p>Für $\theta = 0$ lässt sich der Erwartungswert ausrechnen. In Polarkoordinaten ist
+$$\mathbb{E}\,\frac{1}{\|X\|^2} = \frac{\int_0^\infty r^{p-3}\,e^{-r^2/2}\,dr}{\int_0^\infty r^{p-1}\,e^{-r^2/2}\,dr} = \frac{1}{p-2}.$$
+Die zweite Gleichung folgt aus einer partiellen Integration mit den Faktoren $r^{p-2}$ und $r\,e^{-r^2/2}$. Sie zeigt, dass das Integral im Nenner das $(p-2)$-Fache des Integrals im Zähler ist. Das Risiko im Ursprung ist damit $p - (p-2) = 2$, unabhängig von der Dimension.</p>
+</section>
+
+<section class="nachsatz">
+<p>Charles Stein zeigte 1956, dass es für $p \ge 3$ Schätzer gibt, deren Risiko überall kleiner ist als das von $X$. Den Schätzer $\delta$ und seine Risikoformel gaben Willard James und Stein 1961 an. Der Weg über die partielle Integration stammt ebenfalls von Stein und erschien 1981.</p>
+<p>Für $p = 1$ und $p = 2$ gibt es keinen Schätzer, der überall mindestens so gut ist wie $X$ und an einer Stelle besser. Das wird hier nicht bewiesen.</p>
+<p>Der Ursprung als Ziel der Schrumpfung ist willkürlich. Ersetzt man $X$ durch $X - a$ und $\theta$ durch $\theta - a$, so zeigt derselbe Beweis, dass auch das Schrumpfen auf einen beliebigen festen Punkt $a$ das Risiko überall senkt. Der Gewinn betrifft die Summe der quadratischen Fehler über alle Koordinaten. Für eine einzelne Koordinate kann $\delta$ schlechter sein als $X$.</p>
+<p>Ist $\|X\|^2 \lt p - 2$, so wird der Faktor vor $X$ negativ, und $\delta(X)$ liegt jenseits des Ursprungs. Wird der Faktor in diesem Fall durch null ersetzt, sinkt das Risiko weiter. Auch das wird hier nicht bewiesen.</p>
+<p>Das Bild benutzt, dass das Risiko nur von $\|\theta\|$ abhängt. Für eine Drehung $Q$ ist nämlich $QX$ normalverteilt um $Q\theta$, und es gilt $\delta(QX) = Q\,\delta(X)$. Der Vektor $\theta$ liegt deshalb in der gezeichneten Ebene, und die übrigen $p - 2$ Koordinaten von $X$ sind reines Rauschen. Die rote Risikokurve ist aus der Darstellung von $\|X\|^2$ als Poisson-Mischung von Chi-Quadrat-Verteilungen berechnet. Diese Darstellung wird hier nicht hergeleitet.</p>
+</section>
+
+</article>
+
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/kapitel.js"></script>
+<script src="../assets/buch.js"></script>
+<script>
+Buch.buehne(function (B) {
+  var ctx = B.ctx, TEMPI = [2, 10, 50, 250, 1000], S = 5, TMAX = 3.6, XMAX = 4;
+  var theta = [1.9, 1.2], saat = 11, rnd = B.zufall(saat);
+  var n = 0, sumX = 0, sumJ = 0, spur = [], letzte = [], rest = 0, naechste = 1;
+  var gerade = { a: 0.8, rho: 1.0 }, greif = null, Wp = null, Wg = null;
+
+  var pR = B.regler('p', { min: 1, max: 20, wert: 8, bei: function () { neu(); } });
+  var tempo = B.regler('Tempo', { min: 0, max: 4, wert: 1, anzeige: function (v) { return TEMPI[v] + ' pro s'; } });
+  var neuK = B.knopf('Neu', function () { saat += 1; neu(); });
+  var rotDeck = B.lauf(1, 3), feldDeck = B.lauf(0, 3), schrankeDeck = B.lauf(0, 3), rasterDeck = B.lauf(0, 3);
+
+  // theta liegt in der gezeichneten Ebene; für p = 1 gibt es nur die erste Koordinate.
+  function th(i) { return i === 0 ? theta[0] : (i === 1 && pR.wert > 1 ? theta[1] : 0); }
+  function normTheta() { return pR.wert > 1 ? Math.hypot(theta[0], theta[1]) : Math.abs(theta[0]); }
+  function neu() { rnd = B.zufall(saat * 7919 + pR.wert); n = 0; sumX = 0; sumJ = 0; spur = []; letzte = []; rest = 0; naechste = 1; }
+  function komma(x, k) { return x.toFixed(k).replace('.', ','); }
+  function phi(t) { return Math.exp(-t * t / 2) / Math.sqrt(2 * Math.PI); }
+
+  // Risiko von delta bei |theta|² = lam: ||X||² ist eine Poisson-Mischung von
+  // Chi-Quadrat-Verteilungen mit p + 2k Freiheitsgraden, und E(1/chi²_m) = 1/(m - 2).
+  function risiko(p, lam) {
+    if (p < 3) return p;
+    var e = 0, glied = Math.exp(-lam / 2);
+    for (var k = 0; k < 500; k++) {
+      e += glied / (p - 2 + 2 * k); glied *= (lam / 2) / (k + 1);
+      if (k > lam / 2 && glied < 1e-13) break;
+    }
+    return p - (p - 2) * (p - 2) * e;
+  }
+
+  function ziehe() {
+    var p = pR.wert, x = [], zz = 0, xx = 0, i;
+    for (i = 0; i < p; i++) { var z = rnd.normal(); x.push(th(i) + z); zz += z * z; xx += x[i] * x[i]; }
+    var fak = p >= 3 ? 1 - (p - 2) / xx : 1, fj = 0;
+    for (i = 0; i < p; i++) { var d = fak * x[i] - th(i); fj += d * d; }
+    n++; sumX += zz; sumJ += fj;
+    letzte.push({ x: x[0], y: p > 1 ? x[1] : 0, f: fak }); if (letzte.length > 70) letzte.shift();
+    if (n >= naechste) { spur.push([n, sumX / n, sumJ / n]); naechste = n < 150 ? n + 1 : Math.ceil(n * 1.04); }
+  }
+
+  B.bei({
+    runter: function (q) {
+      greif = null;
+      var zwei = B.schritt === 2 || B.schritt === 3;
+      if (zwei && Wg && B.nah(q, Wg.X(gerade.a), Wg.Y(gerade.rho), 28)) greif = 'gerade';
+      if (!zwei && Wp && B.nah(q, Wp.X(th(0)), Wp.Y(th(1)), 28)) greif = 'theta';
+      return !!greif;
+    },
+    zieh: function (q) {
+      if (greif === 'gerade') {
+        var v = Wg.inv(q.x, q.y); gerade.a = B.klemm(v[0], -3.5, 3.5); gerade.rho = B.klemm(v[1], 0.15, 3.1);
+      } else if (greif === 'theta') {
+        var u = Wp.inv(q.x, q.y); if (pR.wert === 1) u[1] = 0;
+        var l = Math.hypot(u[0], u[1]), f = l > TMAX ? TMAX / l : 1;
+        theta = [u[0] * f, pR.wert === 1 ? theta[1] : u[1] * f]; neu();
+      }
+    },
+    hoch: function () { greif = null; },
+    beweg: function (q) {
+      var zwei = B.schritt === 2 || B.schritt === 3;
+      var nahe = zwei ? (Wg && B.nah(q, Wg.X(gerade.a), Wg.Y(gerade.rho), 28)) : (Wp && B.nah(q, Wp.X(th(0)), Wp.Y(th(1)), 28));
+      B.cursor(nahe ? 'move' : '');
+    }
+  });
+
+  // ---------- Ansicht 1: Ziehungen, Mittelwerte, Risikokurve ----------
+
+  function aufteilung() {
+    var w = B.w, h = B.h, r = {};
+    if (w > h * 1.12) {
+      var sw = Math.min(h, w * 0.54);
+      r.plan = { x: 0, y: 0, w: sw, h: h };
+      r.spur = { x: sw, y: 0, w: w - sw, h: h / 2 }; r.kurve = { x: sw, y: h / 2, w: w - sw, h: h / 2 };
+    } else {
+      var sh = Math.min(w, h * 0.55);
+      r.plan = { x: 0, y: 0, w: w, h: sh };
+      r.spur = { x: 0, y: sh, w: w / 2, h: h - sh }; r.kurve = { x: w / 2, y: sh, w: w / 2, h: h - sh };
+    }
+    return r;
+  }
+
+  function plan(r, s) {
+    var p = pR.wert, a = r.w / r.h, xr = S * Math.max(1, a), yr = S * Math.max(1, 1 / a), i;
+    Wp = B.welt({ x: [-xr, xr], y: [-yr, yr], bereich: r, rand: 6 });
+    ctx.save(); ctx.beginPath(); ctx.rect(r.x + 3, r.y + 3, r.w - 6, r.h - 6); ctx.clip();
+    Wp.karo({ voll: true, deck: 0.11 });
+
+    // Schritt 4: Verschiebung durch delta, wenn die übrigen Koordinaten zusammen das Quadrat p - 2 haben.
+    if (feldDeck.wert > 0.01 && p >= 3) {
+      for (var gx = -Math.floor(xr / 1.5) * 1.5; gx <= xr; gx += 1.5) for (var gy = -Math.floor(yr / 1.5) * 1.5; gy <= yr; gy += 1.5) {
+        var rr = gx * gx + gy * gy; if (rr < 0.3) continue;
+        var f = rr / (rr + p - 2);
+        B.pfeil(Wp.X(gx), Wp.Y(gy), Wp.X(gx * f), Wp.Y(gy * f), { farbe: 'rot', breite: 1.3, kopf: 6, deck: 0.6 * feldDeck.wert });
+      }
+    }
+
+    var hell = s === 4 ? 0.45 : 1;
+    for (i = 0; i < letzte.length; i++) {
+      var q = letzte[i], deck = Math.pow(1 - (letzte.length - 1 - i) / 70, 1.3) * hell;
+      var px = Wp.X(q.x), py = Wp.Y(q.y);
+      if (p >= 3 && rotDeck.wert > 0.01) {
+        var dx = Wp.X(q.x * q.f), dy = Wp.Y(q.y * q.f);
+        B.pfeil(px, py, dx, dy, { farbe: 'rot', breite: 1, kopf: 5, deck: deck * rotDeck.wert * 0.75 });
+        B.kreis(dx, dy, 2.8, { fuell: 'rot', deck: deck * rotDeck.wert });
+      }
+      B.kreis(px, py, 2.8, { fuell: 'blau', deck: deck });
+    }
+    ctx.restore();
+
+    var ox = Wp.X(0), oy = Wp.Y(0), tx = Wp.X(th(0)), ty = Wp.Y(th(1));
+    B.linie(ox - 7, oy, ox + 7, oy, { breite: 1.8 }); B.linie(ox, oy - 7, ox, oy + 7, { breite: 1.8 });
+    B.marke('null', '0', ox - 11, oy + 13, { gr: 15 });
+    B.kreis(tx, ty, greif === 'theta' ? 9 : 7, { fuell: 'weiss', rand: 'tinte', breite: 2 });
+    B.marke('theta', '\\theta', tx + 15, ty - 15, { gr: 17, platte: true });
+    if (p < 3) {
+      B.marke('hinweis', p === 2 ? 'p = 2: Der Faktor p − 2 ist null, δ(X) = X.' : 'p = 1: Der Faktor p − 2 ist negativ, die Formel bringt keinen Gewinn.',
+        r.x + 10, r.y + 16, { text: true, anker: 'l', gr: 12.5, platte: true });
+    }
+  }
+
+  // Achsenkreuz eines kleinen Diagramms. Liefert die Zeichenfläche.
+  function rahmen(r, rechts) {
+    var f = { x0: r.x + 30, x1: r.x + r.w - rechts, y0: r.y + 28, y1: r.y + r.h - 24 };
+    B.linie(f.x0, f.y1, f.x1, f.y1, { breite: 1 }); B.linie(f.x0, f.y0, f.x0, f.y1, { breite: 1 });
+    return f;
+  }
+
+  function spurbild(r, s) {
+    var p = pR.wert, f = rahmen(r, 36), ymax = Math.max(3, p * 1.5), lmax = Math.max(2, Math.ceil(Math.log10(Math.max(n, 1)) - 1e-9));
+    function X(v) { return f.x0 + Math.log10(v) / lmax * (f.x1 - f.x0); }
+    function Y(v) { return f.y1 - B.klemm(v / ymax, 0, 1.04) * (f.y1 - f.y0); }
+    var R = risiko(p, normTheta() * normTheta()), zeigRot = p >= 3 && rotDeck.wert > 0.01, i;
+    var NAMEN = ['1', '10', '100', '1000', '10 000', '100 000', '1 Mio.'];
+    for (i = 0; i <= lmax; i++) if (lmax <= 3 || i % 2 === 0) B.text(NAMEN[i] || '', X(Math.pow(10, i)), f.y1 + 11, { gr: 10, fett: 520 });
+    B.text('0', f.x0 - 6, f.y1, { gr: 10, fett: 520, anker: 'r' });
+    B.text(String(p), f.x0 - 6, Y(p), { gr: 10.5, fett: 720, anker: 'r', farbe: 'blau' });
+    B.linie(f.x0, Y(p), f.x1, Y(p), { farbe: 'blau', breite: 1, strich: [4, 4] });
+    if (zeigRot) B.linie(f.x0, Y(R), f.x1, Y(R), { farbe: 'rot', breite: 1, strich: [4, 4], deck: rotDeck.wert });
+    B.text('mittlerer Fehler', r.x + 8, r.y + 12, { anker: 'l', gr: 11.5, fett: 680 });
+    if (!n) return;
+    ctx.save(); ctx.beginPath(); ctx.rect(f.x0, f.y0 - 6, f.x1 - f.x0 + 34, f.y1 - f.y0 + 6); ctx.clip();
+    var pb = [], pr = [];
+    for (i = 0; i < spur.length; i++) { pb.push([X(spur[i][0]), Y(spur[i][1])]); pr.push([X(spur[i][0]), Y(spur[i][2])]); }
+    if (zeigRot) B.pfad(pr, { farbe: 'rot', breite: 1.8, deck: rotDeck.wert });
+    B.pfad(pb, { farbe: 'blau', breite: 1.8 });
+    // Säulen rechts: die aktuellen Mittelwerte im selben Massstab.
+    var mb = sumX / n, mr = sumJ / n;
+    B.rechteck(f.x1 + 8, Y(mb), 9, f.y1 - Y(mb), { fuell: 'blau' });
+    if (zeigRot) B.rechteck(f.x1 + 20, Y(mr), 9, f.y1 - Y(mr), { fuell: 'rot', deck: rotDeck.wert });
+    ctx.restore();
+    var breit = r.w > 250;
+    B.text(komma(mb, 2), r.x + r.w - (zeigRot ? (breit ? 56 : 46) : 8), r.y + 12, { anker: 'r', gr: 11.5, fett: 720, farbe: 'blau' });
+    if (zeigRot) B.text(komma(mr, 2), r.x + r.w - 8, r.y + 12, { anker: 'r', gr: 11.5, fett: 720, farbe: 'rot', deck: rotDeck.wert });
+  }
+
+  var kurveP = 0, kurve = [];
+  function risikobild(r, s) {
+    var p = pR.wert, f = rahmen(r, 16), ymax = Math.max(3, p * 1.5), i;
+    function X(v) { return f.x0 + v / XMAX * (f.x1 - f.x0); }
+    function Y(v) { return f.y1 - B.klemm(v / ymax, 0, 1.04) * (f.y1 - f.y0); }
+    if (kurveP !== p) { kurve = []; for (i = 0; i <= 50; i++) { var t = XMAX * i / 50; kurve.push([t, risiko(p, t * t)]); } kurveP = p; }
+    for (i = 0; i <= XMAX; i++) B.text(String(i), X(i), f.y1 + 11, { gr: 10, fett: 520 });
+    B.text('0', f.x0 - 6, f.y1, { gr: 10, fett: 520, anker: 'r' });
+    B.text(String(p), f.x0 - 6, Y(p), { gr: 10.5, fett: 720, anker: 'r', farbe: 'blau' });
+    B.text('Risiko', r.x + 8, r.y + 12, { anker: 'l', gr: 11.5, fett: 680 });
+    B.marke('achse', '\\|\\theta\\|', f.x1, r.y + 12, { anker: 'r', gr: 13 });
+    B.linie(f.x0, Y(p), f.x1, Y(p), { farbe: 'blau', breite: 1.8 });
+    var nt = Math.min(normTheta(), XMAX), R = risiko(p, normTheta() * normTheta());
+    B.linie(X(nt), f.y1, X(nt), Y(p), { breite: 1, deck: 0.55 });
+    if (p < 3 || rotDeck.wert < 0.01) return;
+    if (schrankeDeck.wert > 0.01) {
+      var sch = kurve.map(function (q) { return [X(q[0]), Y(p - (p - 2) * (p - 2) / (p + q[0] * q[0]))]; });
+      B.pfad(sch, { farbe: 'tinte', breite: 1.2, strich: [5, 4], deck: schrankeDeck.wert });
+      B.text('2', f.x0 - 6, Y(2), { gr: 10.5, fett: 720, anker: 'r', farbe: 'rot', deck: schrankeDeck.wert });
+    }
+    B.pfad(kurve.map(function (q) { return [X(q[0]), Y(q[1])]; }), { farbe: 'rot', breite: 1.8, deck: rotDeck.wert });
+    if (n > 20) B.kreis(X(nt), Y(sumJ / n), 6, { rand: 'rot', breite: 1.5, deck: rotDeck.wert });
+    B.kreis(X(nt), Y(R), 3.5, { fuell: 'rot', deck: rotDeck.wert });
+  }
+
+  // ---------- Ansicht 2: eine Gerade neben dem Ursprung und der Hilfssatz ----------
+
+  function simpson(fn, lo, hi, m) {
+    var hh = (hi - lo) / m, sum = fn(lo) + fn(hi);
+    for (var i = 1; i < m; i++) sum += fn(lo + i * hh) * (i % 2 ? 4 : 2);
+    return sum * hh / 3;
+  }
+
+  function linienbild(s) {
+    var w = B.w, h = B.h, obenH = Math.max(100, h * 0.4), a = gerade.a, rho = gerade.rho, r2 = rho * rho, i;
+    Wg = B.welt({ x: [-5, 5], y: [-0.75, 3.3], bereich: { x: 0, y: 0, w: w, h: obenH }, rand: 10 });
+    var x0 = Wg.x0, x1 = Wg.x1;
+
+    // Oben: Halbebene aus x_i und dem Abstand rho der übrigen Koordinaten vom Ursprung.
+    if (rasterDeck.wert > 0.01) {
+      B.punktraster(x0, Wg.Y(3.3), x1 - x0, Wg.Y(0) - Wg.Y(3.3), function (u, v) {
+        var x = -5 + 10 * u, y = 3.3 * (1 - v); return 0.22 / (x * x + y * y);
+      }, { farbe: 'rot', abstand: 9, deck: 0.5 * rasterDeck.wert });
+      for (i = 1; i <= 6; i++) B.linie(x0, Wg.Y(i * 0.5), x1, Wg.Y(i * 0.5), { farbe: 'blei', breite: 1, deck: 0.55 * rasterDeck.wert });
+    }
+    B.linie(x0, Wg.Y(0), x1, Wg.Y(0), { farbe: 'rot', breite: 1.6, strich: [6, 5] });
+    var ox = Wg.X(0), oy = Wg.Y(0);
+    B.linie(ox - 6, oy - 6, ox + 6, oy + 6, { farbe: 'rot', breite: 2.2 }); B.linie(ox - 6, oy + 6, ox + 6, oy - 6, { farbe: 'rot', breite: 2.2 });
+    B.marke('g0', '0', ox, oy + 15, { gr: 14, farbe: 'rot' });
+    var glocke = [[x0, Wg.Y(rho)]];
+    for (i = 0; i <= 200; i++) { var t = -5 + i / 20; glocke.push([Wg.X(t), Wg.Y(rho + 1.5 * phi(t - a))]); }
+    glocke.push([x1, Wg.Y(rho)]);
+    B.ueberdruck(function () { B.pfad(glocke, { fuell: 'blau', deck: 0.5 }); });
+    B.linie(x0, Wg.Y(rho), x1, Wg.Y(rho), { breite: 2 });
+    var mx = Wg.X(-4.6);
+    B.linie(mx, Wg.Y(0), mx, Wg.Y(rho), { farbe: 'blei', breite: 1.2 });
+    B.marke('rho', '\\rho', mx + 10, (Wg.Y(0) + Wg.Y(rho)) / 2, { gr: 15, platte: true });
+    B.marke('xi', 'x_i', x1 - 4, Wg.Y(rho) - 12, { gr: 14, anker: 'r', platte: true });
+    B.kreis(Wg.X(a), Wg.Y(rho), greif === 'gerade' ? 9 : 7, { fuell: 'weiss', rand: 'tinte', breite: 2 });
+    B.marke('thi', '\\theta_i', Wg.X(a), Wg.Y(rho) + 18, { gr: 14, platte: true });
+
+    // Unten: h und die beiden Integranden des Hilfssatzes über derselben waagrechten Achse.
+    var yo = obenH + 30, yu = h - 22, mitte = (yo + yu) / 2, sy = (yu - yo) / 2 / 1.25;
+    function Y(v) { return mitte - v * sy; }
+    function hf(t) { return t / (t * t + r2); }
+    function hs(t) { return (r2 - t * t) / ((t * t + r2) * (t * t + r2)); }
+    function u1(t) { return (t - a) * hf(t) * phi(t - a); }
+    function u2(t) { return hs(t) * phi(t - a); }
+    ctx.save(); ctx.beginPath(); ctx.rect(x0, yo, x1 - x0, yu - yo); ctx.clip();
+    var f1 = [[x0, Y(0)]], f2 = [[x0, Y(0)]], kh = [];
+    for (i = 0; i <= 500; i++) {
+      var tt = -5 + i / 50, px = Wg.X(tt);
+      f1.push([px, Y(1.7 * u1(tt))]); f2.push([px, Y(1.7 * u2(tt))]); kh.push([px, Y(hf(tt))]);
+    }
+    f1.push([x1, Y(0)]); f2.push([x1, Y(0)]);
+    B.ueberdruck(function () { B.pfad(f1, { fuell: 'blau', deck: 0.75 }); B.pfad(f2, { fuell: 'rot', deck: 0.75 }); });
+    B.pfad(kh, { farbe: 'tinte', breite: 1.7 });
+    ctx.restore();
+    B.linie(x0, Y(0), x1, Y(0), { breite: 1 });
+    for (i = -4; i <= 4; i += 2) B.text(String(i).replace('-', '−'), Wg.X(i), yu + 10, { gr: 10, fett: 520 });
+    B.marke('hname', 'h(t)', Wg.X(4.1), Y(hf(4.1)) - 13, { gr: 13 });
+    var I1 = simpson(u1, a - 8, a + 8, 1600), I2 = simpson(u2, a - 8, a + 8, 1600), gr = B.klemm(w / 34, 11.5, 15);
+    B.marke('i1', '\\textstyle\\int (t-\\theta_i)\\,h\\,\\varphi = ' + I1.toFixed(3).replace('.', '{,}'), x0 + 2, obenH + 14, { anker: 'l', gr: gr, farbe: 'blau' });
+    B.marke('i2', '\\textstyle\\int h\'\\varphi = ' + I2.toFixed(3).replace('.', '{,}'), x1 - 2, obenH + 14, { anker: 'r', gr: gr, farbe: 'rot' });
+  }
+
+  return {
+    schritt: function (s) {
+      var zwei = s === 2 || s === 3;
+      pR.zeige(!zwei); tempo.zeige(!zwei); neuK.zeige(!zwei);
+    },
+    zeichne: function () {
+      var s = B.schritt;
+      rotDeck.ziel = s === 1 ? 0 : 1; feldDeck.ziel = s === 4 ? 1 : 0;
+      schrankeDeck.ziel = s === 6 ? 1 : 0; rasterDeck.ziel = s === 3 ? 1 : 0;
+      if (s === 2 || s === 3) { linienbild(s); return; }
+
+      if (B.bewegt) {
+        rest += B.dt * TEMPI[tempo.wert];
+        var k = Math.min(400, Math.floor(rest)); rest -= k;
+        if (n < 2e6) while (k-- > 0) ziehe();
+      } else while (n < 3000) ziehe();
+
+      var r = aufteilung();
+      plan(r.plan, s); spurbild(r.spur, s); risikobild(r.kurve, s);
+    }
+  };
+});
+</script>
+</body>
+</html>

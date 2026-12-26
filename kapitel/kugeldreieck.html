@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Der Flächeninhalt eines Kugeldreiecks – Zwölf Stufen</title>
+<meta name="description" content="Drei Paare von Kugelzweiecken überdecken die Kugel. Nur das Dreieck und sein Gegenstück werden dreifach bedruckt.">
+<link rel="icon" href="../assets/winkel.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/buch.css">
+</head>
+<body class="kapitel" data-kapitel="kugeldreieck">
+<noscript>
+  <a href="../index.html#inhalt">Zwölf Stufen · Inhaltsverzeichnis</a>
+  <h1>Der Flächeninhalt eines Kugeldreiecks</h1>
+  <p>Für das bewegte Bild und den Formelsatz ist JavaScript nötig. <a href="../index.html#entstehung">Zur Rolle der KI</a></p>
+</noscript>
+
+<article>
+
+<section class="satz" data-name="Satz von Girard" data-legende="Ein Kugeldreieck. Die Ecken lassen sich verschieben, die Kugel lässt sich am Hintergrund drehen.">
+<p>Ein Kugeldreieck mit den Innenwinkeln $\alpha$, $\beta$, $\gamma$ auf einer Kugel vom Radius $R$ hat den Flächeninhalt
+$$F = (\alpha + \beta + \gamma - \pi)\,R^2.$$
+Die Winkel sind im Bogenmass gemessen.</p>
+</section>
+
+<section>
+<p class="definition">Ein Grosskreis ist der Schnitt der Kugel mit einer Ebene durch ihren Mittelpunkt. Drei Punkte $A$, $B$, $C$ der Kugel, die nicht auf einem gemeinsamen Grosskreis liegen, bestimmen drei Grosskreise durch je zwei der Punkte. Jeder davon teilt die Kugel in zwei Halbkugeln. Das Kugeldreieck $ABC$ ist der Durchschnitt der drei Halbkugeln, die jeweils den dritten Punkt enthalten. Der Innenwinkel bei $A$ ist der Winkel zwischen den beiden Grosskreisen durch $A$, gemessen auf der Seite des Dreiecks.</p>
+</section>
+
+<section class="idee">
+<p>Zwei Grosskreise schneiden aus der Kugel Zweiecke aus, deren Fläche nur vom Winkel abhängt. Die drei Grosskreise eines Dreiecks liefern drei Paare solcher Zweiecke. Zusammen überdecken sie die ganze Kugel. Mehrfach überdeckt werden nur das Dreieck und sein Gegenstück auf der Rückseite. Aus diesem Überschuss ergibt sich die Fläche des Dreiecks.</p>
+</section>
+
+<section>
+<p class="bemerkung" data-name="Vorausgesetzt">Der Beweis benutzt drei Tatsachen über Flächen auf der Kugel. Die ganze Kugel hat die Fläche $4\pi R^2$. Drehungen der Kugel und die Punktspiegelung an ihrem Mittelpunkt ändern keine Fläche. Besteht eine Figur aus zwei Teilen, die sich höchstens entlang von Randlinien berühren, so ist ihre Fläche die Summe der Teilflächen.</p>
+</section>
+
+<section class="schritt" data-legende="Das Zweieck bei $A$, das das Dreieck enthält. Seine Fläche ist $2\alpha R^2$.">
+<h3>Das Kugelzweieck</h3>
+<p>Zwei verschiedene Grosskreise schneiden sich in zwei gegenüberliegenden Punkten $A$ und $A'$. Sie zerlegen die Kugel in vier Zweiecke, die von $A$ nach $A'$ reichen. Ein Zweieck mit dem Winkel $\alpha$ hat die Fläche
+$$Z(\alpha) = 2\alpha R^2.$$</p>
+<p>Zwei Zweiecke mit gleichem Winkel gehen durch eine Drehung der Kugel auseinander hervor. Die Fläche hängt deshalb nur vom Winkel ab. Zwei Zweiecke mit den Winkeln $\alpha$ und $\beta$, die an derselben Achse aneinanderliegen, bilden zusammen ein Zweieck mit dem Winkel $\alpha + \beta$. Also gilt $Z(\alpha + \beta) = Z(\alpha) + Z(\beta)$.</p>
+<p>Für jede natürliche Zahl $m$ zerfällt die Kugel in $m$ Zweiecke mit dem Winkel $2\pi/m$. Jedes hat die Fläche $4\pi R^2/m$. Daraus folgt $Z(\alpha) = 2\alpha R^2$ für alle Winkel der Form $\alpha = 2\pi k/m$. Ein Zweieck mit grösserem Winkel enthält eines mit kleinerem Winkel, also wächst $Z$ mit $\alpha$. Eine wachsende Funktion, die auf allen rationalen Vielfachen von $2\pi$ mit $2\alpha R^2$ übereinstimmt, stimmt für jeden Winkel damit überein.</p>
+</section>
+
+<section class="schritt" data-legende="Drei Doppelzweiecke in drei Farben. Wo sie sich überlagern, mischen sich die Farben.">
+<h3>Drei Doppelzweiecke</h3>
+<p>Die beiden Grosskreise durch $A$ schliessen bei $A$ den Winkel $\alpha$ ein. Das Zweieck zwischen ihnen, das das Dreieck enthält, hat nach Schritt 1 die Fläche $2\alpha R^2$. Ihm liegt ein zweites Zweieck mit demselben Winkel gegenüber. Beide zusammen heissen hier das Doppelzweieck bei $A$. Es hat die Fläche $4\alpha R^2$.</p>
+<p>Zu den Ecken $B$ und $C$ gehören auf dieselbe Weise Doppelzweiecke mit den Flächen $4\beta R^2$ und $4\gamma R^2$.</p>
+</section>
+
+<section class="schritt" data-legende="Die Zahlen geben an, wie viele Doppelzweiecke ein Feld überdecken. Dreifach bedruckt sind nur das Dreieck und sein Gegendreieck.">
+<h3>Wie oft ein Punkt überdeckt wird</h3>
+<p>Die drei Grosskreise zerlegen die Kugel in acht Dreiecke. Für einen Punkt, der auf keinem der Kreise liegt, wird zu jedem Grosskreis notiert, ob er auf der Seite des Dreiecks liegt ($+$) oder auf der anderen ($-$). Die Reihenfolge ist der Kreis durch $B$ und $C$, dann der durch $C$ und $A$, dann der durch $A$ und $B$. Das Dreieck $T = ABC$ trägt das Muster $+++$. Sein Gegendreieck $T'$ trägt das Muster $---$.</p>
+<p>Das Doppelzweieck bei $A$ wird vom zweiten und dritten Kreis begrenzt. Es besteht aus den Punkten, deren zweites und drittes Zeichen übereinstimmen. Die drei Doppelzweiecke enthalten also folgende Muster.</p>
+<ul>
+<li>Bei $A$ sind es $+++$, $-++$, $+--$ und $---$.</li>
+<li>Bei $B$ sind es $+++$, $+-+$, $-+-$ und $---$.</li>
+<li>Bei $C$ sind es $+++$, $++-$, $--+$ und $---$.</li>
+</ul>
+<p>Jedes der sechs gemischten Muster kommt genau einmal vor. Die Muster $+++$ und $---$ kommen dreimal vor. Die drei Doppelzweiecke überdecken die Kugel also einmal vollständig und die Dreiecke $T$ und $T'$ noch zwei weitere Male.</p>
+</section>
+
+<section class="schritt" data-legende="Die Summe der drei Doppelzweiecke ist die Kugelfläche und viermal die Dreiecksfläche.">
+<h3>Die Rechnung</h3>
+<p>Die Grosskreise selbst haben keinen Flächeninhalt. Die Summe der drei Doppelzweiecksflächen zählt deshalb die Kugel einmal und die Flächen $F$ von $T$ und $F'$ von $T'$ je zweimal zusätzlich. Das ergibt
+$$4\alpha R^2 + 4\beta R^2 + 4\gamma R^2 = 4\pi R^2 + 2F + 2F'.$$
+Die Punktspiegelung am Kugelmittelpunkt bildet $T$ auf $T'$ ab, also ist $F' = F$. Einsetzen und Teilen durch $4$ liefert
+$$F = (\alpha + \beta + \gamma - \pi)\,R^2.$$</p>
+</section>
+
+<section class="nachsatz">
+<p>Albert Girard veröffentlichte die Formel 1629. Thomas Harriot kannte sie schon 1603, hat sie aber nicht gedruckt.</p>
+<p>Die Winkelsumme eines Kugeldreiecks ist demnach immer grösser als $\pi$, und der Überschuss misst die Fläche. Auf der Kugel gibt es deshalb keine ähnlichen Dreiecke verschiedener Grösse, denn Dreiecke mit gleichen Winkeln haben gleiche Fläche.</p>
+<p>Der Satz ist der einfachste Fall des <a href="gauss-bonnet.html">Satzes von Gauss–Bonnet</a> auf Stufe 12. Die Kugel hat überall die Krümmung $1/R^2$, und der Winkelüberschuss ist das Integral der Krümmung über das Dreieck.</p>
+</section>
+
+</article>
+
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/kapitel.js"></script>
+<script src="../assets/buch.js"></script>
+<script>
+Buch.buehne(function (B) {
+  var ctx = B.ctx;
+  function dot(p, q) { return p[0] * q[0] + p[1] * q[1] + p[2] * q[2]; }
+  function kreuz(p, q) { return [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]]; }
+  function norm(p) { var l = Math.hypot(p[0], p[1], p[2]) || 1; return [p[0] / l, p[1] / l, p[2] / l]; }
+  function komb(a, P, b, Q, c, S) { return [a * P[0] + b * Q[0] + c * S[0], a * P[1] + b * Q[1] + c * S[1], a * P[2] + b * Q[2] + c * S[2]]; }
+  function k01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+
+  var E = [norm([-0.60, 0.50, 0.62]), norm([0.62, 0.38, 0.69]), norm([-0.05, -0.62, 0.78])]; // Ecken A, B, C
+  var NAMEN = ['A', 'B', 'C'], WINKEL = ['\\alpha', '\\beta', '\\gamma'];
+  var BLAU = B.rgb('blau'), ROT = B.rgb('rot'), GELB = B.rgb('gelb'), TINTE = B.rgb('tinte');
+  var greif = -1, wenden = 0;
+
+  // Eckenziehen hat Vorrang vor dem Drehen der Kugel.
+  B.bei({
+    runter: function (p) {
+      greif = -1;
+      for (var i = 0; i < 3; i++) { var q = kam.p(E[i]); if (q[2] > 0 && B.nah(p, q[0], q[1], 24)) greif = i; }
+      return greif >= 0;
+    },
+    zieh: function (p) {
+      var q = kam.aufKugel(p.x, p.y); if (!q) return;
+      var alt = E[greif]; E[greif] = norm(q);
+      // Entartete Dreiecke werden nicht angenommen: die Ecken müssen deutlich von einem Grosskreis wegbleiben.
+      if (Math.abs(dot(E[0], kreuz(E[1], E[2]))) < 0.14) E[greif] = alt;
+    },
+    hoch: function () { greif = -1; },
+    beweg: function (p) {
+      var nahe = false;
+      for (var i = 0; i < 3; i++) { var q = kam.p(E[i]); if (q[2] > 0 && B.nah(p, q[0], q[1], 24)) nahe = true; }
+      B.cursor(nahe ? 'move' : 'grab');
+    }
+  });
+  // Unter der Kugel bleiben 76 Pixel für die beiden Formelzeilen frei.
+  var kam = B.kamera({ laenge: 0.12, breite: 0.2, abstand: Infinity, groesse: 0.47, bereich: function () { return { x: 0, y: 0, w: B.w, h: B.h - 76 }; } });
+  B.knopf('Kugel wenden', function () { wenden += Math.PI; });
+
+  // Deckkraft der Farbschichten: Zweieck bei A, Gegenzweieck bei A, Doppelzweiecke bei B und C, Tönung des Dreiecks.
+  var oA1 = B.lauf(0, 1.8), oA2 = B.lauf(0, 1.8), oB = B.lauf(0, 1.8), oC = B.lauf(0, 1.8), oT = B.lauf(1, 1.8), oZahl = B.lauf(0, 2.5);
+
+  var na, nb, nc; // Normalen der drei Grosskreise, zum Dreieck hin gerichtet
+  function punktfarbe(x, y, z, aus, tiefe) {
+    var e = 1.6 * kam.pixel / (tiefe > 0.2 ? tiefe : 0.2);
+    var wa = k01(0.5 + (na[0] * x + na[1] * y + na[2] * z) / e);
+    var wb = k01(0.5 + (nb[0] * x + nb[1] * y + nb[2] * z) / e);
+    var wc = k01(0.5 + (nc[0] * x + nc[1] * y + nc[2] * z) / e);
+    var sch = 1 - 0.13 * (1 - tiefe) * (1 - tiefe), r = 240 * sch, g = 241 * sch, b = 237 * sch;
+    var t = 0.34 * oT.wert * wa * wb * wc;
+    r += (TINTE[0] - r) * t; g += (TINTE[1] - g) * t; b += (TINTE[2] - b) * t;
+    var kA = 0.9 * (oA1.wert * wb * wc + oA2.wert * (1 - wb) * (1 - wc));
+    var kB = 0.9 * oB.wert * (wa * wc + (1 - wa) * (1 - wc));
+    var kC = 0.9 * oC.wert * (wa * wb + (1 - wa) * (1 - wb));
+    r *= (1 - kA * (1 - BLAU[0] / 255)) * (1 - kB * (1 - ROT[0] / 255)) * (1 - kC * (1 - GELB[0] / 255));
+    g *= (1 - kA * (1 - BLAU[1] / 255)) * (1 - kB * (1 - ROT[1] / 255)) * (1 - kC * (1 - GELB[1] / 255));
+    b *= (1 - kA * (1 - BLAU[2] / 255)) * (1 - kB * (1 - ROT[2] / 255)) * (1 - kC * (1 - GELB[2] / 255));
+    aus[0] = r; aus[1] = g; aus[2] = b;
+  }
+
+  // Winkel bei P zwischen den Bögen nach Q und nach S.
+  function winkel(P, Q, S) {
+    var t1 = norm(komb(1, Q, -dot(P, Q), P, 0, P)), t2 = norm(komb(1, S, -dot(P, S), P, 0, P));
+    return Math.acos(B.klemm(dot(t1, t2), -1, 1));
+  }
+  function grad(w) { return Math.round(w * 180 / Math.PI) + '^\\circ'; }
+  function komma(x, n) { return x.toFixed(n).replace('.', '{,}'); }
+
+  return {
+    zeichne: function () {
+      var s = B.schritt;
+      oT.ziel = s === 0 ? 1 : 0;
+      oA1.ziel = s >= 1 ? 1 : 0; oA2.ziel = s >= 2 ? 1 : 0;
+      oB.ziel = s > 2 || (s === 2 && (!B.bewegt || B.ts > 0.8)) ? 1 : 0;
+      oC.ziel = s > 2 || (s === 2 && (!B.bewegt || B.ts > 1.6)) ? 1 : 0;
+      oZahl.ziel = s >= 3 ? 1 : 0;
+
+      if (wenden > 0) { var st = B.bewegt ? Math.min(wenden, 2.6 * B.dt) : wenden; kam.laenge += st; wenden -= st; }
+      kam.dreh = s >= 2 && !B.zeiger.innen && wenden <= 0 ? 0.22 : 0;
+
+      var A = E[0], Bp = E[1], C = E[2];
+      na = norm(kreuz(Bp, C)); if (dot(na, A) < 0) na = komb(-1, na, 0, na, 0, na);
+      nb = norm(kreuz(C, A)); if (dot(nb, Bp) < 0) nb = komb(-1, nb, 0, nb, 0, nb);
+      nc = norm(kreuz(A, Bp)); if (dot(nc, C) < 0) nc = komb(-1, nc, 0, nc, 0, nc);
+
+      B.kugelbild(kam, punktfarbe);
+      var mitte = kam.zentrum(), radius = kam.massstab();
+      B.kreis(mitte[0], mitte[1], radius, { rand: 'tinte', breite: 1.5 });
+      [na, nb, nc].forEach(function (n) {
+        B.grosskreis(kam, n, { farbe: 'tinte', breite: 1.5, hinten: { farbe: 'blei', breite: 1, strich: [2, 6], deck: 0.55 } });
+      });
+
+      // Ecken, Gegenpunkte und ihre Namen.
+      var G = norm(komb(1, A, 1, Bp, 1, C)), g2 = kam.p(G);
+      for (var i = 0; i < 3; i++) {
+        var p = kam.p(E[i]), q = kam.p(komb(-1, E[i], 0, A, 0, A));
+        if (p[2] > 0) {
+          var rx = p[0] - g2[0], ry = p[1] - g2[1], l = Math.hypot(rx, ry) || 1;
+          B.kreis(p[0], p[1], greif === i ? 8 : 6, { fuell: 'weiss', rand: 'tinte', breite: 2 });
+          B.marke('ecke' + i, NAMEN[i], p[0] + rx / l * 20, p[1] + ry / l * 22, { gr: 19, platte: s >= 1 });
+          // Winkelname ein Stück weit im Inneren des Dreiecks.
+          var innen = kam.p(norm(komb(0.8, E[i], 0.2, G, 0, A)));
+          if (innen[2] > 0.1) B.marke('winkel' + i, WINKEL[i], innen[0], innen[1], { gr: 17, deck: s === 0 || s === 1 ? 1 : 0.0 });
+        }
+        if (q[2] > 0) {
+          B.kreis(q[0], q[1], 3.5, { fuell: 'tinte' });
+          B.marke('gegen' + i, NAMEN[i] + "'", q[0] + 15, q[1] - 15, { gr: 17, platte: s >= 1 });
+        }
+      }
+
+      // Überdeckungszahlen in den acht Feldern.
+      if (oZahl.wert > 0.01) {
+        var nr = 0;
+        for (var sa = -1; sa <= 1; sa += 2) for (var sb = -1; sb <= 1; sb += 2) for (var sc = -1; sc <= 1; sc += 2) {
+          var v = komb(sa, A, sb, Bp, sc, C), lv = Math.hypot(v[0], v[1], v[2]); nr++;
+          if (lv < 0.25) continue;
+          var z = kam.p(norm(v));
+          if (z[2] < 0.25) continue;
+          var drei = sa === sb && sb === sc;
+          B.marke('zahl' + nr, drei ? '3' : '1', z[0], z[1], { text: true, gr: drei ? 22 : 16, platte: true, deck: oZahl.wert * B.klemm((z[2] - 0.25) * 6, 0, 1) });
+        }
+      }
+
+      // Messwerte unter der Kugel.
+      var al = winkel(A, Bp, C), be = winkel(Bp, C, A), ga = winkel(C, A, Bp), ueber = al + be + ga - Math.PI;
+      var gr = B.klemm(B.w / 30, 14, 20), y0 = B.h - 76 + 26, zeile;
+      if (s <= 1) zeile = s === 0
+        ? '\\alpha = ' + grad(al) + ',\\quad \\beta = ' + grad(be) + ',\\quad \\gamma = ' + grad(ga)
+        : 'Z(\\alpha) = 2\\alpha R^2 = ' + komma(2 * al, 2) + '\\,R^2';
+      else if (s <= 3) zeile = '4\\alpha R^2 + 4\\beta R^2 + 4\\gamma R^2 = ' + komma(4 * (al + be + ga), 2) + '\\,R^2';
+      else zeile = komma(4 * (al + be + ga), 2) + '\\,R^2 = 4\\pi R^2 + 4F';
+      B.marke('zeile1', zeile, B.w / 2, y0, { gr: gr });
+      B.marke('zeile2', 'F = (\\alpha + \\beta + \\gamma - \\pi)\\,R^2 = ' + komma(ueber, 2) + '\\,R^2', B.w / 2, y0 + gr * 1.7, { gr: gr });
+    }
+  };
+});
+</script>
+</body>
+</html>

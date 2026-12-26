@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Der Satz des Pythagoras – Zwölf Stufen</title>
+<meta name="description" content="Vier gleiche Dreiecke werden in einem Quadrat verschoben. Die freie Fläche bleibt gleich gross.">
+<link rel="icon" href="../assets/winkel.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/buch.css">
+</head>
+<body class="kapitel" data-kapitel="pythagoras">
+<noscript>
+  <a href="../index.html#inhalt">Zwölf Stufen · Inhaltsverzeichnis</a>
+  <h1>Der Satz des Pythagoras</h1>
+  <p>Für das bewegte Bild und den Formelsatz ist JavaScript nötig. <a href="../index.html#entstehung">Zur Rolle der KI</a></p>
+</noscript>
+
+<article>
+
+<section class="satz" data-name="Satz des Pythagoras" data-legende="Die Quadrate über den Katheten sind zusammen so gross wie das Quadrat über der Hypotenuse. Der Regler ändert die Form des Dreiecks.">
+<p>In einem rechtwinkligen Dreieck mit den Katheten $a$ und $b$ und der Hypotenuse $c$ gilt
+$$a^2 + b^2 = c^2.$$</p>
+</section>
+
+<section class="idee">
+<p>Ein Quadrat der Seitenlänge $a + b$ fasst vier Kopien des Dreiecks auf zwei Arten. Bei der ersten bleibt ein Quadrat der Seitenlänge $c$ frei. Bei der zweiten bleiben ein Quadrat der Seitenlänge $a$ und eines der Seitenlänge $b$ frei. Die freie Fläche ist beide Male gleich gross.</p>
+</section>
+
+<section>
+<p class="bemerkung" data-name="Vorausgesetzt">Der Beweis benutzt fünf Tatsachen der ebenen Geometrie. Die Winkelsumme im Dreieck beträgt $180^\circ$. Zwei Dreiecke, die in zwei Seiten und dem eingeschlossenen Winkel übereinstimmen, sind deckungsgleich. Deckungsgleiche Figuren haben denselben Flächeninhalt. Besteht eine Figur aus Teilen, die sich höchstens an Rändern berühren, so ist ihr Flächeninhalt die Summe der Teilflächen. Ein Quadrat der Seitenlänge $s$ hat den Flächeninhalt $s^2$.</p>
+</section>
+
+<section class="schritt" data-legende="Vier Kopien des Dreiecks in den Ecken eines Quadrats der Seitenlänge $a + b$. Der weisse Punkt auf der unteren Seite lässt sich verschieben.">
+<h3>Vier Dreiecke in einem Quadrat</h3>
+<p>Gegeben ist ein Quadrat der Seitenlänge $a + b$. Auf jeder Seite wird ein Teilpunkt markiert. Beim Umlauf gegen den Uhrzeigersinn folgt nach jeder Ecke zuerst eine Strecke der Länge $a$ und dann eine der Länge $b$.</p>
+<p>Die Strecken zwischen benachbarten Teilpunkten schneiden an jeder Ecke ein Dreieck ab. Es hat an der Ecke einen rechten Winkel, und die beiden Seiten an diesem Winkel haben die Längen $a$ und $b$. Jedes der vier Dreiecke ist deshalb deckungsgleich zum gegebenen Dreieck. Seine dritte Seite hat die Länge $c$.</p>
+</section>
+
+<section class="schritt" data-legende="An jedem Teilpunkt liegen die beiden spitzen Winkel des Dreiecks und ein Winkel des Vierecks nebeneinander.">
+<h3>Das freie Viereck ist ein Quadrat</h3>
+<p>Das Viereck in der Mitte hat die vier Hypotenusen als Seiten. Alle seine Seiten haben also die Länge $c$. Zu zeigen bleibt, dass seine Winkel rechte Winkel sind.</p>
+<p>Die spitzen Winkel des Dreiecks seien $\alpha$ und $\beta$. Wegen der Winkelsumme gilt $\alpha + \beta + 90^\circ = 180^\circ$, also
+$$\alpha + \beta = 90^\circ.$$</p>
+<p>An einem Teilpunkt endet von der einen Seite eine Kathete der Länge $a$ und von der anderen eine Kathete der Länge $b$. Das eine Dreieck hat dort den Winkel zwischen der Kathete $a$ und der Hypotenuse, das andere den Winkel zwischen der Kathete $b$ und der Hypotenuse. Das sind die beiden spitzen Winkel $\alpha$ und $\beta$. Zusammen mit dem Winkel des Vierecks füllen sie einen gestreckten Winkel. Der Winkel des Vierecks beträgt deshalb
+$$180^\circ - \alpha - \beta = 90^\circ.$$</p>
+<p>Ein Viereck mit vier gleich langen Seiten und vier rechten Winkeln ist ein Quadrat. Die freie Fläche ist somit ein Quadrat der Seitenlänge $c$ und hat den Inhalt $c^2$.</p>
+</section>
+
+<section class="schritt" data-legende="Drei Dreiecke werden verschoben, keines wird gedreht. Frei bleiben ein Quadrat der Seitenlänge $a$ und eines der Seitenlänge $b$.">
+<h3>Die zweite Anordnung</h3>
+<p>Dasselbe Quadrat der Seitenlänge $a + b$ wird jetzt anders aufgeteilt. Eine senkrechte Linie im Abstand $a$ vom linken Rand und eine waagrechte Linie im Abstand $a$ vom unteren Rand zerlegen es in vier Teile. Unten links liegt ein Quadrat der Seitenlänge $a$, oben rechts ein Quadrat der Seitenlänge $b$. Die beiden übrigen Teile sind Rechtecke mit den Seiten $a$ und $b$.</p>
+<p>Eine Diagonale teilt jedes der beiden Rechtecke in zwei rechtwinklige Dreiecke mit den Katheten $a$ und $b$. Auch diese vier Dreiecke sind deckungsgleich zum gegebenen Dreieck.</p>
+<p>Das Bild zeigt, dass die zweite Anordnung durch Verschieben aus der ersten entsteht. Ein Dreieck bleibt liegen. Das Dreieck oben links wandert quer über die freie Fläche, bis seine Hypotenuse an der des liegenden Dreiecks anliegt. Danach rückt das Dreieck unten links um $a$ nach oben und das Dreieck oben rechts um $b$ nach links.</p>
+</section>
+
+<section class="schritt" data-legende="Die erste und die zweite Anordnung im Vergleich. Beide Quadrate sind gleich gross und enthalten dieselben vier Dreiecke. Die Zahlen gelten für $a + b = 10$.">
+<h3>Der Vergleich</h3>
+<p>Der Flächeninhalt des gegebenen Dreiecks sei $D$. In beiden Anordnungen bedecken vier deckungsgleiche Dreiecke einen Teil desselben Quadrats, ohne sich zu überlappen. Die freie Fläche hat deshalb beide Male den Inhalt
+$$(a + b)^2 - 4D.$$
+In der ersten Anordnung ist die freie Fläche das Quadrat der Seitenlänge $c$. In der zweiten besteht sie aus den Quadraten der Seitenlängen $a$ und $b$. Also gilt
+$$c^2 = a^2 + b^2.$$
+Das ist die Behauptung.</p>
+</section>
+
+<section class="nachsatz">
+<p>Der Beweis kommt ohne Rechnung aus. Er nutzt stattdessen, dass Flächeninhalte sich addieren und beim Verschieben erhalten bleiben. Wer lieber rechnet, liest aus der ersten Anordnung $(a + b)^2 = c^2 + 4D$ mit $D = \tfrac12 ab$ ab und erhält nach dem Ausmultiplizieren dieselbe Gleichung.</p>
+<p>Eine verwandte Figur für das Dreieck mit den Seiten $3$, $4$ und $5$ steht im chinesischen Rechenbuch <em>Zhoubi suanjing</em>. Der Satz gilt auch umgekehrt. Ein Dreieck, dessen Seiten $a^2 + b^2 = c^2$ erfüllen, hat einen rechten Winkel. Diese Umkehrung wird hier nicht bewiesen.</p>
+</section>
+
+</article>
+
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/kapitel.js"></script>
+<script src="../assets/buch.js"></script>
+<script>
+Buch.buehne(function (B) {
+  var ctx = B.ctx, FUSS = 46;
+  // Das grosse Quadrat hat die Seitenlänge 1, der Regler legt a fest, b = 1 − a.
+  var form = B.regler('a : b', {
+    min: 0.2, max: 0.8, schritt: 0.01, wert: 0.38,
+    anzeige: function (v) { return Math.round(v * 100) + ' : ' + Math.round((1 - v) * 100); }
+  });
+  var ein = B.lauf(0, 1.7);   // 0 = Dreieck mit drei Quadraten, 1 = grosses Quadrat mit vier Dreiecken
+  var u = B.lauf(0, 0.55);    // 0 = erste Anordnung, 1 = zweite Anordnung
+  var teil = B.lauf(0, 1.5);  // 1 = beide Anordnungen nebeneinander
+  var wink = B.lauf(0, 2.2);  // Winkelzeichen in Schritt 2
+  var Wgriff = null;
+
+  B.bei({
+    runter: function (p) { return !!Wgriff && B.nah(p, Wgriff.X(form.wert), Wgriff.Y(0), 24); },
+    zieh: function (p) { if (Wgriff) form.wert = B.klemm(Math.round(Wgriff.inv(p.x, p.y)[0] * 100) / 100, 0.2, 0.8); },
+    beweg: function (p) { B.cursor(Wgriff && B.nah(p, Wgriff.X(form.wert), Wgriff.Y(0), 24) ? 'ew-resize' : ''); }
+  });
+
+  function bogen(W, cx, cy, r, w0, w1, o) {
+    var pk = [];
+    for (var i = 0; i <= 18; i++) { var w = w0 + (w1 - w0) * i / 18; pk.push(W.p([cx + r * Math.cos(w), cy + r * Math.sin(w)])); }
+    B.pfad(pk, o);
+  }
+  // Zwei Dezimalen: a und b haben eine Dezimale, ihre Quadrate also zwei. So geht die angezeigte Summe exakt auf.
+  function komma(x) { return x.toFixed(2).replace('.', '{,}'); }
+
+  // Zeichnet die Figur in den Bereich `ber`. E blendet vom Satzbild (0) zum
+  // grossen Quadrat (1), v ist die Stellung zwischen erster (0) und zweiter (1) Anordnung.
+  function szene(ber, E, v, deck, key, mitGriff) {
+    var a = form.wert, b = 1 - a, c = Math.hypot(a, b);
+    var W = B.welt({ x: [B.lerp(-b, 0, E), 1], y: [B.lerp(-a, 0, E), 1], bereich: ber, rand: 30 });
+    var gr = B.klemm(W.L(1) / 16, 14, 22);
+    var p1 = B.ease.io(B.klemm(v / 0.45, 0, 1)), p2 = B.ease.io(B.klemm((v - 0.55) / 0.45, 0, 1));
+    function eck(liste, dx, dy) { return liste.map(function (q) { return W.p([q[0] + (dx || 0), q[1] + (dy || 0)]); }); }
+
+    // Freie Fläche in Gelb: erst das ganze Quadrat, im Satzbild nur das Hypotenusenquadrat.
+    if (E > 0.001) B.rechteck(W.X(0), W.Y(1), W.L(1), W.L(1), { fuell: 'gelb', deck: deck * E });
+    if (E < 0.999) {
+      var s = deck * (1 - E);
+      B.pfad(eck([[a, 0], [1, a], [b, 1], [0, b]]), { fuell: 'gelb', farbe: 'tinte', breite: 1.5, deck: s });
+      B.pfad(eck([[0, 0], [a, 0], [a, -a], [0, -a]]), { fuell: 'gelb', farbe: 'tinte', breite: 1.5, deck: s });
+      B.pfad(eck([[0, 0], [0, b], [-b, b], [-b, 0]]), { fuell: 'gelb', farbe: 'tinte', breite: 1.5, deck: s });
+      B.marke(key + 'sa', 'a^2', W.X(a / 2), W.Y(-a / 2), { gr: gr, deck: s });
+      B.marke(key + 'sb', 'b^2', W.X(-b / 2), W.Y(b / 2), { gr: gr, deck: s });
+    }
+
+    // Die vier Dreiecke. Das zweite bleibt liegen, die anderen werden nur verschoben.
+    var D = [
+      { e: [[0, 0], [a, 0], [0, b]], dx: 0, dy: a * p2, deck: 1 },
+      { e: [[1, 0], [1, a], [a, 0]], dx: 0, dy: 0, deck: E },
+      { e: [[1, 1], [b, 1], [1, a]], dx: -b * p2, dy: 0, deck: E },
+      { e: [[0, 1], [0, b], [b, 1]], dx: a * p1, dy: -b * p1, deck: E }
+    ];
+    D.forEach(function (d) {
+      if (d.deck > 0.001) B.pfad(eck(d.e, d.dx, d.dy), { fuell: 'blau', farbe: 'papier', breite: 1.5, deck: deck * d.deck });
+    });
+    if (E > 0.001) B.rechteck(W.X(0), W.Y(1), W.L(1), W.L(1), { rand: 'tinte', breite: 2, deck: deck * E });
+
+    // Beschriftungen der freien Flächen.
+    var vorher = deck * B.klemm(1 - v * 6, 0, 1), nachher = deck * B.klemm((v - 0.88) / 0.12, 0, 1);
+    B.marke(key + 'c2', 'c^2', W.X(0.5), W.Y(0.5), { gr: gr * 1.15, deck: vorher });
+    if (nachher > 0.001) {
+      B.marke(key + 'a2', 'a^2', W.X(a / 2), W.Y(a / 2), { gr: gr, deck: nachher });
+      B.marke(key + 'b2', 'b^2', W.X(a + b / 2), W.Y(a + b / 2), { gr: gr, deck: nachher });
+    }
+    // Seitenlängen unten und rechts gelten für beide Anordnungen.
+    var se = deck * B.klemm(E * 2 - 1, 0, 1);
+    if (se > 0.001) {
+      B.marke(key + 'la', 'a', W.X(a / 2), W.Y(0) + 15, { gr: 18, deck: se });
+      B.marke(key + 'lb', 'b', W.X(a + b / 2), W.Y(0) + 15, { gr: 18, deck: se });
+      B.marke(key + 'ra', 'a', W.X(1) + 14, W.Y(a / 2), { gr: 18, deck: se });
+      B.marke(key + 'rb', 'b', W.X(1) + 14, W.Y(a + b / 2), { gr: 18, deck: se });
+      B.marke(key + 'lc', 'c', W.X((a + 1) / 2 - 0.055 * a / c), W.Y(a / 2 + 0.055 * b / c), { gr: 18, deck: se * vorher });
+    }
+
+    // Winkelzeichen am Teilpunkt (a, 0) und rechte Winkel in allen vier Ecken des Vierecks.
+    var wz = deck * wink.wert * B.klemm(1 - v * 6, 0, 1) * E;
+    if (wz > 0.01) {
+      var wb = Math.atan2(b, -a), wa = Math.atan2(a, b), r = 0.11;
+      bogen(W, a, 0, r, wb, Math.PI, { farbe: 'weiss', breite: 2, deck: wz });
+      bogen(W, a, 0, r, 0, wa, { farbe: 'weiss', breite: 2, deck: wz });
+      var mb = (wb + Math.PI) / 2, ma = wa / 2;
+      B.marke(key + 'wb', '\\beta', W.X(a + 0.165 * Math.cos(mb)), W.Y(0.165 * Math.sin(mb)), { gr: 15, farbe: 'weiss', deck: wz });
+      B.marke(key + 'wa', '\\alpha', W.X(a + 0.2 * Math.cos(ma)), W.Y(0.2 * Math.sin(ma)), { gr: 15, farbe: 'weiss', deck: wz });
+      var ecken = [[a, 0], [1, a], [b, 1], [0, b]], q = 0.055;
+      ecken.forEach(function (P, i) {
+        var N = ecken[(i + 1) % 4], V = ecken[(i + 3) % 4];
+        var d1 = [(N[0] - P[0]) / c * q, (N[1] - P[1]) / c * q], d2 = [(V[0] - P[0]) / c * q, (V[1] - P[1]) / c * q];
+        B.pfad([W.p([P[0] + d1[0], P[1] + d1[1]]), W.p([P[0] + d1[0] + d2[0], P[1] + d1[1] + d2[1]]), W.p([P[0] + d2[0], P[1] + d2[1]])], { farbe: 'tinte', breite: 1.5, deck: wz });
+      });
+    }
+
+    // Rechter Winkel des Dreiecks im Satzbild.
+    if (E < 0.999) {
+      var k = 0.05;
+      B.pfad([W.p([k, 0]), W.p([k, k]), W.p([0, k])], { farbe: 'weiss', breite: 1.5, deck: deck * (1 - E) });
+    }
+
+    if (mitGriff) {
+      B.kreis(W.X(a), W.Y(0), 7, { fuell: 'weiss', rand: 'tinte', breite: 2, deck: deck });
+      Wgriff = W;
+    }
+    return W;
+  }
+
+  return {
+    schritt: function (s) {
+      ein.ziel = s >= 1 ? 1 : 0; wink.ziel = s === 2 ? 1 : 0;
+      u.ziel = s >= 3 ? 1 : 0; teil.ziel = s >= 4 ? 1 : 0;
+    },
+    zeichne: function () {
+      var s = B.schritt, E = B.ease.io(ein.wert), T = B.ease.io(teil.wert), H = B.h - FUSS;
+      Wgriff = null;
+      var quer = B.w >= H;
+      // Zweite Hälfte der Bühne für die zweite Anordnung, sobald beide nebeneinander stehen.
+      var ganz = { x: 0, y: 0, w: B.w, h: H };
+      var zwei = quer ? { x: B.w / 2, y: 0, w: B.w / 2, h: H } : { x: 0, y: H / 2, w: B.w, h: H / 2 };
+      var eins = quer ? { x: 0, y: 0, w: B.w / 2, h: H } : { x: 0, y: 0, w: B.w, h: H / 2 };
+      var ber = { x: B.lerp(ganz.x, zwei.x, T), y: B.lerp(ganz.y, zwei.y, T), w: B.lerp(ganz.w, zwei.w, T), h: B.lerp(ganz.h, zwei.h, T) };
+      if (T > 0.01) szene(eins, 1, 0, T, 'l', false);
+      szene(ber, E, u.wert, 1, 'r', s >= 1 && s <= 3 && E > 0.9);
+
+      var a = form.wert * 10, b = 10 - a, zeile = '', deck = 1;
+      if (s === 0) zeile = 'a^2 + b^2 = c^2';
+      else if (s === 2) zeile = '\\alpha + \\beta = 90^\\circ';
+      else if (s === 4) { zeile = 'c^2 = ' + komma(a * a + b * b) + ' = ' + komma(a * a) + ' + ' + komma(b * b) + ' = a^2 + b^2'; deck = T; }
+      if (zeile) B.marke('fuss', zeile, B.w / 2, B.h - FUSS / 2, { gr: B.klemm(B.w / 24, 15, 22), deck: deck });
+    }
+  };
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>√2 ist irrational – Zwölf Stufen</title>
+<meta name="description" content="Zwei Quadrate in einem doppelt so grossen Quadrat erzeugen eine kleinere Kopie derselben Figur.">
+<link rel="icon" href="../assets/winkel.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/buch.css">
+</head>
+<body class="kapitel" data-kapitel="wurzel-zwei">
+<noscript>
+  <a href="../index.html#inhalt">Zwölf Stufen · Inhaltsverzeichnis</a>
+  <h1>√2 ist irrational</h1>
+  <p>Für das bewegte Bild und den Formelsatz ist JavaScript nötig. <a href="../index.html#entstehung">Zur Rolle der KI</a></p>
+</noscript>
+
+<article>
+
+<section class="satz" data-legende="Ein Quadrat der Seitenlänge $a$ und zwei Quadrate der Seitenlänge $b$ auf Häuschenpapier. Die Paare der Auswahl verfehlen die Gleichung um genau ein Kästchen.">
+<p>Es gibt keine positiven ganzen Zahlen $a$ und $b$ mit
+$$a^2 = 2b^2.$$
+Deshalb ist $\sqrt2$ keine rationale Zahl.</p>
+</section>
+
+<section class="idee">
+<p>Die Gleichung $a^2 = 2b^2$ besagt, dass ein Quadrat der Seitenlänge $a$ so gross ist wie zwei Quadrate der Seitenlänge $b$ zusammen. Liegen die beiden kleinen Quadrate in gegenüberliegenden Ecken des grossen, so überlappen sie sich in einem Quadrat und lassen zwei Quadrate frei. Die Überlappung muss dann so gross sein wie die beiden freien Quadrate zusammen. Das ist dieselbe Gleichung mit kleineren ganzen Zahlen.</p>
+</section>
+
+<section>
+<p class="bemerkung" data-name="Vorausgesetzt">Jede nichtleere Menge positiver ganzer Zahlen enthält eine kleinste Zahl. Für positive Zahlen $x$ und $y$ folgt aus $x^2 \lt y^2$ die Ungleichung $x \lt y$. Der Flächenvergleich in Schritt 3 wird durch Ausmultiplizieren bestätigt und hängt deshalb nicht von der Anschauung ab.</p>
+</section>
+
+<section class="schritt" data-legende="Für eine Lösung müsste $b \lt a \lt 2b$ gelten. Die Paare der Auswahl erfüllen diese Ungleichung.">
+<h3>Eine kleinste Lösung</h3>
+<p>Angenommen, es gibt positive ganze Zahlen $a$ und $b$ mit $a^2 = 2b^2$. Unter allen solchen Paaren sei $(a, b)$ eines mit kleinstmöglichem $a$. Es gilt
+$$b^2 \lt 2b^2 = a^2 \lt 4b^2 = (2b)^2$$
+und deshalb
+$$b \lt a \lt 2b.$$</p>
+</section>
+
+<section class="schritt" data-legende="Die beiden kleinen Quadrate liegen in gegenüberliegenden Ecken. Wo sie sich überlappen, mischen sich die Farben.">
+<h3>Zwei Quadrate im Quadrat</h3>
+<p>Das grosse Quadrat liege mit der linken unteren Ecke im Ursprung. Es ist dann die Punktmenge $[0, a] \times [0, a]$. Ein kleines Quadrat wird in die linke untere Ecke gelegt, das andere in die rechte obere. Sie bedecken die Mengen
+$$[0, b] \times [0, b] \quad\text{und}\quad [a-b, a] \times [a-b, a].$$</p>
+<p>Wegen $a \lt 2b$ ist $a - b \lt b$. Die beiden Quadrate überlappen sich deshalb im Quadrat $[a-b, b] \times [a-b, b]$ mit der Seitenlänge $2b - a$.</p>
+<p>Ein Punkt $(x, y)$ des grossen Quadrats bleibt unbedeckt, wenn er in keinem der kleinen liegt. Dann ist $x \gt b$ oder $y \gt b$, und zugleich ist $x \lt a - b$ oder $y \lt a - b$. Wegen $a - b \lt b$ kann $x$ nicht beide Bedingungen erfüllen, und $y$ auch nicht. Es bleiben die Fälle $x \gt b$ mit $y \lt a - b$ und $y \gt b$ mit $x \lt a - b$. Unbedeckt sind also genau zwei Ecken des grossen Quadrats. Jede ist wegen $b \lt a$ ein Quadrat der Seitenlänge $a - b$.</p>
+</section>
+
+<section class="schritt" data-legende="Die Überlappung und die beiden freien Ecken in Gelb. Bei den Paaren der Auswahl unterscheiden sich die beiden Flächen wieder um genau ein Kästchen.">
+<h3>Der Flächenvergleich</h3>
+<p>Die beiden kleinen Quadrate bedecken zusammen die Fläche $2b^2 - (2b-a)^2$, weil die Überlappung in $2b^2$ doppelt gezählt ist. Das grosse Quadrat besteht aus dem bedeckten Teil und den beiden freien Ecken. Also gilt
+$$a^2 = 2b^2 - (2b-a)^2 + 2(a-b)^2.$$
+Ausmultiplizieren bestätigt die Gleichung für alle Zahlen $a$ und $b$, denn die rechte Seite ist
+$$2b^2 - 4b^2 + 4ab - a^2 + 2a^2 - 4ab + 2b^2 = a^2.$$</p>
+<p>Unter der Annahme $a^2 = 2b^2$ heben sich links und rechts die Terme $a^2$ und $2b^2$ weg. Es bleibt
+$$(2b-a)^2 = 2(a-b)^2.$$
+Die Überlappung ist so gross wie die beiden freien Ecken zusammen.</p>
+</section>
+
+<section class="schritt" data-legende="Die Überlappung wird zum neuen grossen Quadrat, die freien Ecken werden zu den neuen kleinen Quadraten. Bei den Paaren der Auswahl endet der Abstieg bei $(1, 1)$.">
+<h3>Der Abstieg</h3>
+<p>Seien $a' = 2b - a$ und $b' = a - b$. Beide Zahlen sind ganz und wegen $b \lt a \lt 2b$ positiv. Nach Schritt 3 gilt $a'^2 = 2b'^2$. Ausserdem ist $a' \lt a$, denn $2b - a \lt a$ ist gleichbedeutend mit $b \lt a$.</p>
+<p>Das Paar $(a', b')$ ist also eine Lösung mit kleinerer erster Zahl. Das widerspricht der Wahl von $(a, b)$. Die Annahme war falsch, und die Gleichung $a^2 = 2b^2$ hat keine Lösung in positiven ganzen Zahlen.</p>
+<p>Wäre $\sqrt2$ rational, so gäbe es positive ganze Zahlen $a$ und $b$ mit $\sqrt2 = a/b$. Quadrieren ergäbe $a^2 = 2b^2$. Also ist $\sqrt2$ irrational.</p>
+</section>
+
+<section class="nachsatz">
+<p>Der Beweis stammt von Stanley Tennenbaum aus den 1950er-Jahren. John Conway hat ihn bekannt gemacht.</p>
+<p>Eine Lösung würde einen Abstieg ohne Ende erzeugen, denn aus jeder Lösung entsteht eine kleinere. Positive ganze Zahlen lassen sich aber nicht unbegrenzt verkleinern. Diese Beweisform heisst unendlicher Abstieg.</p>
+<p>Die Paare der Auswahl erfüllen $a^2 - 2b^2 = \pm 1$. Der Abstieg führt $(3, 2)$ auf $(1, 1)$ und jedes weitere Paar auf das vorige zurück. Er wechselt dabei das Vorzeichen, weil
+$$(2b-a)^2 - 2(a-b)^2 = -(a^2 - 2b^2)$$
+gilt. Die Brüche $3/2$, $7/5$, $17/12$ und $41/29$ kommen $\sqrt2$ immer näher, ohne es zu erreichen.</p>
+</section>
+
+</article>
+
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/kapitel.js"></script>
+<script src="../assets/buch.js"></script>
+<script>
+Buch.buehne(function (B) {
+  var ctx = B.ctx, FUSS = 62;
+  var PAARE = { '3,2': [3, 2], '7,5': [7, 5], '17,12': [17, 12], '41,29': [41, 29] };
+  var u = B.lauf(0, 0.9);       // 0 = kleine Quadrate neben dem grossen, 1 = in den Ecken
+  var g = B.lauf(0, 2);         // gelbe Ecken und Flächennamen
+  var tiefe = B.lauf(0, 0.42);  // Abstieg: 0 ist das gewählte Paar, jede ganze Zahl ein Paar weiter
+  var paar = B.wahl('a, b', [['3,2', '3, 2'], ['7,5', '7, 5'], ['17,12', '17, 12'], ['41,29', '41, 29']], '17,12', function () {
+    tiefe.wert = 0; tiefe.ziel = B.schritt === 4 ? stufen().length - 1 : 0;
+  });
+  var wieder = B.knopf('Abstieg wiederholen', function () { tiefe.wert = 0; tiefe.ziel = stufen().length - 1; });
+
+  // Folge der Paare beim Abstieg (a, b) → (2b − a, a − b) samt Lage des jeweiligen
+  // grossen Quadrats. Jedes liegt auf der Überlappung des vorigen.
+  function stufen() {
+    var p = PAARE[paar.wert], a = p[0], b = p[1], x = 0, y = 0, L = [];
+    for (;;) {
+      L.push({ a: a, b: b, x: x, y: y });
+      var a2 = 2 * b - a, b2 = a - b;
+      if (a2 < 1 || b2 < 1) break;
+      x += a - b; y += a - b; a = a2; b = b2;
+    }
+    return L;
+  }
+
+  // Sichtbarer Ausschnitt in Kästchen.
+  function fenster(L) {
+    var a = L[0].a, b = L[0].b, luecke = Math.max(1, a * 0.07), U = B.ease.io(u.wert);
+    var f = { x0: 0, y0: 0, x1: B.lerp(a + luecke + b, a, U), y1: B.lerp(Math.max(a, 2 * b + luecke), a, U) };
+    var d = tiefe.wert;
+    if (d > 0 && L.length > 1) {
+      var i = Math.min(Math.floor(d), L.length - 2), q = B.ease.io(B.klemm((d - i - 0.2) / 0.8, 0, 1));
+      var A = L[i], Z = L[i + 1], s = A.a * Math.pow(Z.a / A.a, q);
+      // Der Mittelpunkt wandert so, dass der Zoom auf das Zielquadrat zuläuft.
+      var t = A.a === Z.a ? 1 - q : (s - Z.a) / (A.a - Z.a);
+      var cx = Z.x + Z.a / 2 + (A.x + A.a / 2 - Z.x - Z.a / 2) * t, cy = Z.y + Z.a / 2 + (A.y + A.a / 2 - Z.y - Z.a / 2) * t;
+      f = { x0: cx - s / 2, y0: cy - s / 2, x1: cx + s / 2, y1: cy + s / 2 };
+    }
+    return f;
+  }
+
+  return {
+    schritt: function (s) {
+      u.ziel = s >= 2 ? 1 : 0; g.ziel = s >= 3 ? 1 : 0;
+      if (s === 4) { tiefe.tempo = 0.42; tiefe.wert = 0; tiefe.ziel = stufen().length - 1; }
+      else { tiefe.tempo = 5; tiefe.ziel = 0; }
+      wieder.zeige(s === 4);
+    },
+    zeichne: function () {
+      var s = B.schritt, L = stufen(), a = L[0].a, b = L[0].b, d = tiefe.wert;
+      var U = B.ease.io(u.wert), G = g.wert, f = fenster(L), luecke = Math.max(1, a * 0.07);
+      var W = B.welt({ x: [f.x0, f.x1], y: [f.y0, f.y1], bereich: { x: 0, y: 0, w: B.w, h: B.h - FUSS }, links: 48, rechts: 22, oben: 30, unten: 30 });
+      function quad(x, y, seite, o) { B.rechteck(W.X(x), W.Y(y + seite), W.L(seite), W.L(seite), o); }
+
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, B.w, B.h - FUSS); ctx.clip();
+      if (W.s >= 4) W.karo({ voll: true, deck: W.s < 7 ? 0.09 : 0.16 });
+      quad(0, 0, a, { rand: 'tinte', breite: 2 });
+
+      // Die beiden kleinen Quadrate, erst daneben, dann in den Ecken.
+      var bx = B.lerp(a + luecke, 0, U), rx = B.lerp(a + luecke, a - b, U), ry = B.lerp(b + luecke, a - b, U);
+      B.ueberdruck(function () {
+        quad(bx, 0, b, { fuell: 'blau', deck: 0.82 });
+        quad(rx, ry, b, { fuell: 'rot', deck: 0.82 });
+      });
+      if (G > 0.01) {
+        quad(0, b, a - b, { fuell: 'gelb', deck: 0.92 * G });
+        quad(b, 0, a - b, { fuell: 'gelb', deck: 0.92 * G });
+      }
+
+      // Beschriftung des Ausgangsbilds. Sie verschwindet, sobald der Abstieg beginnt.
+      var klar = B.klemm(1 - d * 4, 0, 1), gr = B.klemm(W.L(a - b) * 0.2, 13, 19), e = (a - b) / 2, gm = B.klemm(B.w / 40, 13, 17);
+      if (klar > 0.01) {
+        B.marke('a2', 'a^2', W.X(a / 2), W.Y(a / 2), { gr: gr * 1.2, deck: klar * (1 - U) });
+        B.marke('b2a', 'b^2', W.X(bx + e), W.Y(e), { gr: gr, platte: true, deck: klar * (1 - G) });
+        B.marke('b2b', 'b^2', W.X(rx + b - e), W.Y(ry + b - e), { gr: gr, platte: true, deck: klar * (1 - G) });
+        var ma = klar * B.klemm(U * 3 - 2, 0, 1);
+        if (ma > 0.01) {
+          B.linie(W.X(a - b), W.Y(0), W.X(a - b), W.Y(0) + 6, { deck: ma });
+          B.linie(W.X(b), W.Y(0), W.X(b), W.Y(0) + 6, { deck: ma });
+          B.linie(W.X(0) - 6, W.Y(b), W.X(0), W.Y(b), { deck: ma });
+          B.marke('u1', 'a-b', W.X(e), W.Y(0) + 16, { gr: gm, deck: ma });
+          B.marke('u2', '2b-a', W.X(a / 2), W.Y(0) + 16, { gr: gm, deck: ma });
+          B.marke('u3', 'a-b', W.X(a - e), W.Y(0) + 16, { gr: gm, deck: ma });
+          B.marke('l1', 'b', W.X(0) - 10, W.Y(b / 2), { gr: gm, anker: 'r', deck: ma });
+          B.marke('l2', 'a-b', W.X(0) - 10, W.Y(b + e), { gr: gm, anker: 'r', deck: ma });
+          B.marke('o1', 'a', W.X(a / 2), W.Y(a) - 14, { gr: gm, deck: ma });
+        }
+        if (G > 0.01) {
+          B.marke('f1', '(2b-a)^2', W.X(a / 2), W.Y(a / 2), { gr: gr, platte: true, deck: klar * G });
+          B.marke('f2', '(a-b)^2', W.X(e), W.Y(b + e), { gr: gr, deck: klar * G });
+          B.marke('f3', '(a-b)^2', W.X(b + e), W.Y(e), { gr: gr, deck: klar * G });
+        }
+      }
+
+      // Abstieg: Auf die Überlappung kommt ein frisches Blatt, die freien Ecken rücken als neue kleine Quadrate hinein.
+      for (var k = 1; k < L.length; k++) {
+        var q = B.klemm(d - (k - 1), 0, 1); if (q <= 0) break;
+        var V = L[k - 1], N = L[k];
+        var blatt = B.ease.io(B.klemm(q / 0.3, 0, 1)), m = B.ease.io(B.klemm((q - 0.25) / 0.6, 0, 1)), gk = B.klemm((q - 0.85) / 0.15, 0, 1);
+        // Ein Schleier aus Papier lässt das vorige Bild zurücktreten.
+        B.rechteck(0, 0, B.w, B.h - FUSS, { fuell: 'papier', deck: 0.72 * blatt });
+        quad(N.x, N.y, N.a, { fuell: 'papier', deck: blatt });
+        ctx.save(); ctx.beginPath(); ctx.rect(W.X(N.x), W.Y(N.y + N.a), W.L(N.a), W.L(N.a)); ctx.clip();
+        W.karo({ voll: true, deck: 0.16 * blatt }); ctx.restore();
+        quad(N.x, N.y, N.a, { rand: 'tinte', breite: 2, deck: blatt });
+        (function (V, N, m, blatt) {
+          B.ueberdruck(function () {
+            quad(B.lerp(V.x, N.x, m), B.lerp(V.y + V.b, N.y, m), N.b, { fuell: B.misch('gelb', 'blau', m), deck: 0.82 * blatt });
+            quad(B.lerp(V.x + V.b, N.x + N.a - N.b, m), B.lerp(V.y, N.y + N.a - N.b, m), N.b, { fuell: B.misch('gelb', 'rot', m), deck: 0.82 * blatt });
+          });
+        })(V, N, m, blatt);
+        // Am Ende liegen beide Einerquadrate auf demselben Kästchen.
+        if (N.a === N.b) B.marke('ende', '2 \\cdot 1^2 \\ne 1^2', W.X(N.x + N.a / 2), W.Y(N.y + N.a / 2), { gr: B.klemm(B.w / 22, 16, 24), platte: true, deck: B.klemm((q - 0.85) / 0.15, 0, 1) });
+        if (N.a > N.b && gk > 0.01) {
+          quad(N.x, N.y + N.b, N.a - N.b, { fuell: 'gelb', deck: 0.92 * gk });
+          quad(N.x + N.b, N.y, N.a - N.b, { fuell: 'gelb', deck: 0.92 * gk });
+        }
+      }
+
+      ctx.restore();
+
+      // Zwei Zeilen unter dem Bild.
+      var z1 = '', z2 = '', gf = B.klemm(B.w / 28, 13, 19);
+      var dif = a * a - 2 * b * b;
+      if (s <= 1) { z1 = 'a^2 = ' + a * a + ' \\qquad 2b^2 = ' + 2 * b * b; z2 = s === 0 ? 'a^2 - 2b^2 = ' + dif : b + ' \\lt ' + a + ' \\lt ' + 2 * b; }
+      else if (s === 2) { z1 = 'a - b = ' + (a - b) + ' \\qquad 2b - a = ' + (2 * b - a); z2 = 'a^2 - 2b^2 = ' + dif; }
+      else if (s === 3) { z1 = '(2b-a)^2 = ' + (2 * b - a) * (2 * b - a) + ' \\qquad 2(a-b)^2 = ' + 2 * (a - b) * (a - b); z2 = '(2b-a)^2 - 2(a-b)^2 = ' + (-dif); }
+      else {
+        var jetzt = Math.min(L.length - 1, Math.round(d)), P = L[jetzt];
+        z1 = L.map(function (p, i) { var t = '(' + p.a + ',' + p.b + ')'; return i === jetzt ? '\\mathbf{' + t + '}' : t; }).join(' \\to ');
+        z2 = 'a^2 - 2b^2 = ' + P.a * P.a + ' - ' + 2 * P.b * P.b + ' = ' + (P.a * P.a - 2 * P.b * P.b);
+      }
+      B.marke('z1', z1, B.w / 2, B.h - FUSS + 16, { gr: gf });
+      B.marke('z2', z2, B.w / 2, B.h - FUSS + 44, { gr: gf });
+    }
+  };
+});
+</script>
+</body>
+</html>

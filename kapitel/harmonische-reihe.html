@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die harmonische Reihe divergiert – Zwölf Stufen</title>
+<meta name="description" content="Die Summanden werden in Blöcke gepackt, von denen jeder mindestens ein Halbes wiegt.">
+<link rel="icon" href="../assets/winkel.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/buch.css">
+</head>
+<body class="kapitel" data-kapitel="harmonische-reihe">
+<noscript>
+  <a href="../index.html#inhalt">Zwölf Stufen · Inhaltsverzeichnis</a>
+  <h1>Die harmonische Reihe divergiert</h1>
+  <p>Für das bewegte Bild und den Formelsatz ist JavaScript nötig. <a href="../index.html#entstehung">Zur Rolle der KI</a></p>
+</noscript>
+
+<article>
+
+<section class="satz" data-legende="Jeder Summand ist eine Platte der Dicke $1/n$. Der Turm aus den ersten $n$ Platten hat die Höhe $H_n$. Der Regler setzt die Schranke $S$, der Turm hat dazu $4^{S-1}$ Platten.">
+<p>Die Teilsummen
+$$H_n = 1 + \frac12 + \frac13 + \dots + \frac1n$$
+der harmonischen Reihe überschreiten jede Schranke. Genauer gilt für jede ganze Zahl $k \ge 0$
+$$1 + \frac{k}{2} \;\le\; H_{2^k} \;\le\; 1 + k.$$</p>
+</section>
+
+<section class="idee">
+<p>Die Summanden werden beliebig klein, und trotzdem kommt immer wieder ein Halbes zusammen. Dazu werden die Summanden in Blöcke gepackt, deren Länge sich von Block zu Block verdoppelt. Jeder Block ist mindestens $\frac12$ und höchstens $1$ gross. Die Summe wächst deshalb ohne Ende, aber sehr langsam.</p>
+</section>
+
+<section class="schritt" data-legende="Die Blöcke sind abwechselnd blau und rot. Die Zahl in einem Block ist die Anzahl seiner Platten.">
+<h3>Blöcke bilden</h3>
+<p>Der erste Summand $1$ bleibt für sich. Die übrigen Summanden werden in Blöcke eingeteilt. Der Block mit der Nummer $j \ge 1$ enthält die Summanden mit den Nennern $2^{j-1}+1$ bis $2^j$. Die ersten Blöcke sind
+$$\underbrace{\tfrac12}_{j=1},\qquad \underbrace{\tfrac13+\tfrac14}_{j=2},\qquad \underbrace{\tfrac15+\tfrac16+\tfrac17+\tfrac18}_{j=3},\qquad \underbrace{\tfrac19 + \dots + \tfrac1{16}}_{j=4}.$$
+Block $j$ hat $2^j - 2^{j-1} = 2^{j-1}$ Summanden. Der Summand $1$ und die Blöcke $1$ bis $k$ ergeben zusammen $H_{2^k}$.</p>
+</section>
+
+<section class="schritt" data-legende="Links steht eine Kopie des Turms. Jede Platte ist auf die Dicke der dünnsten Platte ihres Blocks gestutzt. Jeder gestutzte Block reicht genau von einer Linie zur nächsten und ist damit $\frac12$ hoch.">
+<h3>Jeder Block ist mindestens ein Halbes</h3>
+<p>Der kleinste Summand in Block $j$ ist der letzte, also $1/2^j$. Wird jeder Summand des Blocks durch diesen kleinsten ersetzt, so wird die Summe nicht grösser. Der Block hat $2^{j-1}$ Summanden. Deshalb gilt
+$$\frac{1}{2^{j-1}+1} + \dots + \frac{1}{2^j} \;\ge\; 2^{j-1}\cdot\frac{1}{2^j} = \frac12.$$</p>
+</section>
+
+<section class="schritt" data-legende="Der gestutzte Turm erreicht die Schranke $S$ genau. Der wahre Turm ist mindestens so hoch.">
+<h3>Jede Schranke wird überschritten</h3>
+<p>Nach Schritt 1 besteht $H_{2^k}$ aus dem Summanden $1$ und den Blöcken $1$ bis $k$. Nach Schritt 2 ist jeder dieser Blöcke mindestens $\frac12$. Das ergibt die untere Abschätzung
+$$H_{2^k} \;\ge\; 1 + \frac{k}{2}.$$</p>
+<p>Sei nun $S$ eine beliebige Schranke. Für eine ganze Zahl $k \ge 0$ mit $k \ge 2(S-1)$ ist $1 + \frac{k}{2} \ge S$, also $H_{2^k} \ge S$. Alle Summanden sind positiv. Für jedes $n \gt 2^k$ ist deshalb $H_n \gt S$. Bei ganzzahligem $S \ge 1$ genügt $k = 2(S-1)$, und das sind $2^k = 4^{S-1}$ Summanden.</p>
+</section>
+
+<section class="schritt" data-legende="Rechts steht eine zweite Kopie. Jede Platte ist auf die Dicke $1/2^{j-1}$ aufgefüllt, jeder Block ist damit genau $1$ hoch. Der wahre Turm ist mindestens so hoch wie die linke und niedriger als die rechte Kopie.">
+<h3>Die Summe wächst langsam</h3>
+<p>Der grösste Summand in Block $j$ ist der erste, also $1/(2^{j-1}+1)$. Er ist kleiner als $1/2^{j-1}$. Wird jeder Summand des Blocks durch $1/2^{j-1}$ ersetzt, so wird die Summe grösser. Deshalb gilt
+$$\frac{1}{2^{j-1}+1} + \dots + \frac{1}{2^j} \;\lt\; 2^{j-1}\cdot\frac{1}{2^{j-1}} = 1.$$
+Der Summand $1$ und $k$ Blöcke ergeben zusammen höchstens $1 + k$. Das ist die obere Abschätzung $H_{2^k} \le 1 + k$.</p>
+</section>
+
+<section class="nachsatz">
+<p>Der Beweis stammt von Nicole Oresme aus der Zeit um 1350. Er zeigt, dass eine Reihe divergieren kann, obwohl ihre Summanden gegen null gehen.</p>
+<p>Die obere Abschätzung macht das langsame Wachstum greifbar. Für $k \ge 1$ ist sie sogar streng, also ist $H_{512} \lt 10$. Wer die Schranke $10$ überschreiten will, braucht mehr als $512$ Summanden. Schritt 3 garantiert, dass $4^9 = 262\,144$ Summanden genügen. Nachrechnen ergibt, dass die Summe bei $n = 12\,367$ zum ersten Mal grösser als $10$ ist.</p>
+<p>Ohne Beweis sei erwähnt, dass $H_n$ sich für grosse $n$ wie $\ln n + 0{,}5772\ldots$ verhält. Für die Schranke $100$ braucht es danach etwa $1{,}5 \cdot 10^{43}$ Summanden.</p>
+</section>
+
+</article>
+
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/kapitel.js"></script>
+<script src="../assets/buch.js"></script>
+<script>
+Buch.buehne(function (B) {
+  var ctx = B.ctx, KMAX = 18, NMAX = 1 << KMAX;
+  // Teilsummen H[n] für alle n bis 2^18.
+  var H = new Float64Array(NMAX + 1);
+  for (var i = 1; i <= NMAX; i++) H[i] = H[i - 1] + 1 / i;
+
+  function komma(x, st) { return x.toFixed(st).replace('.', ','); }
+  function kurz(x) { return String(Math.round(x * 100) / 100).replace('.', ','); }
+
+  var schranke = B.regler('Schranke S', { min: 1.5, max: 10, schritt: 0.5, wert: 3.5, anzeige: kurz });
+  function kZiel() { return Math.round(2 * (schranke.wert - 1)); }
+
+  var kL = B.lauf(kZiel(), 5);   // gebaute Blöcke, läuft dem Regler nach
+  var farbig = B.lauf(0, 2.5);   // 0: alle Platten blau, 1: Blöcke abwechselnd gefärbt
+  // Kopien des Turms. 0 bis 1: zur Seite rücken, 1 bis 2: Platten stutzen oder auffüllen.
+  var uG = B.lauf(0, 1.4), uA = B.lauf(0, 1.4);
+  var oben = 0;                  // sichtbare Höhe in Einheiten
+
+  var Y0 = 0, sy = 1;
+  function Y(h) { return Y0 - h * sy; }
+
+  // Zeichnet einen Turm mit Mitte xm und Breite tw.
+  // art 0: wahrer Turm, -1: gestutzt auf 1/2^j, +1: aufgefüllt auf 1/2^(j-1).
+  // Liefert die Höhe des Turms.
+  function turm(xm, tw, art, stand, deck) {
+    var nS = Math.max(1, Math.min(NMAX, Math.floor(Math.pow(2, kL.wert) + 1e-9)));
+    var x = xm - tw / 2, y = 1, tr = art === 0 ? 0 : stand;
+    ctx.globalAlpha = deck;
+    ctx.fillStyle = B.misch('blau', 'tinte', farbig.wert);
+    ctx.fillRect(x, Y(1), tw, Y(0) - Y(1));
+    if (art === 0) schild('1 Platte', '1', xm, (Y(0) + Y(1)) / 2, sy, tw, deck * farbig.wert, ctx.fillStyle);
+    for (var j = 1; j <= KMAX; j++) {
+      var a0 = 1 << (j - 1), b0 = 1 << j;         // Block j: Platten a0 + 1 bis b0
+      if (a0 + 1 > nS) break;
+      var nEnd = Math.min(b0, nS), tj = art < 0 ? 1 / b0 : 1 / a0, anz = nEnd - a0;
+      var hb = (1 - tr) * (H[nEnd] - H[a0]) + tr * anz * tj;
+      ctx.globalAlpha = deck;
+      var grund = B.misch('blau', j % 2 ? 'blau' : 'rot', farbig.wert);
+      ctx.fillStyle = grund;
+      ctx.fillRect(x, Y(y + hb), tw, hb * sy);
+      // Fugen zwischen den Platten, solange die dünnste Platte mindestens zwei Bildpunkte dick ist.
+      var duenn = ((1 - tr) / nEnd + tr * tj) * sy;
+      ctx.strokeStyle = B.F.papier; ctx.lineWidth = B.klemm(duenn * 0.2, 0.6, 1.6);
+      ctx.beginPath();
+      if (duenn >= 2.2) {
+        for (var n = a0 + 1; n < nEnd; n++) {
+          var yy = Math.round(Y(y + (1 - tr) * (H[n] - H[a0]) + tr * (n - a0) * tj)) + 0.5;
+          ctx.moveTo(x, yy); ctx.lineTo(x + tw, yy);
+        }
+      }
+      var fuge = Math.round(Y(y)) + 0.5; ctx.moveTo(x, fuge); ctx.lineTo(x + tw, fuge);
+      ctx.stroke();
+      var ym = Y(y + hb / 2);
+      if (art === 0) schild(anz + (anz === 1 ? ' Platte' : ' Platten'), String(anz), xm, ym, hb * sy, tw, deck * farbig.wert, grund);
+      else if (art < 0) schild(anz + ' · 1/' + b0, '', xm, ym, hb * sy, tw, deck * stand, grund);
+      else schild(anz + (a0 === 1 ? ' · 1' : ' · 1/' + a0), '', xm, ym, hb * sy, tw, deck * stand, grund);
+      if (art < 0 && stand > 0.02 && nEnd === b0) {
+        ctx.globalAlpha = deck * stand; ctx.strokeStyle = B.F.gelb; ctx.lineWidth = 2.5;
+        ctx.strokeRect(x + 1.25, Y(y + hb) + 1.25, tw - 2.5, hb * sy - 2.5);
+      }
+      y += hb;
+    }
+    ctx.globalAlpha = 1;
+    return y;
+  }
+  // Beschriftung in einem Block: die lange Fassung, wenn sie passt, sonst die kurze.
+  // Ein Feld in der Blockfarbe hält die Fugen hinter der Schrift frei.
+  function schild(lang, knapp, xm, ym, hoehe, tw, deck, grund) {
+    if (hoehe < 15 || deck < 0.02) return;
+    ctx.font = '650 11.5px Archivo, Helvetica, Arial, sans-serif';
+    var t = ctx.measureText(lang).width <= tw - 12 ? lang : knapp;
+    if (!t || ctx.measureText(t).width > tw - 10) return;
+    var bt = ctx.measureText(t).width + 8;
+    ctx.globalAlpha = deck; ctx.fillStyle = grund;
+    ctx.fillRect(xm - bt / 2, ym - 7, bt, 14);
+    B.text(t, xm, ym + 0.5, { farbe: 'weiss', gr: 11.5, fett: 650, deck: deck });
+  }
+
+  return {
+    schritt: function (s) {
+      farbig.ziel = s >= 1 ? 1 : 0;
+      uG.ziel = s >= 2 ? 2 : 0;
+      uA.ziel = s >= 4 ? 2 : 0;
+    },
+    zeichne: function () {
+      var s = B.schritt, k = kZiel(), S = schranke.wert;
+      kL.ziel = k;
+
+      var zielOben = Math.max(S, H[1 << k], uA.ziel > 0 ? 1 + k : 0) + 0.45;
+      if (!oben || !B.bewegt) oben = zielOben; else oben += (zielOben - oben) * (1 - Math.exp(-B.dt * 5));
+
+      // Aufteilung: links die Skala, rechts Platz für die Angabe der Schranke, unten zwei Formelzeilen.
+      var links = 28, rechts = 58, frei = B.w - links - rechts;
+      Y0 = B.h - 80; sy = (Y0 - 24) / oben;
+      var tw = B.klemm(frei / 3.75, 50, 150), luft = tw * 0.3, cx = links + frei / 2;
+      var rueckG = B.ease.io(B.klemm(uG.wert, 0, 1)), stutz = B.ease.io(B.klemm(uG.wert - 1, 0, 1));
+      var rueckA = B.ease.io(B.klemm(uA.wert, 0, 1)), fuell = B.ease.io(B.klemm(uA.wert - 1, 0, 1));
+      var xT = cx + (tw + luft) / 2 * (rueckG - rueckA), xG = xT - (tw + luft) * rueckG, xA = xT + (tw + luft) * rueckA;
+
+      // Häuschenlinien alle halbe Einheit, ganze Einheiten beschriftet.
+      var jede = sy >= 20 ? 1 : sy >= 10 ? 2 : 5;
+      for (var h2 = 0; h2 <= Math.ceil(oben * 2); h2++) {
+        var ganz = h2 % 2 === 0, yl = Math.round(Y(h2 / 2)) + 0.5;
+        if (yl < 4) break;
+        B.linie(links, yl, B.w - 4, yl, { farbe: B.a('blau', ganz ? 0.3 : 0.14), breite: 1 });
+        if (ganz && (h2 / 2) % jede === 0) B.text(String(h2 / 2), links - 6, yl, { anker: 'r', gr: 11.5, fett: 600, farbe: 'blei' });
+      }
+
+      var hA = uA.wert > 0.001 ? turm(xA, tw, 1, fuell, 1) : 0;
+      var hG = uG.wert > 0.001 ? turm(xG, tw, -1, stutz, 1) : 0;
+      var hT = turm(xT, tw, 0, 0, 1);
+      B.linie(links, Y0, B.w - 4, Y0, { farbe: 'tinte', breite: 1.5 });
+
+      // Schranke.
+      var yS = Y(S), stark = s >= 3;
+      B.linie(links, yS, B.w - 4, yS, { farbe: 'rot', breite: stark ? 2.4 : 1.5, strich: stark ? [] : [7, 5] });
+      B.text('S = ' + kurz(S), B.w - 6, yS - 10, { anker: 'r', gr: 13, fett: 700, farbe: 'rot' });
+      if (stark && stutz > 0.95) B.kreis(xG + tw / 2, yS, 4.5, { fuell: 'gelb', rand: 'tinte', breite: 1.5 });
+
+      // Höhen über den Türmen, Namen darunter.
+      var gk = 12.5;
+      B.text(komma(hT, 2), xT, Y(hT) - 10, { gr: gk, fett: 700 });
+      if (rueckG > 0.5) {
+        B.text(kurz(hG), xG, Y(hG) - 10, { gr: gk, fett: 700, deck: (rueckG - 0.5) * 2 });
+        B.text('gestutzt', xG, Y0 + 13, { gr: 12, fett: 600, deck: (rueckG - 0.5) * 2 });
+      }
+      if (rueckA > 0.5) {
+        B.text(kurz(hA), xA, Y(hA) - 10, { gr: gk, fett: 700, deck: (rueckA - 0.5) * 2 });
+        B.text('aufgefüllt', xA, Y0 + 13, { gr: 12, fett: 600, deck: (rueckA - 0.5) * 2 });
+      }
+      B.text('Turm', xT, Y0 + 13, { gr: 12, fett: 600 });
+
+      // Formelzeilen.
+      var nS = Math.max(1, Math.min(NMAX, Math.floor(Math.pow(2, kL.wert) + 1e-9)));
+      var gr = B.klemm(B.w / 27, 13.5, 18), z2;
+      if (s === 0) z2 = 'H_n = 1 + \\tfrac12 + \\tfrac13 + \\dots + \\tfrac1n';
+      else if (s === 1) z2 = '\\text{Block } j\\colon\\ \\tfrac{1}{2^{j-1}+1} + \\dots + \\tfrac{1}{2^{j}}';
+      else if (s === 2) z2 = '2^{j-1} \\cdot \\tfrac{1}{2^{j}} = \\tfrac12';
+      else if (s === 3) z2 = 'H_{' + (1 << k) + '} \\ge 1 + \\tfrac{' + k + '}{2} = ' + kurz(1 + k / 2).replace(',', '{,}');
+      else z2 = kurz(1 + k / 2).replace(',', '{,}') + ' \\le ' + komma(H[1 << k], 2).replace(',', '{,}') + ' \\le ' + (1 + k);
+      B.marke('zeile1', 'n = ' + nS + ',\\quad H_n = ' + komma(H[nS], 2).replace(',', '{,}'), B.w / 2, B.h - 44, { gr: gr });
+      B.marke('zeile2', z2, B.w / 2, B.h - 17, { gr: gr });
+    }
+  };
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Der Satz vom Igel – Zwölf Stufen</title>
+<meta name="description" content="Ein glatt gekämmter Igel würde ein Volumen liefern, das zugleich Polynom und Wurzel wäre.">
+<link rel="icon" href="../assets/winkel.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/buch.css">
+</head>
+<body class="kapitel" data-kapitel="igel">
+<noscript>
+  <a href="../index.html#inhalt">Zwölf Stufen · Inhaltsverzeichnis</a>
+  <h1>Der Satz vom Igel</h1>
+  <p>Für das bewegte Bild und den Formelsatz ist JavaScript nötig. <a href="../index.html#entstehung">Zur Rolle der KI</a></p>
+</noscript>
+
+<article>
+
+<section class="satz" data-name="Satz vom Igel" data-legende="Ein tangentiales Feld auf der Sphäre. Die Linien folgen dem Feld, die roten Punkte sind seine Nullstellen. Ein roter Punkt lässt sich verschieben, die Kugel lässt sich am Hintergrund drehen.">
+<p>Jedes stetige tangentiale Vektorfeld auf der Sphäre $S^2 = \{x \in \mathbb{R}^3 : |x| = 1\}$ hat eine Nullstelle.</p>
+</section>
+
+<section>
+<p class="definition">Ein tangentiales Vektorfeld auf $S^2$ ist eine Abbildung $v\colon S^2 \to \mathbb{R}^3$ mit $\langle v(x), x\rangle = 0$ für alle $x$. Der Vektor $v(x)$ liegt dann in der Tangentialebene im Punkt $x$. Das Feld heisst hier stetig differenzierbar, wenn die Abbildung $x \mapsto v(x/|x|)$ auf $\mathbb{R}^3 \setminus \{0\}$ stetig differenzierbar ist.</p>
+</section>
+
+<section class="idee">
+<p>Angenommen, ein Feld hätte keine Nullstelle. Nach dem Normieren hat es überall die Länge $1$. Jeder Punkt $x$ einer Kugelschale wird um das $t$-fache seines Feldvektors verschoben. Weil der Feldvektor senkrecht auf $x$ steht, wächst der Abstand vom Mittelpunkt dabei um den Faktor $\sqrt{1+t^2}$. Die Schale geht in eine vergrösserte Schale über, und ihr Volumen wächst um den Faktor $(1+t^2)^{3/2}$. Dasselbe Volumen ist aber das Integral einer Determinante, und diese ist ein Polynom in $t$. Der Ausdruck $(1+t^2)^{3/2}$ ist kein Polynom.</p>
+</section>
+
+<section class="bemerkung" data-name="Vorausgesetzt">
+<p>Der Beweis benutzt drei Sätze der Analysis ohne Beweis.</p>
+<ul>
+<li>Transformationsformel. Sei $U \subset \mathbb{R}^3$ offen und beschränkt. Sei $f\colon U \to \mathbb{R}^3$ injektiv und stetig differenzierbar mit beschränkter Ableitung und $\det Df(x) \gt 0$ für alle $x$. Dann hat $f(U)$ das Volumen $\int_U \det Df(x)\,dx$.</li>
+<li>Umkehrsatz. Ist $f$ in einer Umgebung von $x$ stetig differenzierbar und $Df(x)$ invertierbar, so enthält das Bild jeder Umgebung von $x$ eine Umgebung von $f(x)$.</li>
+<li>Approximationssatz von Weierstrass in drei Veränderlichen. Zu jeder stetigen Funktion $g$ auf $S^2$ und jedem $\varepsilon \gt 0$ gibt es ein Polynom $q$ in den drei Koordinaten mit $|q(x) - g(x)| \lt \varepsilon$ für alle $x \in S^2$.</li>
+</ul>
+</section>
+
+<section class="schritt" data-legende="Jeder Punkt wird um das $t$-fache seines Feldvektors verschoben. Links der Kreis mit einem Feld ohne Nullstelle. Rechts die Sphäre mit einem Feld, das an den beiden Polen verschwindet.">
+<h3>Normieren und in den Raum fortsetzen</h3>
+<p>Angenommen, $v$ ist ein stetig differenzierbares tangentiales Feld ohne Nullstelle. Dann ist auch $v/|v|$ stetig differenzierbar und tangential. Es darf deshalb $|v(x)| = 1$ für alle $x$ angenommen werden. Für $x \ne 0$ und reelles $t$ sei
+$$\begin{aligned} w(x) &= |x|\; v\!\left(\frac{x}{|x|}\right), \\ f_t(x) &= x + t\,w(x). \end{aligned}$$
+Die Abbildung $w$ ist auf $\mathbb{R}^3\setminus\{0\}$ stetig differenzierbar. Sie erfüllt
+$$\begin{gathered} \langle w(x), x\rangle = 0, \qquad |w(x)| = |x|, \\ w(\lambda x) = \lambda\,w(x) \ \text{ für } \lambda \gt 0. \end{gathered}$$
+Weil $x$ und $w(x)$ senkrecht aufeinander stehen, gilt nach dem Satz des Pythagoras
+$$|f_t(x)|^2 = |x|^2 + t^2\,|w(x)|^2 = (1 + t^2)\,|x|^2.$$
+Die Abbildung $f_t$ vergrössert also jeden Abstand vom Ursprung um den Faktor $\sqrt{1+t^2}$.</p>
+</section>
+
+<section class="schritt" data-legende="Das Speichengitter der Schale und sein Bild. Verschiedene Punkte haben verschiedene Bilder.">
+<h3>Für kleine t ist die Abbildung injektiv</h3>
+<p>Ableiten der Gleichung $w(\lambda x) = \lambda\,w(x)$ nach $x$ ergibt $Dw(\lambda x) = Dw(x)$. Die Ableitung nimmt auf $\mathbb{R}^3\setminus\{0\}$ also nur die Werte an, die sie auf der kompakten Sphäre hat. Ihre Operatornorm ist deshalb durch eine Zahl $c_0$ beschränkt. Sei $c = \max(c_0, 1)$. Dann gilt für alle $x, y \ne 0$
+$$|w(x) - w(y)| \le c\,|x - y|.$$</p>
+<p>Liegt der Ursprung nicht auf der Strecke von $x$ nach $y$, so folgt das aus der Darstellung
+$$w(y) - w(x) = \int_0^1 Dw\big(x + s\,(y-x)\big)\,(y - x)\,ds.$$
+Liegt der Ursprung auf der Strecke, so ist $|x - y| = |x| + |y|$, und es gilt $|w(x) - w(y)| \le |w(x)| + |w(y)| = |x| + |y|$.</p>
+<p>Aus der Abschätzung folgt
+$$\begin{aligned} |f_t(x) - f_t(y)| &\ge |x - y| - |t|\,|w(x) - w(y)| \\ &\ge (1 - c\,|t|)\,|x - y|. \end{aligned}$$
+Für $|t| \lt 1/c$ ist die rechte Seite positiv, sobald $x \ne y$ ist. Die Abbildung $f_t$ ist dann injektiv.</p>
+</section>
+
+<section class="schritt" data-legende="In beiden Beispielen ist die Determinante von $I + t\,Dw$ gleich $1 + t^2$. Sie gibt an, um welchen Faktor Flächen und Volumen wachsen.">
+<h3>Das Volumen des Bildes ist ein Polynom in t</h3>
+<p>Die Ableitung von $f_t$ ist $Df_t(x) = I + t\,Dw(x)$. Für jede $3 \times 3$-Matrix $M$ ist
+$$\begin{aligned} \det(I + tM) = 1 &+ \sigma_1(M)\,t + \sigma_2(M)\,t^2 \\ &+ \sigma_3(M)\,t^3 \end{aligned}$$
+ein Polynom in $t$ vom Grad höchstens $3$. Die Koeffizienten $\sigma_j(M)$ sind Polynome in den Einträgen von $M$.</p>
+<p>Für $|t| \lt 1/c$ ist die Matrix $I + t\,Dw(x)$ invertierbar. Aus $(I + t\,Dw(x))\,h = 0$ folgt nämlich $|h| = |t|\,|Dw(x)\,h| \le c\,|t|\,|h|$ und damit $h = 0$. Die Determinante ist stetig in $t$, hat auf dem Intervall $|t| \lt 1/c$ keine Nullstelle und ist für $t = 0$ gleich $1$. Sie ist dort also positiv.</p>
+<p>Sei $U = \{x : 1 \lt |x| \lt 2\}$ die offene Kugelschale. Nach Schritt 2 und der Transformationsformel gilt für $|t| \lt 1/c$
+$$\begin{aligned} \operatorname{vol} f_t(U) &= \int_U \det\big(I + t\,Dw(x)\big)\,dx \\ &= a_0 + a_1 t + a_2 t^2 + a_3 t^3 \end{aligned}$$
+mit $a_0 = \operatorname{vol} U$ und $a_j = \int_U \sigma_j(Dw(x))\,dx$. Die Integrale existieren, weil $Dw$ stetig und beschränkt ist.</p>
+</section>
+
+<section class="schritt" data-legende="Links füllt das Bild die vergrösserte Schale ganz aus. Rechts bleibt das Bild an den Nullstellen hinter der gestrichelten Sphäre vom Radius $\sqrt{1+t^2}$ zurück.">
+<h3>Das Bild ist die ganze vergrösserte Schale</h3>
+<p>Sei $U_t = \{y : \sqrt{1+t^2} \lt |y| \lt 2\sqrt{1+t^2}\}$. Nach Schritt 1 ist $f_t(U) \subset U_t$. Für $|t| \lt 1/c$ sind beide Mengen gleich. Dazu wird gezeigt, dass $f_t(U)$ in $U_t$ offen und abgeschlossen ist.</p>
+<p>Die Menge $f_t(U)$ ist offen. Nach Schritt 3 ist $Df_t(x)$ in jedem Punkt von $U$ invertierbar. Nach dem Umkehrsatz enthält $f_t(U)$ deshalb mit jedem Punkt eine ganze Umgebung.</p>
+<p>Die Menge $f_t(U)$ ist abgeschlossen in $U_t$. Sei $y_n = f_t(x_n)$ eine Folge in $f_t(U)$ mit einem Grenzwert $y \in U_t$. Die Folge $x_n$ ist beschränkt und hat eine Teilfolge, die gegen einen Punkt $x$ konvergiert. Aus $|x_n| = |y_n|/\sqrt{1+t^2}$ folgt $|x| = |y|/\sqrt{1+t^2}$, und diese Zahl liegt zwischen $1$ und $2$. Also ist $x \in U$, und wegen der Stetigkeit von $f_t$ ist $f_t(x) = y$.</p>
+<p>Die Schale $U_t$ ist zusammenhängend, weil sich je zwei ihrer Punkte innerhalb der Schale durch einen Weg verbinden lassen. Eine nichtleere Teilmenge von $U_t$, die offen und abgeschlossen ist, ist deshalb ganz $U_t$. Die Schale $U_t$ entsteht aus $U$ durch Streckung mit dem Faktor $\sqrt{1+t^2}$. Also ist
+$$\operatorname{vol} f_t(U) = (1 + t^2)^{3/2}\,\operatorname{vol} U.$$</p>
+</section>
+
+<section class="schritt" data-legende="Der Faktor $(1+t^2)^{3/2}$ und das Polynom $1 + \tfrac32 t^2$, das bei $t = 0$ bis zur dritten Ordnung mit ihm übereinstimmt. Für den Kreis ist der Faktor $1 + t^2$ selbst ein Polynom.">
+<h3>Der Widerspruch</h3>
+<p>Aus den Schritten 3 und 4 folgt für alle $|t| \lt 1/c$
+$$\begin{gathered} (1 + t^2)^{3/2}\,\operatorname{vol} U = P(t) \quad\text{mit} \\ P(t) = a_0 + a_1 t + a_2 t^2 + a_3 t^3. \end{gathered}$$
+Quadrieren ergibt auf diesem Intervall
+$$(1+t^2)^3\,(\operatorname{vol} U)^2 = P(t)^2.$$
+Zwei Polynome, die auf einem Intervall übereinstimmen, sind gleich. Die Gleichung gilt deshalb für alle reellen $t$. Links steht ein Polynom vom Grad $6$, also hat $P$ den Grad $3$. Ein reelles Polynom vom Grad $3$ hat eine reelle Nullstelle $t_0$. Dort wäre $(1 + t_0^2)^3\,(\operatorname{vol} U)^2 = 0$, was nicht sein kann. Ein stetig differenzierbares tangentiales Feld ohne Nullstelle gibt es demnach nicht.</p>
+</section>
+
+<section class="schritt" data-legende="Auch ein nur stetiges Feld hat eine Nullstelle. Jedes der drei Felder zur Auswahl hat mindestens eine.">
+<h3>Von stetig zu stetig differenzierbar</h3>
+<p>Sei nun $v$ ein stetiges tangentiales Feld ohne Nullstelle. Die stetige Funktion $|v|$ nimmt auf der kompakten Sphäre ein Minimum $\mu \gt 0$ an. Nach dem Satz von Weierstrass, angewandt auf die drei Komponenten von $v$ mit der Genauigkeit $\mu/4$, gibt es eine Abbildung $p\colon \mathbb{R}^3 \to \mathbb{R}^3$ mit polynomialen Komponenten und
+$$|p(x) - v(x)| \le \sqrt{3}\cdot\frac{\mu}{4} \lt \frac{\mu}{2} \quad\text{für alle } x \in S^2.$$
+Das Feld
+$$u(x) = p(x) - \langle p(x), x\rangle\,x$$
+ist tangential, weil für $|x| = 1$ die Gleichung $\langle u(x), x\rangle = \langle p(x), x\rangle - \langle p(x), x\rangle = 0$ gilt. Es ist die Einschränkung einer polynomialen Abbildung und deshalb stetig differenzierbar im Sinn der Definition.</p>
+<p>Die Abbildung $y \mapsto y - \langle y, x\rangle\,x$ ist die senkrechte Projektion auf die Tangentialebene in $x$. Sie verlängert keinen Vektor und lässt $v(x)$ fest. Daraus folgt
+$$\begin{aligned} |u(x) - v(x)| &\le |p(x) - v(x)| \lt \frac{\mu}{2}, \\ |u(x)| &\gt |v(x)| - \frac{\mu}{2} \ge \frac{\mu}{2}. \end{aligned}$$
+Das Feld $u$ wäre stetig differenzierbar, tangential und ohne Nullstelle. Das widerspricht Schritt 5.</p>
+</section>
+
+<section class="nachsatz">
+<p>Der Name kommt von einem Bild. Die Stacheln eines kugelrunden Igels lassen sich nicht überall glatt anlegen, irgendwo bleibt ein Wirbel oder eine kahle Stelle. Für die Sphäre $S^2$ stammt der Satz von Henri Poincaré (1885), für alle Sphären gerader Dimension von L.&nbsp;E.&nbsp;J. Brouwer (1912). Der hier gezeigte Beweis ist von John Milnor (1978). Er kommt ohne algebraische Topologie aus.</p>
+<p>Dieselbe Rechnung auf der Sphäre $S^{n-1} \subset \mathbb{R}^n$ liefert den Faktor $(1+t^2)^{n/2}$ und ein Polynom vom Grad höchstens $n$. Für ungerades $n$ entsteht derselbe Widerspruch. Für gerades $n$ ist $(1+t^2)^{n/2}$ ein Polynom, und es entsteht keiner. Tatsächlich hat das Feld $v(x) = (-x_2, x_1, -x_4, x_3, \dots)$ auf diesen Sphären keine Nullstelle. Im Bild zu den Schritten 1 bis 4 ist das der Kreis auf der linken Seite.</p>
+<p>Die drei Felder im Bild haben zwei einfache Nullstellen oder eine doppelte. Das ist kein Zufall. Nach dem Satz von Poincaré und Hopf ist die Summe der Indizes aller Nullstellen eines tangentialen Feldes mit endlich vielen Nullstellen auf $S^2$ immer $2$, die Euler-Charakteristik der Sphäre aus der <a href="polyederformel.html">Polyederformel</a>. Dieser Satz ist hier nicht bewiesen.</p>
+</section>
+
+</article>
+
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/kapitel.js"></script>
+<script src="../assets/buch.js"></script>
+<script>
+Buch.buehne(function (B) {
+  var ctx = B.ctx, rnd = B.zufall(11);
+  function dot(p, q) { return p[0] * q[0] + p[1] * q[1] + p[2] * q[2]; }
+  function kreuz(p, q) { return [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]]; }
+  function norm(p) { var l = Math.hypot(p[0], p[1], p[2]) || 1; return [p[0] / l, p[1] / l, p[2] / l]; }
+  function lin(a, P, b, Q) { return [a * P[0] + b * Q[0], a * P[1] + b * Q[1], a * P[2] + b * Q[2]]; }
+  function komma(x, n) { return x.toFixed(n).replace('.', ','); }
+  function ktex(x, n) { return x.toFixed(n).replace('.', '{,}'); }
+
+  // Ansicht 1: Feld auf der Sphäre. Ansicht 2: Abbildung f_t. Ansicht 3: Schaubild der Volumenfaktoren.
+  function ansicht() { var s = B.schritt; return s === 0 || s === 6 ? 1 : s === 5 ? 3 : 2; }
+
+  // ---------- Ansicht 1 ----------
+  var achse = norm([0.32, 0.78, 0.54]);         // Lage der Nullstelle
+  var quer = norm(kreuz(achse, [1, 0, 0]));     // Richtung des Dipolfelds fern der Nullstelle
+  var greif = 0, veraltet = true;
+
+  var typ = B.wahl('Feld', [['dreh', 'Drehung'], ['quelle', 'Quelle und Senke'], ['dipol', 'Dipol']], 'dreh', function () { veraltet = true; });
+  var hand = false;
+  var tReg = B.regler('t', { min: 0, max: 1, schritt: 0.01, wert: 0.6, anzeige: function (v) { return komma(v, 2); }, bei: function () { hand = true; } });
+
+  function feld(x) {
+    var s = dot(achse, x);
+    if (typ.wert === 'dreh') return kreuz(achse, x);
+    if (typ.wert === 'quelle') return lin(1, achse, -s, x);
+    // Dipol: ein gleichförmiges Feld der Ebene, mit der stereografischen Projektion von `achse` aus auf die Sphäre gebracht.
+    var q = dot(quer, x), f = 0.55;
+    return [f * ((1 - s) * quer[0] - q * x[0] + q * achse[0]), f * ((1 - s) * quer[1] - q * x[1] + q * achse[1]), f * ((1 - s) * quer[2] - q * x[2] + q * achse[2])];
+  }
+  function nullstellen() { return typ.wert === 'dipol' ? [achse] : [achse, lin(-1, achse, 0, achse)]; }
+
+  var TEILE = [], ANZAHL = 520, SPUR = 16;
+  function zufallspunkt() { var z = 2 * rnd() - 1, w = 2 * Math.PI * rnd(), r = Math.sqrt(1 - z * z); return [r * Math.cos(w), z, r * Math.sin(w)]; }
+  function weiter(p, h) { var v = feld(p); return norm([p[0] + h * v[0], p[1] + h * v[1], p[2] + h * v[2]]); }
+  function vorlauf(q) { q.p = q.start; q.spur = [q.p]; for (var i = 0; i < SPUR; i++) { q.p = weiter(q.p, 0.035); q.spur.push(q.p); } }
+  function setzeNeu(q) { q.start = zufallspunkt(); q.alter = 0; q.leben = 1.8 + 3 * rnd(); vorlauf(q); }
+  for (var i0 = 0; i0 < ANZAHL; i0++) { var q0 = {}; setzeNeu(q0); q0.alter = rnd() * q0.leben; TEILE.push(q0); }
+
+  B.bei({
+    runter: function (p) {
+      if (ansicht() !== 1) return false;
+      greif = 0;
+      nullstellen().forEach(function (n, j) { var q = kam.p(n); if (q[2] > 0 && B.nah(p, q[0], q[1], 24)) greif = j === 0 ? 1 : -1; });
+      return greif !== 0;
+    },
+    zieh: function (p) {
+      var q = kam.aufKugel(p.x, p.y); if (!q) return;
+      achse = norm(greif > 0 ? q : lin(-1, q, 0, q));
+      var r = lin(1, quer, -dot(quer, achse), achse);
+      if (Math.hypot(r[0], r[1], r[2]) > 0.05) quer = norm(r);
+      veraltet = true;
+    },
+    hoch: function () { greif = 0; },
+    beweg: function (p) {
+      if (ansicht() !== 1) { B.cursor(ansicht() === 2 ? 'grab' : ''); return; }
+      var nahe = false;
+      nullstellen().forEach(function (n) { var q = kam.p(n); if (q[2] > 0 && B.nah(p, q[0], q[1], 24)) nahe = true; });
+      B.cursor(nahe ? 'move' : 'grab');
+    }
+  });
+  var kam = B.kamera({ laenge: 0.2, breite: 0.28, abstand: Infinity, groesse: 0.46, bereich: function () { return { x: 0, y: 0, w: B.w, h: B.h - 34 }; } });
+  var kam2 = B.kamera({ laenge: 0.5, breite: 0.42, abstand: Infinity, groesse: 0.335 });
+
+  function zeichneFeld() {
+    var c = kam.zentrum(), R = kam.massstab(), i, j, q;
+    B.kreis(c[0], c[1], R, { fuell: 'blatt', rand: 'tinte', breite: 1.5 });
+    if (B.bewegt) {
+      var h = B.dt * 0.9;
+      for (i = 0; i < ANZAHL; i++) {
+        q = TEILE[i]; q.alter += B.dt;
+        if (q.alter > q.leben) { setzeNeu(q); continue; }
+        q.p = weiter(q.p, h); q.spur.push(q.p); if (q.spur.length > SPUR + 1) q.spur.shift();
+      }
+    } else if (veraltet) {
+      for (i = 0; i < ANZAHL; i++) vorlauf(TEILE[i]);
+    }
+    veraltet = false;
+    ctx.strokeStyle = B.F.tinte; ctx.lineWidth = 1.25;
+    var STUFEN = [0.2, 0.5, 0.92];
+    for (i = 0; i < ANZAHL; i++) {
+      q = TEILE[i]; var n = q.spur.length; if (n < 4) continue;
+      var blende = B.bewegt ? Math.min(1, q.alter / 0.35) * Math.max(0, Math.min(1, (q.leben - q.alter) / 0.5)) : 1;
+      var pr = []; for (j = 0; j < n; j++) pr.push(kam.p(q.spur[j]));
+      for (var g = 0; g < 3; g++) {
+        var von = Math.floor(g * (n - 1) / 3), bis = Math.floor((g + 1) * (n - 1) / 3);
+        if (pr[von][2] < 0.02 || pr[bis][2] < 0.02) continue;
+        ctx.globalAlpha = blende * STUFEN[g]; ctx.beginPath(); ctx.moveTo(pr[von][0], pr[von][1]);
+        for (j = von + 1; j <= bis; j++) ctx.lineTo(pr[j][0], pr[j][1]);
+        ctx.stroke();
+      }
+    }
+    ctx.globalAlpha = 1;
+    nullstellen().forEach(function (nst, k) {
+      var z = kam.p(nst);
+      if (z[2] > 0) B.kreis(z[0], z[1], greif !== 0 && (greif > 0) === (k === 0) ? 10 : 8, { fuell: 'rot', rand: 'weiss', breite: 2 });
+      else B.kreis(z[0], z[1], 6, { rand: 'rot', breite: 1.5, strich: [2, 3], deck: 0.8 });
+    });
+    var text = typ.wert === 'dreh' ? 'zwei Wirbel' : typ.wert === 'quelle' ? 'eine Quelle und eine Senke' : 'eine doppelte Nullstelle';
+    B.text(text, B.w / 2, B.h - 16, { gr: 14, fett: 620 });
+  }
+
+  // ---------- Ansicht 2 ----------
+  // Zwei quadratische Tafeln mit je einer Formelzeile darunter. Gewählt wird
+  // die Anordnung (nebeneinander oder übereinander) mit den grösseren Figuren.
+  var ZEILE = 34;
+  function tafeln() {
+    var neben = Math.min(B.w / 2, B.h - ZEILE), ueber = Math.min(B.w, B.h / 2 - ZEILE), T;
+    if (neben >= ueber) T = [{ x: 0, y: 0, w: B.w / 2, h: B.h }, { x: B.w / 2, y: 0, w: B.w / 2, h: B.h }];
+    else T = [{ x: 0, y: 0, w: B.w, h: B.h / 2 }, { x: 0, y: B.h / 2, w: B.w, h: B.h / 2 }];
+    return T.map(function (q) {
+      var S = Math.min(q.w, q.h - ZEILE), y0 = q.y + (q.h - S - ZEILE) / 2;
+      return { x: q.x + (q.w - S) / 2, y: y0, w: S, h: S, mx: q.x + q.w / 2, zy: y0 + S + ZEILE / 2, breite: q.w };
+    });
+  }
+  function ring(cx, cy, r1, r2, tinte, deck) {
+    ctx.globalAlpha = deck; ctx.fillStyle = B.farbe(tinte);
+    ctx.beginPath(); ctx.arc(cx, cy, r2, 0, 2 * Math.PI); ctx.arc(cx, cy, r1, 0, 2 * Math.PI, true); ctx.fill('evenodd'); ctx.globalAlpha = 1;
+  }
+  // Linienzug im Raum; gezeichnet werden die Stücke, deren Punkte `vorn` erfüllen.
+  function zug(k, punkte, vorn, tinte, breite, deck) {
+    ctx.strokeStyle = B.farbe(tinte); ctx.lineWidth = breite; ctx.globalAlpha = deck === undefined ? 1 : deck;
+    ctx.beginPath(); var offen = false;
+    for (var j = 0; j < punkte.length; j++) {
+      if (vorn(punkte[j])) { var p = k.p(punkte[j]); if (offen) ctx.lineTo(p[0], p[1]); else { ctx.moveTo(p[0], p[1]); offen = true; } }
+      else offen = false;
+    }
+    ctx.stroke(); ctx.globalAlpha = 1;
+  }
+
+  function zeichneAbbildung(t) {
+    var s = B.schritt, T = tafeln(), L = T[0], Rt = T[1];
+    var A = Math.sqrt(1 + t * t), dw = Math.atan(t), j, w, x, y;
+    var gr = B.klemm(L.breite / 21, 11.5, 17);
+
+    // Links: der Kreis mit dem Feld (-x2, x1), fortgesetzt auf die Schale 1 <= |x| <= 2.
+    var W = B.welt({ x: [-2.95, 2.95], y: [-2.95, 2.95], bereich: L, rand: 4 });
+    var cx = W.X(0), cy = W.Y(0);
+    B.ueberdruck(function () {
+      ring(cx, cy, W.L(1), W.L(2), 'blau', 0.22);
+      if (s >= 3) ring(cx, cy, W.L(A), W.L(2 * A), 'rot', 0.22);
+    });
+    if (s >= 2) {
+      for (j = 0; j < 16; j++) {
+        w = j / 16 * 2 * Math.PI;
+        B.linie(W.X(Math.cos(w)), W.Y(Math.sin(w)), W.X(2 * Math.cos(w)), W.Y(2 * Math.sin(w)), { farbe: 'blau', breite: 1 });
+        B.linie(W.X(A * Math.cos(w + dw)), W.Y(A * Math.sin(w + dw)), W.X(2 * A * Math.cos(w + dw)), W.Y(2 * A * Math.sin(w + dw)), { farbe: 'rot', breite: 1 });
+      }
+    }
+    [1, 2].forEach(function (r) {
+      B.kreis(cx, cy, W.L(r), { rand: 'blau', breite: 1.6 });
+      B.kreis(cx, cy, W.L(r * A), { rand: 'rot', breite: 1.6 });
+    });
+    [1, 2].forEach(function (r) {
+      for (j = 0; j < 12; j++) {
+        w = (j + 0.5) / 12 * 2 * Math.PI; x = r * Math.cos(w); y = r * Math.sin(w);
+        B.pfeil(W.X(x), W.Y(y), W.X(x - t * y), W.Y(y + t * x), { farbe: 'tinte', breite: 1.4, kopf: 7 });
+        B.kreis(W.X(x), W.Y(y), 2.6, { fuell: 'blau' });
+      }
+    });
+    var links = s === 1 ? '|f_t(x)| = \\sqrt{1+t^2}\\;|x|' : s === 2 ? 'f_t(x) \\ne f_t(y)' : s === 3 ? '\\det = 1+t^2 = ' + ktex(1 + t * t, 2) : 'f_t(U) = U_t';
+    B.marke('links', links, L.mx, L.zy, { gr: gr });
+
+    // Rechts: die Sphäre mit dem Feld der Drehung um die senkrechte Achse. Es verschwindet an den Polen.
+    kam2.bereich = Rt;
+    var c = kam2.zentrum(), m = kam2.massstab(), cb = Math.cos(kam2.breite), sb = Math.sin(kam2.breite);
+    function vornKugel(p) { return kam2.rot(p)[2] >= 0; }
+    function vornBild(p) { return kam2.rot([p[0] / (A * A), p[1], p[2] / (A * A)])[2] >= 0; }
+    var breiten = [30, 60, 90, 120, 150], laengen = 8, n, pk, pb, th, ph;
+    B.kreis(c[0], c[1], m, { rand: 'blei', breite: 1.2 });
+    for (n = 0; n < breiten.length; n++) {
+      th = breiten[n] * Math.PI / 180; pk = []; pb = [];
+      for (j = 0; j <= 72; j++) { ph = j / 72 * 2 * Math.PI; pk.push([Math.sin(th) * Math.cos(ph), Math.cos(th), Math.sin(th) * Math.sin(ph)]); pb.push([A * Math.sin(th) * Math.cos(ph + dw), Math.cos(th), A * Math.sin(th) * Math.sin(ph + dw)]); }
+      zug(kam2, pk, vornKugel, 'blei', 1, 0.8); zug(kam2, pb, vornBild, 'rot', 1.1, 0.9);
+    }
+    for (n = 0; n < laengen; n++) {
+      ph = n / laengen * 2 * Math.PI; pk = []; pb = [];
+      for (j = 0; j <= 48; j++) { th = j / 48 * Math.PI; pk.push([Math.sin(th) * Math.cos(ph), Math.cos(th), Math.sin(th) * Math.sin(ph)]); pb.push([A * Math.sin(th) * Math.cos(ph + dw), Math.cos(th), A * Math.sin(th) * Math.sin(ph + dw)]); }
+      zug(kam2, pk, vornKugel, 'blei', 1, 0.8); zug(kam2, pb, vornBild, 'rot', 1.1, 0.9);
+    }
+    // Umriss des Bildes: ein Ellipsoid mit den Halbachsen A, 1, A.
+    ctx.strokeStyle = B.F.rot; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.ellipse(c[0], c[1], m * A, m * Math.sqrt(cb * cb + A * A * sb * sb), 0, 0, 2 * Math.PI); ctx.stroke();
+    B.kreis(c[0], c[1], m * A, { rand: 'tinte', breite: s === 4 ? 1.8 : 1.2, strich: [5, 5] });
+    [60, 90, 120].forEach(function (grad) {
+      th = grad * Math.PI / 180;
+      for (j = 0; j < 12; j++) {
+        ph = j / 12 * 2 * Math.PI;
+        var p = [Math.sin(th) * Math.cos(ph), Math.cos(th), Math.sin(th) * Math.sin(ph)];
+        if (kam2.rot(p)[2] < 0.12) continue;
+        var a = kam2.p(p), b = kam2.p([p[0] + t * p[2], p[1], p[2] - t * p[0]]);
+        B.pfeil(a[0], a[1], b[0], b[1], { farbe: 'tinte', breite: 1.4, kopf: 7 });
+        B.kreis(a[0], a[1], 2.6, { fuell: 'blau' });
+      }
+    });
+    [[0, 1, 0], [0, -1, 0]].forEach(function (pol) {
+      var z = kam2.p(pol);
+      if (z[2] > 0) B.kreis(z[0], z[1], 6, { fuell: 'rot', rand: 'weiss', breite: 1.5 });
+      else B.kreis(z[0], z[1], 5, { rand: 'rot', breite: 1.4, strich: [2, 3] });
+    });
+    var ry = Rt.zy, rx = Rt.mx;
+    if (s <= 2) B.marke('rechts', 'zwei Nullstellen an den Polen', rx, ry, { gr: gr, text: true });
+    else if (s === 3) B.marke('rechts', '\\det = 1+t^2 = ' + ktex(1 + t * t, 2), rx, ry, { gr: gr });
+    else B.marke('rechts', '(1+t^2)^{3/2} = ' + ktex(Math.pow(1 + t * t, 1.5), 2) + ' \\gt ' + ktex(1 + t * t, 2), rx, ry, { gr: gr });
+  }
+
+  // ---------- Ansicht 3 ----------
+  function zeichneSchaubild(t) {
+    var TMAX = 1.5, YMAX = 6.2, j, pkt;
+    var W = B.welt({ x: [0, TMAX], y: [0, YMAX], frei: true, links: 40, rechts: 18, oben: 16, unten: 40 });
+    function wurzel(u) { return Math.pow(1 + u * u, 1.5); }
+    function taylor(u) { return 1 + 1.5 * u * u; }
+    function kreis(u) { return 1 + u * u; }
+    function kurve(f) { var p = []; for (var i = 0; i <= 90; i++) { var u = i / 90 * TMAX; p.push([W.X(u), W.Y(f(u))]); } return p; }
+    var kw = kurve(wurzel), kt = kurve(taylor), kk = kurve(kreis);
+    // Fläche zwischen Wurzelausdruck und Polynom.
+    B.ueberdruck(function () { B.pfad(kw.concat(kt.slice().reverse()), { fuell: B.a('gelb', 0.85) }); });
+    for (j = 0; j <= 6; j++) {
+      B.linie(W.X(0), W.Y(j), W.X(TMAX), W.Y(j), { farbe: 'blei', breite: 0.8, deck: j === 0 ? 0 : 0.35 });
+      B.text(String(j), W.X(0) - 8, W.Y(j), { anker: 'r', gr: 12.5, fett: 560 });
+    }
+    [0, 0.5, 1, 1.5].forEach(function (u) {
+      B.linie(W.X(u), W.Y(0), W.X(u), W.Y(0) + 5, { breite: 1.4 });
+      B.text(komma(u, 1), W.X(u), W.Y(0) + 9, { basis: 'o', gr: 12.5, fett: 560 });
+    });
+    B.linie(W.X(0), W.Y(0), W.X(TMAX), W.Y(0), { breite: 1.5 }); B.linie(W.X(0), W.Y(0), W.X(0), W.Y(YMAX), { breite: 1.5 });
+    B.text('t', W.X(0.75), W.Y(0) + 27, { gr: 15, kursiv: true, schrift: 'text', fett: 500 });
+    B.pfad(kk, { farbe: 'tinte', breite: 1.6, strich: [5, 5] });
+    B.pfad(kt, { farbe: 'blau', breite: 2.2 });
+    B.pfad(kw, { farbe: 'rot', breite: 2.6 });
+    var gr = B.klemm(B.w / 30, 12.5, 17);
+    // Ablesung an der Stelle t.
+    var X = W.X(t);
+    B.linie(X, W.Y(0), X, W.Y(Math.max(wurzel(t), 0.6)), { farbe: 'tinte', breite: 1, strich: [2, 4] });
+    B.kreis(X, W.Y(wurzel(t)), 4.5, { fuell: 'rot' }); B.kreis(X, W.Y(taylor(t)), 4.5, { fuell: 'blau' }); B.kreis(X, W.Y(kreis(t)), 3.5, { fuell: 'tinte' });
+    // Die Ablesung ist zugleich die Legende: vor jeder Zeile ein Stück der zugehörigen Kurve.
+    var lx = W.X(0) + 14, ly = W.Y(YMAX) + 8, zh = gr * 1.8, tx = lx + 34;
+    B.marke('a1', 't = ' + ktex(t, 2), tx, ly, { gr: gr, anker: 'l', basis: 'o' });
+    B.linie(lx, ly + zh + gr * 0.6, lx + 24, ly + zh + gr * 0.6, { farbe: 'rot', breite: 2.6 });
+    B.marke('a2', '(1+t^2)^{3/2} = ' + ktex(wurzel(t), 3), tx, ly + zh, { gr: gr, anker: 'l', basis: 'o' });
+    B.linie(lx, ly + 2 * zh + gr * 0.6, lx + 24, ly + 2 * zh + gr * 0.6, { farbe: 'blau', breite: 2.2 });
+    B.marke('a3', '1+\\tfrac32 t^2 = ' + ktex(taylor(t), 3), tx, ly + 2 * zh, { gr: gr, anker: 'l', basis: 'o' });
+    B.rechteck(lx + 5, ly + 3 * zh + gr * 0.6 - 6, 14, 12, { fuell: 'gelb' });
+    B.marke('a4', '\\text{Unterschied } ' + ktex(wurzel(t) - taylor(t), 3), tx, ly + 3 * zh, { gr: gr, anker: 'l', basis: 'o' });
+    B.linie(lx, ly + 4 * zh + gr * 0.6, lx + 24, ly + 4 * zh + gr * 0.6, { farbe: 'tinte', breite: 1.6, strich: [5, 5] });
+    B.marke('a5', '1+t^2 = ' + ktex(kreis(t), 3) + '\\ \\text{(Kreis)}', tx, ly + 4 * zh, { gr: gr, anker: 'l', basis: 'o' });
+  }
+
+  return {
+    schritt: function () { veraltet = true; },
+    zeichne: function () {
+      var a = ansicht();
+      typ.zeige(a === 1); tReg.zeige(a !== 1);
+      kam.ziehen = a === 1; kam2.ziehen = a === 2;
+      kam.dreh = a === 1 && !B.zeiger.innen && greif === 0 ? 0.1 : 0;
+      // Solange der Regler nicht angefasst wurde, pendelt t von selbst.
+      if (!hand && B.bewegt && a !== 1) tReg.wert = (0.55 + 0.42 * Math.sin(B.t * 0.8)).toFixed(2);
+      var t = tReg.wert;
+      if (a === 1) zeichneFeld(); else if (a === 2) zeichneAbbildung(t); else zeichneSchaubild(t);
+    }
+  };
+});
+</script>
+</body>
+</html>

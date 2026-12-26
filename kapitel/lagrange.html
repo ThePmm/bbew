@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Der Satz von Lagrange – Zwölf Stufen</title>
+<meta name="description" content="Die Nebenklassen einer Untergruppe sind alle gleich gross. Im Bild teilen sie die Ecken eines Permutaeders auf.">
+<link rel="icon" href="../assets/winkel.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/buch.css">
+</head>
+<body class="kapitel" data-kapitel="lagrange">
+<noscript>
+  <a href="../index.html#inhalt">Zwölf Stufen · Inhaltsverzeichnis</a>
+  <h1>Der Satz von Lagrange</h1>
+  <p>Für das bewegte Bild und den Formelsatz ist JavaScript nötig. <a href="../index.html#entstehung">Zur Rolle der KI</a></p>
+</noscript>
+
+<article>
+
+<section class="satz" data-name="Satz von Lagrange" data-legende="Die 24 Ecken sind die Elemente der Gruppe $S_4$. Die blauen Ecken bilden die Untergruppe $H$. Der Körper lässt sich mit dem Zeiger drehen.">
+<p>Ist $H$ eine Untergruppe einer endlichen Gruppe $G$, so teilt die Anzahl der Elemente von $H$ die Anzahl der Elemente von $G$.</p>
+</section>
+
+<section>
+<p class="definition" data-name="Gruppe und Untergruppe">Eine Gruppe ist eine Menge $G$ mit einer Verknüpfung, die je zwei Elementen $a$ und $b$ ein Element $ab$ von $G$ zuordnet. Die Verknüpfung ist assoziativ, es gilt also $(ab)c = a(bc)$. Es gibt ein neutrales Element $e$ mit $ea = ae = a$ für alle $a$. Jedes $a$ hat ein Inverses $a^{-1}$ mit $a a^{-1} = a^{-1} a = e$. Eine Untergruppe ist eine Teilmenge $H$ von $G$, die $e$ enthält und mit $a$ und $b$ auch $ab$ und $a^{-1}$. Die Anzahl der Elemente heisst Ordnung und wird $|G|$ und $|H|$ geschrieben.</p>
+</section>
+
+<section class="idee">
+<p>Die Untergruppe wird als Ganzes mit einem festen Element $g$ multipliziert. Dabei entsteht eine Kopie von $H$ mit gleich vielen Elementen. Zwei solche Kopien stimmen entweder überein oder haben kein Element gemeinsam, und zusammen füllen sie die Gruppe aus. Die Gruppe zerfällt in gleich grosse Teile.</p>
+</section>
+
+<section>
+<p class="bemerkung" data-name="Zum Bild">Das Bild zeigt die Gruppe $S_4$ der $24$ Anordnungen der Zahlen $1, 2, 3, 4$. Eine Anordnung $\sigma$ wird als Wort $\sigma(1)\sigma(2)\sigma(3)\sigma(4)$ geschrieben, und das Produkt $\sigma\tau$ bedeutet «erst $\tau$, dann $\sigma$». Jede Anordnung ist eine Ecke eines Körpers, des Permutaeders. Die Ecke hat als $j$-te Koordinate den Platz, an dem die Zahl $j$ im Wort steht. Die vier Koordinaten haben immer die Summe $10$. Die Ecken liegen deshalb in einem dreidimensionalen Raum, und diesen zeigt das Bild. Eine Kante verbindet zwei Wörter, die sich durch den Tausch zweier benachbarter Stellen unterscheiden.</p>
+<p>Die Multiplikation von links mit $g$ ersetzt in jedem Wort die Zahl $j$ durch $g(j)$. Für die Ecken bedeutet das eine Vertauschung der vier Koordinatenachsen. Das ist eine Drehung des Körpers, eine Spiegelung oder beides nacheinander. Im Bild sind die Nebenklassen $gH$ deshalb deckungsgleiche Kopien von $H$. Der Beweis benutzt diese Besonderheit des Bildes nicht.</p>
+</section>
+
+<section class="schritt" data-legende="Rot ist die Nebenklasse $gH$. Ein Klick auf eine Ecke wählt sie als $g$.">
+<h3>Nebenklassen</h3>
+<p>Für ein Element $g$ von $G$ heisst die Menge
+$$gH = \{\, gh : h \in H \,\}$$
+die Linksnebenklasse von $g$. Sie enthält $g$ selbst, weil $e$ in $H$ liegt und $g = ge$ ist. Jedes Element von $G$ liegt also in mindestens einer Nebenklasse. Die Nebenklasse von $e$ ist $H$.</p>
+</section>
+
+<section class="schritt" data-legende="Die Punkte wandern von $h$ nach $gh$. Bei geradem $g$ dreht sich die Kopie starr an ihren Platz. Bei ungeradem $g$ gehört eine Spiegelung dazu, die Punkte laufen dann auf geraden Linien.">
+<h3>Jede Nebenklasse hat so viele Elemente wie $H$</h3>
+<p>Die Abbildung $h \mapsto gh$ führt von $H$ nach $gH$. Nach der Definition von $gH$ trifft sie jedes Element der Nebenklasse. Aus $gh = gh'$ folgt durch Multiplikation mit $g^{-1}$ von links $h = h'$. Verschiedene Elemente von $H$ haben deshalb verschiedene Bilder. Die Abbildung ist eine Bijektion, und es gilt
+$$|gH| = |H|.$$</p>
+</section>
+
+<section class="schritt" data-legende="Ein Klick auf eine Ecke wählt sie als $b$.">
+<h3>Zwei Nebenklassen sind gleich oder disjunkt</h3>
+<p>Angenommen, die Nebenklassen $aH$ und $bH$ haben ein gemeinsames Element $x$. Dann gibt es $h_1$ und $h_2$ in $H$ mit
+$$x = a h_1 = b h_2.$$
+Multiplikation mit $h_1^{-1}$ von rechts ergibt $a = b h_2 h_1^{-1}$. Für jedes $h$ in $H$ ist dann $ah = b\,(h_2 h_1^{-1} h)$. Das Element $h_2 h_1^{-1} h$ liegt in $H$, weil $H$ eine Untergruppe ist. Also liegt $ah$ in $bH$, und damit gilt $aH \subseteq bH$. Mit vertauschten Rollen von $a$ und $b$ folgt $bH \subseteq aH$. Die beiden Nebenklassen sind gleich.</p>
+</section>
+
+<section class="schritt" data-legende="Die Nebenklassen erscheinen nacheinander. Zusammen besetzen sie jede Ecke genau einmal.">
+<h3>Zählen</h3>
+<p>Nach Schritt 1 liegt jedes Element von $G$ in einer Nebenklasse, nach Schritt 3 in genau einer. Die verschiedenen Nebenklassen zerlegen $G$ also in Teile ohne gemeinsame Elemente. Nach Schritt 2 hat jeder Teil $|H|$ Elemente. Ist $k$ die Anzahl der verschiedenen Nebenklassen, so gilt
+$$|G| = k \cdot |H|.$$
+Damit teilt $|H|$ die Zahl $|G|$. Die Zahl $k$ heisst Index von $H$ in $G$.<span class="qed" role="img" aria-label="Beweisende"></span></p>
+</section>
+
+<section class="schritt" data-legende="Die Potenzen der gewählten Ecke $g$ bilden eine Untergruppe. Ihre Anzahl teilt $24$. Ein Klick wählt ein anderes $g$.">
+<h3>Zwei Folgerungen</h3>
+<p class="folgerung">Die Ordnung jedes Elements $g$ einer endlichen Gruppe $G$ teilt $|G|$. Insbesondere gilt $g^{|G|} = e$.</p>
+<p>Die Potenzen $g, g^2, g^3, \dots$ können nicht alle verschieden sein, weil $G$ endlich ist. Aus $g^a = g^b$ mit $a \lt b$ folgt $g^{b-a} = e$. Es gibt also eine kleinste Zahl $n \ge 1$ mit $g^n = e$. Sie heisst die Ordnung von $g$. Die Menge
+$$\langle g \rangle = \{\, e, g, g^2, \dots, g^{n-1} \,\}$$
+ist eine Untergruppe. Das Produkt $g^a g^b$ ist $g^{a+b}$, und wegen $g^n = e$ darf der Exponent um $n$ vermindert werden. Das Inverse von $g^a$ ist $g^{n-a}$. Die $n$ aufgezählten Elemente sind verschieden. Aus $g^a = g^b$ mit $0 \le a \lt b \lt n$ würde nämlich $g^{b-a} = e$ mit $0 \lt b - a \lt n$ folgen, und das widerspricht der Wahl von $n$. Also hat $\langle g \rangle$ genau $n$ Elemente, und nach dem Satz teilt $n$ die Zahl $|G|$. Ist $|G| = nm$, so folgt $g^{|G|} = (g^n)^m = e$.<span class="qed" role="img" aria-label="Beweisende"></span></p>
+<p class="folgerung">Eine Gruppe $G$, deren Ordnung eine Primzahl $p$ ist, besteht aus den Potenzen eines einzigen Elements.</p>
+<p>Sei $g$ ein Element von $G$, das nicht das neutrale ist. Seine Ordnung $n$ teilt $p$ und ist nicht $1$, denn $g^1 = g$ ist nicht $e$. Also ist $n = p$. Die Untergruppe $\langle g \rangle$ hat dann $p$ Elemente und ist ganz $G$.<span class="qed" role="img" aria-label="Beweisende"></span></p>
+</section>
+
+<section class="nachsatz">
+<p>Der Beweis gilt wörtlich auch für die Rechtsnebenklassen $Hg$. Im Bild wären diese im Allgemeinen keine deckungsgleichen Kopien von $H$, weil die Multiplikation von rechts die Stellen der Wörter vertauscht und in der Regel keine Bewegung des Körpers ist.</p>
+<p>Lagrange bewies um 1770 einen Spezialfall. Er zeigte, dass die Anzahl der Werte, die ein Ausdruck in $n$ Variablen beim Vertauschen der Variablen annimmt, die Zahl $n!$ teilt. Den Begriff der Gruppe gab es damals noch nicht.</p>
+<p>Die Umkehrung des Satzes gilt nicht. Die Untergruppe der Ordnung $12$ im Bild hat selbst keine Untergruppe der Ordnung $6$, obwohl $6$ die Zahl $12$ teilt. Diese Aussage wird hier nicht bewiesen.</p>
+<p>Aus der ersten Folgerung ergibt sich der <a href="kleiner-fermat.html">kleine Satz von Fermat</a>. Die von null verschiedenen Reste modulo einer Primzahl $p$ bilden mit der Multiplikation eine Gruppe der Ordnung $p - 1$, und deshalb gilt $a^{p-1} \equiv 1$ modulo $p$ für jede Zahl $a$, die nicht durch $p$ teilbar ist. Dass diese Reste eine Gruppe bilden, wird hier nicht gezeigt. Das Kapitel auf Stufe 4 beweist den Satz auf einem anderen Weg.</p>
+</section>
+
+</article>
+
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/kapitel.js"></script>
+<script src="../assets/buch.js"></script>
+<script>
+Buch.buehne(function (B) {
+  var ctx = B.ctx, TINTEN = ['blau', 'rot', 'gelb', 'gruen'];
+
+  // ---- Die Gruppe S4 ----
+  // Eine Permutation ist ein Feld mit den Werten 0 bis 3. mal(g, h) bedeutet «erst h, dann g».
+  function mal(g, h) { return [g[h[0]], g[h[1]], g[h[2]], g[h[3]]]; }
+  function invers(g) { var r = [0, 0, 0, 0]; for (var i = 0; i < 4; i++) r[g[i]] = i; return r; }
+  function wort(g) { return '' + (g[0] + 1) + (g[1] + 1) + (g[2] + 1) + (g[3] + 1); }
+  function gerade(g) { var n = 0; for (var i = 0; i < 4; i++) for (var j = i + 1; j < 4; j++) if (g[i] > g[j]) n++; return n % 2 === 0; }
+  var ALLE = [], NR = {};
+  (function baue(vor, rest) {
+    if (!rest.length) { NR[wort(vor)] = ALLE.length; ALLE.push(vor); return; }
+    rest.forEach(function (x, i) { baue(vor.concat([x]), rest.slice(0, i).concat(rest.slice(i + 1))); });
+  })([], [0, 1, 2, 3]);
+  function nr(g) { return NR[wort(g)]; }
+  function produkt(i, j) { return nr(mal(ALLE[i], ALLE[j])); }
+
+  // Ort der Ecke: j-te Koordinate ist der Platz der Zahl j im Wort. Die Hyperebene
+  // mit Koordinatensumme 10 wird längentreu auf den Raum abgebildet.
+  var U = [[1, 1, -1, -1], [1, -1, 1, -1], [1, -1, -1, 1]], S5 = Math.sqrt(5);
+  var ORT = ALLE.map(function (g) {
+    var q = invers(g);
+    return U.map(function (u) { return (u[0] * q[0] + u[1] * q[1] + u[2] * q[2] + u[3] * q[3]) / (2 * S5); });
+  });
+  var KANTEN = [];
+  ALLE.forEach(function (g, i) {
+    for (var k = 0; k < 3; k++) {
+      var s = [0, 1, 2, 3]; s[k] = k + 1; s[k + 1] = k;
+      var j = nr(mal(g, s)); if (i < j) KANTEN.push([i, j]);
+    }
+  });
+
+  // Linksmultiplikation mit g als Bewegung des Raums: Drehachse und Winkel, falls g gerade ist.
+  function bewegung(g) {
+    if (!gerade(g)) return null;
+    var O = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], a, b, i;
+    for (a = 0; a < 3; a++) for (b = 0; b < 3; b++) { for (i = 0; i < 4; i++) O[a][b] += U[a][g[i]] * U[b][i] / 4; }
+    var w = Math.acos(B.klemm((O[0][0] + O[1][1] + O[2][2] - 1) / 2, -1, 1)), n;
+    if (w < 1e-6) return { n: [0, 0, 1], w: 0 };
+    if (Math.PI - w < 1e-4) {
+      var d = [(O[0][0] + 1) / 2, (O[1][1] + 1) / 2, (O[2][2] + 1) / 2], k = d[0] >= d[1] && d[0] >= d[2] ? 0 : d[1] >= d[2] ? 1 : 2, l = Math.sqrt(d[k]);
+      n = [(O[0][k] + (k === 0 ? 1 : 0)) / (2 * l), (O[1][k] + (k === 1 ? 1 : 0)) / (2 * l), (O[2][k] + (k === 2 ? 1 : 0)) / (2 * l)];
+    } else {
+      var s = 2 * Math.sin(w);
+      n = [(O[2][1] - O[1][2]) / s, (O[0][2] - O[2][0]) / s, (O[1][0] - O[0][1]) / s];
+    }
+    return { n: n, w: w };
+  }
+  function drehe(v, n, w) {
+    var c = Math.cos(w), s = Math.sin(w), d = (n[0] * v[0] + n[1] * v[1] + n[2] * v[2]) * (1 - c);
+    return [
+      v[0] * c + (n[1] * v[2] - n[2] * v[1]) * s + n[0] * d,
+      v[1] * c + (n[2] * v[0] - n[0] * v[2]) * s + n[1] * d,
+      v[2] * c + (n[0] * v[1] - n[1] * v[0]) * s + n[2] * d
+    ];
+  }
+
+  // ---- Untergruppe, Nebenklassen, Farben ----
+  var ERZEUGER = { 2: ['2134'], 3: ['2314'], 4: ['2341'], 6: ['2134', '2314'], 8: ['2341', '3214'], 12: ['2314', '2143'] };
+  var H = [], klassen = [], klasseVon = [], farbeVon = [], sehnenH = [], schwelle = 0;
+  var g = 0, b2 = 0, zyk = NR['2341'];
+
+  function abstand(i, j) { return Math.hypot(ORT[i][0] - ORT[j][0], ORT[i][1] - ORT[j][1], ORT[i][2] - ORT[j][2]); }
+  function sehnen(menge) {
+    var r = [];
+    for (var a = 0; a < menge.length; a++) for (var b = a + 1; b < menge.length; b++) if (abstand(menge[a], menge[b]) <= schwelle) r.push([menge[a], menge[b]]);
+    return r;
+  }
+  function setzeH(ordnung) {
+    var erz = ERZEUGER[ordnung].map(function (w) { return NR[w]; }), drin = [], liste = [0], i;
+    drin[0] = true;
+    for (i = 0; i < liste.length; i++) erz.forEach(function (s) { var y = produkt(liste[i], s); if (!drin[y]) { drin[y] = true; liste.push(y); } });
+    H = liste.sort(function (p, q) { return p - q; });
+    // Nebenklassen gH in der Reihenfolge ihres kleinsten Elements.
+    klassen = []; klasseVon = [];
+    for (i = 0; i < 24; i++) {
+      if (klasseVon[i] !== undefined) continue;
+      var kl = H.map(function (h) { return produkt(i, h); });
+      kl.forEach(function (x) { klasseVon[x] = klassen.length; });
+      klassen.push(kl);
+    }
+    // Das Gerüst einer Nebenklasse: alle Sehnen bei bis zu vier Elementen, sonst nur die kürzesten.
+    schwelle = Infinity;
+    if (H.length > 4) {
+      var dmin = Infinity;
+      for (var a = 0; a < H.length; a++) for (var b = a + 1; b < H.length; b++) dmin = Math.min(dmin, abstand(H[a], H[b]));
+      schwelle = dmin * 1.001;
+    }
+    sehnenH = sehnen(H);
+    // Farben: benachbarte Nebenklassen sollen sich unterscheiden.
+    farbeVon = []; var gebraucht = [0, 0, 0, 0];
+    klassen.forEach(function (kl, c) {
+      var belegt = [];
+      KANTEN.forEach(function (k) {
+        var p = klasseVon[k[0]], q = klasseVon[k[1]];
+        if (p === c && q < c) belegt[farbeVon[q]] = true;
+        if (q === c && p < c) belegt[farbeVon[p]] = true;
+      });
+      // Unter den Farben, die kein Nachbar trägt, die bisher am seltensten benutzte.
+      var wahl = -1, f;
+      for (f = 0; f < 4; f++) if (!belegt[f] && (wahl < 0 || gebraucht[f] < gebraucht[wahl])) wahl = f;
+      if (wahl < 0) { wahl = 0; for (f = 1; f < 4; f++) if (gebraucht[f] < gebraucht[wahl]) wahl = f; }
+      farbeVon[c] = wahl; gebraucht[wahl]++;
+    });
+    g = klassen.length > 1 ? klassen[1][0] : 0;
+    b2 = klassen[klasseVon[g]][1] !== undefined && klassen[klasseVon[g]][1] !== g ? klassen[klasseVon[g]][1] : klassen[klasseVon[g]][0];
+  }
+
+  B.wahl('Ordnung von H', [[2, '2'], [3, '3'], [4, '4'], [6, '6'], [8, '8'], [12, '12']], 6, setzeH);
+  var weiter = B.knopf('Nächste Nebenklasse', function () {
+    var c = (klasseVon[g] + 1) % klassen.length; if (c === 0 && klassen.length > 1) c = 1;
+    g = klassen[c][0]; b2 = klassen[c][1] !== undefined ? klassen[c][1] : g;
+  });
+  setzeH(6);
+
+  // Unter dem Körper bleiben 40 Pixel für die Formelzeile frei.
+  var kam = B.kamera({ laenge: 0.55, breite: 0.32, abstand: 7, groesse: 0.44, bereich: function () { return { x: 0, y: 0, w: B.w, h: B.h - 40 }; } });
+  var P = []; // Bildpunkte der Ecken im aktuellen Bild
+
+  B.bei({
+    klick: function (p) {
+      var best = -1, tief = -9;
+      for (var i = 0; i < 24; i++) if (P[i] && B.nah(p, P[i][0], P[i][1], 17) && P[i][2] > tief) { best = i; tief = P[i][2]; }
+      if (best < 0) return false;
+      if (B.schritt === 1 || B.schritt === 2) { g = best; b2 = klassen[klasseVon[g]][0] !== g ? klassen[klasseVon[g]][0] : (klassen[klasseVon[g]][1] !== undefined ? klassen[klasseVon[g]][1] : g); }
+      else if (B.schritt === 3) b2 = best;
+      else if (B.schritt === 5) zyk = best;
+      return true;
+    }
+  });
+
+  function punkt(p, r, o) { B.kreis(p[0], p[1], r * (0.82 + 0.22 * p[2]), o); }
+  // Zeichnet eine Teilmenge der Gruppe als Gerüst aus Sehnen und gefüllten Ecken. orte: Raumpunkte je Ecke.
+  function figur(menge, paare, tinte, deck, orte, hohl) {
+    var q = {};
+    menge.forEach(function (i) { q[i] = orte ? kam.p(orte[i]) : P[i]; });
+    paare.forEach(function (k) { B.linie(q[k[0]][0], q[k[0]][1], q[k[1]][0], q[k[1]][1], { farbe: tinte, breite: 2.4, deck: deck * 0.85 }); });
+    menge.slice().sort(function (a, b) { return q[a][2] - q[b][2]; }).forEach(function (i) {
+      if (hohl) punkt(q[i], 10.5, { rand: tinte, breite: 3, deck: deck });
+      else punkt(q[i], 7, { fuell: tinte, rand: 'tinte', breite: 1.2, deck: deck });
+    });
+  }
+  // Beschriftung einer Ecke. Ecken auf der Rückseite bleiben ohne Schild, ausser mit immer = true.
+  function schild(key, i, text, fett, immer) {
+    if (!P[i] || (!immer && P[i][2] < -0.35)) return;
+    B.marke(key, text, P[i][0] + 11, P[i][1] - 12, { text: true, gr: fett ? 14 : 12, anker: 'l', basis: 'u', platte: true, deck: immer ? 1 : B.klemm(1.3 + P[i][2] * 1.6, 0.25, 1) });
+  }
+  function woerter(menge, vor, ausser) { if (menge.length <= 6) menge.forEach(function (i) { if (i !== ausser) schild(vor + i, i, wort(ALLE[i])); }); }
+  function potenzen(i) { var r = [0], x = i; while (x !== 0) { r.push(x); x = produkt(x, i); } return r; }
+
+  return {
+    schritt: function (s) { weiter.zeige(s === 1 || s === 2); },
+    zeichne: function () {
+      var s = B.schritt, i;
+      kam.dreh = B.zeiger.innen ? 0 : 0.13;
+      for (i = 0; i < 24; i++) P[i] = kam.p(ORT[i]);
+
+      // Kanten und Ecken des Permutaeders, hinten blasser.
+      KANTEN.forEach(function (k) {
+        var z = (P[k[0]][2] + P[k[1]][2]) / 2;
+        B.linie(P[k[0]][0], P[k[0]][1], P[k[1]][0], P[k[1]][1], { farbe: 'blei', breite: 1.1, deck: 0.3 + 0.32 * (z + 1) / 2 });
+      });
+      for (i = 0; i < 24; i++) punkt(P[i], 3.2, { fuell: 'blei', deck: 0.55 + 0.4 * (P[i][2] + 1) / 2 });
+
+      var kg = klassen[klasseVon[g]], zeile = '', gr = B.klemm(B.w / 28, 14, 19);
+      var paareVon = function (kl) { return sehnen(kl); };
+
+      if (s <= 3) figur(H, sehnenH, 'blau', 1);
+
+      if (s === 0) {
+        woerter(H, 'h');
+        zeile = '|G| = 24,\\quad |H| = ' + H.length;
+      } else if (s === 1) {
+        if (kg !== klassen[0]) figur(kg, paareVon(kg), 'rot', 1); else figur(kg, [], 'rot', 1, null, true);
+        woerter(H, 'h', g); if (kg !== klassen[0]) woerter(kg, 'k', g);
+        schild('g', g, 'g = ' + wort(ALLE[g]), true);
+        zeile = 'gH = \\{\\,gh : h \\in H\\,\\}';
+      } else if (s === 2) {
+        // Die Kopie von H wandert nach gH: 1,9 Sekunden Weg, danach Pause.
+        var t = B.bewegt ? B.ease.io(B.klemm((B.ts % 3.6) / 1.9, 0, 1)) : 1, bw = bewegung(ALLE[g]), orte = {};
+        H.forEach(function (h) {
+          var ziel = ORT[produkt(g, h)];
+          orte[h] = bw ? drehe(ORT[h], bw.n, bw.w * t) : [B.lerp(ORT[h][0], ziel[0], t), B.lerp(ORT[h][1], ziel[1], t), B.lerp(ORT[h][2], ziel[2], t)];
+          var a = P[h], b = P[produkt(g, h)];
+          B.linie(a[0], a[1], b[0], b[1], { farbe: 'tinte', breite: 1, strich: [2, 5], deck: 0.7 });
+        });
+        figur(kg, [], 'rot', 1, null, true);
+        figur(H, sehnenH, 'rot', 1, orte);
+        schild('e', 0, 'e'); schild('g', g, 'g = ' + wort(ALLE[g]), true);
+        zeile = '|gH| = |H| = ' + H.length;
+      } else if (s === 3) {
+        var kb = klassen[klasseVon[b2]], gleich = kb === kg;
+        if (kg !== klassen[0]) figur(kg, paareVon(kg), 'rot', 1); else figur(kg, [], 'rot', 1, null, true);
+        if (gleich) figur(kb, [], 'gelb', 1, null, true); else figur(kb, paareVon(kb), 'gelb', 1);
+        schild('a', g, 'a = ' + wort(ALLE[g]), true); if (b2 !== g) schild('b', b2, 'b = ' + wort(ALLE[b2]), true);
+        zeile = gleich ? 'aH = bH' : 'aH \\cap bH = \\emptyset';
+        B.legende(gleich
+          ? 'Hier liegt $b$ in der Nebenklasse $aH$. Die gelben Ringe von $bH$ sitzen genau auf den roten Ecken von $aH$. Ein Klick wählt ein anderes $b$.'
+          : 'Hier liegt $b$ nicht in $aH$. Die gelbe Nebenklasse $bH$ und die rote Nebenklasse $aH$ haben keine gemeinsame Ecke. Ein Klick wählt ein anderes $b$.');
+      } else if (s === 4) {
+        var zahl = B.bewegt ? Math.min(klassen.length, 1 + Math.floor(B.ts / 0.5)) : klassen.length;
+        for (i = 0; i < zahl; i++) {
+          var neu = B.bewegt && i === zahl - 1 ? B.ease.aus(B.klemm((B.ts - 0.5 * i) / 0.35, 0, 1)) : 1;
+          figur(klassen[i], paareVon(klassen[i]), TINTEN[farbeVon[i]], neu);
+        }
+        zeile = zahl < klassen.length
+          ? zahl + ' \\cdot ' + H.length + ' = ' + zahl * H.length
+          : '|G| = ' + klassen.length + ' \\cdot ' + H.length + ' = 24';
+      } else {
+        var pot = potenzen(zyk), n = pot.length;
+        for (i = 0; i < n; i++) {
+          var a2 = P[pot[i]], b3 = P[pot[(i + 1) % n]];
+          if (n > 1) B.pfeil(B.lerp(a2[0], b3[0], 0.12), B.lerp(a2[1], b3[1], 0.12), B.lerp(a2[0], b3[0], 0.88), B.lerp(a2[1], b3[1], 0.88), { farbe: 'tinte', breite: 2 });
+        }
+        figur(pot, [], 'blau', 1);
+        pot.forEach(function (x, k) { schild('p' + k, x, (k === 0 ? 'e' : k === 1 ? 'g' : 'g' + ['', '', '²', '³'][k]) + ' = ' + wort(ALLE[x]), true, true); });
+        zeile = '\\text{Ordnung von } g\\colon\\ ' + n + ',\\qquad 24 = ' + (24 / n) + ' \\cdot ' + n;
+      }
+      B.marke('zeile', zeile, B.w / 2, B.h - 19, { gr: gr });
+    }
+  };
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# Lokale Abhängigkeiten und Prüfergebnisse
+node_modules/
+/werkzeug/bilder/
+/werkzeug/test-results/
+/werkzeug/playwright-report/
+/ausgabe/
+*.log
+
+# Betriebssystem, Entwicklungsumgebung und lokale Konfiguration
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.env
+.env.*

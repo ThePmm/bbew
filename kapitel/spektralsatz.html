@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Der Spektralsatz für symmetrische Matrizen – Zwölf Stufen</title>
+<meta name="description" content="Am höchsten Punkt einer quadratischen Form auf der Sphäre zeigt das Bild des Vektors in dessen eigene Richtung.">
+<link rel="icon" href="../assets/winkel.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/buch.css">
+</head>
+<body class="kapitel" data-kapitel="spektralsatz">
+<noscript>
+  <a href="../index.html#inhalt">Zwölf Stufen · Inhaltsverzeichnis</a>
+  <h1>Der Spektralsatz für symmetrische Matrizen</h1>
+  <p>Für das bewegte Bild und den Formelsatz ist JavaScript nötig. <a href="../index.html#entstehung">Zur Rolle der KI</a></p>
+</noscript>
+
+<article>
+
+<section class="satz" data-name="Spektralsatz" data-legende="Der blaue Vektor $x$ lässt sich auf dem Einheitskreis ziehen. Der rote Pfeil ist $Ax$. Die Regler setzen die Einträge der symmetrischen Matrix mit den Zeilen $(a, b)$ und $(b, d)$.">
+<p>Zu jeder reellen symmetrischen $n \times n$-Matrix $A$ gibt es eine Orthonormalbasis des $\mathbb{R}^n$, die aus Eigenvektoren von $A$ besteht.</p>
+</section>
+
+<section>
+<p class="definition" data-name="Bezeichnungen">Für Vektoren $x, y \in \mathbb{R}^n$ ist $\langle x, y \rangle = x^{\top} y$ das Skalarprodukt und $|x| = \sqrt{\langle x, x \rangle}$ die Länge. Die Matrix $A$ heisst symmetrisch, wenn $A^{\top} = A$ gilt. Gleichbedeutend ist $\langle x, Ay \rangle = \langle Ax, y \rangle$ für alle $x, y$. Ein Eigenvektor von $A$ ist ein Vektor $v \ne 0$ mit $Av = \lambda v$ für eine reelle Zahl $\lambda$. Ein Unterraum $V$ des $\mathbb{R}^n$ heisst invariant, wenn $Ax \in V$ für alle $x \in V$ gilt.</p>
+</section>
+
+<section class="idee">
+<p>Die quadratische Form $q(x) = \langle x, Ax \rangle$ hat auf der Einheitssphäre einen höchsten Punkt $v$. Dort ist die Steigung von $q$ in jeder Richtung entlang der Sphäre null. Für eine symmetrische Matrix bedeutet das, dass $Av$ keinen Anteil senkrecht zu $v$ hat. Also ist $v$ ein Eigenvektor. Die Vektoren senkrecht zu $v$ werden von $A$ wieder auf solche abgebildet. Dort wiederholt sich das Argument in einer Dimension weniger.</p>
+</section>
+
+<section>
+<p class="bemerkung" data-name="Vorausgesetzt">Eine stetige reelle Funktion auf einer abgeschlossenen und beschränkten Teilmenge des $\mathbb{R}^n$ nimmt dort ihr Maximum an. Hat eine differenzierbare Funktion auf $\mathbb{R}$ an einer Stelle ein Maximum, so ist ihre Ableitung dort null. Aus der linearen Algebra werden drei Tatsachen benutzt. Jeder Unterraum des $\mathbb{R}^n$ ist die Lösungsmenge eines linearen Gleichungssystems. Ist $V$ ein Unterraum der Dimension $m$ und $v \in V$ nicht null, so bilden die Vektoren aus $V$, die auf $v$ senkrecht stehen, einen Unterraum der Dimension $m - 1$. In einem Unterraum der Dimension $m$ bilden je $m$ paarweise senkrechte Einheitsvektoren eine Basis.</p>
+<p class="hilfssatz" data-name="Behauptung">Jeder invariante Unterraum $V \ne \{0\}$ besitzt eine Orthonormalbasis aus Eigenvektoren von $A$.</p>
+<p>Der Satz ist der Fall $V = \mathbb{R}^n$. Die allgemeinere Fassung wird bewiesen, weil sie sich für eine Induktion eignet. In den Schritten 1 bis 4 ist $V \ne \{0\}$ ein fester invarianter Unterraum. Beim ersten Lesen genügt es, an $V = \mathbb{R}^n$ zu denken.</p>
+</section>
+
+<section class="schritt" data-legende="Der Abstand der Kurve vom Kreis ist proportional zu $q(x)$. Positive Werte liegen aussen und sind blau, negative liegen innen und sind rot. Die gelben Punkte markieren das Maximum.">
+<h3>Der höchste Punkt der quadratischen Form</h3>
+<p>Sei $S = \{x \in V : |x| = 1\}$ die Einheitssphäre von $V$. Sie ist nicht leer, weil $V \ne \{0\}$ ist. Sie ist beschränkt. Sie ist auch abgeschlossen, denn $V$ ist die Lösungsmenge eines linearen Gleichungssystems und die Bedingung $|x| = 1$ ist eine weitere Gleichung mit stetiger linker Seite.</p>
+<p>Die Funktion $q(x) = \langle x, Ax \rangle$ ist ein Polynom in den Koordinaten von $x$ und deshalb stetig. Sie nimmt auf $S$ ihr Maximum an. Sei $v \in S$ ein Punkt mit
+$$q(v) \ge q(x) \quad \text{für alle } x \in S,$$
+und sei $\lambda = q(v)$.</p>
+</section>
+
+<section class="schritt" data-legende="Der grüne Pfeil ist der Anteil von $Ax$ senkrecht zu $x$. Bei symmetrischer Matrix ist seine Länge der halbe Betrag der Steigung von $q$ entlang des Kreises.">
+<h3>Am höchsten Punkt ist die Steigung null</h3>
+<p>Sei $w \in V$ ein Einheitsvektor mit $\langle w, v \rangle = 0$. Für jede reelle Zahl $t$ liegt
+$$x(t) = \cos t \cdot v + \sin t \cdot w$$
+in $V$ und hat die Länge $1$, denn $|x(t)|^2 = \cos^2 t + \sin^2 t = 1$. Die Kurve verläuft also auf $S$ und geht für $t = 0$ durch $v$. Ausmultiplizieren ergibt
+$$\begin{aligned} \varphi(t) = q(x(t)) = {} & \cos^2 t \cdot q(v) + \sin^2 t \cdot q(w) \\ & + \sin t \cos t \cdot \big( \langle v, Aw \rangle + \langle w, Av \rangle \big). \end{aligned}$$</p>
+<p>Weil $A$ symmetrisch ist, gilt $\langle v, Aw \rangle = \langle Av, w \rangle = \langle w, Av \rangle$. Der letzte Term ist deshalb $2 \sin t \cos t \cdot \langle w, Av \rangle$. Ableiten an der Stelle $t = 0$ liefert
+$$\varphi'(0) = 2\, \langle w, Av \rangle.$$</p>
+<p>Die Funktion $\varphi$ hat bei $t = 0$ ein Maximum, weil $q$ auf $S$ im Punkt $v$ maximal ist. Also ist $\varphi'(0) = 0$ und damit $\langle w, Av \rangle = 0$. Durch Skalieren von $w$ gilt
+$$\langle w, Av \rangle = 0 \quad \text{für alle } w \in V \text{ mit } \langle w, v \rangle = 0.$$</p>
+</section>
+
+<section class="schritt" data-legende="Am höchsten Punkt verschwindet der grüne Pfeil, und $Ax$ liegt auf der Geraden durch $x$. Mit schiefem Anteil bleibt $q$ dieselbe Funktion, aber der grüne Pfeil verschwindet nicht mehr.">
+<h3>Der höchste Punkt ist ein Eigenvektor</h3>
+<p>Der Vektor $Av$ liegt in $V$, weil $V$ invariant ist. Er wird in einen Anteil längs $v$ und einen Rest zerlegt,
+$$Av = \langle v, Av \rangle\, v + r, \qquad r = Av - \langle v, Av \rangle\, v.$$
+Der Rest $r$ liegt in $V$ und steht senkrecht auf $v$, denn $\langle v, r \rangle = \langle v, Av \rangle - \langle v, Av \rangle \langle v, v \rangle = 0$. Nach Schritt 2 ist deshalb $\langle r, Av \rangle = 0$. Andererseits ist
+$$\langle r, Av \rangle = \langle v, Av \rangle\, \langle r, v \rangle + \langle r, r \rangle = |r|^2.$$
+Es folgt $r = 0$ und damit $Av = \lambda v$ mit $\lambda = \langle v, Av \rangle = q(v)$.</p>
+</section>
+
+<section class="schritt" data-legende="Die Kugel ist nach dem Wert von $q$ gefärbt, blau für positive und rot für negative Werte. Der Grosskreis senkrecht zum ersten Eigenvektor $v_1$ wird von $A$ in seine eigene Ebene abgebildet.">
+<h3>Das Senkrechte bleibt senkrecht</h3>
+<p>Sei $V' = \{w \in V : \langle w, v \rangle = 0\}$. Für $w \in V'$ liegt $Aw$ in $V$, und wegen der Symmetrie gilt
+$$\langle Aw, v \rangle = \langle w, Av \rangle = \lambda\, \langle w, v \rangle = 0.$$
+Also liegt $Aw$ wieder in $V'$. Der Unterraum $V'$ ist invariant und hat die Dimension $\dim V - 1$.</p>
+</section>
+
+<section class="schritt" data-legende="Auf dem Grosskreis liegt der zweite Eigenvektor $v_2$ am höchsten Punkt von $q$. Der dritte ist danach festgelegt.">
+<h3>Induktion über die Dimension</h3>
+<p>Die Behauptung wird durch Induktion über $m = \dim V$ bewiesen. Für $m = 1$ liefern die Schritte 1 bis 3 einen Eigenvektor $v \in V$ der Länge $1$. Dieser eine Vektor ist eine Orthonormalbasis von $V$.</p>
+<p>Sei nun $m \ge 2$, und die Behauptung gelte für alle invarianten Unterräume der Dimension $m - 1$. Die Schritte 1 bis 3 liefern einen Eigenvektor $v \in V$ der Länge $1$. Nach Schritt 4 ist $V'$ ein invarianter Unterraum der Dimension $m - 1 \ge 1$. Nach Induktionsannahme hat $V'$ eine Orthonormalbasis $v_2, \dots, v_m$ aus Eigenvektoren von $A$. Alle diese Vektoren stehen senkrecht auf $v$. Zusammen mit $v$ sind es $m$ paarweise senkrechte Einheitsvektoren in $V$, also eine Orthonormalbasis von $V$ aus Eigenvektoren.</p>
+<p>Damit gilt die Behauptung für jeden invarianten Unterraum. Für $V = \mathbb{R}^n$ ist sie der Satz.</p>
+</section>
+
+<section class="nachsatz">
+<p>Stehen die Basisvektoren als Spalten in einer Matrix $Q$, so lautet der Satz $A = Q \Lambda Q^{\top}$ mit einer Diagonalmatrix $\Lambda$ und $Q^{\top} Q = I$.</p>
+<p>Die Symmetrie wird an zwei Stellen gebraucht. In Schritt 2 macht sie aus der verschwindenden Steigung die Gleichung $\langle w, Av \rangle = 0$. In Schritt 4 sorgt sie dafür, dass $A$ das Senkrechte senkrecht lässt. Für eine nicht symmetrische Matrix ist $q$ dieselbe Funktion wie für den symmetrischen Anteil $\tfrac12 (A + A^{\top})$. Der höchste Punkt ist dann nur ein Eigenvektor dieses Anteils. Der Schalter im Bild zu Schritt 3 zeigt das.</p>
+<p>Der Beweis liefert die Eigenwerte der Grösse nach. Der erste ist das Maximum von $q$ auf der Sphäre, der zweite das Maximum auf der Sphäre des senkrechten Unterraums, und so weiter. Dass die Eigenwerte reell sind, braucht keinen eigenen Beweis, weil das Argument die reellen Zahlen nie verlässt.</p>
+<p>Der Satz kommt in zwei späteren Kapiteln wieder vor. In <a href="halbkreisgesetz.html">Wigners Halbkreisgesetz</a> liefert er die Deutung der Spur durch Eigenwerte. Der <a href="sensitivitaet.html">Sensitivitätssatz von Huang</a> beweist den benötigten Sonderfall direkt.</p>
+</section>
+
+</article>
+
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/kapitel.js"></script>
+<script src="../assets/buch.js"></script>
+<script>
+Buch.buehne(function (B) {
+  var ctx = B.ctx, PI = Math.PI;
+  var KAPPA = 0.3;   // Massstab der Kurve um den Kreis: Radius 1 + KAPPA * q
+  var SCHIEF = 0.7;  // Grösse des schiefen Anteils, wenn der Schalter an ist
+  var STUFE = 0.25;  // Breite eines Farbbands auf der Kugel in Einheiten von q
+
+  function komma(x, n) {
+    if (Math.abs(x) < 0.5 * Math.pow(10, -n)) x = 0;
+    return x.toFixed(n).replace('.', '{,}');
+  }
+  function reglerzahl(v) { return v.toFixed(1).replace('.', ',').replace('-', '−'); }
+  function k01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+
+  // ---------------- Ebene ----------------
+  var ra = B.regler('a', { min: -1.5, max: 1.5, schritt: 0.1, wert: 1.0, anzeige: reglerzahl });
+  var rb = B.regler('b', { min: -1.5, max: 1.5, schritt: 0.1, wert: 0.5, anzeige: reglerzahl });
+  var rd = B.regler('d', { min: -1.5, max: 1.5, schritt: 0.1, wert: -0.6, anzeige: reglerzahl });
+  var schief = B.schalter('Schiefen Anteil zugeben', false);
+  var hoch = B.knopf('Zum höchsten Punkt', function () { ziel = naechstesMaximum(); });
+  var andere = B.knopf('Andere Matrix', neueMatrix);
+
+  var th = 0.35, ziel = null;      // Winkel von x und Zielwinkel einer laufenden Bewegung
+  var W = null;                    // Koordinaten der Ebene im letzten Bild
+  var raum = B.lauf(0, 2.4);       // 0 = Ebene, 1 = Kugel
+  var kurve = B.lauf(0, 2.2), zerlegung = B.lauf(0, 2.2);
+
+  function winkelMax() { return 0.5 * Math.atan2(2 * rb.wert, ra.wert - rd.wert); }
+  // q hat die Periode pi. Gewählt wird das Maximum, das dem Vektor x am nächsten liegt.
+  function naechstesMaximum(versatz) {
+    var m = winkelMax(), d = th - m;
+    return m + PI * Math.round(d / PI) + (versatz || 0);
+  }
+
+  B.bei({
+    runter: function (p) {
+      if (B.schritt > 3 || !W) return false;
+      var w = W.inv(p.x, p.y); th = Math.atan2(w[1], w[0]); ziel = null; return true;
+    },
+    zieh: function (p) { var w = W.inv(p.x, p.y); th = Math.atan2(w[1], w[0]); },
+    beweg: function () { B.cursor(B.schritt > 3 ? 'grab' : 'crosshair'); }
+  });
+
+  // ---------------- Kugel ----------------
+  var kam = B.kamera({
+    laenge: 0.55, breite: 0.32, abstand: Infinity, groesse: 0.38,
+    bereich: function () { return { x: 0, y: 0, w: B.w, h: B.h - fuss() }; }
+  });
+  var M3 = null, EV = null, EW = null, NB = 1, BAND = null; // Matrix, Eigenvektoren, Eigenwerte, Farbtafel
+  var wuerfel = B.zufall(7);
+
+  function fuss() { return B.h < 330 ? 40 : 70; }
+  function mal3(m, v) { return [m[0] * v[0] + m[1] * v[1] + m[2] * v[2], m[3] * v[0] + m[4] * v[1] + m[5] * v[2], m[6] * v[0] + m[7] * v[1] + m[8] * v[2]]; }
+  function dot(p, q) { return p[0] * q[0] + p[1] * q[1] + p[2] * q[2]; }
+  function kreuz(p, q) { return [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]]; }
+  function norm(p) { var l = Math.hypot(p[0], p[1], p[2]) || 1; return [p[0] / l, p[1] / l, p[2] / l]; }
+
+  // Baut eine symmetrische Matrix aus drei senkrechten Achsen und drei Eigenwerten.
+  function setzeMatrix(achse, hilf, werte) {
+    var v1 = norm(achse), v2 = norm(kreuz(v1, hilf)), v3 = kreuz(v1, v2);
+    EV = [v1, v2, v3]; EW = werte; M3 = [0, 0, 0, 0, 0, 0, 0, 0, 0];
+    for (var k = 0; k < 3; k++) for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) M3[3 * i + j] += EW[k] * EV[k][i] * EV[k][j];
+    NB = Math.ceil(Math.max(Math.abs(EW[0]), Math.abs(EW[2])) / STUFE);
+    // Farbtafel der Bänder von -NB-1 bis NB+1: Papierton, nach aussen kräftiger.
+    var grund = [240, 241, 237], blau = B.rgb('blau'), rot = B.rgb('rot');
+    BAND = [];
+    for (var b = -NB - 1; b <= NB + 1; b++) {
+      var tinte = b >= 0 ? blau : rot, staerke = Math.min(1, ((b >= 0 ? b : -b - 1) + 0.5) / NB), t = 0.1 + 0.78 * staerke;
+      BAND.push([grund[0] + (tinte[0] - grund[0]) * t, grund[1] + (tinte[1] - grund[1]) * t, grund[2] + (tinte[2] - grund[2]) * t]);
+    }
+  }
+  function neueMatrix() {
+    var l1 = 0.9 + wuerfel() * 0.9, l3 = -(0.5 + wuerfel() * 1.1), l2 = l3 + 0.35 + wuerfel() * (l1 - l3 - 0.7);
+    setzeMatrix([wuerfel.normal(), wuerfel.normal(), wuerfel.normal()], [wuerfel.normal(), wuerfel.normal(), wuerfel.normal()], [l1, l2, l3]);
+    B.ts = 0;
+  }
+  setzeMatrix([0.55, 0.62, 0.56], [0.2, -0.5, 0.9], [1.6, 0.5, -1.1]);
+
+  function kugelfarbe(x, y, z, aus, tiefe) {
+    var ax = M3[0] * x + M3[1] * y + M3[2] * z, ay = M3[3] * x + M3[4] * y + M3[5] * z, az = M3[6] * x + M3[7] * y + M3[8] * z;
+    var q = x * ax + y * ay + z * az;
+    // Betrag des Gradienten von q entlang der Kugel; damit wird die Bandkante auf Bildpunktbreite geglättet.
+    var gx = ax - q * x, gy = ay - q * y, gz = az - q * z, g = 2 * Math.sqrt(gx * gx + gy * gy + gz * gz) + 1e-6;
+    var t = q / STUFE, b = Math.floor(t), f = t - b, e = 1.3 * kam.pixel / (tiefe > 0.25 ? tiefe : 0.25);
+    var w1 = k01(0.5 + f * STUFE / g / e), w2 = k01(0.5 - (1 - f) * STUFE / g / e);
+    var i = b + NB + 1; if (i < 1) i = 1; if (i > BAND.length - 2) i = BAND.length - 2;
+    var c = BAND[i], cu = BAND[i - 1], co = BAND[i + 1], sch = 1 - 0.12 * (1 - tiefe) * (1 - tiefe);
+    aus[0] = sch * ((1 - w2) * (w1 * c[0] + (1 - w1) * cu[0]) + w2 * co[0]);
+    aus[1] = sch * ((1 - w2) * (w1 * c[1] + (1 - w1) * cu[1]) + w2 * co[1]);
+    aus[2] = sch * ((1 - w2) * (w1 * c[2] + (1 - w1) * cu[2]) + w2 * co[2]);
+  }
+
+  // Erst nach `sek` Sekunden im Schritt sichtbar. Ohne Bewegung sofort.
+  function nach(sek) { return !B.bewegt || B.ts > sek; }
+
+  // ---------------- Zeichnen der Ebene ----------------
+  function ebene(deck) {
+    var s = schief.wert ? SCHIEF : 0, a = ra.wert, b = rb.wert, d = rd.wert, schritt = B.schritt;
+    var p12 = b + s, p21 = b - s;
+    // Grösster Singulärwert: so lang kann Ax höchstens werden.
+    var S = a * a + p12 * p12 + p21 * p21 + d * d, D = a * d - p12 * p21, sig = Math.sqrt((S + Math.sqrt(Math.max(0, S * S - 4 * D * D))) / 2);
+    var E = Math.max(2.05, sig + 0.3), fu = fuss();
+    var halb = Math.hypot(a - d, 2 * b) / 2, qmax = Math.max(Math.abs((a + d) / 2 + halb), Math.abs((a + d) / 2 - halb));
+    var inhalt = Math.max(sig, 1 + KAPPA * qmax); // Radius, den Pfeile und Kurve höchstens erreichen
+    W = B.welt({ x: [-E, E], y: [-E, E], rand: 12, unten: fu });
+    function q(t) { var c = Math.cos(t), sn = Math.sin(t); return a * c * c + 2 * b * c * sn + d * sn * sn; }
+    function bild(t) { var c = Math.cos(t), sn = Math.sin(t); return [a * c + p12 * sn, p21 * c + d * sn]; }
+
+    B.linie(W.X(-E), W.Y(0), W.X(E), W.Y(0), { farbe: 'blei', breite: 1, deck: 0.5 });
+    B.linie(W.X(0), W.Y(-E), W.X(0), W.Y(E), { farbe: 'blei', breite: 1, deck: 0.5 });
+
+    // Kurve von q um den Kreis, in Stücken gleichen Vorzeichens gefüllt.
+    var N = 240, i, j, pk = [];
+    for (i = 0; i <= N; i++) { var t = i / N * 2 * PI; pk.push([t, q(t)]); }
+    if (kurve.wert > 0.01) {
+      B.ueberdruck(function () {
+        var anfang = 0;
+        for (i = 1; i <= N; i++) {
+          var jetzt = pk[Math.min(i, N - 1)][1] + pk[Math.min(i + 1, N)][1] >= 0, vor = pk[i - 1][1] + pk[i][1] >= 0;
+          if (i < N && jetzt === vor) continue;
+          ctx.beginPath();
+          for (j = anfang; j <= i; j++) { var r = 1 + KAPPA * pk[j][1]; ctx.lineTo(W.X(r * Math.cos(pk[j][0])), W.Y(r * Math.sin(pk[j][0]))); }
+          for (j = i; j >= anfang; j--) ctx.lineTo(W.X(Math.cos(pk[j][0])), W.Y(Math.sin(pk[j][0])));
+          ctx.closePath(); ctx.fillStyle = B.a(vor ? 'blau' : 'rot', 0.8 * kurve.wert); ctx.fill();
+          anfang = i;
+        }
+      });
+      var rand = pk.map(function (e) { var r = 1 + KAPPA * e[1]; return [W.X(r * Math.cos(e[0])), W.Y(r * Math.sin(e[0]))]; });
+      B.pfad(rand, { farbe: 'tinte', breite: 1.2, deck: kurve.wert });
+    }
+
+    // Bild des Kreises unter A und der Kreis selbst.
+    B.pfad(pk.map(function (e) { var v = bild(e[0]); return [W.X(v[0]), W.Y(v[1])]; }), { farbe: 'blei', breite: 1, strich: [2, 4] });
+    B.kreis(W.X(0), W.Y(0), W.L(1), { rand: 'tinte', breite: 1.5 });
+
+    var c = Math.cos(th), sn = Math.sin(th), Ax = bild(th), qx = q(th);
+    var quer = -sn * Ax[0] + c * Ax[1];   // Anteil von Ax längs der Tangente w = (-sin, cos)
+    var z = zerlegung.wert;
+    if (z > 0.01) {
+      var lang = Math.min(E, inhalt + 0.25);
+      B.linie(W.X(-lang * c), W.Y(-lang * sn), W.X(lang * c), W.Y(lang * sn), { farbe: 'blei', breite: 1, strich: [5, 5], deck: z });
+      B.linie(W.X(0), W.Y(0), W.X(qx * c), W.Y(qx * sn), { farbe: 'tinte', breite: 4, deck: 0.28 * z });
+      if (Math.abs(quer) > 0.012) {
+        B.pfeil(W.X(qx * c), W.Y(qx * sn), W.X(Ax[0]), W.Y(Ax[1]), { farbe: 'gruen', breite: 3, kopf: 11, deck: z });
+        var mx = qx * c - 0.5 * quer * sn, my = qx * sn + 0.5 * quer * c, vz = qx >= 0 ? 1 : -1;
+        M('quer', '\\langle w, Ax \\rangle w', W.X(mx) + vz * 44 * c, W.Y(my) - vz * 44 * sn, { gr: 15, farbe: 'gruen', deck: z * (Math.abs(quer) > 0.25 ? 1 : 0), platte: true });
+      }
+    }
+
+    // Maximum von q: Punkte auf der Kurve und ihr Name.
+    if (kurve.wert > 0.01) {
+      var tm = winkelMax(), rm = 1 + KAPPA * q(tm);
+      [tm, tm + PI].forEach(function (t0, nr) {
+        B.kreis(W.X(rm * Math.cos(t0)), W.Y(rm * Math.sin(t0)), 6, { fuell: 'gelb', rand: 'tinte', breite: 1.5, deck: kurve.wert });
+        var ab = th - t0; ab -= 2 * PI * Math.round(ab / (2 * PI));
+        M('max' + nr, nr ? '-v' : 'v', W.X(rm * Math.cos(t0)) + 19 * Math.cos(t0), W.Y(rm * Math.sin(t0)) - 19 * Math.sin(t0), { gr: 17, deck: Math.abs(ab) < 0.3 ? 0 : kurve.wert });
+      });
+    }
+
+    B.pfeil(W.X(0), W.Y(0), W.X(Ax[0]), W.Y(Ax[1]), { farbe: 'rot', breite: 2.6, kopf: 12 });
+    B.pfeil(W.X(0), W.Y(0), W.X(c), W.Y(sn), { farbe: 'blau', breite: 2.6, kopf: 12 });
+    B.kreis(W.X(c), W.Y(sn), 6.5, { fuell: 'weiss', rand: 'blau', breite: 2.2 });
+    var la = Math.hypot(Ax[0], Ax[1]) || 1;
+    // Die Namen stehen seitlich der Pfeilspitzen: Ax auf der Seite, nach der es von x abweicht, x gegenüber.
+    var seite = quer >= 0 ? 1 : -1, ux = Ax[0] / la, uy = Ax[1] / la;
+    M('x', 'x', W.X(c) + seite * 17 * sn, W.Y(sn) + seite * 17 * c, { gr: 18, farbe: 'blau', platte: kurve.wert > 0.5 });
+    M('ax', 'Ax', W.X(Ax[0]) - seite * 20 * uy + 6 * ux, W.Y(Ax[1]) - seite * 20 * ux - 6 * uy, { gr: 18, farbe: 'rot', platte: kurve.wert > 0.5 });
+
+    // Matrix oben links, wenn daneben Platz ist.
+    var ex = (W.x0 + W.x1) / 2 - 8 - 150, ey = (W.y0 + W.y1) / 2 - 10 - 56; // Abstand der inneren Ecke der Matrix vom Mittelpunkt
+    if (ex > 0 && ey > 0 && Math.hypot(ex, ey) > W.L(inhalt) + 14) {
+      M('matrix', 'A = \\begin{pmatrix} ' + komma(a, 1) + ' & ' + komma(p12, 1) + ' \\\\ ' + komma(p21, 1) + ' & ' + komma(d, 1) + ' \\end{pmatrix}', 8, 10, { gr: 15, anker: 'l', basis: 'o' });
+    }
+
+    // Messwerte.
+    var gr = B.klemm(B.w / 30, 14, 19), y1 = B.h - fu + (fu > 50 ? 20 : 20), zeile1, zeile2 = null;
+    zeile1 = schritt === 0 ? 'x \\mapsto Ax' : 'q(x) = \\langle x, Ax \\rangle = ' + komma(qx, 2);
+    if (schritt >= 2) zeile2 = '\\langle w, Ax \\rangle = ' + komma(quer, 2) + (schritt === 3 && !s ? ',\\quad \\lambda = q(v) = ' + komma(q(winkelMax()), 2) : '');
+    if (fu > 50) {
+      M('z1', zeile1, B.w / 2, y1, { gr: gr });
+      if (zeile2) M('z2', zeile2, B.w / 2, y1 + gr * 1.65, { gr: gr });
+    } else M('z1', zeile2 ? 'q(x) = ' + komma(qx, 2) + ',\\quad \\langle w, Ax \\rangle = ' + komma(quer, 2) : zeile1, B.w / 2, y1, { gr: gr });
+
+    function M(key, tex, x, y, o) { o = o || {}; o.deck = (o.deck === undefined ? 1 : o.deck) * deck; B.marke('e-' + key, tex, x, y, o); }
+  }
+
+  // ---------------- Zeichnen der Kugel ----------------
+  function kugel(deck) {
+    var mitte = kam.zentrum(), R = kam.massstab(), schritt = B.schritt, fu = fuss();
+    B.kugelbild(kam, kugelfarbe);
+    B.kreis(mitte[0], mitte[1], R, { rand: 'tinte', breite: 1.5 });
+
+    // Achse durch v: Punkt auf der Kugel, Stück ausserhalb und Name.
+    function achse(v, name, sicht) {
+      if (sicht <= 0.01) return;
+      var benannt = false;
+      [1, -1].forEach(function (vz) {
+        var u = [vz * v[0], vz * v[1], vz * v[2]], pk = [], k;
+        for (k = 0; k <= 8; k++) {
+          var f = 1 + 0.3 * k / 8, p = kam.p([u[0] * f, u[1] * f, u[2] * f]);
+          var frei = p[2] >= 0 || Math.hypot(p[0] - mitte[0], p[1] - mitte[1]) > R;
+          if (frei) pk.push(p); else pk = [];
+        }
+        if (pk.length > 1) B.pfad(pk, { farbe: 'tinte', breite: 2.5, deck: sicht });
+        var o = kam.p(u);
+        if (o[2] > 0) B.kreis(o[0], o[1], 5.5, { fuell: 'gelb', rand: 'tinte', breite: 1.5, deck: sicht });
+        var e = kam.p([u[0] * 1.45, u[1] * 1.45, u[2] * 1.45]);
+        if (!benannt && (e[2] >= 0 || Math.hypot(e[0] - mitte[0], e[1] - mitte[1]) > R + 12)) {
+          benannt = true;
+          // Zeigt die Achse zum Betrachter, so steht der Name neben dem Punkt auf der Kugel und verdeckt ihn nicht.
+          var vorn = e[2] >= 0 && Math.hypot(e[0] - mitte[0], e[1] - mitte[1]) < R + 12;
+          B.marke('k-' + name, (vz > 0 ? '' : '-') + name, vorn ? o[0] + 24 : e[0], vorn ? o[1] - 22 : e[1], { gr: 18, deck: sicht * deck, platte: vorn });
+        }
+      });
+    }
+
+    B.grosskreis(kam, EV[0], { farbe: 'tinte', breite: 2.6, hinten: { farbe: 'blei', breite: 1.2, strich: [3, 5], deck: 0.6 } });
+    achse(EV[0], 'v_1', 1);
+    var zeile;
+    if (schritt === 4) {
+      // Ein Punkt w läuft auf dem Grosskreis; sein Bild Aw bleibt senkrecht zu v_1.
+      // Er pendelt auf der Hälfte des Kreises, die dem Betrachter zugewandt ist.
+      var blick = kam.unrot([0, 0, 1]), bv = dot(blick, EV[0]);
+      var f = norm([blick[0] - bv * EV[0][0], blick[1] - bv * EV[0][1], blick[2] - bv * EV[0][2]]), g = kreuz(EV[0], f);
+      var tau = 1.15 * Math.sin(0.55 * B.t + 0.5), w = [0, 0, 0], k;
+      for (k = 0; k < 3; k++) w[k] = Math.cos(tau) * f[k] + Math.sin(tau) * g[k];
+      var pw = kam.p(w), Aw = mal3(M3, w);
+      if (pw[2] > 0) {
+        B.kreis(pw[0], pw[1], 6, { fuell: 'weiss', rand: 'tinte', breite: 2 });
+        B.marke('k-w', 'w', pw[0] + 14, pw[1] - 14, { gr: 17, platte: true, deck: deck });
+      }
+      zeile = '\\langle Aw, v_1 \\rangle = ' + komma(dot(Aw, EV[0]), 2) + ',\\quad q(w) = ' + komma(dot(w, Aw), 2);
+    } else {
+      achse(EV[1], 'v_2', nach(0.5) ? 1 : 0);
+      achse(EV[2], 'v_3', nach(1.4) ? 1 : 0);
+      zeile = '\\lambda_1 = ' + komma(EW[0], 2) + ' \\ge \\lambda_2 = ' + komma(EW[1], 2) + ' \\ge \\lambda_3 = ' + komma(EW[2], 2);
+    }
+    var gr = B.klemm(B.w / 30, 14, 19);
+    B.marke('k-z1', 'q(v_1) = \\lambda_1 = ' + komma(EW[0], 2), B.w / 2, B.h - fu + 20, { gr: gr, deck: deck * (fu > 50 ? 1 : 0) });
+    B.marke('k-z2', zeile, B.w / 2, B.h - fu + (fu > 50 ? 20 + gr * 1.65 : 20), { gr: gr, deck: deck });
+  }
+
+  return {
+    schritt: function (s, vorher) {
+      if (s === 2) ziel = naechstesMaximum(0.8);
+      if (s === 3) ziel = naechstesMaximum();
+      if (s !== 3 && schief.wert && s < 2) schief.wert = false;
+      var flach = s <= 3;
+      ra.zeige(flach); rb.zeige(flach); rd.zeige(flach);
+      schief.zeige(s === 2 || s === 3); hoch.zeige(s >= 1 && s <= 3); andere.zeige(!flach);
+    },
+    zeichne: function () {
+      var s = B.schritt;
+      raum.ziel = s >= 4 ? 1 : 0; kurve.ziel = s >= 1 ? 1 : 0; zerlegung.ziel = s >= 2 ? 1 : 0;
+      kam.dreh = s >= 4 && !B.zeiger.innen ? 0.16 : 0;
+      kam.ziehen = s >= 4;
+      if (ziel !== null) {
+        var d = ziel - th; d -= 2 * PI * Math.round(d / (2 * PI));
+        if (!B.bewegt || Math.abs(d) < 0.002) { th += d; ziel = null; }
+        else th += d * (1 - Math.exp(-6 * Math.max(B.dt, 0.001)));
+      }
+      var r = raum.wert, deck = r < 0.5 ? 1 - 2 * r : 2 * r - 1;
+      if (r < 0.5) ebene(deck); else kugel(deck);
+      // Übergang zwischen Ebene und Kugel: kurz auf Papier abblenden.
+      if (deck < 0.999) { ctx.globalAlpha = 1 - deck; ctx.fillStyle = B.F.papier; ctx.fillRect(0, 0, B.w, B.h); ctx.globalAlpha = 1; }
+    }
+  };
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zwölf Stufen – 36 interaktive mathematische Beweise</title>
+<meta name="description" content="36 mathematische Beweise zum Lesen und Ausprobieren. Vom ersten Quadrat aus ungeraden Zahlen bis zum Satz von Gauss–Bonnet.">
+<link rel="icon" href="assets/winkel.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/buch.css">
+</head>
+<body class="titelseite">
+
+<header class="auftakt">
+  <div>
+    <h1>Zwölf Stufen</h1>
+    <p class="unterzeile">Sechsunddreissig Beweise in bewegten Bildern</p>
+    <div class="vorwort">
+      <p>Wie wird aus ungeraden Zahlen ein Quadrat? Warum lässt sich ein Igel nicht glatt kämmen?</p>
+      <p>Auf jeder Stufe warten drei Beweise. Zum Einstieg genügen Zählen und Flächenvergleich. Beim Lesen folgt das Bild dem Beweis. Verschiebe Punkte, drehe Körper und entdecke, was dabei gleich bleibt.</p>
+    </div>
+    <nav class="einstieg" aria-label="Einstieg">
+      <a href="kapitel/ungerade-zahlen.html">Zum ersten Beweis <span aria-hidden="true">→</span></a>
+      <a href="#inhalt">Inhaltsverzeichnis <span aria-hidden="true">↓</span></a>
+    </nav>
+    <p class="herkunft">Von Claude erstellt, von Codex überarbeitet. <a href="#entstehung">Zur Rolle der KI</a></p>
+  </div>
+  <figure class="deckel">
+    <svg viewBox="-3 -3 246 246" role="group" aria-label="Die zwölf Winkel des Quadrats führen zu den zwölf Stufen">
+      <defs>
+        <pattern id="karo" width="20" height="20" patternUnits="userSpaceOnUse">
+          <path d="M 0 20 V 0 H 20" fill="none" stroke="currentColor" stroke-width="0.7"/>
+        </pattern>
+      </defs>
+      <rect x="-3" y="-3" width="246" height="246" fill="url(#karo)" opacity=".2"/>
+    </svg>
+    <figcaption class="deckelzeile">Zwölf Winkel aus 1, 3, 5, …, 23 Kästchen ergeben ein Quadrat aus 144 Kästchen. Wähle einen Winkel, um zur passenden Stufe zu springen.</figcaption>
+  </figure>
+</header>
+
+<main class="inhalt" id="inhalt" tabindex="-1">
+  <h2>Inhaltsverzeichnis</h2>
+  <div class="auswahl" role="search" aria-label="Kapitel finden" hidden>
+    <div class="suche">
+      <label for="suche">Kapitel suchen</label>
+      <input type="search" id="suche" placeholder="Titel, Stichwort oder Stufe" autocomplete="off" maxlength="100" aria-controls="stufen">
+      <button type="button" class="zufall">Zufälliges Kapitel</button>
+    </div>
+    <ul class="gebiete" aria-label="Nach Gebiet filtern"></ul>
+    <div class="filterstand">
+      <span role="status" aria-atomic="true"></span>
+      <button type="button" class="alles" hidden>Zurücksetzen</button>
+    </div>
+  </div>
+  <div class="stufen" id="stufen"></div>
+  <noscript>
+    <p>Für die bewegten Bilder, die Suche und den Formelsatz braucht das Buch JavaScript. Die Kapitel lassen sich auch als Text mit Formeln in TeX-Schreibweise öffnen.</p>
+    <ol class="kapitelliste">
+      <li><a href="kapitel/ungerade-zahlen.html">Die Summe der ersten n ungeraden Zahlen ist n²</a></li>
+      <li><a href="kapitel/pythagoras.html">Der Satz des Pythagoras</a></li>
+      <li><a href="kapitel/primzahlen.html">Es gibt unendlich viele Primzahlen</a></li>
+      <li><a href="kapitel/wurzel-zwei.html">√2 ist irrational</a></li>
+      <li><a href="kapitel/harmonische-reihe.html">Die harmonische Reihe divergiert</a></li>
+      <li><a href="kapitel/schubfach.html">Unter n + 1 Zahlen bis 2n teilt eine die andere</a></li>
+      <li><a href="kapitel/cantor.html">Die reellen Zahlen sind nicht abzählbar</a></li>
+      <li><a href="kapitel/polyederformel.html">Eulers Polyederformel</a></li>
+      <li><a href="kapitel/lagrange.html">Der Satz von Lagrange</a></li>
+      <li><a href="kapitel/fuenfzehn-puzzle.html">Das 14-15-Puzzle ist unlösbar</a></li>
+      <li><a href="kapitel/kunstgalerie.html">Der Kunstgalerie-Satz</a></li>
+      <li><a href="kapitel/kleiner-fermat.html">Der kleine Satz von Fermat</a></li>
+      <li><a href="kapitel/kugeldreieck.html">Der Flächeninhalt eines Kugeldreiecks</a></li>
+      <li><a href="kapitel/buffon.html">Buffons Nadel</a></li>
+      <li><a href="kapitel/e-irrational.html">e ist irrational</a></li>
+      <li><a href="kapitel/dalembert.html">Die Lösungsformel von d’Alembert</a></li>
+      <li><a href="kapitel/kleeblattknoten.html">Der Kleeblattknoten ist verknotet</a></li>
+      <li><a href="kapitel/gauss-markov.html">Der Satz von Gauss–Markov</a></li>
+      <li><a href="kapitel/zwei-quadrate.html">Der Zwei-Quadrate-Satz</a></li>
+      <li><a href="kapitel/fundamentalsatz-algebra.html">Der Fundamentalsatz der Algebra</a></li>
+      <li><a href="kapitel/spektralsatz.html">Der Spektralsatz für symmetrische Matrizen</a></li>
+      <li><a href="kapitel/brouwer.html">Der Fixpunktsatz von Brouwer</a></li>
+      <li><a href="kapitel/maximumprinzip.html">Das Maximumprinzip der Wärmeleitung</a></li>
+      <li><a href="kapitel/weierstrass.html">Der Approximationssatz von Weierstrass</a></li>
+      <li><a href="kapitel/zentraler-grenzwertsatz.html">Der zentrale Grenzwertsatz</a></li>
+      <li><a href="kapitel/irrfahrt.html">Pólyas Satz über Irrfahrten</a></li>
+      <li><a href="kapitel/isoperimetrie.html">Die isoperimetrische Ungleichung</a></li>
+      <li><a href="kapitel/james-stein.html">Das Paradox von Stein</a></li>
+      <li><a href="kapitel/weyl-lemma.html">Das Lemma von Weyl</a></li>
+      <li><a href="kapitel/sensitivitaet.html">Der Sensitivitätssatz von Huang</a></li>
+      <li><a href="kapitel/quintik.html">Keine Lösungsformel für den fünften Grad</a></li>
+      <li><a href="kapitel/halbkreisgesetz.html">Wigners Halbkreisgesetz</a></li>
+      <li><a href="kapitel/igel.html">Der Satz vom Igel</a></li>
+      <li><a href="kapitel/primzahlsatz.html">Der Primzahlsatz</a></li>
+      <li><a href="kapitel/banach-tarski.html">Das Paradoxon von Banach und Tarski</a></li>
+      <li><a href="kapitel/gauss-bonnet.html">Der Satz von Gauss–Bonnet</a></li>
+    </ol>
+  </noscript>
+</main>
+
+<footer class="impressum" id="entstehung">
+  <h2>Wie «Zwölf Stufen» entstanden ist</h2>
+  <p>Aus Freude an der Mathematik gab der Initiator dieses Buch in Auftrag. Er legte die Einteilung in zwölf Stufen fest und wählte die Fachgebiete aus.</p>
+  <p>Die Ausarbeitung übernahmen zwei KI-Systeme. Claude (Anthropic) wählte die einzelnen Sätze aus, schrieb die Beweistexte, entwarf die Bilder und programmierte die erste Fassung im Dezember 2026. Codex (OpenAI) überarbeitete Texte, Bedienung und Programmcode und ergänzte technische Prüfungen.</p>
+  <p>Die Anregung für eine Sammlung besonders schöner Beweise gab <a href="https://doi.org/10.1007/978-3-662-57767-7">«Das BUCH der Beweise»</a> von Martin Aigner und Günter M. Ziegler. «Zwölf Stufen» ist ein unabhängiges Freizeitprojekt. Die Autoren und der Verlag sind daran nicht beteiligt.</p>
+  <p id="rueckmeldung">Die Kapitel sind <strong>nicht unabhängig fachlich begutachtet</strong>. Auch eine überzeugende Animation kann einen Fehler im Beweis verdecken. Hinweise auf Fehler sind willkommen, am besten mit Kapitel und Schrittnummer.</p>
+  <h2>Weiterverwenden</h2>
+  <p>Soweit am Projekt entsprechende Rechte bestehen, gilt für Texte und Abbildungen <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a> mit der Namensangabe «Zwölf Stufen», für den eigenen Programmcode die <a href="LICENSE">MIT-Lizenz</a>.</p>
+  <p>Gesetzt in <a href="assets/schrift/Literata-OFL.txt">Literata</a> und <a href="assets/schrift/Archivo-OFL.txt">Archivo</a>. Die Formeln setzt <a href="assets/vendor/katex/LICENSE.txt">KaTeX</a> mit seinen <a href="assets/vendor/katex/fonts/OFL.txt">Schriften</a>.</p>
+  <h2 id="datenschutz">Datenschutz</h2>
+  <p>Das Buch lädt Schriften, Formeln und Bilder lokal. Es setzt keine Cookies und verwendet keine Analysewerkzeuge. Die Kapitelsuche läuft im Browser und merkt sich die Auswahl im aktuellen Verlaufseintrag. Wer die Dateien offline öffnet, kann das ganze Buch ohne Internet lesen.</p>
+  <p>Beim Besuch über GitHub Pages speichert GitHub die IP-Adresse aus Sicherheitsgründen. Näheres steht in den <a href="https://docs.github.com/de/pages/getting-started-with-github-pages/what-is-github-pages#datensammlung">Hinweisen zu GitHub Pages</a> und in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
+  <a href="#inhalt">Zurück zum Inhaltsverzeichnis ↑</a>
+</footer>
+
+<script src="assets/kapitel.js"></script>
+<script src="assets/buch.js"></script>
+<script src="assets/inhalt.js"></script>
+</body>
+</html>

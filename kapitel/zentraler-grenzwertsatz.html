@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Der zentrale Grenzwertsatz – Zwölf Stufen</title>
+<meta name="description" content="Ein Summand nach dem anderen wird gegen einen normalverteilten getauscht. Jeder Tausch kostet fast nichts.">
+<link rel="icon" href="../assets/winkel.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/buch.css">
+</head>
+<body class="kapitel" data-kapitel="zentraler-grenzwertsatz">
+<noscript>
+  <a href="../index.html#inhalt">Zwölf Stufen · Inhaltsverzeichnis</a>
+  <h1>Der zentrale Grenzwertsatz</h1>
+  <p>Für das bewegte Bild und den Formelsatz ist JavaScript nötig. <a href="../index.html#entstehung">Zur Rolle der KI</a></p>
+</noscript>
+
+<article>
+
+<section class="satz" data-legende="Die Verteilung von $S_n/\sqrt n$ als blaue Balken, die Glockenkurve als Linie. Die Ausgangsverteilung und $n$ lassen sich wählen.">
+<p>Seien $X_1, X_2, \dots$ unabhängige, identisch verteilte Zufallsgrössen mit $E\,X_1 = 0$, $E\,X_1^2 = 1$ und $E\,|X_1|^3 \lt \infty$. Sei $S_n = X_1 + \dots + X_n$, und sei $Z$ standardnormalverteilt. Dann gilt für jede beschränkte, dreimal stetig differenzierbare Funktion $\varphi$ mit beschränkten Ableitungen $\varphi'$, $\varphi''$, $\varphi'''$
+$$\Bigl|\,E\,\varphi\bigl(\tfrac{S_n}{\sqrt n}\bigr) - E\,\varphi(Z)\Bigr| \;\le\; \frac{\|\varphi'''\|}{6}\cdot\frac{E|X_1|^3 + E|Z|^3}{\sqrt n}.$$
+Dabei ist $\|\varphi'''\|$ das Supremum von $|\varphi'''|$. Daraus folgt für jede reelle Zahl $a$
+$$P\bigl(\tfrac{S_n}{\sqrt n} \le a\bigr) \;\longrightarrow\; \Phi(a) = \int_{-\infty}^{a}\frac{e^{-t^2/2}}{\sqrt{2\pi}}\,dt \qquad\text{für } n\to\infty.$$</p>
+</section>
+
+<section>
+<p class="bemerkung">Der zentrale Grenzwertsatz gilt auch ohne die Voraussetzung $E\,|X_1|^3 \lt \infty$. Dieses Kapitel beweist die Fassung mit drittem Moment. Sie liefert eine ausdrückliche Fehlerschranke.</p>
+</section>
+
+<section class="idee">
+<p>Die Summe wird nicht auf einmal mit der Normalverteilung verglichen. Ein Summand nach dem anderen wird gegen einen normalverteilten getauscht. Nach der Teilung durch $\sqrt n$ ist ein einzelner Summand klein. Eine glatte Funktion bemerkt von einer kleinen Störung nur den Mittelwert und die Varianz, und diese stimmen bei $X_i$ und $Z_i$ überein. Jeder Tausch kostet deshalb nur einen Fehler der Ordnung $n^{-3/2}$. Alle $n$ Tausche zusammen kosten einen Fehler der Ordnung $n^{-1/2}$.</p>
+</section>
+
+<section>
+<p class="bemerkung" data-name="Vorausgesetzt">Vier Tatsachen werden ohne Beweis benutzt. Sind $Z_1, \dots, Z_n$ unabhängig und standardnormalverteilt, so ist auch $(Z_1 + \dots + Z_n)/\sqrt n$ standardnormalverteilt. Sind $U$ und $V$ unabhängig, so gilt $E\,[g(U)\,h(V)] = E\,g(U)\cdot E\,h(V)$, sobald die Erwartungswerte rechts existieren. Eine Funktion von einigen der unabhängigen Grössen ist unabhängig von jeder der übrigen. Zu den $X_i$ lassen sich unabhängige standardnormalverteilte Grössen $Z_1, Z_2, \dots$ hinzunehmen, die auch von allen $X_i$ unabhängig sind. Aus der Analysis kommt die Taylorformel mit Restglied in Schritt 2.</p>
+</section>
+
+<section class="schritt" data-legende="Die Kästchen sind die $n$ Summanden. Von links nach rechts wird jedes blaue $X_i$ gegen ein gelbes $Z_i$ getauscht. Darüber steht die Verteilung der jeweiligen Zwischensumme.">
+<h3>Eine Kette von Zwischensummen</h3>
+<p>Seien $Z_1, \dots, Z_n$ unabhängig, standardnormalverteilt und unabhängig von den $X_i$. Für $i = 1, \dots, n$ sei
+$$W_i = \frac{Z_1 + \dots + Z_{i-1} + X_{i+1} + \dots + X_n}{\sqrt n}.$$
+In $W_i$ sind die ersten $i-1$ Summanden schon getauscht, und der $i$-te fehlt. Es ist $W_1 + X_1/\sqrt n = S_n/\sqrt n$. Für $i \lt n$ gilt
+$$W_i + \tfrac{Z_i}{\sqrt n} = W_{i+1} + \tfrac{X_{i+1}}{\sqrt n},$$
+denn auf beiden Seiten steht dieselbe Summe. Schliesslich ist $W_n + Z_n/\sqrt n = (Z_1 + \dots + Z_n)/\sqrt n$ standardnormalverteilt.</p>
+<p>In der Summe der Differenzen $E\,\varphi\bigl(W_i + \tfrac{X_i}{\sqrt n}\bigr) - E\,\varphi\bigl(W_i + \tfrac{Z_i}{\sqrt n}\bigr)$ über $i = 1, \dots, n$ heben sich deshalb benachbarte Glieder auf. Übrig bleiben das erste und das letzte. Das ergibt
+$$E\,\varphi\bigl(\tfrac{S_n}{\sqrt n}\bigr) - E\,\varphi(Z) = \sum_{i=1}^{n}\Bigl[E\,\varphi\bigl(W_i + \tfrac{X_i}{\sqrt n}\bigr) - E\,\varphi\bigl(W_i + \tfrac{Z_i}{\sqrt n}\bigr)\Bigr].$$
+Alle Erwartungswerte existieren, weil $\varphi$ beschränkt ist.</p>
+</section>
+
+<section class="schritt" data-legende="Die rote Kurve ist $\varphi$, die blaue ihre Taylor-Parabel an der Stelle $w$. Die Klammer zeigt, wie weit ein Summand $X_i/\sqrt n$ höchstens von $w$ wegführt. Der Zeiger verschiebt $w$.">
+<h3>Taylor um die Summe ohne den i-ten Summanden</h3>
+<p>Für reelle Zahlen $w$ und $h$ liefert die Taylorformel
+$$\varphi(w+h) = \varphi(w) + \varphi'(w)\,h + \tfrac12\,\varphi''(w)\,h^2 + R(w,h).$$
+Für das Restglied gilt
+$$|R(w,h)| \le \tfrac16\,\|\varphi'''\|\,|h|^3.$$
+Eingesetzt wird $w = W_i$ und für $h$ einmal $X_i/\sqrt n$ und einmal $Z_i/\sqrt n$. Die Störung $h$ ist klein, weil durch $\sqrt n$ geteilt wird. Ihr Beitrag zum Restglied ist von der Ordnung $n^{-3/2}$.</p>
+</section>
+
+<section class="schritt" data-legende="Der rote Punkt ist $E\,\varphi$ der Zwischensumme. Er wandert bei jedem Tausch ein kleines Stück. Die Punkte unten zeigen den Fehler jedes Tauschs auf einer logarithmischen Skala.">
+<h3>Mittelwert und Varianz stimmen überein</h3>
+<p>Die Grösse $W_i$ hängt nur von Summanden mit einem Index ungleich $i$ ab. Sie ist deshalb unabhängig von $X_i$ und von $Z_i$. Die Erwartungswerte der Taylorglieder zerfallen in Produkte. Es ist
+$$E\bigl[\varphi'(W_i)\,X_i\bigr] = E\,\varphi'(W_i)\cdot E\,X_i = 0$$
+und
+$$E\bigl[\varphi''(W_i)\,X_i^2\bigr] = E\,\varphi''(W_i)\cdot E\,X_i^2 = E\,\varphi''(W_i).$$
+Für $Z_i$ gilt dasselbe, weil auch $E\,Z_i = 0$ und $E\,Z_i^2 = 1$ ist. Die Erwartungswerte existieren, weil $\varphi'$ und $\varphi''$ beschränkt sind und $X_i$ und $Z_i$ endliche dritte Momente haben.</p>
+<p>In der Differenz der beiden Taylorentwicklungen heben sich die Glieder bis zur zweiten Ordnung auf. Es bleibt
+$$E\,\varphi\bigl(W_i + \tfrac{X_i}{\sqrt n}\bigr) - E\,\varphi\bigl(W_i + \tfrac{Z_i}{\sqrt n}\bigr) = E\,R\bigl(W_i, \tfrac{X_i}{\sqrt n}\bigr) - E\,R\bigl(W_i, \tfrac{Z_i}{\sqrt n}\bigr).$$
+Mit der Schranke für das Restglied aus Schritt 2 ist der Betrag dieser Differenz höchstens
+$$\frac{\|\varphi'''\|}{6}\cdot\frac{E|X_1|^3 + E|Z|^3}{n^{3/2}}.$$</p>
+</section>
+
+<section class="schritt" data-legende="Alle $n$ Tausche sind ausgeführt. Jeder Punkt bleibt unter der gestrichelten Schranke. Die Summe aller Fehler bleibt unter dem $n$-fachen der Schranke.">
+<h3>Die Summe über n Tausche</h3>
+<p>Nach Schritt 1 ist $E\,\varphi\bigl(\tfrac{S_n}{\sqrt n}\bigr) - E\,\varphi(Z)$ eine Summe von $n$ Differenzen. Nach Schritt 3 ist jede davon dem Betrag nach höchstens $\tfrac16\|\varphi'''\|\,(E|X_1|^3 + E|Z|^3)\,n^{-3/2}$. Die Dreiecksungleichung liefert
+$$\Bigl|\,E\,\varphi\bigl(\tfrac{S_n}{\sqrt n}\bigr) - E\,\varphi(Z)\Bigr| \;\le\; n\cdot\frac{\|\varphi'''\|}{6}\cdot\frac{E|X_1|^3 + E|Z|^3}{n^{3/2}}.$$
+Wegen $n\cdot n^{-3/2} = n^{-1/2}$ ist das die erste Aussage des Satzes. Insbesondere konvergiert $E\,\varphi\bigl(\tfrac{S_n}{\sqrt n}\bigr)$ gegen $E\,\varphi(Z)$.</p>
+</section>
+
+<section class="schritt" data-legende="Die roten Kurven $\varphi_-$ und $\varphi_+$ schliessen die Stufe bei $a$ ein. Der Zeiger verschiebt $a$, der Regler ändert $\eta$.">
+<h3>Von glatten Funktionen zu Wahrscheinlichkeiten</h3>
+<p>Die Wahrscheinlichkeit $P(S_n/\sqrt n \le a)$ ist der Erwartungswert einer Stufenfunktion, und diese ist nicht glatt. Sie wird zwischen zwei glatte Funktionen eingeschlossen. Dazu sei $\psi(t) = 1$ für $t \le 0$, $\psi(t) = 0$ für $t \ge 1$ und
+$$\psi(t) = 1 - 140\int_0^t s^3(1-s)^3\,ds \qquad\text{für } 0 \lt t \lt 1.$$
+Wegen $\int_0^1 s^3(1-s)^3\,ds = \tfrac{1}{140}$ ist $\psi$ stetig. Die Ableitung $\psi'(t) = -140\,t^3(1-t)^3$ verschwindet bei $t = 0$ und bei $t = 1$ zusammen mit ihren ersten beiden Ableitungen. Also ist $\psi$ dreimal stetig differenzierbar, hat beschränkte Ableitungen und fällt von $1$ auf $0$.</p>
+<p>Sei $a$ reell und $\eta \gt 0$. Die Funktionen
+$$\varphi_-(t) = \psi\bigl(\tfrac{t-a}{\eta} + 1\bigr) \qquad\text{und}\qquad \varphi_+(t) = \psi\bigl(\tfrac{t-a}{\eta}\bigr)$$
+erfüllen die Voraussetzungen des ersten Teils. Die Funktion $\varphi_-$ ist $1$ bis $a - \eta$ und $0$ ab $a$. Die Funktion $\varphi_+$ ist $1$ bis $a$ und $0$ ab $a + \eta$. Die Stufenfunktion, die bis $a$ den Wert $1$ und danach den Wert $0$ hat, liegt deshalb zwischen beiden. Für die Erwartungswerte heisst das
+$$E\,\varphi_-\bigl(\tfrac{S_n}{\sqrt n}\bigr) \;\le\; P\bigl(\tfrac{S_n}{\sqrt n} \le a\bigr) \;\le\; E\,\varphi_+\bigl(\tfrac{S_n}{\sqrt n}\bigr).$$</p>
+<p>Nach Schritt 4 konvergiert die linke Seite gegen $E\,\varphi_-(Z)$ und die rechte gegen $E\,\varphi_+(Z)$. Die Funktion $\varphi_-$ ist mindestens so gross wie die Stufe bei $a - \eta$, und $\varphi_+$ ist höchstens so gross wie die Stufe bei $a + \eta$. Also ist $E\,\varphi_-(Z) \ge \Phi(a-\eta)$ und $E\,\varphi_+(Z) \le \Phi(a+\eta)$. Jeder Häufungspunkt der Folge $P(S_n/\sqrt n \le a)$ liegt demnach zwischen $\Phi(a-\eta)$ und $\Phi(a+\eta)$. Das gilt für jedes $\eta \gt 0$, und $\Phi$ ist stetig. Der einzige Häufungspunkt der beschränkten Folge ist deshalb $\Phi(a)$, und die Folge konvergiert gegen $\Phi(a)$.</p>
+</section>
+
+<section class="nachsatz">
+<p>Das Tauschverfahren stammt von Jarl Waldemar Lindeberg aus dem Jahr 1922. Es benutzt von der Normalverteilung ausser dem endlichen dritten absoluten Moment nur zwei Eigenschaften. Sie hat Mittelwert $0$ und Varianz $1$ wie die $X_i$. Die Summe unabhängiger normalverteilter Grössen ist wieder normalverteilt. Das dritte absolute Moment der Normalverteilung ist $E|Z|^3 = 4/\sqrt{2\pi} \approx 1{,}596$.</p>
+<p>Die Schranke je Tausch ist grob. Im Bild liegen die tatsächlichen Fehler meist um einen Faktor zwischen 20 und 600 darunter. Bei symmetrischen Verteilungen stimmt auch das dritte Moment $E\,X_1^3 = 0$ mit dem der Normalverteilung überein. Ist zusätzlich $E\,X_1^4 \lt \infty$, so ist der Fehler je Tausch für Funktionen mit vier beschränkten Ableitungen höchstens von der Ordnung $n^{-2}$.</p>
+<p>Für die Verteilungsfunktionen selbst gilt eine Schranke derselben Ordnung. Nach dem Satz von Berry und Esseen ist $|P(S_n/\sqrt n \le a) - \Phi(a)| \le C\,E|X_1|^3/\sqrt n$ für alle $a$, mit einer Konstanten $C$, die nicht von der Verteilung abhängt. Die Ordnung $1/\sqrt n$ lässt sich nicht verbessern. Bei der Münze springt die Verteilungsfunktion von $S_n/\sqrt n$ für gerades $n$ an der Stelle $0$ um $\binom{n}{n/2}\,2^{-n}$, und dieser Sprung ist nach Schritt 3 im Kapitel über <a href="irrfahrt.html">Irrfahrten</a> mindestens $1/\sqrt{2n}$.</p>
+</section>
+
+</article>
+
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/kapitel.js"></script>
+<script src="../assets/buch.js"></script>
+<script>
+Buch.buehne(function (B) {
+  var ctx = B.ctx, NMAX = 60, ZMAX = 3.8, GZ = 190;
+  var W2PI = Math.sqrt(2 * Math.PI), EZ3 = 4 / W2PI;
+
+  // Komplementäre Fehlerfunktion, relative Genauigkeit etwa 1e-7.
+  function erfc(x) {
+    var z = Math.abs(x), t = 1 / (1 + 0.5 * z);
+    var r = t * Math.exp(-z * z - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 + t * (-0.18628806 +
+      t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277)))))))));
+    return x >= 0 ? r : 2 - r;
+  }
+  function Phi(x) { return 0.5 * erfc(-x / Math.SQRT2); }
+  function glocke(z) { return Math.exp(-z * z / 2) / W2PI; }
+  function falte(p, q) {
+    var c = new Float64Array(p.length + q.length - 1);
+    for (var i = 0; i < p.length; i++) for (var j = 0; j < q.length; j++) c[i + j] += p[i] * q[j];
+    return c;
+  }
+
+  // Ausgangsverteilungen auf den ganzen Zahlen 0, 1, 2, ... Sie werden auf
+  // Mittelwert 0 und Streuung 1 gebracht. pm[k] ist die Verteilung der Summe von k Stück.
+  var VERT = {
+    muenze: { p: [0.5, 0.5] },
+    wuerfel: { p: [1 / 6, 1 / 6, 1 / 6, 1 / 6, 1 / 6, 1 / 6] },
+    schief: { p: [0.5, 0.25, 0.125, 0.0625, 0.03125, 0.03125] },
+    zwei: { p: [0.35, 0.13, 0.02, 0, 0.02, 0.13, 0.35] }
+  };
+  function bereite(V) {
+    if (V.pm) return V;
+    var p = V.p, m = 0, v = 0, i;
+    for (i = 0; i < p.length; i++) m += i * p[i];
+    for (i = 0; i < p.length; i++) v += (i - m) * (i - m) * p[i];
+    V.m = m; V.s = Math.sqrt(v); V.m3 = 0;
+    for (i = 0; i < p.length; i++) V.m3 += Math.pow(Math.abs(i - m) / V.s, 3) * p[i];
+    V.xmax = Math.max(m, p.length - 1 - m) / V.s;
+    V.pm = [new Float64Array([1])];
+    for (var k = 1; k <= NMAX; k++) V.pm.push(falte(V.pm[k - 1], p));
+    return V;
+  }
+
+  // Prüffunktionen mit Werten in [0, 1]. G(y, tau) = E f(y + tau Z) in geschlossener Form,
+  // n3 = Supremum der dritten Ableitung.
+  var A0 = 0.5, ETA0 = 0.6;
+  var PRUEF = {
+    stufe: {
+      f: function (t) { return Phi((A0 - t) / ETA0); },
+      G: function (y, tau) { return Phi((A0 - y) / Math.sqrt(ETA0 * ETA0 + tau * tau)); },
+      n3: 0.3989423 / (ETA0 * ETA0 * ETA0)
+    },
+    glocke: {
+      f: function (t) { return Math.exp(-t * t / 2); },
+      G: function (y, tau) { return Math.exp(-y * y / (2 * (1 + tau * tau))) / Math.sqrt(1 + tau * tau); },
+      n3: 1.3801
+    },
+    welle: {
+      f: function (t) { return (1 + Math.cos(2 * t)) / 2; },
+      G: function (y, tau) { return (1 + Math.cos(2 * y) * Math.exp(-2 * tau * tau)) / 2; },
+      n3: 4
+    }
+  };
+  function psi(t) {
+    if (t <= 0) return 1; if (t >= 1) return 0;
+    var t4 = t * t * t * t;
+    return 1 - 140 * t4 * (0.25 - 0.6 * t + 0.5 * t * t - t * t * t / 7);
+  }
+
+  // ---- Bedienung ----
+  var vert = B.wahl('Verteilung', [['muenze', 'Münze'], ['wuerfel', 'Würfel'], ['schief', 'schief'], ['zwei', 'zweigipflig']], 'schief');
+  var nR = B.regler('n', { min: 1, max: NMAX, wert: 12 });
+  var phiW = B.wahl('φ', [['stufe', 'Stufe'], ['glocke', 'Glocke'], ['welle', 'Welle']], 'stufe');
+  var etaR = B.regler('η', { min: 0.1, max: 1.5, schritt: 0.05, wert: 0.6, anzeige: function (v) { return v.toFixed(2).replace('.', ','); } });
+  var u = B.lauf(0, 3);                 // Anzahl der schon getauschten Summanden
+  var nochmal = B.knopf('Tausch wiederholen', function () { u.wert = 0; });
+  var wSt = 0.4, aSt = 0.5;             // Stelle w der Taylorentwicklung, Schwelle a
+  var geo = null;                        // Achse des letzten Bildes, für die Zeigerfunktionen
+
+  function fasse(p) {
+    if (!geo) return;
+    var z = B.klemm(geo.inv(p.x), -3.3, 3.3);
+    if (B.schritt === 2) wSt = z; else if (B.schritt === 5) aSt = z;
+  }
+  B.bei({
+    runter: function (p) { if (B.schritt !== 2 && B.schritt !== 5) return false; fasse(p); return true; },
+    zieh: fasse,
+    beweg: fasse
+  });
+
+  // ---- Zwischenspeicher ----
+  var E = [], eKey = '';
+  function rechneE(V, n, P) {
+    var key = vert.wert + '/' + n + '/' + phiW.wert; if (key === eKey) return;
+    E = [];
+    for (var j = 0; j <= n; j++) {
+      var q = V.pm[n - j], tau = Math.sqrt(j / n), s = 0, nen = V.s * Math.sqrt(n);
+      for (var i = 0; i < q.length; i++) if (q[i] > 1e-15) s += q[i] * P.G((i - (n - j) * V.m) / nen, tau);
+      E.push(s);
+    }
+    eKey = key;
+  }
+  var dz = new Float64Array(GZ + 1), dmax = 0, dKey = '';
+  // Dichte der Zwischensumme mit j getauschten Summanden (j >= 1) auf dem Gitter.
+  function rechneDichte(V, n, j) {
+    var key = vert.wert + '/' + n + '/' + j; if (key === dKey) return;
+    var q = V.pm[n - j], tau = Math.sqrt(j / n), nen = V.s * Math.sqrt(n), k, i;
+    dmax = 0;
+    for (k = 0; k <= GZ; k++) {
+      var z = -ZMAX + 2 * ZMAX * k / GZ, s = 0;
+      for (i = 0; i < q.length; i++) {
+        if (q[i] < 1e-12) continue;
+        var d = (z - (i - (n - j) * V.m) / nen) / tau;
+        if (d > -7 && d < 7) s += q[i] * Math.exp(-d * d / 2);
+      }
+      dz[k] = s / (tau * W2PI); if (dz[k] > dmax) dmax = dz[k];
+    }
+    dKey = key;
+  }
+
+  function komma(v, st) { return v.toFixed(st).replace('.', '{,}').replace('-', '{-}'); }
+  function zehner(v) {
+    if (!(v > 0)) return '0';
+    var e = Math.floor(Math.log10(v)), m = v / Math.pow(10, e);
+    if (m >= 9.95) { m = 1; e++; }
+    return m.toFixed(1).replace('.', '{,}') + '\\cdot 10^{' + e + '}';
+  }
+
+  var skala = 0, klein = 12, kompakt = false;
+
+  // Achse von -ZMAX bis ZMAX am unteren Rand des Rechtecks r.
+  function achse(r) {
+    var g = { x0: r.x + 14, x1: r.x + r.w - 14, basis: r.y + r.h - 18, oben: r.y + 8 };
+    g.X = function (z) { return g.x0 + (z + ZMAX) / (2 * ZMAX) * (g.x1 - g.x0); };
+    g.inv = function (px) { return (px - g.x0) / (g.x1 - g.x0) * 2 * ZMAX - ZMAX; };
+    B.linie(g.x0, g.basis, g.x1, g.basis, { breite: 1 });
+    for (var z = -3; z <= 3; z++) {
+      B.linie(g.X(z), g.basis, g.X(z), g.basis + 4, { breite: 1 });
+      B.text(z < 0 ? '−' + (-z) : String(z), g.X(z), g.basis + 12, { gr: klein, fett: 560 });
+    }
+    return g;
+  }
+
+  // Verteilung der Zwischensumme mit j getauschten Summanden: Balken für j = 0, sonst Dichte.
+  function verteilung(r, V, n, j, o) {
+    o = o || {};
+    var g = achse(r), hoehe = g.basis - g.oben, q = V.pm[n], nen = V.s * Math.sqrt(n), dx = 1 / nen, i, k, mx = 0.42;
+    if (j === 0) { for (i = 0; i < q.length; i++) if (q[i] / dx > mx) mx = q[i] / dx; }
+    else { rechneDichte(V, n, j); if (dmax > mx) mx = dmax; }
+    var ziel = mx * 1.1;
+    skala = (!B.bewegt || skala === 0) ? ziel : skala + (ziel - skala) * Math.min(1, 9 * Math.max(B.dt, 0.016));
+    g.Y = function (d) { return g.basis - hoehe * Math.min(1.03, d / skala); };
+    var ton = o.blass ? B.a('blei', 0.26) : B.farbe('blau');
+    if (j === 0) {
+      var breit = Math.max(1.5, dx * (g.x1 - g.x0) / (2 * ZMAX) * 0.86);
+      ctx.fillStyle = ton;
+      for (i = 0; i < q.length; i++) {
+        var z = (i - n * V.m) / nen; if (z < -ZMAX || z > ZMAX || q[i] < 1e-9) continue;
+        var y = g.Y(q[i] / dx);
+        ctx.fillRect(g.X(z) - breit / 2, y, breit, g.basis - y);
+      }
+    } else {
+      var rand = [[g.x0, g.basis]];
+      for (k = 0; k <= GZ; k++) rand.push([g.X(-ZMAX + 2 * ZMAX * k / GZ), g.Y(dz[k])]);
+      rand.push([g.x1, g.basis]);
+      B.pfad(rand, { fuell: ton });
+    }
+    if (!o.ohneGlocke) {
+      var kurve = [];
+      for (k = 0; k <= 120; k++) { var zz = -ZMAX + 2 * ZMAX * k / 120; kurve.push([g.X(zz), g.Y(glocke(zz))]); }
+      B.pfad(kurve, { farbe: 'tinte', breite: 2 });
+    }
+    return g;
+  }
+
+  // Die n Summanden als Kästchen: blau X, gelb Z.
+  function streifen(r, V, n, j, markiert) {
+    var x0 = r.x + 14, x1 = r.x + r.w - 14, w = (x1 - x0) / n, hoch = kompakt ? r.h - 8 : 26, y = r.y + r.h - hoch - 4, i, k;
+    if (!kompakt) B.text('Summanden: X blau, Z gelb. Getauscht: ' + j + ' von ' + n, x0, r.y + 10, { anker: 'l', gr: klein, fett: 560 });
+    var pmax = Math.max.apply(null, V.p);
+    for (i = 1; i <= n; i++) {
+      var cx = x0 + (i - 1) * w, luft = w > 5 ? 1 : 0, zu = i <= j;
+      ctx.fillStyle = B.farbe(zu ? 'gelb' : 'blau'); ctx.fillRect(cx + luft, y, w - 2 * luft, hoch);
+      if (w < 18) continue;
+      var ix = cx + 4, iw = w - 8, ih = hoch - 8, iy = y + hoch - 4;
+      if (zu) {
+        var bogen = [];
+        for (k = 0; k <= 16; k++) { var t = -2.6 + 5.2 * k / 16; bogen.push([ix + iw * k / 16, iy - ih * Math.exp(-t * t / 2)]); }
+        B.pfad(bogen, { farbe: 'tinte', breite: 1.4 });
+      } else {
+        ctx.fillStyle = B.farbe('weiss');
+        var bw = iw / V.p.length;
+        for (k = 0; k < V.p.length; k++) { var bh = ih * V.p[k] / pmax; ctx.fillRect(ix + k * bw + 0.5, iy - bh, Math.max(1, bw - 1), bh); }
+      }
+    }
+    if (markiert >= 1 && markiert <= n) B.rechteck(x0 + (markiert - 1) * w, y - 2, w, hoch + 4, { rand: 'rot', breite: 2.5 });
+  }
+
+  // Die Werte E phi der Zwischensummen auf einer Zahlengeraden.
+  function spur(r, n, j) {
+    var x0 = r.x + 14, x1 = r.x + r.w - 14, y = r.y + r.h / 2, i;
+    var lo = Math.min.apply(null, E), hi = Math.max.apply(null, E), luft = Math.max((hi - lo) * 0.22, 2e-6);
+    lo -= luft; hi += luft;
+    var X = function (v) { return x0 + (v - lo) / (hi - lo) * (x1 - x0); };
+    B.linie(x0, y, x1, y, { breite: 1 });
+    for (i = 1; i <= j; i++) B.linie(X(E[i - 1]), y, X(E[i]), y, { farbe: 'rot', breite: 3 });
+    for (i = 0; i <= j; i++) B.linie(X(E[i]), y - 3, X(E[i]), y + 3, { farbe: 'rot', breite: 1 });
+    var xa = X(E[0]), xz = X(E[n]), mitte = (x0 + x1) / 2;
+    B.linie(xa, y - 9, xa, y, { breite: 1.5 }); B.linie(xz, y, xz, y + 9, { breite: 1.5 });
+    B.marke('spurA', 'E\\,\\varphi(S_n/\\sqrt n)', xa, y - 11, { basis: 'u', anker: xa < mitte ? 'l' : 'r', gr: klein + 2 });
+    B.marke('spurZ', 'E\\,\\varphi(Z)', xz, y + 11, { basis: 'o', anker: xz < mitte ? 'l' : 'r', gr: klein + 2 });
+    B.kreis(X(E[j]), y, 5, { fuell: 'rot' });
+  }
+
+  // Fehler je Tausch als Punkte auf logarithmischer Skala, dazu die Schranke aus Schritt 3.
+  function fehlerbild(r, V, n, j, P) {
+    var x0 = r.x + 50, x1 = r.x + r.w - 14, yo = r.y + (kompakt ? 6 : 24), yu = r.y + r.h - 6, i, d;
+    var schranke = P.n3 * (V.m3 + EZ3) / (6 * Math.pow(n, 1.5));
+    var top = Math.ceil(Math.log10(schranke) + 0.25), DEK = 5, bot = top - DEK;
+    var Y = function (v) { return yu - (yu - yo) * B.klemm((Math.log10(Math.max(v, 1e-300)) - bot) / DEK, 0, 1); };
+    var jede = Math.max(1, Math.ceil(17 / ((yu - yo) / DEK)));
+    for (d = bot; d <= top; d++) {
+      var yd = Y(Math.pow(10, d));
+      B.linie(x0, yd, x1, yd, { farbe: 'blei', breite: 1, deck: d === bot ? 1 : 0.4 });
+      if ((top - d) % jede === 0) B.marke('dek' + (top - d), '10^{' + d + '}', x0 - 6, yd, { anker: 'r', gr: klein + 1 });
+    }
+    var w = (x1 - x0) / n, punkt = B.klemm(w * 0.32, 2, 4.5);
+    for (i = 1; i <= j; i++) B.kreis(x0 + (i - 0.5) * w, Y(Math.abs(E[i] - E[i - 1])), punkt, { fuell: 'rot' });
+    var ys = Y(schranke);
+    B.linie(x0, ys, x1, ys, { breite: 1.5, strich: [5, 4] });
+    B.text('Schranke je Tausch', x1, ys - 9, { anker: 'r', gr: klein, fett: 560 });
+    if (!kompakt) B.text('Fehler je Tausch, logarithmisch', x0, r.y + 10, { anker: 'l', gr: klein, fett: 560 });
+    return schranke;
+  }
+
+  return {
+    schritt: function (s) {
+      phiW.zeige(s >= 2 && s <= 4); etaR.zeige(s === 5); nochmal.zeige(s === 1 || s === 3 || s === 4);
+      if (s === 1 || s === 3) u.wert = 0;
+    },
+    zeichne: function () {
+      var s = B.schritt, V = bereite(VERT[vert.wert]), n = nR.wert, P = PRUEF[phiW.wert], i, k;
+      rechneE(V, n, P);
+      u.ziel = s === 1 || s === 3 || s === 4 ? n : s === 2 ? Math.floor(n / 2) : 0;
+      if (s === 0 || s === 5) u.wert = 0;
+      u.tempo = Math.max(3, n / 4.5);
+      var j = B.klemm(Math.floor(u.wert + 1e-6), 0, n);
+
+      var zeile = 36, H = B.h - zeile, w = B.w;
+      kompakt = H < 330; klein = B.klemm(B.w / 44, 11, 13);
+      var gr = B.klemm(B.w / 31, 12, 17), my = B.h - zeile / 2 + 2, tex = '';
+      var nen = V.s * Math.sqrt(n), q = V.pm[n];
+
+      if (s === 0) {
+        geo = verteilung({ x: 0, y: 0, w: w, h: H }, V, n, 0);
+        // Grösster Abstand der Verteilungsfunktion von Phi, geprüft vor und nach jedem Sprung.
+        var F = 0, ab = 0;
+        for (i = 0; i < q.length; i++) {
+          var ph = Phi((i - n * V.m) / nen);
+          ab = Math.max(ab, Math.abs(F - ph)); F += q[i]; ab = Math.max(ab, Math.abs(F - ph));
+        }
+        tex = 'n = ' + n + ',\\qquad \\max_a\\,\\bigl|P(S_n/\\sqrt n \\le a) - \\Phi(a)\\bigr| = ' + komma(ab, 3);
+      } else if (s === 1) {
+        var hs = kompakt ? 34 : 52;
+        geo = verteilung({ x: 0, y: 0, w: w, h: H - hs }, V, n, j);
+        streifen({ x: 0, y: H - hs, w: w, h: hs }, V, n, j, 0);
+        var teileZ = j === 0 ? '' : j === 1 ? 'Z_1' : j === 2 ? 'Z_1+Z_2' : 'Z_1+\\dots+Z_{' + j + '}';
+        var rest = n - j, teileX = rest === 0 ? '' : rest === 1 ? 'X_{' + n + '}' : rest === 2 ? 'X_{' + (n - 1) + '}+X_{' + n + '}' : 'X_{' + (j + 1) + '}+\\dots+X_{' + n + '}';
+        tex = '\\tfrac{1}{\\sqrt{' + n + '}}\\,\\bigl(' + teileZ + (teileZ && teileX ? '+' : '') + teileX + '\\bigr)';
+      } else if (s === 2) {
+        var hs2 = kompakt ? 34 : 52, rA = { x: 0, y: 0, w: w, h: H - hs2 };
+        geo = verteilung(rA, V, n, j, { blass: true, ohneGlocke: true });
+        streifen({ x: 0, y: H - hs2, w: w, h: hs2 }, V, n, j, j + 1);
+        // phi und ihre Taylor-Parabel an der Stelle wSt.
+        var hoehe = (geo.basis - geo.oben) * 0.82, FY = function (v) { return geo.basis - hoehe * v; };
+        var e = 1e-3, f0 = P.f(wSt), f1 = (P.f(wSt + e) - P.f(wSt - e)) / (2 * e), f2 = (P.f(wSt + e) - 2 * f0 + P.f(wSt - e)) / (e * e);
+        var hmax = V.xmax / Math.sqrt(n), kurve = [], parabel = [];
+        for (k = 0; k <= 160; k++) {
+          var z = -ZMAX + 2 * ZMAX * k / 160, h = z - wSt;
+          kurve.push([geo.X(z), FY(P.f(z))]);
+          parabel.push([geo.X(z), FY(f0 + f1 * h + 0.5 * f2 * h * h)]);
+        }
+        ctx.save(); ctx.beginPath(); ctx.rect(geo.x0, rA.y, geo.x1 - geo.x0, geo.basis - rA.y); ctx.clip();
+        var xl = geo.X(wSt - hmax), xr = geo.X(wSt + hmax);
+        B.ueberdruck(function () { B.rechteck(xl, rA.y, xr - xl, geo.basis - rA.y, { fuell: B.a('gelb', 0.45) }); });
+        B.pfad(parabel, { farbe: 'blau', breite: 2.2 });
+        B.pfad(kurve, { farbe: 'rot', breite: 2.6 });
+        ctx.restore();
+        B.pfad([[xl, geo.basis - 6], [xl, geo.basis], [xr, geo.basis], [xr, geo.basis - 6]], { farbe: 'tinte', breite: 2.5 });
+        B.kreis(geo.X(wSt), FY(f0), 5, { fuell: 'weiss', rand: 'tinte', breite: 2 });
+        B.marke('wname', 'w', geo.X(wSt), FY(f0) - 16, { gr: klein + 4, platte: true });
+        B.marke('phiname', '\\varphi', geo.x0 + 6, FY(P.f(-ZMAX)) + (P.f(-ZMAX) > 0.5 ? 14 : -14), { anker: 'l', gr: klein + 4, farbe: 'rot' });
+        tex = '\\text{für } |h| \\le ' + komma(hmax, 2) + ' \\text{ ist } |R(w,h)| \\le \\tfrac16\\|\\varphi\'\'\'\\|\\,|h|^3 \\le ' + komma(P.n3 * hmax * hmax * hmax / 6, 3);
+      } else if (s === 3 || s === 4) {
+        // Bei sehr niedriger Bühne entfällt die Verteilung, damit Spur und Fehlerbild lesbar bleiben.
+        var hs3 = kompakt ? 30 : 52, ht = kompakt ? 58 : 60, hA = H < 250 ? 0 : Math.round(H * (kompakt ? 0.3 : 0.36));
+        if (hA) geo = verteilung({ x: 0, y: 0, w: w, h: hA }, V, n, j);
+        streifen({ x: 0, y: hA, w: w, h: hs3 }, V, n, j, 0);
+        spur({ x: 0, y: hA + hs3, w: w, h: ht }, n, j);
+        var schranke = fehlerbild({ x: 0, y: hA + hs3 + ht, w: w, h: H - hA - hs3 - ht }, V, n, j, P);
+        if (s === 3) {
+          tex = j === 0 ? 'E\\,\\varphi(S_n/\\sqrt n) = ' + komma(E[0], 4)
+            : '\\text{Tausch } ' + j + '\\text{: Fehler } ' + zehner(Math.abs(E[j] - E[j - 1])) + ' \\le ' + zehner(schranke);
+        } else {
+          tex = '|E\\,\\varphi(S_n/\\sqrt n) - E\\,\\varphi(Z)| = ' + zehner(Math.abs(E[0] - E[n])) + ' \\le ' + (B.w >= 360 ? 'n\\cdot ' + zehner(schranke) + ' = ' : '') + zehner(n * schranke);
+        }
+      } else {
+        var eta = etaR.wert, rB = { x: 0, y: 0, w: w, h: H };
+        // Der Bereich bis a, darüber Balken und Glocke, dann die beiden glatten Stufen.
+        var gx0 = rB.x + 14, gx1 = rB.x + rB.w - 14, xa = gx0 + (aSt + ZMAX) / (2 * ZMAX) * (gx1 - gx0);
+        B.ueberdruck(function () { B.rechteck(gx0, rB.y + 8, xa - gx0, rB.h - 26, { fuell: B.a('gelb', 0.5) }); });
+        geo = verteilung(rB, V, n, 0);
+        var hoch5 = (geo.basis - geo.oben) * 0.9, SY = function (v) { return geo.basis - hoch5 * v; }, minus = [], plus = [];
+        for (k = 0; k <= 200; k++) {
+          var t = -ZMAX + 2 * ZMAX * k / 200;
+          minus.push([geo.X(t), SY(psi((t - aSt) / eta + 1))]);
+          plus.push([geo.X(t), SY(psi((t - aSt) / eta))]);
+        }
+        B.pfad(minus, { farbe: 'rot', breite: 2.2 }); B.pfad(plus, { farbe: 'rot', breite: 2.2 });
+        B.linie(xa, geo.oben, xa, geo.basis, { breite: 1.5, strich: [4, 4] });
+        B.marke('aname', 'a', xa, geo.oben - 2, { basis: 'o', gr: klein + 4, platte: true });
+        B.marke('minus', '\\varphi_-', geo.X(aSt - eta) - 6, SY(0.5), { anker: 'r', gr: klein + 3, farbe: 'rot', platte: true });
+        B.marke('plus', '\\varphi_+', geo.X(aSt + eta) + 6, SY(0.5), { anker: 'l', gr: klein + 3, farbe: 'rot', platte: true });
+        var Pa = 0;
+        for (i = 0; i < q.length; i++) if ((i - n * V.m) / nen <= aSt + 1e-12) Pa += q[i];
+        tex = komma(Phi(aSt - eta), 3) + ' = \\Phi(a-\\eta) \\le \\Phi(a) = ' + komma(Phi(aSt), 3) + ' \\le \\Phi(a+\\eta) = ' + komma(Phi(aSt + eta), 3) +
+          (B.w > 520 ? ',\\qquad P(S_n/\\sqrt n \\le a) = ' + komma(Pa, 3) : '');
+        if (B.w <= 520) B.marke('pwert', 'P(S_n/\\sqrt n \\le a) = ' + komma(Pa, 3), geo.x1, geo.oben + 4, { anker: 'r', basis: 'o', gr: gr, platte: true });
+      }
+      B.marke('werte', tex, B.w / 2, my, { gr: gr });
+    }
+  };
+});
+</script>
+</body>
+</html>

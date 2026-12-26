@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Der Fundamentalsatz der Algebra – Zwölf Stufen</title>
+<meta name="description" content="Wenn der Kreis eine Nullstelle passiert, ändert sich die Zahl der Umläufe seiner Bildkurve um den Ursprung.">
+<link rel="icon" href="../assets/winkel.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/buch.css">
+</head>
+<body class="kapitel" data-kapitel="fundamentalsatz-algebra">
+<noscript>
+  <a href="../index.html#inhalt">Zwölf Stufen · Inhaltsverzeichnis</a>
+  <h1>Der Fundamentalsatz der Algebra</h1>
+  <p>Für das bewegte Bild und den Formelsatz ist JavaScript nötig. <a href="../index.html#entstehung">Zur Rolle der KI</a></p>
+</noscript>
+
+<article>
+
+<section class="satz" data-name="Fundamentalsatz der Algebra" data-legende="Links der Kreis $|z| = r$ und die Nullstellen eines Polynoms, rechts sein Bild unter $p$. Nullstellen und Kreis lassen sich ziehen. Die rechte Ebene wird stets so skaliert, dass die Kurve hineinpasst.">
+<p>Jedes nicht konstante Polynom mit komplexen Koeffizienten hat eine komplexe Nullstelle. Zu
+$$p(z) = a_n z^n + a_{n-1} z^{n-1} + \dots + a_1 z + a_0$$
+mit $n \ge 1$ und $a_n \ne 0$ gibt es also eine Zahl $z_0 \in \mathbb{C}$ mit $p(z_0) = 0$.</p>
+</section>
+
+<section>
+<p class="definition" data-name="Umlaufzahl">Eine geschlossene Kurve ist hier eine stetige Abbildung $\gamma\colon [0, 2\pi] \to \mathbb{C}$ mit $\gamma(0) = \gamma(2\pi)$. Trifft sie den Nullpunkt nicht, so hat jeder Kurvenpunkt die Form $\gamma(t) = |\gamma(t)|\,e^{i\theta(t)}$, und der Winkel $\theta(t)$ kann so gewählt werden, dass er stetig von $t$ abhängt. Die Umlaufzahl von $\gamma$ um den Nullpunkt ist
+$$U(\gamma) = \frac{\theta(2\pi) - \theta(0)}{2\pi}.$$
+Sie ist eine ganze Zahl, weil Anfangs- und Endpunkt der Kurve übereinstimmen und sich zwei Winkel desselben Punkts um ein ganzes Vielfaches von $2\pi$ unterscheiden. Sie hängt nicht von der Wahl der Winkelfunktion ab. Zwei stetige Winkelfunktionen derselben Kurve unterscheiden sich nämlich um eine stetige Funktion, deren Werte ganze Vielfache von $2\pi$ sind, und eine solche Funktion ist auf einem Intervall konstant.</p>
+<p class="bemerkung" data-name="Vorausgesetzt">Der Beweis benutzt zwei Tatsachen über Kurven in der Ebene ohne den Nullpunkt. Erstens gibt es zu jeder stetigen Abbildung $\gamma\colon [0, 2\pi] \to \mathbb{C} \setminus \{0\}$ eine stetige Funktion $\theta\colon [0, 2\pi] \to \mathbb{R}$ mit $\gamma(t) = |\gamma(t)|\,e^{i\theta(t)}$. Zweitens ändert eine stetige Verformung die Umlaufzahl nicht. Ist $H\colon [0, 1] \times [0, 2\pi] \to \mathbb{C} \setminus \{0\}$ stetig mit $H(s, 0) = H(s, 2\pi)$ für alle $s$, so haben die geschlossenen Kurven $t \mapsto H(0, t)$ und $t \mapsto H(1, t)$ dieselbe Umlaufzahl.</p>
+</section>
+
+<section class="idee">
+<p>Ist $p(0)=0$, haben wir schon eine Nullstelle. Andernfalls bildet das Polynom einen sehr kleinen Kreis um den Ursprung auf eine geschlossene Kurve in der Nähe von $p(0)$ ab. Sie umläuft den Nullpunkt nicht. Für sehr grosse Radien verhält sich die Bildkurve wie die von $a_n z^n$ und umläuft den Nullpunkt $n$-mal. Die Umlaufzahl kann sich beim Vergrössern des Kreises nur ändern, wenn die Kurve durch den Nullpunkt geht. In diesem Augenblick liegt eine Nullstelle auf dem Kreis.</p>
+</section>
+
+<section class="schritt" data-legende="Der Kreis wächst und schrumpft. Trifft er eine Nullstelle, geht die Bildkurve durch den Nullpunkt. In diesem Augenblick ist ihre Umlaufzahl $U$ nicht definiert.">
+<h3>Eine Schar von Kurven</h3>
+<p>Division durch $a_n$ ändert die Nullstellen nicht. Es genügt deshalb, Polynome der Form
+$$p(z) = z^n + a_{n-1} z^{n-1} + \dots + a_1 z + a_0$$
+mit $n \ge 1$ zu betrachten. Der Beweis ist indirekt. Angenommen, $p$ hat keine Nullstelle.</p>
+<p>Für jeden Radius $r \ge 0$ ist dann
+$$\gamma_r(t) = p\big(r e^{it}\big), \qquad 0 \le t \le 2\pi,$$
+eine geschlossene Kurve, die den Nullpunkt nicht trifft. Seien $r_0 \lt r_1$ zwei Radien. Die Abbildung
+$$H(s, t) = p\big((r_0 + s\,(r_1 - r_0))\,e^{it}\big)$$
+ist stetig, weil Polynome stetig sind. Sie nimmt nach Annahme den Wert null nicht an, und es gilt $H(s, 0) = H(s, 2\pi)$. Sie verformt $\gamma_{r_0}$ in $\gamma_{r_1}$. Nach der zweiten vorausgesetzten Tatsache haben beide Kurven dieselbe Umlaufzahl. Die Umlaufzahl $U(\gamma_r)$ ist also für alle $r \ge 0$ dieselbe.</p>
+</section>
+
+<section class="schritt" data-legende="Falls $p(0)\ne 0$, bleibt die Bildkurve für hinreichend kleine Radien nahe bei $p(0)$. Der Winkel kehrt zu seinem Anfangswert zurück.">
+<h3>Kleiner Radius</h3>
+<p>Für $r = 0$ ist $\gamma_0(t) = p(0) = a_0$ für alle $t$. Die Kurve besteht aus einem einzigen Punkt, und dieser ist nach Annahme nicht der Nullpunkt. Als Winkelfunktion kann eine Konstante gewählt werden. Also ist $U(\gamma_0) = 0$, und nach Schritt 1 gilt
+$$U(\gamma_r) = 0 \quad \text{für alle } r \ge 0.$$</p>
+</section>
+
+<section class="schritt" data-legende="Beim Radius $R$ läuft die Bildkurve $n$-mal um den Nullpunkt. Im unteren Feld steigt der Winkel um $2\pi n$.">
+<h3>Grosser Radius</h3>
+<p>Sei
+$$R = 1 + |a_0| + |a_1| + \dots + |a_{n-1}|.$$
+Für jedes $z$ mit $|z| = r \ge R$ ist $r \ge 1$ und deshalb $r^k \le r^{n-1}$ für alle $k \le n - 1$. Mit der Dreiecksungleichung folgt
+$$|p(z) - z^n| \le \sum_{k=0}^{n-1} |a_k|\, r^k \le (R - 1)\, r^{n-1} \lt r \cdot r^{n-1} = |z^n|.$$
+Auf jedem Kreis vom Radius $r \ge R$ weicht $p(z)$ von $z^n$ also um weniger ab, als $z^n$ vom Nullpunkt entfernt ist.</p>
+</section>
+
+<section class="schritt" data-legende="Blau läuft $z^n$ auf seinem Kreis. Die rote Leine führt zu $p(z)$ und ist kürzer als der Abstand von $z^n$ zum Nullpunkt.">
+<h3>Der Hund an der Leine</h3>
+<p>Sei $r \ge R$ fest und $z = r e^{it}$. Die Abbildung
+$$H(s, t) = z^n + s\,\big(p(z) - z^n\big), \qquad 0 \le s \le 1,$$
+ist stetig und erfüllt $H(s, 0) = H(s, 2\pi)$. Nach Schritt 3 gilt
+$$|H(s, t)| \ge |z^n| - s\,|p(z) - z^n| \ge |z^n| - |p(z) - z^n| \gt 0.$$
+Sie trifft den Nullpunkt also nicht und verformt die Kurve $t \mapsto r^n e^{int}$ in die Kurve $\gamma_r$. Beide haben nach der zweiten vorausgesetzten Tatsache dieselbe Umlaufzahl.</p>
+<p>Für die Kurve $t \mapsto r^n e^{int}$ ist $\theta(t) = nt$ eine stetige Winkelfunktion. Ihre Umlaufzahl ist $(2\pi n - 0)/(2\pi) = n$. Also gilt
+$$U(\gamma_r) = n \quad \text{für alle } r \ge R.$$</p>
+<p>Das Bild dazu ist ein Spaziergang um einen Baum. Ein Mensch geht am Ort $z^n$ auf einem Kreis $n$-mal um den Baum im Nullpunkt. Sein Hund läuft am Ort $p(z)$ an einer Leine, die stets kürzer ist als der Abstand des Menschen zum Baum. Der Hund kann den Baum nicht auf der anderen Seite umgehen und umrundet ihn deshalb genauso oft.</p>
+</section>
+
+<section class="schritt" data-legende="Die Umlaufzahl zählt die Nullstellen im Inneren mit ihrer Vielfachheit, solange keine auf dem Kreis liegt. Liegen mehrere gleich weit vom Ursprung entfernt, passiert der Kreis sie gleichzeitig.">
+<h3>Der Widerspruch</h3>
+<p>Nach Schritt 2 ist $U(\gamma_r) = 0$ für alle $r$. Nach Schritt 4 ist $U(\gamma_r) = n$ für $r \ge R$. Wegen $n \ge 1$ ist das ein Widerspruch. Die Annahme war also falsch, und $p$ hat eine Nullstelle.</p>
+<p>Schritt 3 sagt auch, wo die Nullstellen liegen. Für $|z| \ge R$ ist $|p(z)| \ge |z^n| - |p(z) - z^n| \gt 0$. Alle Nullstellen von $p$ liegen deshalb in der Kreisscheibe $|z| \lt R$.</p>
+</section>
+
+<section class="nachsatz">
+<p>Das Bild zeigt mehr, als der Beweis braucht. Liegt keine Nullstelle auf dem Kreis, ist die Umlaufzahl von $\gamma_r$ die Anzahl der Nullstellen im Inneren des Kreises, mit Vielfachheit gezählt. Das ist das Argumentprinzip der Funktionentheorie. Der Beweis benutzt davon nur die beiden Enden, den Radius null und die Radien ab $R$.</p>
+<p>Aus dem Satz folgt, dass jedes Polynom vom Grad $n$ in $n$ Linearfaktoren zerfällt. Ist $z_0$ eine Nullstelle, so liefert die Polynomdivision $p(z) = (z - z_0)\,q(z)$ mit einem Polynom $q$ vom Grad $n - 1$, und auf $q$ lässt sich der Satz erneut anwenden.</p>
+<p>Der Satz trägt die Algebra im Namen, sein Beweis kommt aber nicht ohne Analysis aus. Hier steckt sie in den beiden vorausgesetzten Eigenschaften der Umlaufzahl. Gauss legte 1799 in seiner Dissertation einen Beweis vor und gab später drei weitere.</p>
+</section>
+
+</article>
+
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/kapitel.js"></script>
+<script src="../assets/buch.js"></script>
+<script>
+Buch.buehne(function (B) {
+  var ctx = B.ctx, ZP = 2 * Math.PI, M = 1440, RMIN = 0.05;
+  var VORRAT = [[-0.9, 0.55], [0.75, 0.85], [0.35, -0.8], [-0.45, -0.35], [1.3, -0.15], [-1.25, -0.9]];
+  var wurzeln = [], Rgross = 1, maxW = 1;
+  var wr = new Float64Array(M + 1), wi = new Float64Array(M + 1), th = new Float64Array(M + 1);
+  var greif = null, hand = false, richtung = 1, blitz = 0, Ualt = null, geo = null;
+
+  function komma(x, n) { return x.toFixed(n).replace('.', ','); }
+
+  // Koeffizienten von p(z) = Produkt (z − w_j) und daraus R = 1 + Summe der |a_k| für k < n.
+  function rechne() {
+    var c = [[1, 0]];
+    wurzeln.forEach(function (w) {
+      var neu = [];
+      for (var k = 0; k <= c.length; k++) {
+        var a = k > 0 ? c[k - 1] : [0, 0], b = k < c.length ? c[k] : [0, 0];
+        neu.push([a[0] - (w[0] * b[0] - w[1] * b[1]), a[1] - (w[0] * b[1] + w[1] * b[0])]);
+      }
+      c = neu;
+    });
+    Rgross = 1; maxW = 0;
+    for (var k = 0; k < c.length - 1; k++) Rgross += Math.hypot(c[k][0], c[k][1]);
+    wurzeln.forEach(function (w) { maxW = Math.max(maxW, Math.hypot(w[0], w[1])); });
+  }
+  function setzeGrad(n) { wurzeln = VORRAT.slice(0, n).map(function (w) { return [w[0], w[1]]; }); rechne(); }
+
+  var regN = B.regler('Grad n', { min: 1, max: 6, wert: 4, bei: function (v) { setzeGrad(v); lr.wert = lr.ziel = Math.min(lr.wert, Math.log(Rgross)); } });
+  var lr = B.lauf(0, 2.4); // natürlicher Logarithmus des Radius
+  var regR = B.regler('Radius r', {
+    min: 0, max: 1000, wert: 0,
+    anzeige: function (v) { var r = Math.exp(Math.log(RMIN) + v / 1000 * (Math.log(Rgross) - Math.log(RMIN))); return komma(r, r < 10 ? 2 : 1); },
+    bei: function (v) { lr.wert = lr.ziel = Math.log(RMIN) + v / 1000 * (Math.log(Rgross) - Math.log(RMIN)); hand = true; }
+  });
+  setzeGrad(4);
+
+  B.bei({
+    runter: function (p) {
+      greif = null; if (!geo) return false;
+      for (var j = 0; j < wurzeln.length; j++) if (B.nah(p, geo.ZX(wurzeln[j][0]), geo.ZY(wurzeln[j][1]), 15)) greif = { wurzel: j };
+      if (!greif && Math.abs(Math.hypot(p.x - geo.zx, p.y - geo.zy) - geo.rpx) < 13 && p.x < geo.zx + geo.halb + 6) greif = { kreis: true };
+      return !!greif;
+    },
+    zieh: function (p) {
+      if (!greif || !geo) return;
+      if (greif.kreis) {
+        var r = B.klemm(Math.hypot(p.x - geo.zx, p.y - geo.zy) / geo.kz, RMIN, Rgross);
+        lr.wert = lr.ziel = Math.log(r); hand = true;
+      } else {
+        var x = (p.x - geo.zx) / geo.kz, y = -(p.y - geo.zy) / geo.kz, l = Math.hypot(x, y);
+        if (l > 2.2) { x *= 2.2 / l; y *= 2.2 / l; }
+        wurzeln[greif.wurzel] = [x, y]; rechne();
+        lr.wert = lr.ziel = Math.min(lr.wert, Math.log(Rgross));
+      }
+    },
+    hoch: function () { greif = null; },
+    beweg: function (p) {
+      if (!geo) return;
+      var c = '';
+      for (var j = 0; j < wurzeln.length; j++) if (B.nah(p, geo.ZX(wurzeln[j][0]), geo.ZY(wurzeln[j][1]), 15)) c = 'move';
+      if (!c && Math.abs(Math.hypot(p.x - geo.zx, p.y - geo.zy) - geo.rpx) < 13 && p.x < geo.zx + geo.halb + 6) c = 'grab';
+      B.cursor(c);
+    }
+  });
+
+  // Wert des Polynoms an der Stelle (zr, zi), abgelegt in aus[0], aus[1].
+  var aus = [0, 0];
+  function wert(zr, zi) {
+    var ar = 1, ai = 0;
+    for (var j = 0; j < wurzeln.length; j++) {
+      var dr = zr - wurzeln[j][0], di = zi - wurzeln[j][1], nr = ar * dr - ai * di;
+      ai = ar * di + ai * dr; ar = nr;
+    }
+    aus[0] = ar; aus[1] = ai;
+  }
+
+  return {
+    schritt: function (s) {
+      hand = false; richtung = 1;
+      if (s === 0) lr.ziel = 0;
+      else if (s === 2) lr.ziel = Math.log(RMIN);
+      else if (s === 3 || s === 4) lr.ziel = Math.log(Rgross);
+      else if (!B.bewegt) lr.ziel = 0;
+    },
+    zeichne: function () {
+      var s = B.schritt, n = wurzeln.length, lnMin = Math.log(RMIN), lnMax = Math.log(Rgross);
+
+      // In den Schritten 1 und 5 wandert der Radius selbständig, bis jemand eingreift.
+      if ((s === 1 || s === 5) && !hand && B.bewegt) {
+        var lo = Math.log(0.12), hi = Math.min(lnMax, Math.log(1.45 * maxW + 0.15));
+        if (lr.wert > hi + 0.01) lr.wert -= Math.min(lr.wert - hi, 2.4 * B.dt);
+        else {
+          lr.wert += richtung * 0.3 * B.dt;
+          if (lr.wert >= hi) { lr.wert = hi; richtung = -1; }
+          if (lr.wert <= lo) { lr.wert = lo; richtung = 1; }
+        }
+        lr.ziel = lr.wert;
+      }
+      lr.wert = B.klemm(lr.wert, lnMin, lnMax); lr.ziel = B.klemm(lr.ziel, lnMin, lnMax);
+      var r = Math.exp(lr.wert), marke = Math.round(1000 * (lr.wert - lnMin) / (lnMax - lnMin));
+      if (regR.wert !== marke) regR.wert = marke;
+
+      // Bildkurve, stetiger Winkel und Umlaufzahl.
+      var maxAbs = 0, k, t;
+      for (k = 0; k <= M; k++) {
+        t = ZP * k / M; wert(r * Math.cos(t), r * Math.sin(t));
+        wr[k] = aus[0]; wi[k] = aus[1];
+        var betrag = Math.hypot(aus[0], aus[1]); if (betrag > maxAbs) maxAbs = betrag;
+      }
+      th[0] = 0;
+      for (k = 0; k < M; k++) th[k + 1] = th[k] + Math.atan2(wr[k] * wi[k + 1] - wi[k] * wr[k + 1], wr[k] * wr[k + 1] + wi[k] * wi[k + 1]);
+      var innen = 0, aufRand = false;
+      wurzeln.forEach(function (w) {
+        var abstand = Math.hypot(w[0], w[1]) - r;
+        if (Math.abs(abstand) <= 1e-10) aufRand = true;
+        else if (abstand < 0) innen++;
+      });
+      // Sehr dicht bei einer Nullstelle kann zwischen zwei Stützstellen
+      // mehr als eine halbe Drehung liegen. Dann die Winkel der einzelnen
+      // Faktoren addieren. Nach Ausklammern von z bzw. -w liegt der
+      // Restfaktor in der rechten Halbebene und hat keinen Winkelsprung.
+      if (!aufRand && Math.round(th[M] / ZP) !== innen) {
+        for (k = 0; k <= M; k++) {
+          t = ZP * k / M;
+          var x = r * Math.cos(t), y = r * Math.sin(t);
+          th[k] = innen * t;
+          for (var j = 0; j < n; j++) {
+            var u = wurzeln[j][0], v = wurzeln[j][1], q = u*u + v*v;
+            var a = x*u + y*v, b = x*v - y*u;
+            th[k] += q < r*r ? Math.atan2(-b, r*r - a) : Math.atan2(b, q - a);
+          }
+        }
+        var erster = th[0];
+        for (k = 0; k <= M; k++) th[k] -= erster;
+      }
+      var U = aufRand ? null : Math.round(th[M] / ZP);
+      if (Ualt !== null && U !== Ualt) blitz = 1;
+      Ualt = U; blitz = B.bewegt ? Math.max(0, blitz - 1.8 * B.dt) : 0;
+
+      // ---- Aufteilung der Bühne ----
+      var kompakt = B.h < 330, kl = kompakt ? 11 : B.klemm(B.w / 48, 12, 14);
+      var streifenH = kompakt ? 62 : B.klemm(B.h * 0.25, 100, 190), luecke = kompakt ? 8 : 16;
+      var seite = Math.max(60, Math.min(B.h - streifenH - (kompakt ? 4 : 12), (B.w - luecke) / 2));
+      var x0 = (B.w - 2 * seite - luecke) / 2, halb = seite / 2 - 6;
+      var zx = x0 + seite / 2, zy = seite / 2, wx = x0 + seite + luecke + seite / 2, wy = seite / 2;
+      var vz = Math.max(1.75, 1.3 * maxW + 0.2, 1.22 * r), kz = halb / vz;
+      var kw = halb / (1.12 * maxAbs);
+      geo = { zx: zx, zy: zy, kz: kz, halb: halb, rpx: r * kz, ZX: function (x) { return zx + x * kz; }, ZY: function (y) { return zy - y * kz; } };
+      var tau = (0.7 * B.t) % ZP, kt = Math.round(tau / ZP * M);
+
+      function feld(cx, cy, titel) {
+        B.rechteck(cx - seite / 2 + 0.5, cy - seite / 2 + 0.5, seite - 1, seite - 1, { rand: 'tinte', breite: 1, deck: 0.28 });
+        B.linie(cx - halb, cy, cx + halb, cy, { farbe: 'blei', breite: 1 });
+        B.linie(cx, cy - halb, cx, cy + halb, { farbe: 'blei', breite: 1 });
+        B.text(titel, cx - seite / 2 + 6, cy - seite / 2 + 11, { anker: 'l', gr: kl, fett: 680 });
+      }
+
+      // ---- z-Ebene ----
+      feld(zx, zy, 'z-Ebene');
+      ctx.save(); ctx.beginPath(); ctx.rect(zx - seite / 2, zy - seite / 2, seite, seite); ctx.clip();
+      B.kreis(zx, zy, r * kz, { rand: 'blau', breite: 2.4 });
+      wurzeln.forEach(function (w, j) {
+        B.kreis(geo.ZX(w[0]), geo.ZY(w[1]), greif && greif.wurzel === j ? 7 : 5.5, { fuell: 'rot', rand: 'tinte', breite: 1.5 });
+      });
+      B.kreis(zx + r * kz * Math.cos(tau), zy - r * kz * Math.sin(tau), 5, { fuell: 'gelb', rand: 'tinte', breite: 1.5 });
+      ctx.restore();
+      B.text('r = ' + komma(r, r < 10 ? 2 : 1), zx - seite / 2 + 6, zy + seite / 2 - 10, { anker: 'l', gr: kl, fett: 620, farbe: 'blau' });
+      if (seite >= 196 || s === 3 || s === 4) {
+        B.text(s === 3 || s === 4 ? 'R = ' + komma(Rgross, Rgross < 10 ? 2 : 1) : innen + (innen === 1 ? ' Nullstelle' : ' Nullstellen') + ' im Kreis',
+          zx + seite / 2 - 6, zy + seite / 2 - 10, { anker: 'r', gr: kl, fett: 620, farbe: s === 3 || s === 4 ? 'tinte' : 'rot' });
+      }
+
+      // ---- w-Ebene ----
+      feld(wx, wy, 'w-Ebene');
+      ctx.save(); ctx.beginPath(); ctx.rect(wx - seite / 2, wy - seite / 2, seite, seite); ctx.clip();
+      var zn = Math.pow(r, n), leine = 0;
+      if (s === 4) {
+        B.kreis(wx, wy, zn * kw, { rand: 'blau', breite: 1.3 });
+        for (k = 0; k <= M; k += 4) {
+          t = ZP * k / M;
+          leine = Math.max(leine, Math.hypot(wr[k] - zn * Math.cos(n * t), wi[k] - zn * Math.sin(n * t)));
+        }
+      }
+      ctx.strokeStyle = B.F.tinte; ctx.lineWidth = 1.8; ctx.beginPath();
+      for (k = 0; k <= M; k++) { var px = wx + wr[k] * kw, py = wy - wi[k] * kw; if (k) ctx.lineTo(px, py); else ctx.moveTo(px, py); }
+      ctx.stroke();
+      if (blitz > 0) B.kreis(wx, wy, 6 + 26 * (1 - blitz), { rand: 'rot', breite: 3, deck: blitz });
+      B.kreis(wx, wy, 5, { fuell: 'rot', rand: 'tinte', breite: 1.5 });
+      var bx = wx + wr[kt] * kw, by = wy - wi[kt] * kw;
+      if (s === 4) {
+        var mx = wx + zn * kw * Math.cos(n * tau), my = wy - zn * kw * Math.sin(n * tau);
+        B.linie(wx, wy, mx, my, { farbe: 'blei', breite: 1.4, strich: [4, 4] });
+        B.linie(mx, my, bx, by, { farbe: 'rot', breite: 3 });
+        B.kreis(mx, my, 5, { fuell: 'blau', rand: 'tinte', breite: 1.5 });
+      }
+      B.kreis(bx, by, 5, { fuell: 'gelb', rand: 'tinte', breite: 1.5 });
+      ctx.restore();
+      // Beschriftungen auf Papierplatten, weil die Kurve bis in die Ecken des Felds reichen kann.
+      var randwert = 1.12 * maxAbs * (seite / 2) / halb;
+      B.marke('rand', (kompakt ? '|w| bis ' : 'Rand bei |w| = ') + komma(randwert, randwert < 10 ? 2 : 0), wx + seite / 2 - 4, wy - seite / 2 + 4, { text: true, anker: 'r', basis: 'o', gr: kl - 1, farbe: 'blei', platte: true });
+      if (s === 4) {
+        var anteil = leine / zn;
+        B.marke('leine', anteil < 1 ? (kompakt ? 'Leine ≤ ' : 'Leine höchstens ') + Math.max(1, Math.ceil(anteil * 100)) + ' % des Abstands' : 'Leine länger als der Abstand',
+          wx + seite / 2 - 4, wy + seite / 2 - 4, { text: true, anker: 'r', basis: 'u', gr: kl, farbe: 'rot', platte: true });
+      }
+
+      // ---- Winkel entlang des Kreises ----
+      var sy = seite + (kompakt ? 3 : 12), sh = B.h - sy, rechts = kompakt ? 80 : 108;
+      if (aufRand) {
+        B.text('Nullstelle auf dem Kreis', B.w / 2, sy + sh / 2 - 11, { gr: kl, farbe: 'rot' });
+        B.text('U ist nicht definiert', B.w / 2, sy + sh / 2 + 11, { gr: kl, farbe: 'blau' });
+        return;
+      }
+      var gx0 = x0 + 34, gx1 = x0 + 2 * seite + luecke - rechts, gy0 = sy + (kompakt ? 6 : 22), gy1 = B.h - (kompakt ? 5 : 10);
+      var tief = 0, hoch = ZP;
+      for (k = 0; k <= M; k += 4) { if (th[k] < tief) tief = th[k]; if (th[k] > hoch) hoch = th[k]; }
+      tief -= 0.6; hoch += 0.6;
+      function GX(v) { return gx0 + v / ZP * (gx1 - gx0); }
+      function GY(v) { return gy1 - (v - tief) / (hoch - tief) * (gy1 - gy0); }
+      if (!kompakt) B.text('Winkel von p(z) beim Lauf um den Kreis', gx0, sy + 8, { anker: 'l', gr: kl, fett: 680 });
+      for (var g = Math.ceil(tief / ZP); g * ZP <= hoch; g++) {
+        B.linie(gx0, GY(g * ZP), gx1, GY(g * ZP), { farbe: 'blei', breite: 1, strich: g === 0 ? [] : [3, 4] });
+        if (!kompakt || g === 0 || g === U) B.text(g === 0 ? '0' : g === 1 ? '2π' : g === -1 ? '−2π' : g + '·2π', gx0 - 6, GY(g * ZP), { anker: 'r', gr: kl - 1, fett: 560 });
+      }
+      ctx.strokeStyle = B.F.tinte; ctx.lineWidth = 1.8; ctx.beginPath();
+      for (k = 0; k <= M; k += 2) { if (k) ctx.lineTo(GX(ZP * k / M), GY(th[k])); else ctx.moveTo(GX(0), GY(th[0])); }
+      ctx.stroke();
+      // Gesamter Anstieg des Winkels: das ist 2π mal die Umlaufzahl.
+      if (U !== 0) B.linie(gx1 + 8, GY(0), gx1 + 8, GY(th[M]), { farbe: 'blau', breite: 5 });
+      B.kreis(GX(ZP), GY(th[M]), 4, { fuell: 'blau' });
+      B.kreis(GX(tau), GY(th[kt]), 5, { fuell: 'gelb', rand: 'tinte', breite: 1.5 });
+      B.marke('U', 'U = ' + U, gx1 + 20, (gy0 + gy1) / 2 - (kompakt ? 0 : 6), { anker: 'l', gr: kompakt ? 16 : 24, farbe: 'blau' });
+      if (!kompakt) B.text('Umlaufzahl', gx1 + 20, (gy0 + gy1) / 2 + 20, { anker: 'l', gr: kl, fett: 560, farbe: 'blau' });
+    }
+  };
+});
+</script>
+</body>
+</html>

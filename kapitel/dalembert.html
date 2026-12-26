@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die Lösungsformel von d’Alembert – Zwölf Stufen</title>
+<meta name="description" content="Jede Lösung der Wellengleichung auf der Geraden ist die Summe einer nach links und einer nach rechts laufenden Welle.">
+<link rel="icon" href="../assets/winkel.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/buch.css">
+</head>
+<body class="kapitel" data-kapitel="dalembert">
+<noscript>
+  <a href="../index.html#inhalt">Zwölf Stufen · Inhaltsverzeichnis</a>
+  <h1>Die Lösungsformel von d’Alembert</h1>
+  <p>Für das bewegte Bild und den Formelsatz ist JavaScript nötig. <a href="../index.html#entstehung">Zur Rolle der KI</a></p>
+</noscript>
+
+<article>
+
+<section class="satz" data-legende="Oben die Saite: die nach rechts laufende Welle blau, die nach links laufende rot, ihre Summe als dunkle Linie. Unten dieselbe Bewegung in der $x$-$t$-Ebene. Die weissen Punkte verändern die Anfangsform.">
+<p>Es sei $c \gt 0$. Eine Funktion $u \in C^2(\mathbb{R}^2)$ löst die Wellengleichung
+$$u_{tt} = c^2\,u_{xx}$$
+genau dann, wenn es Funktionen $F, G \in C^2(\mathbb{R})$ gibt mit
+$$u(x,t) = F(x - ct) + G(x + ct).$$</p>
+<p>Zu $f \in C^2(\mathbb{R})$ und $g \in C^1(\mathbb{R})$ gibt es genau eine Lösung $u \in C^2(\mathbb{R}^2)$ mit den Anfangswerten $u(x,0) = f(x)$ und $u_t(x,0) = g(x)$. Sie lautet
+$$\begin{aligned} u(x,t) = {} & \frac{f(x-ct) + f(x+ct)}{2}\\ & + \frac{1}{2c}\int_{x-ct}^{x+ct} g(s)\,ds. \end{aligned}$$</p>
+</section>
+
+<section class="idee">
+<p>In den schrägen Koordinaten $\xi = x - ct$ und $\eta = x + ct$ wird aus der Wellengleichung die Gleichung $v_{\xi\eta} = 0$. Diese lässt sich durch zweimaliges Integrieren vollständig lösen. Die beiden Integrationen liefern je eine frei wählbare Funktion einer Variablen. Die eine beschreibt eine Welle, die nach rechts läuft, die andere eine Welle, die nach links läuft.</p>
+</section>
+
+<section>
+<p class="bemerkung" data-name="Vorausgesetzt">Der Beweis benutzt die Kettenregel für Funktionen zweier Variablen und den Satz von Schwarz, nach dem $u_{xt} = u_{tx}$ für $u \in C^2$ gilt. Er benutzt den Hauptsatz der Differenzial- und Integralrechnung. Ausserdem ist eine differenzierbare Funktion auf $\mathbb{R}$, deren Ableitung überall verschwindet, konstant.</p>
+</section>
+
+<section class="schritt" data-legende="Beide Teilwellen behalten ihre Form und laufen mit der Geschwindigkeit $c$ auseinander. Im Bild ist $c = 1$.">
+<h3>Laufende Wellen lösen die Gleichung</h3>
+<p>Es seien $F, G \in C^2(\mathbb{R})$ und $u(x,t) = F(x-ct) + G(x+ct)$. Die Kettenregel liefert
+$$\begin{aligned} u_{xx} &= F''(x-ct) + G''(x+ct),\\ u_{tt} &= c^2 F''(x-ct) + c^2 G''(x+ct). \end{aligned}$$
+Also ist $u_{tt} = c^2 u_{xx}$. Der Graph von $x \mapsto F(x-ct)$ ist der um $ct$ nach rechts verschobene Graph von $F$. Entsprechend wandert $G$ mit der Geschwindigkeit $c$ nach links.</p>
+</section>
+
+<section class="schritt" data-legende="Die blauen Geraden sind die Linien, auf denen $\xi = x - ct$ konstant ist. Auf den roten ist $\eta = x + ct$ konstant.">
+<h3>Schräge Koordinaten</h3>
+<p>Es sei nun $u \in C^2(\mathbb{R}^2)$ eine beliebige Lösung. Die Zuordnung
+$$\xi = x - ct, \qquad \eta = x + ct$$
+ist ein Koordinatenwechsel der Ebene. Ihre Umkehrung ist
+$$x = \frac{\xi + \eta}{2}, \qquad t = \frac{\eta - \xi}{2c}.$$
+Die Funktion
+$$v(\xi, \eta) = u\!\left(\frac{\xi + \eta}{2},\, \frac{\eta - \xi}{2c}\right)$$
+gehört zu $C^2(\mathbb{R}^2)$. Die Kettenregel ergibt zuerst $v_\xi = \tfrac12 u_x - \tfrac{1}{2c} u_t$ und dann
+$$\begin{aligned} v_{\xi\eta} &= \tfrac12\left(\tfrac12 u_{xx} + \tfrac{1}{2c} u_{xt}\right) - \tfrac{1}{2c}\left(\tfrac12 u_{tx} + \tfrac{1}{2c} u_{tt}\right)\\ &= \tfrac14 u_{xx} - \tfrac{1}{4c^2} u_{tt}. \end{aligned}$$
+Die gemischten Ableitungen heben sich nach dem Satz von Schwarz auf. Es gilt also
+$$u_{tt} - c^2 u_{xx} = -4c^2\, v_{\xi\eta}.$$
+Die Funktion $u$ löst die Wellengleichung genau dann, wenn überall $v_{\xi\eta} = 0$ ist.</p>
+</section>
+
+<section class="schritt" data-legende="Entlang einer blauen Geraden ändert sich $F$ nicht, entlang einer roten $G$ nicht. Die kräftig gedruckten Geraden tragen die Welle.">
+<h3>Zweimal integrieren</h3>
+<p>Für festes $\xi$ hat die Funktion $\eta \mapsto v_\xi(\xi, \eta)$ die Ableitung $v_{\xi\eta} = 0$. Sie ist deshalb konstant, und es gilt $v_\xi(\xi, \eta) = v_\xi(\xi, 0) =: h(\xi)$. Die Funktion $h$ ist stetig differenzierbar, weil $v$ zu $C^2$ gehört. Es sei
+$$F(\xi) = \int_0^{\xi} h(\sigma)\,d\sigma.$$
+Dann ist $F \in C^2(\mathbb{R})$ mit $F' = h$ und $F(0) = 0$.</p>
+<p>Für festes $\eta$ hat $\xi \mapsto v(\xi, \eta) - F(\xi)$ die Ableitung $v_\xi - h = 0$ und ist ebenfalls konstant. Der Wert bei $\xi = 0$ ist $v(0, \eta) =: G(\eta)$. Auch $G$ gehört zu $C^2(\mathbb{R})$. Damit ist $v(\xi, \eta) = F(\xi) + G(\eta)$. In den alten Koordinaten heisst das
+$$u(x,t) = F(x - ct) + G(x + ct).$$
+Zusammen mit Schritt 1 ist der erste Teil des Satzes bewiesen.</p>
+</section>
+
+<section class="schritt" data-legende="Bei der Auswahl «Auslenkung» liegen beide Teilwellen zur Zeit $t = 0$ aufeinander. Die Auswahl «Anschlag» zeigt den Integralterm. Dabei ist die Saite am Anfang nicht ausgelenkt und erhält eine Anfangsgeschwindigkeit.">
+<h3>Anfangswerte einsetzen</h3>
+<p>Eine Lösung $u(x,t) = F(x-ct) + G(x+ct)$ hat die Anfangswerte $f$ und $g$ genau dann, wenn für alle $x$ die beiden Gleichungen
+$$\begin{aligned} F(x) + G(x) &= f(x),\\ -c\,F'(x) + c\,G'(x) &= g(x) \end{aligned}$$
+gelten. Integrieren der zweiten Gleichung von $0$ bis $x$ ergibt
+$$G(x) - F(x) = \frac{1}{c}\int_0^x g(s)\,ds + K$$
+mit der Konstanten $K = G(0) - F(0)$. Aus Summe und Differenz folgt
+$$\begin{aligned} F(x) &= \frac{f(x)}{2} - \frac{1}{2c}\int_0^x g(s)\,ds - \frac{K}{2},\\ G(x) &= \frac{f(x)}{2} + \frac{1}{2c}\int_0^x g(s)\,ds + \frac{K}{2}. \end{aligned}$$
+In $u(x,t) = F(x-ct) + G(x+ct)$ hebt sich $K$ auf, und die beiden Integrale setzen sich zu einem Integral von $x - ct$ bis $x + ct$ zusammen. Das ist die Formel des Satzes. Jede Lösung mit den Anfangswerten $f$ und $g$ hat also diese Gestalt, und die Lösung ist eindeutig.</p>
+<p>Umgekehrt sind die beiden so definierten Funktionen $F$ und $G$ für $f \in C^2$ und $g \in C^1$ zweimal stetig differenzierbar. Nach Schritt 1 löst $u$ die Wellengleichung. Einsetzen von $t = 0$ zeigt $u(x,0) = F(x) + G(x) = f(x)$ und $u_t(x,0) = -cF'(x) + cG'(x) = g(x)$. Die Lösung existiert.</p>
+</section>
+
+<section class="schritt" data-legende="Der weisse Punkt in der $x$-$t$-Ebene lässt sich verschieben. Sein Wert hängt nur von den Anfangsdaten im gelben Abschnitt der $x$-Achse ab.">
+<h3>Was einen Punkt beeinflusst</h3>
+<p>Die Formel zeigt, welche Anfangsdaten den Wert $u(x,t)$ bestimmen. Von $f$ gehen nur die beiden Werte bei $x - ct$ und $x + ct$ ein. Von $g$ gehen die Werte im Intervall zwischen diesen Stellen ein. Dieses Intervall heisst Abhängigkeitsgebiet des Punktes $(x,t)$. Es wird von den beiden Geraden $\xi = $ konstant und $\eta = $ konstant durch den Punkt aus der $x$-Achse ausgeschnitten.</p>
+<p>Verschwinden $f$ und $g$ ausserhalb eines Intervalls $[a, b]$, so ist $u(x,t) = 0$ für $x \gt b + c\,|t|$ und für $x \lt a - c\,|t|$. In diesen Fällen liegt das Abhängigkeitsgebiet ganz ausserhalb von $[a,b]$. Eine Störung breitet sich demnach höchstens mit der Geschwindigkeit $c$ aus.</p>
+</section>
+
+<section class="nachsatz">
+<p>Jean le Rond d’Alembert fand die Lösung 1747 bei der Untersuchung der schwingenden Saite. Die Geraden, auf denen $\xi$ oder $\eta$ konstant ist, heissen Charakteristiken der Gleichung.</p>
+<p>Die gezupfte Saite im Bild hat Knicke und ist deshalb nicht zweimal differenzierbar. Der Satz gilt für sie nicht. Die Formel liefert trotzdem eine Funktion, und das Bild zeigt diese. In welchem Sinn sie die Gleichung löst, klärt erst der Begriff der schwachen Lösung.</p>
+<p>Der Satz behandelt die unendlich lange Saite. Eine Saite mit festen Enden wirft die laufenden Wellen an den Enden zurück. In der Ebene und im Raum hat die Wellengleichung andere Lösungsformeln, und die Lösung zerfällt dort nicht mehr in zwei formtreue Teile.</p>
+</section>
+
+</article>
+
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/kapitel.js"></script>
+<script src="../assets/buch.js"></script>
+<script>
+Buch.buehne(function (B) {
+  var ctx = B.ctx, XR = 6, TMAX = 5, C = 1, WURZELPI = 1.7724539;
+  var FORMEN = {
+    glocke: { art: 'gauss', w: 0.85, punkte: [{ x: 0, h: 1 }] },
+    buckel: { art: 'gauss', w: 0.7, punkte: [{ x: -1.5, h: 0.95 }, { x: 1.3, h: -0.6 }] },
+    zupfen: { art: 'dreieck', w: 1.8, punkte: [{ x: 0, h: 1 }] }
+  };
+  function kopie(f) { return { art: f.art, w: f.w, punkte: f.punkte.map(function (p) { return { x: p.x, h: p.h }; }) }; }
+  var form = kopie(FORMEN.glocke), modus = 'auslenkung';
+  var laeuft = true, zeit = B.bewegt ? 0 : 1.6, halt = 0, greif = -1, greifP = false;
+  var P = { x: 1.2, t: 2.6 };
+
+  function erf(x) {
+    var v = x < 0 ? -1 : 1; x = Math.abs(x);
+    var t = 1 / (1 + 0.3275911 * x);
+    return v * (1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x));
+  }
+  function phi(s) { return form.art === 'gauss' ? Math.exp(-s * s) : Math.max(0, 1 - Math.abs(s)); }
+  // Stammfunktion von phi mit Wert 0 bei minus unendlich.
+  function Phi(s) {
+    if (form.art === 'gauss') return WURZELPI / 2 * (1 + erf(s));
+    if (s <= -1) return 0; if (s >= 1) return 1;
+    return s < 0 ? (s + 1) * (s + 1) / 2 : 1 - (1 - s) * (1 - s) / 2;
+  }
+  // Anfangsprofil: f im Modus Auslenkung, g im Modus Anschlag.
+  function profil(y) { var s = 0; form.punkte.forEach(function (p) { s += p.h * phi((y - p.x) / form.w); }); return s; }
+  function stamm(y) { var s = 0; form.punkte.forEach(function (p) { s += p.h * form.w * Phi((y - p.x) / form.w); }); return s; }
+  function masse() { var s = 0; form.punkte.forEach(function (p) { s += p.h * form.w * (form.art === 'gauss' ? WURZELPI : 1); }); return s; }
+  var M = 0;
+  // Die beiden Teilwellen. Im Modus Anschlag ist die Konstante K so gewählt, dass beide Teile gleich weit von null entfernt bleiben.
+  function Fc(xi) { return modus === 'auslenkung' ? profil(xi) / 2 : -(stamm(xi) - M / 2) / (2 * C); }
+  function Gc(eta) { return modus === 'auslenkung' ? profil(eta) / 2 : (stamm(eta) - M / 2) / (2 * C); }
+  function komma(v, st) { return v.toFixed(st).replace('.', ',').replace('-', '−'); }
+  function tex(v, st) { return v.toFixed(st).replace('.', '{,}'); }
+
+  B.wahl('', [['glocke', 'Glocke'], ['buckel', 'Zwei Buckel'], ['zupfen', 'Zupfen']], 'glocke', function (v) { form = kopie(FORMEN[v]); });
+  B.wahl('', [['auslenkung', 'Auslenkung'], ['anschlag', 'Anschlag']], 'auslenkung', function (v) { modus = v; if (B.schritt !== 5 && B.bewegt) zeit = 0; });
+  var kLauf = B.knopf('Anhalten', function () { setzeLauf(!laeuft); });
+  var rZeit = B.regler('t', { min: 0, max: TMAX, schritt: 0.05, wert: zeit, anzeige: function (v) { return komma(v, 2); }, bei: function (v) { zeit = v; setzeLauf(false); if (B.schritt === 5) P.t = Math.max(0.3, v); } });
+  function setzeLauf(an) { laeuft = an; kLauf.text(an ? 'Anhalten' : 'Laufen lassen'); }
+
+  var WS = null, WD = null; // Koordinaten der Saite und der x-t-Ebene, in jedem Bild neu
+  var gitter = B.lauf(0, 2), kegel = B.lauf(0, 2.5);
+
+  B.bei({
+    runter: function (p) {
+      if (!WS) return false;
+      greif = -1; greifP = false;
+      if (B.schritt === 5 && B.nah(p, WD.X(P.x), WD.Y(P.t), 24)) { greifP = true; return true; }
+      form.punkte.forEach(function (q, i) { if (B.nah(p, WS.X(q.x), WS.Y(profil(q.x)), 22)) greif = i; });
+      return greif >= 0;
+    },
+    zieh: function (p) {
+      if (greifP) {
+        var w = WD.inv(p.x, p.y);
+        P.x = B.klemm(w[0], -XR + 0.3, XR - 0.3); P.t = B.klemm(w[1], 0.3, TMAX - 0.1); zeit = P.t;
+        return;
+      }
+      var v = WS.inv(p.x, p.y), q = form.punkte[greif], andere = profil(q.x) - q.h;
+      q.x = B.klemm(v[0], -4.2, 4.2); q.h = B.klemm(v[1] - andere, -0.75, 1.15);
+    },
+    hoch: function () { greif = -1; greifP = false; },
+    beweg: function (p) {
+      if (!WS) return;
+      var nahe = B.schritt === 5 && B.nah(p, WD.X(P.x), WD.Y(P.t), 24);
+      form.punkte.forEach(function (q) { if (B.nah(p, WS.X(q.x), WS.Y(profil(q.x)), 22)) nahe = true; });
+      B.cursor(nahe ? 'move' : '');
+    }
+  });
+
+  // Fläche zwischen einer Kurve und der Nulllinie der Saite.
+  function flaeche(fn, farbe, deck) {
+    var pk = [[WS.x0, WS.Y(0)]];
+    for (var px = WS.x0; px <= WS.x1 + 0.5; px += 2) pk.push([px, WS.Y(fn(WS.inv(px, 0)[0]))]);
+    pk.push([WS.x1, WS.Y(0)]);
+    B.pfad(pk, { fuell: farbe, deck: deck });
+  }
+  function kurve(fn, o) {
+    var pk = [];
+    for (var px = WS.x0; px <= WS.x1 + 0.5; px += 2) pk.push([px, WS.Y(fn(WS.inv(px, 0)[0]))]);
+    B.pfad(pk, o);
+  }
+
+  return {
+    schritt: function (s, vorher) {
+      if (s === 5) { setzeLauf(false); zeit = P.t; }
+      else if (vorher === 5) setzeLauf(true);
+      if (s === 4 && B.bewegt) { zeit = 0; halt = 0; setzeLauf(true); }
+    },
+    zeichne: function () {
+      var s = B.schritt;
+      M = masse();
+      if (laeuft && s !== 5 && greif < 0) {
+        if (zeit >= TMAX) { halt += B.dt; if (halt > 0.9) { zeit = 0; halt = 0; } }
+        else zeit = Math.min(TMAX, zeit + 0.85 * B.dt);
+      }
+      if (Math.abs(rZeit.wert - zeit) > 0.024) rZeit.wert = Math.round(zeit * 20) / 20;
+      gitter.ziel = s === 2 ? 1 : 0; kegel.ziel = s === 5 ? 1 : 0;
+
+      var rand = B.w < 480 ? 12 : 26, fuss = 38, hoehe = B.h - fuss;
+      var oben = { x: 0, y: 0, w: B.w, h: Math.round(hoehe * 0.42) }, unten = { x: 0, y: oben.h, w: B.w, h: hoehe - oben.h };
+      WS = B.welt({ x: [-XR, XR], y: [-0.85, 1.25], frei: true, bereich: oben, links: rand, rechts: rand, oben: 8, unten: 4 });
+      WD = B.welt({ x: [-XR, XR], y: [0, TMAX], frei: true, bereich: unten, links: rand, rechts: rand, oben: 12, unten: 20 });
+      var ct = C * zeit, a = P.x - C * P.t, b = P.x + C * P.t;
+
+      // ---- x-t-Ebene: Charakteristiken, kräftig gedruckt, wo das Anfangsprofil gross ist ----
+      var norm = 0.001, i;
+      for (i = 0; i <= 160; i++) norm = Math.max(norm, Math.abs(profil(-XR - 1 + i * (2 * XR + 2) / 160)));
+      var d = B.w > 560 ? 0.125 : 0.25, grund = 0.07 + 0.2 * gitter.wert;
+      ctx.save();
+      ctx.beginPath(); ctx.rect(WD.x0, WD.y0, WD.x1 - WD.x0, WD.y1 - WD.y0); ctx.clip();
+      B.ueberdruck(function () {
+        if (kegel.wert > 0.01) B.pfad([[WD.X(P.x), WD.Y(P.t)], [WD.X(a), WD.Y(0)], [WD.X(b), WD.Y(0)]], { fuell: 'gelb', deck: 0.55 * kegel.wert });
+        for (var xi = -XR - C * TMAX; xi <= XR; xi += d) {
+          var gw = Math.min(1, Math.abs(profil(xi)) / norm);
+          B.linie(WD.X(xi), WD.Y(0), WD.X(xi + C * TMAX), WD.Y(TMAX), { farbe: 'blau', breite: 1.3, deck: grund + (0.95 - grund) * Math.pow(gw, 0.8) });
+        }
+        for (var eta = -XR; eta <= XR + C * TMAX; eta += d) {
+          var gv = Math.min(1, Math.abs(profil(eta)) / norm);
+          B.linie(WD.X(eta), WD.Y(0), WD.X(eta - C * TMAX), WD.Y(TMAX), { farbe: 'rot', breite: 1.3, deck: grund + (0.95 - grund) * Math.pow(gv, 0.8) });
+        }
+      });
+      if (kegel.wert > 0.01) {
+        B.linie(WD.X(a), WD.Y(0), WD.X(P.x), WD.Y(P.t), { farbe: 'blau', breite: 2.8, deck: kegel.wert });
+        B.linie(WD.X(b), WD.Y(0), WD.X(P.x), WD.Y(P.t), { farbe: 'rot', breite: 2.8, deck: kegel.wert });
+      }
+      ctx.restore();
+      B.linie(WD.x0, WD.Y(0), WD.x1, WD.Y(0), { breite: 1.6 });
+      B.linie(WD.x0, WD.Y(0), WD.x0, WD.y0, { breite: 1.2 });
+      B.text('x', WD.x1 - 2, WD.Y(0) + 11, { anker: 'r', gr: 13, kursiv: true, schrift: 'text', fett: 500 });
+      B.text('t', WD.x0 + 7, WD.y0 + 6, { anker: 'l', gr: 13, kursiv: true, schrift: 'text', fett: 500 });
+      // Zeitlinie
+      var yz = WD.Y(zeit);
+      B.linie(WD.x0, yz, WD.x1, yz, { breite: 1.6 });
+      B.text('t = ' + komma(zeit, 2), WD.x1 - 2, yz - 9 < WD.y0 + 6 ? yz + 11 : yz - 9, { anker: 'r', gr: 12, fett: 650 });
+
+      if (gitter.wert > 0.01 && WD.y1 - WD.y0 > 90) {
+        var th = TMAX * 0.74;
+        B.marke('xi', '\\xi = x - ct', WD.X(-2.2 + C * th), WD.Y(th), { farbe: 'blau', gr: 15, platte: true, deck: gitter.wert });
+        B.marke('eta', '\\eta = x + ct', WD.X(2.2 - C * th), WD.Y(th), { farbe: 'rot', gr: 15, platte: true, deck: gitter.wert });
+      }
+      // Schritt 3: Punkte, die mit der Welle auf ihrer Charakteristik wandern.
+      if (s === 3 || s === 1) {
+        var q0 = form.punkte[0];
+        if (q0.x + ct < XR) B.kreis(WD.X(q0.x + ct), yz, 5, { fuell: 'blau', rand: 'tinte', breite: 1.5 });
+        if (q0.x - ct > -XR) B.kreis(WD.X(q0.x - ct), yz, 5, { fuell: 'rot', rand: 'tinte', breite: 1.5 });
+      }
+
+      // ---- Saite ----
+      var y0 = WS.Y(0);
+      B.linie(WS.x0, y0, WS.x1, y0, { farbe: 'blei', breite: 1 });
+      var rechts = function (x) { return Fc(x - ct); }, links = function (x) { return Gc(x + ct); };
+      if (s === 5) {
+        // Anfangsdaten, die in den Punkt eingehen.
+        if (modus === 'anschlag') {
+          var pk = [[WS.X(a), y0]];
+          for (var xx = a; xx < b; xx += 0.04) pk.push([WS.X(xx), WS.Y(profil(xx))]);
+          pk.push([WS.X(b), WS.Y(profil(b))]); pk.push([WS.X(b), y0]);
+          ctx.save(); ctx.beginPath(); ctx.rect(WS.x0, oben.y, WS.x1 - WS.x0, oben.h); ctx.clip();
+          B.ueberdruck(function () { B.pfad(pk, { fuell: 'gelb', deck: 0.75 }); });
+          ctx.restore();
+        }
+        B.linie(Math.max(WS.x0, WS.X(a)), y0, Math.min(WS.x1, WS.X(b)), y0, { farbe: 'gelb', breite: 5 });
+      } else {
+        B.ueberdruck(function () { flaeche(rechts, 'blau', 0.55); flaeche(links, 'rot', 0.55); });
+      }
+      kurve(profil, { farbe: 'blei', breite: 1.3, strich: [5, 5] });
+      kurve(function (x) { return rechts(x) + links(x); }, { farbe: 'tinte', breite: 2.6 });
+
+      // Namen der Teilwellen unter der Nulllinie.
+      if (s !== 5 && B.w > 330) {
+        var p0 = form.punkte[0], xr = WS.X(p0.x + ct), xl = WS.X(p0.x - ct), yn = y0 + 15;
+        var aufFlaeche = modus === 'anschlag';
+        if (xr < WS.x1 - 70) B.marke('nF', 'F(x-ct)', xr + 4, yn, { farbe: 'blau', gr: 14, anker: 'l', platte: aufFlaeche });
+        if (xl > WS.x0 + 70) B.marke('nG', 'G(x+ct)', xl - 4, yn, { farbe: 'rot', gr: 14, anker: 'r', platte: aufFlaeche });
+      }
+      // Griffe am Anfangsprofil.
+      form.punkte.forEach(function (q, j) {
+        B.kreis(WS.X(q.x), WS.Y(profil(q.x)), greif === j ? 8 : 6, { fuell: 'weiss', rand: 'tinte', breite: 2 });
+      });
+      if (B.w > 420) B.text(modus === 'auslenkung' ? 'Anfangsform f' : 'Anfangsgeschwindigkeit g', WS.x0 + 2, oben.y + 12, { anker: 'l', gr: 12, farbe: 'blei', fett: 620 });
+
+      // Der verschiebbare Punkt und sein Wert.
+      var uP = Fc(P.x - C * P.t) + Gc(P.x + C * P.t);
+      if (kegel.wert > 0.01) {
+        if (modus === 'auslenkung') {
+          if (a > -XR) { B.kreis(WD.X(a), WD.Y(0), 5, { fuell: 'blau', rand: 'tinte', breite: 1.5 }); B.kreis(WS.X(a), WS.Y(profil(a)), 5, { fuell: 'blau', rand: 'tinte', breite: 1.5 }); }
+          if (b < XR) { B.kreis(WD.X(b), WD.Y(0), 5, { fuell: 'rot', rand: 'tinte', breite: 1.5 }); B.kreis(WS.X(b), WS.Y(profil(b)), 5, { fuell: 'rot', rand: 'tinte', breite: 1.5 }); }
+        }
+        B.kreis(WS.X(P.x), WS.Y(uP), 6, { fuell: 'gelb', rand: 'tinte', breite: 2 });
+        B.kreis(WD.X(P.x), WD.Y(P.t), greifP ? 9 : 7, { fuell: 'weiss', rand: 'tinte', breite: 2 });
+      }
+
+      // ---- Formelzeile ----
+      var blau = '\\textcolor{' + B.F.blau + '}', rot = '\\textcolor{' + B.F.rot + '}', zeile;
+      if (s <= 1) zeile = 'u(x,t) = ' + blau + '{F(x-ct)} + ' + rot + '{G(x+ct)}';
+      else if (s === 2) zeile = 'u_{tt} - c^2 u_{xx} = -4c^2\\, v_{\\xi\\eta}';
+      else if (s === 3) zeile = 'v(\\xi,\\eta) = ' + blau + '{F(\\xi)} + ' + rot + '{G(\\eta)}';
+      else if (s === 4) zeile = modus === 'auslenkung' ? 'u(x,t) = \\tfrac12 f(x-ct) + \\tfrac12 f(x+ct)' : 'u(x,t) = \\tfrac{1}{2c}\\int_{x-ct}^{x+ct} g(s)\\,ds';
+      else zeile = modus === 'auslenkung'
+        ? 'u = \\tfrac12 f(' + tex(a, 1) + ') + \\tfrac12 f(' + tex(b, 1) + ') = ' + tex(uP, 2)
+        : 'u = \\tfrac{1}{2c}\\int_{' + tex(a, 1) + '}^{' + tex(b, 1) + '} g(s)\\,ds = ' + tex(uP, 2);
+      // Zeilen mit Bruch oder Integral sind im Textsatz klein und werden etwas grösser gesetzt.
+      B.marke('zeile', zeile, B.w / 2, B.h - fuss / 2, { gr: B.klemm(B.w / 26, 13, 18) * (s >= 4 ? 1.2 : 1) });
+    }
+  };
+});
+</script>
+</body>
+</html>

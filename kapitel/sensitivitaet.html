@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Der Sensitivitätssatz von Huang – Zwölf Stufen</title>
+<meta name="description" content="Mit Vorzeichen auf den Kanten wird das Quadrat der Würfelmatrix zum n-fachen der Einheitsmatrix. Daraus folgt eine Ecke mit vielen Nachbarn.">
+<link rel="icon" href="../assets/winkel.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/buch.css">
+</head>
+<body class="kapitel" data-kapitel="sensitivitaet">
+<noscript>
+  <a href="../index.html#inhalt">Zwölf Stufen · Inhaltsverzeichnis</a>
+  <h1>Der Sensitivitätssatz von Huang</h1>
+  <p>Für das bewegte Bild und den Formelsatz ist JavaScript nötig. <a href="../index.html#entstehung">Zur Rolle der KI</a></p>
+</noscript>
+
+<article>
+
+<section class="satz" data-name="Satz von Huang" data-legende="Der Würfelgraph $Q_n$ und eine Menge $U$ von Ecken (dunkel). Die Ecke mit den meisten Nachbarn in $U$ ist gelb unterlegt. Ecken lassen sich an- und abwählen.">
+<p>Sei $n \ge 1$ und $U$ eine Menge von mehr als $2^{n-1}$ Ecken des Würfelgraphen $Q_n$. Dann gibt es in $U$ eine Ecke, die mindestens $\sqrt{n}$ Nachbarn in $U$ hat.</p>
+</section>
+
+<section>
+<p class="definition">Die Ecken des Würfelgraphen $Q_n$ sind die $2^n$ Wörter der Länge $n$ aus den Buchstaben $0$ und $1$. Zwei Ecken sind benachbart, wenn sich ihre Wörter an genau einer Stelle unterscheiden. Jede Ecke hat $n$ Nachbarn.</p>
+</section>
+
+<section class="idee">
+<p>Die Kanten des Würfels erhalten Vorzeichen, sodass das Quadrat der zugehörigen Matrix ein Vielfaches der Einheitsmatrix ist. Diese Matrix hat nur die Eigenwerte $\sqrt{n}$ und $-\sqrt{n}$, und beide Eigenräume haben die halbe Dimension. Eine Menge von mehr als der Hälfte aller Ecken ist so gross, dass ein Eigenvektor zu $\sqrt{n}$ ganz auf ihr Platz findet. An seiner betragsgrössten Koordinate lässt sich die Zahl der Nachbarn ablesen.</p>
+</section>
+
+<section>
+<div class="bemerkung" data-name="Vorausgesetzt">
+<p>Der Beweis benutzt zwei Ergebnisse der linearen Algebra ohne Beweis.</p>
+<ul>
+<li>Dimensionsformel. Für Unterräume $V$ und $W$ von $\mathbb{R}^N$ gilt
+$$\dim(V + W) + \dim(V \cap W) = \dim V + \dim W.$$</li>
+<li>Die Spur einer quadratischen Matrix ist die Summe ihrer Diagonaleinträge. Sie ändert sich bei einem Basiswechsel nicht.</li>
+</ul>
+</div>
+</section>
+
+<section class="schritt" data-legende="Der Würfel wird kopiert. In der Kopie wechseln alle Vorzeichen, und neue Kanten mit $+1$ verbinden jede Ecke mit ihrer Kopie. Blau steht für $+1$, rot für $-1$.">
+<h3>Vorzeichen auf den Kanten</h3>
+<p>Die Ecken von $Q_n$ werden so angeordnet, dass zuerst alle Wörter mit erstem Buchstaben $0$ kommen und danach alle mit erstem Buchstaben $1$. Innerhalb jeder Hälfte gilt die Anordnung von $Q_{n-1}$ für die übrigen $n-1$ Buchstaben. Zwei Ecken derselben Hälfte sind genau dann benachbart, wenn ihre Reste in $Q_{n-1}$ benachbart sind. Zwei Ecken aus verschiedenen Hälften sind genau dann benachbart, wenn ihre Reste gleich sind. Die Nachbarschaftsmatrix $B_n$ von $Q_n$ erfüllt deshalb
+$$B_1 = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \qquad B_n = \begin{pmatrix} B_{n-1} & I \\ I & B_{n-1} \end{pmatrix}.$$
+Dabei ist $I$ die Einheitsmatrix passender Grösse. Huang versieht die Einsen mit Vorzeichen und setzt
+$$A_1 = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \qquad A_n = \begin{pmatrix} A_{n-1} & I \\ I & -A_{n-1} \end{pmatrix}.$$</p>
+<p>Durch Induktion nach $n$ folgt, dass $A_n$ symmetrisch ist und auf der Diagonale nur Nullen hat. Ebenso folgt, dass $A_n$ aus $B_n$ entsteht, indem einige Einsen durch $-1$ ersetzt werden. Der Eintrag von $A_n$ zu zwei Ecken $v$ und $w$ ist also $+1$ oder $-1$, wenn $v$ und $w$ benachbart sind, und sonst $0$. Jede Kante des Würfels trägt damit ein Vorzeichen.</p>
+</section>
+
+<section class="schritt" data-legende="Zwei Ecken $v$ und $w$ im Abstand $2$ mit ihren beiden gemeinsamen Nachbarn. Die Vorzeichenprodukte der beiden Wege heben sich auf. Ein Klick auf eine Ecke wählt ein anderes Quadrat.">
+<h3>Das Quadrat der Matrix</h3>
+<p class="hilfssatz">Für jedes $n \ge 1$ gilt $A_n^2 = n\,I$.</p>
+<p>Für $n = 1$ ist $A_1^2 = I$. Gilt die Behauptung für $n - 1$, so liefert die Multiplikation der Blöcke
+$$A_n^2 = \begin{pmatrix} A_{n-1}^2 + I & A_{n-1} - A_{n-1} \\ A_{n-1} - A_{n-1} & I + A_{n-1}^2 \end{pmatrix} = \begin{pmatrix} n\,I & 0 \\ 0 & n\,I \end{pmatrix}.$$
+Damit gilt sie auch für $n$.</p>
+<p>Im Würfel bedeutet die Gleichung Folgendes. Der Eintrag von $A_n^2$ zu zwei Ecken $v$ und $w$ ist die Summe über alle Ecken $z$ der Produkte $(A_n)_{vz}\,(A_n)_{zw}$. Für $v = w$ ergibt jeder der $n$ Nachbarn den Beitrag $(\pm 1)^2 = 1$. Zwei Ecken im Abstand $2$ haben genau zwei gemeinsame Nachbarn und bilden mit ihnen ein Quadrat. Die beiden Wege von $v$ nach $w$ liefern Produkte mit entgegengesetztem Vorzeichen. Jedes Quadrat des Würfels hat deshalb eine ungerade Zahl von Kanten mit dem Vorzeichen $-1$.</p>
+</section>
+
+<section class="schritt" data-legende="Ein Eigenvektor von $A_n$. Er hat den Wert $1$ in der Ecke $v$ und $\pm 1/\sqrt{n}$ in ihren Nachbarn. Blaue Scheiben sind positive Einträge, rote negative. Ein Klick wählt die Ecke.">
+<h3>Zwei Eigenräume halber Dimension</h3>
+<p>Sei $N = 2^n$. Für einen Vektor $y \in \mathbb{R}^N$ sei
+$$y_+ = y + \tfrac{1}{\sqrt{n}}A_n y, \qquad y_- = y - \tfrac{1}{\sqrt{n}}A_n y.$$
+Wegen $A_n^2 = n\,I$ gilt $A_n y_+ = A_n y + \sqrt{n}\,y = \sqrt{n}\,y_+$ und ebenso $A_n y_- = -\sqrt{n}\,y_-$. Ausserdem ist $y = \tfrac12(y_+ + y_-)$.</p>
+<p>Sei $E_+$ der Eigenraum von $A_n$ zum Eigenwert $\sqrt{n}$ und $E_-$ der zum Eigenwert $-\sqrt{n}$. Nach der Rechnung ist jeder Vektor die Summe eines Vektors aus $E_+$ und eines aus $E_-$, also $E_+ + E_- = \mathbb{R}^N$. Ein Vektor $x$ in beiden Räumen erfüllt $\sqrt{n}\,x = -\sqrt{n}\,x$ und ist deshalb $0$. Die Dimensionsformel ergibt
+$$\dim E_+ + \dim E_- = N.$$</p>
+<p>Eine Basis von $E_+$ und eine Basis von $E_-$ bilden zusammen eine Basis von $\mathbb{R}^N$. In dieser Basis ist $A_n$ eine Diagonalmatrix mit $\dim E_+$ Einträgen $\sqrt{n}$ und $\dim E_-$ Einträgen $-\sqrt{n}$. Ihre Spur ist $\sqrt{n}\,(\dim E_+ - \dim E_-)$. Die Spur von $A_n$ selbst ist $0$, weil die Diagonale nur Nullen enthält. Da sich die Spur beim Basiswechsel nicht ändert, folgt
+$$\dim E_+ = \dim E_- = 2^{n-1}.$$</p>
+</section>
+
+<section class="schritt" data-legende="Ein Eigenvektor zum Eigenwert $\sqrt{n}$, der ausserhalb von $U$ verschwindet. Die Grösse einer Scheibe zeigt den Betrag des Eintrags, die Farbe das Vorzeichen.">
+<h3>Ein Eigenvektor, der auf U Platz findet</h3>
+<p>Sei $U$ eine Menge von $m \gt 2^{n-1}$ Ecken. Mit $\mathbb{R}^U$ wird der Raum der Vektoren $x \in \mathbb{R}^N$ bezeichnet, deren Einträge $x_w$ für alle Ecken $w$ ausserhalb von $U$ verschwinden. Er hat die Dimension $m$. Die Summe $E_+ + \mathbb{R}^U$ hat höchstens die Dimension $N = 2^n$. Die Dimensionsformel ergibt
+$$\dim(E_+ \cap \mathbb{R}^U) \ge 2^{n-1} + m - 2^n = m - 2^{n-1} \gt 0.$$
+Es gibt also einen Vektor $x \ne 0$ mit $A_n x = \sqrt{n}\,x$, dessen Einträge ausserhalb von $U$ verschwinden.</p>
+</section>
+
+<section class="schritt" data-legende="Die Ecke mit dem betragsgrössten Eintrag ist gelb unterlegt. Ihre Kanten zu Nachbarn in $U$ sind dick gezeichnet.">
+<h3>Die betragsgrösste Koordinate</h3>
+<p>Sei $v$ eine Ecke, in der $|x_v|$ am grössten ist. Dann ist $x_v \ne 0$, und $v$ liegt in $U$. Die Zeile der Gleichung $A_n x = \sqrt{n}\,x$ zur Ecke $v$ lautet
+$$\sqrt{n}\,x_v = \sum_{w} (A_n)_{vw}\,x_w.$$
+Ein Summand ist nur dann von $0$ verschieden, wenn $w$ zu $v$ benachbart ist und in $U$ liegt. Sonst ist $(A_n)_{vw} = 0$ oder $x_w = 0$. Die Zahl dieser Ecken $w$ sei $d$. Jeder der $d$ Summanden hat den Betrag $|x_w| \le |x_v|$. Daraus folgt
+$$\sqrt{n}\,|x_v| \le d\,|x_v|.$$
+Teilen durch $|x_v|$ ergibt $d \ge \sqrt{n}$. Die Ecke $v$ hat mindestens $\sqrt{n}$ Nachbarn in $U$.</p>
+</section>
+
+<section class="nachsatz">
+<p>Hao Huang veröffentlichte den Beweis 2019. Weil die Zahl der Nachbarn ganz ist, liefert er sogar mindestens $\lceil\sqrt{n}\,\rceil$ Nachbarn.</p>
+<p>Beide Schranken des Satzes sind scharf. Die Ecken mit einer geraden Anzahl von Einsen bilden eine Menge von genau $2^{n-1}$ Ecken, in der keine zwei benachbart sind. Chung, Füredi, Graham und Seymour gaben 1988 Mengen von $2^{n-1} + 1$ Ecken an, in denen jede Ecke höchstens $\lceil\sqrt{n}\,\rceil$ Nachbarn hat. Die Schaltfläche «Knappe Menge» zeigt solche Mengen für $n \le 5$.</p>
+<p>Der Satz beantwortet eine Frage der theoretischen Informatik. Eine Boolesche Funktion $f$ ordnet jedem Wort aus $n$ Nullen und Einsen den Wert $0$ oder $1$ zu. Ihre Sensitivität $s(f)$ ist die grösste Zahl von Stellen eines Wortes, deren einzelnes Umschalten den Wert von $f$ ändert. Ihr Grad ist der Grad des eindeutigen Polynoms, das in jeder Variablen höchstens linear ist und auf allen Wörtern mit $f$ übereinstimmt. Gotsman und Linial zeigten 1992, dass eine Aussage wie Huangs Satz die Ungleichung $s(f) \ge \sqrt{\deg f}$ für alle Booleschen Funktionen nach sich zieht. Die Sensitivitätsvermutung von Nisan und Szegedy besagt, dass sich der Grad und verwandte Masse durch eine Potenz der Sensitivität beschränken lassen. Sie war 27 Jahre offen und ist damit bewiesen.</p>
+<p>Dass eine symmetrische Matrix eine Basis aus Eigenvektoren hat, sagt allgemein der <a href="spektralsatz.html">Spektralsatz</a> auf Stufe 7. Hier folgt es in Schritt 3 direkt aus $A_n^2 = n\,I$.</p>
+</section>
+
+</article>
+
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/kapitel.js"></script>
+<script src="../assets/buch.js"></script>
+<script>
+Buch.buehne(function (B) {
+  // Ecken sind die Zahlen 0 bis 2^n - 1. Bit i gehört zur Richtung RICHT[i];
+  // das höchste Bit ist der erste Buchstabe des Wortes.
+  // Zwei Anordnungen, eine für hohe und eine für breite Bühnen. Die Vektoren
+  // sind so gewählt, dass keine Kante dicht an einer fremden Ecke vorbeiläuft.
+  var HOCH = [[1, 0], [0, 1], [0.60, 0.33], [0.45, 1.85], [3.14, -0.65]];
+  var QUER = [[1, 0], [0, 1], [0.49, 0.38], [1.17, -0.15], [2.33, -0.56]];
+  var RICHT = HOCH;
+  // Mengen mit 2^(n-1) + 1 Ecken und grösstem Grad ceil(sqrt(n)), nach Chung, Füredi, Graham und Seymour.
+  var KNAPP = {
+    2: [0, 1, 2], 3: [1, 2, 3, 5, 6], 4: [0, 5, 6, 7, 9, 10, 11, 13, 14],
+    5: [1, 2, 3, 4, 8, 13, 14, 15, 16, 21, 22, 23, 25, 26, 27, 29, 30]
+  };
+
+  function pop(v) { var c = 0; while (v) { c += v & 1; v >>= 1; } return c; }
+  // Vorzeichen der Kante zwischen v und v ^ (1 << i): Eintrag der Matrix A_n.
+  function vz(v, i) { return pop(v >> (i + 1)) & 1 ? -1 : 1; }
+  function tinte(sg) { return sg > 0 ? 'blau' : 'rot'; }
+  function lage(v, n) {
+    var x = 0, y = 0;
+    for (var i = 0; i < n; i++) if (v >> i & 1) { x += RICHT[i][0]; y += RICHT[i][1]; }
+    return [x, y];
+  }
+  function grenzen(n) {
+    var g = [1e9, -1e9, 1e9, -1e9];
+    for (var v = 0; v < (1 << n); v++) { var l = lage(v, n); g[0] = Math.min(g[0], l[0]); g[1] = Math.max(g[1], l[0]); g[2] = Math.min(g[2], l[1]); g[3] = Math.max(g[3], l[1]); }
+    return g;
+  }
+
+  var inU = [], px = [], zufall = B.zufall(5);
+  var basis = 0, ri = 0, rj = 1;   // Quadrat in Schritt 2: Ecke v und zwei Richtungen
+  var kern = 0;                    // Ecke des Eigenvektors in Schritt 3
+  var xVek = null, xAlt = true;    // Eigenvektor auf U und Merker «neu berechnen»
+
+  function waehle(art) {
+    var n = nReg.wert, N = 1 << n, v;
+    for (v = 0; v < 32; v++) inU[v] = false;
+    if (art === 'klasse' || art === 'plus') { for (v = 0; v < N; v++) inU[v] = pop(v) % 2 === 0; if (art === 'plus') inU[1] = true; }
+    else if (art === 'knapp') KNAPP[n].forEach(function (w) { inU[w] = true; });
+    else if (art === 'zufall') {
+      var alle = []; for (v = 0; v < N; v++) alle.push(v);
+      for (v = N - 1; v > 0; v--) { var j = zufall.ganz(0, v), t = alle[v]; alle[v] = alle[j]; alle[j] = t; }
+      for (v = 0; v <= N / 2; v++) inU[alle[v]] = true;
+    }
+    xAlt = true;
+  }
+  function neuesN() {
+    basis = 0; ri = 0; rj = 1; kern = 0; waehle('knapp');
+    bau.ziel = nReg.wert; bau.wert = B.schritt === 1 ? 1 : nReg.wert;
+  }
+
+  var bau = B.lauf(4, 1);       // Aufbau in Schritt 1: Q_k ist bei bau.wert = k fertig
+  var nReg = B.regler('n', { min: 2, max: 5, wert: 4, bei: neuesN });
+  var kWieder = B.knopf('Aufbau wiederholen', function () { bau.wert = 1; bau.ziel = nReg.wert; });
+  var kQuad = B.knopf('Zufälliges Quadrat', function () {
+    var n = nReg.wert; basis = zufall.ganz(0, (1 << n) - 1); ri = zufall.ganz(0, n - 1);
+    do { rj = zufall.ganz(0, n - 1); } while (rj === ri);
+  });
+  var wEig = B.wahl('Eigenwert', [['p', '+√n'], ['m', '−√n']], 'p');
+  var kMenge = [
+    B.knopf('Farbklasse', function () { waehle('klasse'); }),
+    B.knopf('Farbklasse + 1', function () { waehle('plus'); }),
+    B.knopf('Knappe Menge', function () { waehle('knapp'); }),
+    B.knopf('Zufall', function () { waehle('zufall'); }),
+    B.knopf('Leeren', function () { waehle('leer'); })
+  ];
+  waehle('knapp');
+
+  function eckeBei(p) {
+    var n = nReg.wert, best = -1, bd = 18;
+    for (var v = 0; v < (1 << n); v++) if (px[v]) { var d = Math.hypot(p.x - px[v][0], p.y - px[v][1]); if (d < bd) { bd = d; best = v; } }
+    return best;
+  }
+  B.bei({
+    klick: function (p) {
+      var s = B.schritt, v = eckeBei(p); if (v < 0 || s === 1) return false;
+      if (s === 2) {
+        var dif = v ^ basis;
+        if (pop(dif) === 2) { ri = -1; for (var i = 0; i < 5; i++) if (dif >> i & 1) { if (ri < 0) ri = i; else rj = i; } }
+        else basis = v;
+      } else if (s === 3) kern = v;
+      else { inU[v] = !inU[v]; xAlt = true; }
+      return true;
+    },
+    beweg: function (p) { B.cursor(B.schritt !== 1 && eckeBei(p) >= 0 ? 'pointer' : ''); }
+  });
+
+  // Vektor x ungleich 0 mit A_n x = sqrt(n) x und x = 0 ausserhalb von U, oder null.
+  // Gesucht ist der Kern der Matrix (A_n - sqrt(n) I), eingeschränkt auf die Spalten aus U.
+  function eigenvektor(n) {
+    var N = 1 << n, idx = [], v, c, r, wn = Math.sqrt(n);
+    for (v = 0; v < N; v++) if (inU[v]) idx.push(v);
+    var m = idx.length; if (m <= N / 2) return null;
+    var M = [];
+    for (v = 0; v < N; v++) {
+      var z = new Float64Array(m);
+      for (c = 0; c < m; c++) {
+        var w = idx[c], dif = v ^ w;
+        if (!dif) z[c] = -wn;
+        else if ((dif & (dif - 1)) === 0) z[c] = vz(v, Math.round(Math.log2(dif)));
+      }
+      M.push(z);
+    }
+    var pivot = [], zeile = 0, istPivot = [];
+    for (c = 0; c < m && zeile < N; c++) {
+      var best = zeile;
+      for (r = zeile + 1; r < N; r++) if (Math.abs(M[r][c]) > Math.abs(M[best][c])) best = r;
+      if (Math.abs(M[best][c]) < 1e-9) continue;
+      var t = M[zeile]; M[zeile] = M[best]; M[best] = t;
+      var p = M[zeile][c], k;
+      for (k = c; k < m; k++) M[zeile][k] /= p;
+      for (r = 0; r < N; r++) if (r !== zeile) {
+        var f = M[r][c]; if (Math.abs(f) < 1e-12) continue;
+        for (k = c; k < m; k++) M[r][k] -= f * M[zeile][k];
+      }
+      pivot.push(c); istPivot[c] = true; zeile++;
+    }
+    var frei = -1; for (c = 0; c < m; c++) if (!istPivot[c]) { frei = c; break; }
+    if (frei < 0) return null;
+    var x = new Float64Array(N), gr = 1;
+    x[idx[frei]] = 1;
+    for (r = 0; r < pivot.length; r++) { x[idx[pivot[r]]] = -M[r][frei]; gr = Math.max(gr, Math.abs(M[r][frei])); }
+    for (v = 0; v < N; v++) x[v] /= gr;
+    return x;
+  }
+
+  function gradIn(v, n) { var d = 0; for (var i = 0; i < n; i++) if (inU[v ^ (1 << i)]) d++; return d; }
+  function wurzel(n) {
+    var w = Math.sqrt(n);
+    return Math.abs(w - Math.round(w)) < 1e-9 ? '\\sqrt{' + n + '} = ' + Math.round(w) : '\\sqrt{' + n + '} \\approx ' + w.toFixed(2).replace('.', '{,}');
+  }
+
+  // Zeichnet alle Kanten von Q_n. stil(v, w, i) liefert [Farbe, Breite, Deckkraft]; dünne Kanten liegen unten.
+  function kanten(n, stil) {
+    var liste = [], N = 1 << n;
+    for (var i = n - 1; i >= 0; i--) for (var v = 0; v < N; v++) if (!(v >> i & 1)) {
+      var w = v | (1 << i), st = stil(v, w, i); if (st) liste.push([v, w, st]);
+    }
+    liste.sort(function (p, q) { return p[2][1] - q[2][1]; });
+    liste.forEach(function (e) {
+      B.linie(px[e[0]][0], px[e[0]][1], px[e[1]][0], px[e[1]][1], { farbe: e[2][0], breite: e[2][1], deck: e[2][2] });
+    });
+  }
+  var klein = false;               // niedrige Bühne: Messwerte enger und kleiner setzen
+  function schriftgrad() { return klein ? 12.5 : B.klemm(B.w / 27, 13, 17); }
+  function zeile(nr, formel) {
+    B.marke('zeile' + nr, formel, B.w / 2, B.h - (nr === 1 ? (klein ? 34 : 43) : (klein ? 13 : 17)), { gr: schriftgrad() });
+  }
+
+  // Schritt 1: Q_k steht, die Kopie rückt entlang der nächsten Richtung heraus.
+  function aufbau(W, n, rv, br) {
+    var u = bau.wert, k = Math.min(n, Math.floor(u + 1e-9)), t = k >= n ? 0 : u - k;
+    var weg = B.ease.io(B.klemm(t / 0.5, 0, 1)), wechsel = B.klemm((t - 0.5) / 0.2, 0, 1), verb = B.klemm((t - 0.7) / 0.3, 0, 1);
+    var M = 1 << k, P = [], v, i, l;
+    for (v = 0; v < M; v++) {
+      l = lage(v, k); P[v] = W.p(l);
+      if (t > 0) P[M + v] = W.p([l[0] + weg * RICHT[k][0], l[1] + weg * RICHT[k][1]]);
+    }
+    if (t > 0 && verb > 0) for (v = 0; v < M; v++) B.linie(P[v][0], P[v][1], P[M + v][0], P[M + v][1], { farbe: 'blau', breite: br, deck: verb });
+    for (i = k - 1; i >= 0; i--) for (v = 0; v < M; v++) if (!(v >> i & 1)) {
+      var w = v | (1 << i), sg = vz(v, i);
+      B.linie(P[v][0], P[v][1], P[w][0], P[w][1], { farbe: tinte(sg), breite: br });
+      if (t > 0) B.linie(P[M + v][0], P[M + v][1], P[M + w][0], P[M + w][1], { farbe: B.misch(tinte(sg), tinte(-sg), wechsel), breite: br });
+    }
+    for (v = 0; v < P.length; v++) B.kreis(P[v][0], P[v][1], rv, { fuell: 'weiss', rand: 'tinte', breite: 1.6 });
+    var kk = t > 0 ? k + 1 : k;
+    if (kk >= 2) B.marke('zeile1', 'A_{' + kk + '} = \\begin{pmatrix} A_{' + (kk - 1) + '} & I \\\\ I & -A_{' + (kk - 1) + '} \\end{pmatrix}',
+      B.w / 2, B.h - (klein ? 24 : 30), { gr: schriftgrad() });
+    else B.marke('zeile1', 'A_1 = \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}', B.w / 2, B.h - (klein ? 24 : 30), { gr: schriftgrad() });
+  }
+
+  return {
+    schritt: function (s) {
+      kWieder.zeige(s === 1); kQuad.zeige(s === 2); wEig.zeige(s === 3);
+      kMenge.forEach(function (k) { k.zeige(s === 0 || s >= 4); });
+      bau.ziel = nReg.wert; bau.wert = s === 1 ? 1 : nReg.wert;
+    },
+    zeichne: function () {
+      klein = B.h < 260;
+      var unten = klein ? 48 : 62;
+      RICHT = B.w / Math.max(1, B.h - unten) > 1.35 ? QUER : HOCH;
+      var n = nReg.wert, N = 1 << n, s = B.schritt, g = grenzen(n), v, i, w;
+      var W = B.welt({ x: [g[0] - 0.28, g[1] + 0.28], y: [g[2] - 0.28, g[3] + 0.28], rand: 8, unten: unten });
+      var rv = B.klemm(W.L(1) * 0.075, 3.2, 7), br = n >= 5 ? 1.4 : 2, m = 0;
+      var dick = B.klemm(W.L(1) / 110, 0.6, 1), rMax = B.klemm(W.L(1) * 0.11, 5, 15);
+      px.length = 0;
+      if (s === 1) { aufbau(W, n, rv, br); return; }
+      for (v = 0; v < N; v++) { px[v] = W.p(lage(v, n)); if (inU[v]) m++; }
+
+      if (s === 0) {
+        kanten(n, function (p, q) { return inU[p] && inU[q] ? ['tinte', 3.4 * dick, 1] : ['tinte', 1.2, 0.3]; });
+        var bestV = -1, bestD = 0;
+        for (v = 0; v < N; v++) if (inU[v] && gradIn(v, n) > bestD) { bestD = gradIn(v, n); bestV = v; }
+        if (bestV >= 0) B.kreis(px[bestV][0], px[bestV][1], rv + 3 + 5 * dick, { fuell: 'gelb' });
+        for (v = 0; v < N; v++) B.kreis(px[v][0], px[v][1], inU[v] ? rv + 1 : rv, { fuell: inU[v] ? 'tinte' : 'weiss', rand: 'tinte', breite: 1.6 });
+        zeile(1, '|U| = ' + m + (m > N / 2 ? ' \\gt ' : m === N / 2 ? ' = ' : ' \\lt ') + '2^{n-1} = ' + N / 2);
+        zeile(2, '\\text{grösster Grad in } U\\text{: }\\ ' + bestD + (bestD >= Math.sqrt(n) - 1e-9 ? ' \\ge ' : ' \\lt ') + wurzel(n));
+        return;
+      }
+
+      if (s === 2) {
+        if (ri >= n) ri = 0; if (rj >= n || rj === ri) rj = ri === 0 ? 1 : 0; basis &= N - 1;
+        var a = basis ^ (1 << ri), b = basis ^ (1 << rj), ziel = a ^ (1 << rj), im = {};
+        im[basis + '-' + a] = im[a + '-' + basis] = im[a + '-' + ziel] = im[ziel + '-' + a] = true;
+        im[basis + '-' + b] = im[b + '-' + basis] = im[b + '-' + ziel] = im[ziel + '-' + b] = true;
+        kanten(n, function (p, q, ii) { return im[p + '-' + q] ? [tinte(vz(p, ii)), 4.5 * dick, 1] : [tinte(vz(p, ii)), br, 0.28]; });
+        for (v = 0; v < N; v++) {
+          var art = v === basis || v === ziel ? 'tinte' : v === a || v === b ? 'gelb' : 'weiss';
+          B.kreis(px[v][0], px[v][1], art === 'weiss' ? rv : rv + 2, { fuell: art, rand: 'tinte', breite: 1.6 });
+        }
+        B.marke('nv', 'v', px[basis][0] - 19, px[basis][1] + 19, { gr: 16, platte: true });
+        B.marke('nw', 'w', px[ziel][0] + 19, px[ziel][1] - 19, { gr: 16, platte: true });
+        var e = function (x) { return x > 0 ? '(+1)' : '(-1)'; };
+        zeile(1, '(A_n^2)_{vw} = ' + e(vz(basis, ri)) + e(vz(a, rj)) + ' + ' + e(vz(basis, rj)) + e(vz(b, ri)) + ' = 0');
+        zeile(2, '(A_n^2)_{vv} = n = ' + n);
+        return;
+      }
+
+      if (s === 3) {
+        kern &= N - 1;
+        var eig = wEig.wert === 'p' ? 1 : -1, rGross = rMax;
+        kanten(n, function (p, q, ii) { return p === kern || q === kern ? [tinte(vz(p, ii)), 3.4 * dick, 1] : [tinte(vz(p, ii)), br, 0.28]; });
+        for (v = 0; v < N; v++) {
+          var dif = v ^ kern;
+          if (!dif) B.kreis(px[v][0], px[v][1], rGross, { fuell: 'blau', rand: 'tinte', breite: 1.6 });
+          else if ((dif & (dif - 1)) === 0) {
+            var wert = eig * vz(v, Math.round(Math.log2(dif)));
+            B.kreis(px[v][0], px[v][1], rGross / Math.pow(n, 0.25), { fuell: tinte(wert), rand: 'tinte', breite: 1.6 });
+          } else B.kreis(px[v][0], px[v][1], rv * 0.8, { fuell: 'weiss', rand: 'tinte', breite: 1.4 });
+        }
+        B.marke('nv', 'v', px[kern][0] - rGross - 9, px[kern][1] + rGross + 6, { gr: 16, platte: true });
+        zeile(1, 'x = e_v ' + (eig > 0 ? '+' : '-') + ' \\tfrac{1}{\\sqrt{n}}\\,A_n e_v,\\qquad A_n x = ' + (eig > 0 ? '' : '-') + '\\sqrt{n}\\,x');
+        zeile(2, '\\dim E_+ = \\dim E_- = 2^{n-1} = ' + N / 2);
+        return;
+      }
+
+      // Schritte 4 und 5: Eigenvektor auf U.
+      if (xAlt) { xVek = eigenvektor(n); xAlt = false; }
+      var stern = -1, d = 0;
+      if (xVek && s === 5) {
+        for (v = 0; v < N; v++) if (stern < 0 || Math.abs(xVek[v]) > Math.abs(xVek[stern]) + 1e-9) stern = v;
+        d = gradIn(stern, n);
+      }
+      kanten(n, function (p, q, ii) {
+        if (!(inU[p] && inU[q])) return [tinte(vz(p, ii)), 1.2, 0.25];
+        return [tinte(vz(p, ii)), (p === stern || q === stern ? 6 : 3) * dick, 1];
+      });
+      if (stern >= 0) B.kreis(px[stern][0], px[stern][1], rMax + 2 + 5 * dick, { fuell: 'gelb' });
+      for (v = 0; v < N; v++) {
+        if (!inU[v]) B.kreis(px[v][0], px[v][1], rv * 0.8, { fuell: 'weiss', rand: 'tinte', breite: 1.4 });
+        else if (!xVek) B.kreis(px[v][0], px[v][1], rv + 1, { fuell: 'tinte' });
+        else if (Math.abs(xVek[v]) < 1e-7) B.kreis(px[v][0], px[v][1], rv * 0.8, { fuell: 'tinte' });
+        else B.kreis(px[v][0], px[v][1], Math.max(3.5, rMax * Math.sqrt(Math.abs(xVek[v]))), { fuell: tinte(xVek[v]), rand: 'tinte', breite: 1.6 });
+      }
+      if (stern >= 0) B.marke('nv', 'v', px[stern][0] - rMax - 12, px[stern][1] + rMax + 8, { gr: 16, platte: true });
+      if (!xVek) {
+        zeile(1, '|U| = ' + m + (m === N / 2 ? ' = ' : ' \\lt ') + '2^{n-1} = ' + N / 2);
+        zeile(2, '\\text{Der Satz verlangt mehr als } ' + N / 2 + ' \\text{ Ecken.}');
+      } else if (s === 4) {
+        zeile(1, '|U| = ' + m + ' \\gt 2^{n-1} = ' + N / 2);
+        zeile(2, '\\dim(E_+ \\cap \\mathbb{R}^U) \\ge ' + m + ' - ' + N / 2 + ' = ' + (m - N / 2));
+      } else {
+        zeile(1, '\\sqrt{n}\\,|x_v| = \\Bigl|\\sum_w (A_n)_{vw}\\,x_w\\Bigr| \\le d\\,|x_v|');
+        zeile(2, 'd = ' + d + ' \\ge ' + wurzel(n));
+      }
+    }
+  };
+});
+</script>
+</body>
+</html>

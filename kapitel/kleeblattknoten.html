@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Der Kleeblattknoten ist verknotet – Zwölf Stufen</title>
+<meta name="description" content="Dreifärbbarkeit übersteht jede Reidemeister-Bewegung. Das Kleeblatt hat sie, der Kreis nicht.">
+<link rel="icon" href="../assets/winkel.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/buch.css">
+</head>
+<body class="kapitel" data-kapitel="kleeblattknoten">
+<noscript>
+  <a href="../index.html#inhalt">Zwölf Stufen · Inhaltsverzeichnis</a>
+  <h1>Der Kleeblattknoten ist verknotet</h1>
+  <p>Für das bewegte Bild und den Formelsatz ist JavaScript nötig. <a href="../index.html#entstehung">Zur Rolle der KI</a></p>
+</noscript>
+
+<article>
+
+<section class="satz" data-legende="Das Kleeblatt mit einer zulässigen Färbung. Ein Klick auf einen Bogen wechselt seine Farbe. Die Auswahl zeigt auch den Kreis und den Achterknoten.">
+<p>Der Kleeblattknoten ist nicht äquivalent zum Kreis. Er lässt sich also nicht zu einer unverknoteten Schlaufe verformen.</p>
+</section>
+
+<section>
+<p class="definition">Ein Knoten ist ein geschlossener Streckenzug im Raum, der sich nicht selbst trifft. Zwei Knoten $K$ und $K'$ heissen äquivalent, wenn es eine stetige Verformung des ganzen Raums gibt, die $K$ in $K'$ überführt. Gemeint ist eine stetige Familie umkehrbar stetiger Abbildungen $h_t$ des Raums auf sich, $0 \le t \le 1$, mit $h_0 = \mathrm{id}$ und $h_1(K) = K'$. Die Bilder zeichnen die Streckenzüge gerundet.</p>
+<p class="definition" data-name="Diagramm">Ein Diagramm eines Knotens ist sein Schatten in der Ebene. Verlangt wird, dass sich im Schatten nur an endlich vielen Stellen zwei Stücke der Kurve überdecken und sich dort quer kreuzen. An jeder Kreuzung ist vermerkt, welcher Strang oben liegt. Der untere Strang wird unterbrochen gezeichnet. Das Diagramm zerfällt dadurch in Bögen. Ein Bogen reicht von einer Unterkreuzung bis zur nächsten.</p>
+<p class="definition" data-name="Färbung">Eine Färbung gibt jedem Bogen eine von drei Farben. An einer Kreuzung treffen drei Bögen zusammen, nämlich der obere Bogen und die beiden Bögen, die dort enden. Die Färbung heisst zulässig, wenn diese drei Bögen an jeder Kreuzung entweder alle dieselbe Farbe oder drei verschiedene Farben tragen. Ein Diagramm heisst dreifärbbar, wenn es eine zulässige Färbung mit mindestens zwei Farben hat.</p>
+</section>
+
+<section class="idee">
+<p>Die Anzahl der zulässigen Färbungen eines Diagramms ändert sich bei keiner erlaubten Umformung. Sie ist deshalb für alle Diagramme desselben Knotens gleich. Das Diagramm des Kreises hat drei zulässige Färbungen, das des Kleeblatts neun.</p>
+</section>
+
+<section>
+<p class="bemerkung" data-name="Vorausgesetzt">Der Beweis benutzt den Satz von Reidemeister aus dem Jahr 1927. Zwei Diagramme gehören genau dann zu äquivalenten Knoten, wenn sich das eine durch endlich viele Umformungen in das andere überführen lässt. Erlaubt sind Verformungen der Ebene, die Bögen und Kreuzungen erhalten, und drei Bewegungen innerhalb einer kleinen Kreisscheibe.</p>
+<ul>
+<li>R1 dreht eine Schlaufe in einen Strang ein oder wieder heraus.</li>
+<li>R2 schiebt einen Strang über einen benachbarten Strang oder zieht ihn zurück.</li>
+<li>R3 schiebt einen Strang an der Kreuzung zweier anderer Stränge vorbei. Dabei liegt einer der drei Stränge über den beiden anderen und einer unter den beiden anderen.</li>
+</ul>
+</section>
+
+<section class="schritt" data-legende="Ein grüner Ring zeigt eine Kreuzung, an der die Regel erfüllt ist. Ein gestrichelter dunkler Ring zeigt eine verletzte Regel.">
+<h3>Die Regel als Rechnung</h3>
+<p>Die drei Farben werden mit $0$, $1$, $2$ bezeichnet, und gerechnet wird modulo $3$. Drei Farben $x$, $y$, $z$ sind genau dann alle gleich oder alle verschieden, wenn
+$$x + y + z \equiv 0 \pmod 3$$
+gilt. Sind alle gleich, so ist die Summe $3x \equiv 0$. Sind alle verschieden, so ist die Summe $0 + 1 + 2 = 3 \equiv 0$. Sind genau zwei gleich, etwa $x = y \ne z$, so folgte aus $2x + z \equiv 0$ durch Addieren von $x$ die Gleichung $z \equiv x$. Das ist ein Widerspruch.</p>
+<p class="hilfssatz" data-name="Durchgangsregel">Läuft ein Strang der Farbe $x$ unter einem Bogen der Farbe $c$ hindurch, so hat er danach die Farbe
+$$x' \equiv 2c - x \pmod 3.$$</p>
+<p>Das ist die Gleichung $x + x' + c \equiv 0$, nach $x'$ aufgelöst, denn $-c \equiv 2c$. Unter einem Bogen der eigenen Farbe behält der Strang demnach seine Farbe. Unter einem Bogen anderer Farbe wechselt er zur dritten Farbe.</p>
+<p>Es sei $T(D)$ die Anzahl der zulässigen Färbungen des Diagramms $D$. Die drei einfarbigen Färbungen sind immer zulässig. Ein Diagramm ist also genau dann dreifärbbar, wenn $T(D) \gt 3$ ist.</p>
+</section>
+
+<section class="schritt" data-legende="R1 dreht eine Schlaufe ein. Das Ende mit dem Ring ist frei wählbar, ein Klick darauf wechselt die Farbe. Die Farbe am anderen Ende ist vorher und nachher dieselbe.">
+<h3>R1 ändert die Anzahl nicht</h3>
+<p>Eine Bewegung ändert das Diagramm nur innerhalb einer Kreisscheibe. Die Stränge treten an Randpunkten in die Scheibe ein und aus. Eine zulässige Färbung des ganzen Diagramms besteht aus einer Färbung des Teils ausserhalb der Scheibe und einer Färbung der Strangstücke im Inneren. Beide müssen an den Randpunkten zusammenpassen, und an jeder Kreuzung muss die Regel gelten.</p>
+<p class="hilfssatz" data-name="Zu zeigen">Für vorgegebene Farben an den Randpunkten gibt es vor der Bewegung genau dann eine zulässige Färbung im Inneren, wenn es nach der Bewegung eine gibt. In beiden Fällen ist sie eindeutig.</p>
+<p>Daraus folgt $T(D) = T(D')$ für das Diagramm $D$ vor und das Diagramm $D'$ nach der Bewegung. Eine zulässige Färbung von $D$ legt die Farben ausserhalb der Scheibe und an den Randpunkten fest. Diese äussere Färbung lässt sich auf genau eine Weise ins Innere von $D'$ fortsetzen. So entsteht eine Abbildung von den Färbungen von $D$ in die Färbungen von $D'$. Dieselbe Überlegung in der Gegenrichtung liefert ihre Umkehrung.</p>
+<p>Nun zu R1. Vor der Bewegung läuft ein Strang ohne Kreuzung durch die Scheibe. Eine Fortsetzung gibt es genau dann, wenn beide Randpunkte dieselbe Farbe $x$ tragen. Nach der Bewegung kreuzt der Strang sich selbst. Das Stück vom ersten Randpunkt bis zur Unterkreuzung trägt die Farbe $x$ des ersten Randpunkts. Dasselbe Stück läuft als oberer Bogen über die Kreuzung. Nach der Durchgangsregel hat das Stück hinter der Kreuzung die Farbe $2x - x = x$. Auch nach der Bewegung gibt es also genau dann eine Fortsetzung, wenn beide Randpunkte dieselbe Farbe tragen.</p>
+<p>Liegt die Schlaufe andersherum, so läuft der Strang zuerst unten und dann oben durch die Kreuzung. Der obere Bogen ist dann das zweite Stück mit der Farbe $x'$. Die Regel verlangt $x + 2x' \equiv 0$, und Multiplizieren mit $2$ ergibt wieder $x' \equiv x$.</p>
+</section>
+
+<section class="schritt" data-legende="R2 schiebt den oberen Strang über den unteren. Das Mittelstück erhält eine erzwungene Farbe. Die vier Farben am Rand bleiben.">
+<h3>R2 ändert die Anzahl nicht</h3>
+<p>Vor der Bewegung liegen zwei Stränge ohne Kreuzung nebeneinander. Eine Fortsetzung gibt es genau dann, wenn die beiden Enden jedes Strangs gleich gefärbt sind.</p>
+<p>Nach der Bewegung liegt der eine Strang an zwei Kreuzungen über dem anderen. Der obere Strang wird nirgends unterbrochen und trägt eine einzige Farbe $x$. Der untere Strang zerfällt in drei Stücke. Trägt sein erstes Stück die Farbe $y$, so hat das Mittelstück nach der Durchgangsregel die Farbe $2x - y$ und das dritte Stück die Farbe
+$$2x - (2x - y) = y.$$
+Die Bedingung an die Randpunkte ist dieselbe wie vorher, und die Farbe des Mittelstücks ist eindeutig bestimmt. Liegt der andere Strang oben, so gilt dasselbe mit vertauschten Rollen.</p>
+</section>
+
+<section class="schritt" data-legende="R3 schiebt den untersten Strang an der Kreuzung der beiden anderen vorbei. Die sechs Farben am Rand sind vorher und nachher dieselben. Die drei Enden mit Ring sind frei wählbar.">
+<h3>R3 ändert die Anzahl nicht</h3>
+<p>In der Scheibe liegen drei Stränge, die sich paarweise kreuzen. Der Strang $o$ liegt über den beiden anderen, der Strang $m$ liegt über dem Strang $u$. Vor und nach der Bewegung läuft $u$ unter $o$ und unter $m$ hindurch. Geändert hat sich nur, auf welcher Seite der Kreuzung von $o$ und $m$ er das tut. Jede Bewegung R3 hat nach einer Drehung oder Spiegelung des Bildes diese Gestalt.</p>
+<p>Der Strang $o$ wird nicht unterbrochen und trägt eine Farbe $a$. Der Strang $m$ wird einmal unterbrochen, nämlich unter $o$. Trägt seine erste Hälfte die Farbe $b$, so trägt die zweite die Farbe $b' = 2a - b$. Der Strang $u$ trete mit der Farbe $c$ in die Scheibe ein.</p>
+<p>Auf der einen Seite der Kreuzung läuft $u$ zuerst unter $o$ und dann unter der zweiten Hälfte von $m$ hindurch. Seine Farben sind der Reihe nach
+$$c, \;\; 2a - c, \;\; 2b' - (2a - c) = 2a - 2b + c.$$
+Auf der anderen Seite läuft $u$ zuerst unter der ersten Hälfte von $m$ und dann unter $o$ hindurch. Seine Farben sind
+$$c, \;\; 2b - c, \;\; 2a - (2b - c) = 2a - 2b + c.$$
+In beiden Fällen verlässt $u$ die Scheibe mit derselben Farbe. Die Bedingung an die sechs Randpunkte ist vorher und nachher dieselbe. Die Enden von $o$ tragen $a$, die Enden von $m$ tragen $b$ und $2a - b$, die Enden von $u$ tragen $c$ und $2a - 2b + c$. Die Farbe des Mittelstücks von $u$ ist jeweils eindeutig bestimmt.</p>
+</section>
+
+<section class="schritt" data-legende="Alle zulässigen Färbungen der beiden Diagramme. Der Kreis hat drei, das Kleeblatt neun.">
+<h3>Kreis und Kleeblatt</h3>
+<p>Verformungen der Ebene ändern weder Bögen noch Kreuzungen und damit auch $T$ nicht. Nach den Schritten 2 bis 4 ändert keine der drei Bewegungen $T$. Nach dem Satz von Reidemeister haben deshalb alle Diagramme äquivalenter Knoten dieselbe Anzahl $T$.</p>
+<p>Das Diagramm des Kreises ohne Kreuzung besteht aus einem einzigen Bogen. Es hat $T = 3$ Färbungen, und alle sind einfarbig.</p>
+<p>Das übliche Diagramm des Kleeblattknotens hat drei Kreuzungen und drei Bögen. Jeder Bogen beginnt an einer Unterkreuzung, läuft über die nächste Kreuzung hinweg und endet an der dritten. An jeder Kreuzung treffen deshalb alle drei Bögen zusammen. Sind $x$, $y$, $z$ ihre Farben, so verlangt jede Kreuzung dieselbe Gleichung $x + y + z \equiv 0$. Zu jeder Wahl von $x$ und $y$ gibt es genau ein passendes $z$. Das Diagramm hat also $T = 9$ Färbungen. Drei davon sind einfarbig, die übrigen sechs benutzen drei verschiedene Farben.</p>
+<p>Wegen $9 \ne 3$ sind Kleeblattknoten und Kreis nicht äquivalent.</p>
+</section>
+
+<section class="nachsatz">
+<p>Kurt Reidemeister bewies seinen Satz 1927. Die Dreifärbbarkeit als Knoteninvariante geht auf Ralph Fox zurück.</p>
+<p>Die Anzahl $T$ entscheidet nicht jeden Fall. Der Achterknoten hat vier Kreuzungen und nur die drei einfarbigen Färbungen, obwohl auch er verknotet ist. Die Bühne zeigt das in der Auswahl «Achterknoten». Für ihn führt dieselbe Rechnung mit fünf statt drei Farben zum Ziel. Die Durchgangsregel $x' \equiv 2c - x$ wird dann modulo $5$ gelesen, und der Achterknoten hat $25$ solche Färbungen, der Kreis nur $5$.</p>
+<p>Die Zahl $T$ unterscheidet auch das linkshändige Kleeblatt nicht von seinem Spiegelbild. Beide haben neun Färbungen.</p>
+</section>
+
+</article>
+
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/kapitel.js"></script>
+<script src="../assets/buch.js"></script>
+<script>
+Buch.buehne(function (B) {
+  var ctx = B.ctx, TINTEN = ['blau', 'rot', 'gelb'], N = 487;
+
+  // ---------- Knotendiagramme aus Raumkurven ----------
+  // Die Kurve wird abgetastet. Selbstschnitte des Schattens sind die Kreuzungen,
+  // die Höhe z entscheidet über oben und unten. Daraus ergeben sich die Bögen
+  // und für jede Kreuzung die drei beteiligten Bögen.
+  function baue(fn, massstab) {
+    var P = [], i, j, k;
+    for (i = 0; i < N; i++) P.push(fn(2 * Math.PI * (i + 0.37) / N));
+    var r = 0; P.forEach(function (p) { r = Math.max(r, Math.hypot(p[0], p[1])); });
+    P.forEach(function (p) { p[0] *= massstab / r; p[1] *= massstab / r; });
+    var kr = [];
+    for (i = 0; i < N; i++) {
+      var a = P[i], b = P[(i + 1) % N];
+      for (j = i + 2; j < N; j++) {
+        if (i === 0 && j === N - 1) continue;
+        var c = P[j], d = P[(j + 1) % N];
+        var rx = b[0] - a[0], ry = b[1] - a[1], sx = d[0] - c[0], sy = d[1] - c[1], den = rx * sy - ry * sx;
+        if (Math.abs(den) < 1e-14) continue;
+        var t = ((c[0] - a[0]) * sy - (c[1] - a[1]) * sx) / den, u = ((c[0] - a[0]) * ry - (c[1] - a[1]) * rx) / den;
+        if (t < 0 || t >= 1 || u < 0 || u >= 1) continue;
+        var za = a[2] + (b[2] - a[2]) * t, zc = c[2] + (d[2] - c[2]) * u;
+        kr.push({ ob: za > zc ? i + t : j + u, un: za > zc ? j + u : i + t, x: a[0] + rx * t, y: a[1] + ry * t });
+      }
+    }
+    kr.sort(function (p, q) { return p.un - q.un; });
+    var m = kr.length, boegen = [];
+    function punkt(par) {
+      var i0 = Math.floor(par) % N, f = par - Math.floor(par), p = P[i0], q = P[(i0 + 1) % N];
+      return [p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f];
+    }
+    function bogenBei(par) {
+      for (var n = 0; n < m; n++) {
+        var von = kr[n].un, bis = kr[(n + 1) % m].un;
+        if (bis <= von) { if (par >= von || par < bis) return n; } else if (par >= von && par < bis) return n;
+      }
+      return 0;
+    }
+    if (m === 0) boegen.push({ zu: true, pk: P.map(function (p) { return [p[0], p[1]]; }) });
+    for (k = 0; k < m; k++) {
+      var von = kr[k].un, bis = kr[(k + 1) % m].un; if (bis <= von) bis += N;
+      var pk = [punkt(von)];
+      for (var q = Math.floor(von) + 1; q <= Math.floor(bis - 1e-9); q++) pk.push([P[q % N][0], P[q % N][1]]);
+      pk.push(punkt(bis));
+      boegen.push({ zu: false, pk: pk });
+    }
+    kr.forEach(function (c, n) { c.ein = (n - 1 + m) % m; c.aus = n; c.ueber = bogenBei(c.ob); });
+    // Alle zulässigen Färbungen durch Probieren.
+    var A = boegen.length, alle = [];
+    for (var code = 0; code < Math.pow(3, A); code++) {
+      var f = [], rest = code;
+      for (k = 0; k < A; k++) { f.push(rest % 3); rest = Math.floor(rest / 3); }
+      if (kr.every(function (c) { return (f[c.ein] + f[c.aus] + f[c.ueber]) % 3 === 0; })) alle.push(f);
+    }
+    var bunt = alle.filter(function (f) { return f.some(function (v) { return v !== f[0]; }); });
+    return { kr: kr, boegen: boegen, alle: alle, bunt: bunt, ein: alle.filter(function (f) { return bunt.indexOf(f) < 0; }) };
+  }
+  var KNOTEN = {
+    kreis: baue(function (t) { return [Math.cos(t), Math.sin(t), 0]; }, 0.72),
+    kleeblatt: baue(function (t) { return [Math.sin(t) + 2 * Math.sin(2 * t), Math.cos(t) - 2 * Math.cos(2 * t), -Math.sin(3 * t)]; }, 1),
+    acht: baue(function (t) { return [(2 + Math.cos(2 * t)) * Math.cos(3 * t), (2 + Math.cos(2 * t)) * Math.sin(3 * t), Math.sin(4 * t)]; }, 1)
+  };
+  // Selbstprüfung der Diagramme: Kleeblatt mit 3 Kreuzungen und 6 mehrfarbigen Färbungen, Achterknoten mit 4 Kreuzungen und keiner.
+  if (KNOTEN.kleeblatt.kr.length !== 3 || KNOTEN.kleeblatt.bunt.length !== 6 || KNOTEN.acht.kr.length !== 4 || KNOTEN.acht.bunt.length !== 0 || KNOTEN.kreis.alle.length !== 3) {
+    console.error('Knotendiagramme stimmen nicht mit den erwarteten Färbungszahlen überein');
+  }
+
+  // ---------- Zeichenhilfen ----------
+  // Kürzt einen Streckenzug an Anfang und Ende um die angegebenen Längen.
+  function stutze(pk, vorn, hinten) {
+    function ab(liste, g) {
+      liste = liste.slice();
+      var rest = g;
+      while (liste.length > 1) {
+        var l = Math.hypot(liste[1][0] - liste[0][0], liste[1][1] - liste[0][1]);
+        if (l > rest) { var f = rest / l; liste[0] = [liste[0][0] + (liste[1][0] - liste[0][0]) * f, liste[0][1] + (liste[1][1] - liste[0][1]) * f]; return liste; }
+        rest -= l; liste.shift();
+      }
+      return [];
+    }
+    var a = vorn > 0 ? ab(pk, vorn) : pk.slice();
+    a.reverse(); a = hinten > 0 ? ab(a, hinten) : a; a.reverse();
+    return a;
+  }
+  function band(pk, farbe, breite, zu) {
+    if (pk.length < 2) return;
+    B.pfad(pk, { farbe: 'tinte', breite: breite + 3.2, zu: zu });
+    B.pfad(pk, { farbe: farbe, breite: breite, zu: zu });
+  }
+  function tinte(f) { return f === null || f === undefined ? 'blatt' : TINTEN[f]; }
+
+  // Zeichnet ein Knotendiagramm. Liefert die Bögen in Bildpunkten für die Treffersuche.
+  function zeichneKnoten(K, farben, cx, cy, R, breite, luft, ringe) {
+    var luecke = breite * 1.15 + luft, linien = [];
+    K.boegen.forEach(function (bg, k) {
+      var pk = bg.pk.map(function (p) { return [cx + p[0] * R, cy - p[1] * R]; });
+      linien.push(pk);
+      band(bg.zu ? pk : stutze(pk, luecke, luecke), tinte(farben[k]), breite, bg.zu);
+    });
+    if (ringe) K.kr.forEach(function (c) {
+      var f = [farben[c.ein], farben[c.aus], farben[c.ueber]], x = cx + c.x * R, y = cy - c.y * R, r = breite * 1.7 + 9;
+      if (f.some(function (v) { return v === null || v === undefined; })) B.kreis(x, y, r, { rand: 'blei', breite: 1.2, strich: [2, 5] });
+      else if ((f[0] + f[1] + f[2]) % 3 === 0) B.kreis(x, y, r, { rand: 'gruen', breite: 2.6 });
+      else B.kreis(x, y, r, { rand: 'tinte', breite: 3, strich: [7, 6] });
+    });
+    return linien;
+  }
+
+  // ---------- Spielfeld ----------
+  var wahlK = 'kleeblatt', hinweis = '', suchNr = 0, treffer = [];
+  var farben = { kreis: [null], kleeblatt: KNOTEN.kleeblatt.bunt[0].slice(), acht: [null, null, null, null] };
+  var wKnoten = B.wahl('', [['kreis', 'Kreis'], ['kleeblatt', 'Kleeblatt'], ['acht', 'Achterknoten']], 'kleeblatt', function (v) { wahlK = v; hinweis = ''; });
+  var kLeer = B.knopf('Farben löschen', function () { farben[wahlK] = farben[wahlK].map(function () { return null; }); hinweis = ''; });
+  var kSuch = B.knopf('Färbung suchen', function () {
+    var K = KNOTEN[wahlK];
+    if (!K.bunt.length) { hinweis = 'Keine mehrfarbige Färbung erfüllt alle Kreuzungen.'; return; }
+    suchNr = (suchNr + 1) % K.bunt.length; farben[wahlK] = K.bunt[suchNr].slice(); hinweis = '';
+  });
+
+  function status() {
+    var K = KNOTEN[wahlK], f = farben[wahlK];
+    if (hinweis) return hinweis;
+    var offen = f.filter(function (v) { return v === null; }).length;
+    if (offen) return offen === 1 ? 'Ein Bogen hat noch keine Farbe.' : offen + ' Bögen haben noch keine Farbe.';
+    var falsch = K.kr.filter(function (c) { return (f[c.ein] + f[c.aus] + f[c.ueber]) % 3 !== 0; }).length;
+    if (falsch) return falsch === 1 ? 'Die Regel ist an einer Kreuzung verletzt.' : 'Die Regel ist an ' + falsch + ' Kreuzungen verletzt.';
+    if (f.every(function (v) { return v === f[0]; })) return K.kr.length ? 'Zulässig, aber einfarbig.' : 'Der Kreis hat einen einzigen Bogen. Jede Färbung ist einfarbig.';
+    return 'Zulässige Färbung mit drei Farben.';
+  }
+
+  // ---------- Reidemeister-Bewegungen als lokale Bilder ----------
+  var M2 = 73;
+  var ZUEGE = {
+    2: [{ f: function (t, s) { var X = 2.6 * t * t * t - 1.6 * t; return [t + s * (X - t), s * 0.85 * (1 - t * t)]; }, ebene: 1, start: 0 }],
+    3: [{ f: function (t, s) { return [0.866 * t, 0.5 - s * 0.85 * (1 - t * t)]; }, ebene: 2, start: 0 },
+        { f: function (t, s) { return [0.866 * t, -0.5 + s * 0.85 * (1 - t * t)]; }, ebene: 1, start: 1 }],
+    4: [{ f: function (t) { return [0.866 * t, 0.5 * t]; }, ebene: 3, start: 0 },
+        { f: function (t) { return [0.866 * t, -0.5 * t]; }, ebene: 2, start: 1 },
+        { f: function (t, s) { return [t, (2 * s - 1) * 0.55 * (1 - t * t)]; }, ebene: 1, start: 2 }]
+  };
+  function farbeBei(st, par) {
+    for (var i = 0; i < st.stuecke.length; i++) if (par >= st.stuecke[i].von && par <= st.stuecke[i].bis) return st.stuecke[i].farbe;
+    return st.start;
+  }
+  // Berechnet für den Verformungsgrad s die Kreuzungen, die Stücke und ihre Farben nach der Durchgangsregel.
+  function lokal(straenge, s) {
+    var S = straenge.map(function (st) {
+      var pk = []; for (var i = 0; i <= M2; i++) pk.push(st.f(-1 + 2 * i / M2, s));
+      return { pk: pk, ebene: st.ebene, start: st.start, unter: [], stuecke: [] };
+    });
+    for (var p = 0; p < S.length; p++) for (var q = p; q < S.length; q++) {
+      for (var i = 0; i < M2; i++) for (var j = (p === q ? i + 2 : 0); j < M2; j++) {
+        var a = S[p].pk[i], b = S[p].pk[i + 1], c = S[q].pk[j], d = S[q].pk[j + 1];
+        var rx = b[0] - a[0], ry = b[1] - a[1], sx = d[0] - c[0], sy = d[1] - c[1], den = rx * sy - ry * sx;
+        if (Math.abs(den) < 1e-14) continue;
+        var t = ((c[0] - a[0]) * sy - (c[1] - a[1]) * sx) / den, u = ((c[0] - a[0]) * ry - (c[1] - a[1]) * rx) / den;
+        if (t < 0 || t >= 1 || u < 0 || u >= 1) continue;
+        // Bei einer Schlaufe liegt der frühere Durchgang oben, sonst entscheidet die Ebene.
+        var pOben = p === q || S[p].ebene > S[q].ebene;
+        if (pOben) S[q].unter.push({ par: j + u, s: p, ueber: i + t });
+        else S[p].unter.push({ par: i + t, s: q, ueber: j + u });
+      }
+    }
+    S.map(function (st, n) { return n; }).sort(function (x, y) { return S[y].ebene - S[x].ebene; }).forEach(function (n) {
+      var st = S[n], farbe = st.start, von = 0;
+      st.unter.sort(function (x, y) { return x.par - y.par; });
+      st.unter.forEach(function (un) {
+        st.stuecke.push({ von: von, bis: un.par, farbe: farbe });
+        farbe = ((2 * farbeBei(S[un.s], un.ueber) - farbe) % 3 + 3) % 3; von = un.par;
+      });
+      st.stuecke.push({ von: von, bis: M2, farbe: farbe });
+      st.ende = farbe;
+    });
+    return S;
+  }
+  function teil(pk, von, bis) {
+    function bei(par) { var i = Math.min(M2 - 1, Math.floor(par)), f = par - i; return [pk[i][0] + (pk[i + 1][0] - pk[i][0]) * f, pk[i][1] + (pk[i + 1][1] - pk[i][1]) * f]; }
+    var aus = [bei(von)];
+    for (var i = Math.floor(von) + 1; i < bis; i++) aus.push(pk[i]);
+    aus.push(bei(bis));
+    return aus;
+  }
+  var enden = []; // frei wählbare Enden in Bildpunkten, für Klicks
+  function zeichneLokal(straenge, s, cx, cy, R, titel) {
+    var S = lokal(straenge, s), breite = B.klemm(R * 0.1, 4, 12), luecke = breite * 1.15 + B.klemm(R * 0.05, 3, 8);
+    B.kreis(cx, cy, R, { rand: 'blei', breite: 1.3, strich: [3, 6] });
+    B.text(titel, cx, cy - R - 13, { gr: 13, fett: 650 });
+    S.map(function (st, n) { return n; }).sort(function (x, y) { return S[x].ebene - S[y].ebene; }).forEach(function (n) {
+      var st = S[n];
+      st.stuecke.forEach(function (stk) {
+        var pk = teil(st.pk, stk.von, stk.bis).map(function (p) { return [cx + p[0] * R, cy - p[1] * R]; });
+        band(stutze(pk, stk.von > 0 ? luecke : 0, stk.bis < M2 ? luecke : 0), TINTEN[stk.farbe], breite, false);
+      });
+    });
+    S.forEach(function (st, n) {
+      var a = st.pk[0], e = st.pk[M2], ax = cx + a[0] * R, ay = cy - a[1] * R, r = breite * 0.6 + 3.5;
+      B.kreis(ax, ay, r + 4.5, { rand: 'tinte', breite: 1.6 });
+      B.kreis(ax, ay, r, { fuell: TINTEN[st.start], rand: 'tinte', breite: 1.6 });
+      B.kreis(cx + e[0] * R, cy - e[1] * R, r, { fuell: TINTEN[st.ende], rand: 'tinte', breite: 1.6 });
+      enden.push({ x: ax, y: ay, strang: straenge[n] });
+    });
+  }
+  var morph = B.lauf(0, 0.55);
+  var kNochmal = B.knopf('Bewegung wiederholen', function () { if (B.bewegt) morph.wert = 0; morph.ziel = 1; });
+
+  B.bei({
+    klick: function (p) {
+      var s = B.schritt;
+      if (s <= 1) {
+        var best = -1, dmin = 18;
+        treffer.forEach(function (pk, k) {
+          for (var i = 0; i < pk.length; i += 2) { var d = Math.hypot(pk[i][0] - p.x, pk[i][1] - p.y); if (d < dmin) { dmin = d; best = k; } }
+        });
+        if (best < 0) return false;
+        var f = farben[wahlK]; f[best] = f[best] === null ? 0 : f[best] === 2 ? null : f[best] + 1; hinweis = '';
+        return true;
+      }
+      if (s <= 4) {
+        for (var i = 0; i < enden.length; i++) if (B.nah(p, enden[i].x, enden[i].y, 24)) { enden[i].strang.start = (enden[i].strang.start + 1) % 3; return true; }
+      }
+      return false;
+    },
+    beweg: function (p) {
+      var nahe = false, s = B.schritt;
+      if (s <= 1) treffer.forEach(function (pk) { for (var i = 0; i < pk.length; i += 3) if (Math.hypot(pk[i][0] - p.x, pk[i][1] - p.y) < 14) nahe = true; });
+      else if (s <= 4) enden.forEach(function (e) { if (B.nah(p, e.x, e.y, 24)) nahe = true; });
+      B.cursor(nahe ? 'pointer' : '');
+    }
+  });
+
+  // ---------- Übersicht aller Färbungen ----------
+  function uebersicht() {
+    var zh = B.h < 380 ? 17 : 24, c = Math.min((B.w - 20) / 3, (B.h - 3 * zh - 8) / 4);
+    var x0 = B.w / 2 - 1.5 * c, y = Math.max(2, (B.h - 3 * zh - 4 * c) / 2), gr = B.h < 380 ? 11.5 : 13.5;
+    var br = B.klemm(c * 0.055, 2.6, 8), luft = B.klemm(c * 0.03, 1.5, 6), kk = KNOTEN.kleeblatt, i;
+    function titel(t) { B.text(t, x0 + 4, y + zh / 2, { anker: 'l', gr: gr, fett: 650 }); y += zh; }
+    titel('Kreis, 3 Färbungen, alle einfarbig');
+    for (i = 0; i < 3; i++) zeichneKnoten(KNOTEN.kreis, KNOTEN.kreis.alle[i], x0 + (i + 0.5) * c, y + c / 2, c * 0.46, br, luft, false);
+    y += c;
+    titel('Kleeblatt, 3 einfarbige Färbungen');
+    for (i = 0; i < 3; i++) zeichneKnoten(kk, kk.ein[i], x0 + (i + 0.5) * c, y + c / 2 + c * 0.04, c * 0.44, br, luft, false);
+    y += c;
+    titel('Kleeblatt, 6 mehrfarbige Färbungen');
+    for (i = 0; i < 6; i++) zeichneKnoten(kk, kk.bunt[i], x0 + (i % 3 + 0.5) * c, y + Math.floor(i / 3) * c + c / 2 + c * 0.04, c * 0.44, br, luft, false);
+  }
+
+  return {
+    schritt: function (s, vorher) {
+      var feld = s <= 1, zug = s >= 2 && s <= 4;
+      wKnoten.zeige(feld); kLeer.zeige(feld); kSuch.zeige(feld); kNochmal.zeige(zug);
+      if (zug && s !== vorher) { if (B.bewegt) morph.wert = 0; morph.ziel = 1; }
+    },
+    zeichne: function () {
+      var s = B.schritt;
+      enden = [];
+      if (s <= 1) {
+        var fuss = 34, R = Math.max(40, Math.min(B.w, B.h - fuss) / 2 - 14), K = KNOTEN[wahlK];
+        // Das Kleeblatt liegt nicht mittig um den Ursprung, deshalb leicht nach oben gerückt.
+        var cy = (B.h - fuss) / 2 - (wahlK === 'kleeblatt' ? R * 0.12 : 0);
+        treffer = zeichneKnoten(K, farben[wahlK], B.w / 2, cy, R, B.klemm(R * 0.07, 5, 14), 8, true);
+        B.marke('status', status(), B.w / 2, B.h - fuss / 2, { text: true, gr: B.klemm(B.w / 28, 13, 16) });
+      } else if (s <= 4) {
+        // Zwischen den Scheiben bleibt Platz für die Endpunkte mit ihren Ringen.
+        var aussen = 16, mitte = B.w < 480 ? 34 : 48, Rr = Math.max(30, Math.min((B.w - 2 * aussen - mitte) / 4, (B.h - 46) / 2));
+        var cyy = 30 + (B.h - 40) / 2, form = B.ease.io(morph.wert);
+        zeichneLokal(ZUEGE[s], 0, B.w / 2 - Rr - mitte / 2, cyy, Rr, 'vorher');
+        zeichneLokal(ZUEGE[s], form, B.w / 2 + Rr + mitte / 2, cyy, Rr, 'nachher');
+      } else uebersicht();
+    }
+  };
+});
+</script>
+</body>
+</html>

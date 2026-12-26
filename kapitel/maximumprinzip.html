@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Das Maximumprinzip der Wärmeleitung – Zwölf Stufen</title>
+<meta name="description" content="Die höchste Temperatur liegt am Anfang oder am Rand. Im Inneren entsteht kein neuer heisser Punkt.">
+<link rel="icon" href="../assets/winkel.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/buch.css">
+</head>
+<body class="kapitel" data-kapitel="maximumprinzip">
+<noscript>
+  <a href="../index.html#inhalt">Zwölf Stufen · Inhaltsverzeichnis</a>
+  <h1>Das Maximumprinzip der Wärmeleitung</h1>
+  <p>Für das bewegte Bild und den Formelsatz ist JavaScript nötig. <a href="../index.html#entstehung">Zur Rolle der KI</a></p>
+</noscript>
+
+<article>
+
+<section class="satz" data-name="Maximumprinzip" data-legende="Oben die Temperatur des Stabs zur laufenden Zeit, darunter das Raum-Zeit-Bild, rot für warm und blau für kalt. Die obere Kurve lässt sich mit dem Zeiger neu zeichnen.">
+<p>Sei $Q = [0, L] \times [0, T]$ und $u \colon Q \to \mathbb{R}$ stetig. Der parabolische Rand von $Q$ ist
+$$\Gamma = \{ (x, t) \in Q : t = 0 \text{ oder } x = 0 \text{ oder } x = L \}.$$
+Auf $Q \setminus \Gamma = (0, L) \times (0, T]$ seien die Ableitungen $u_t$ und $u_{xx}$ vorhanden und stetig, und dort gelte die Wärmeleitungsgleichung
+$$u_t = u_{xx}.$$
+Dann nimmt $u$ sein Maximum über $Q$ auf $\Gamma$ an, es gilt also $\max_Q u = \max_\Gamma u$. Dasselbe gilt für das Minimum.</p>
+</section>
+
+<section>
+<p>Die Funktion $u(x, t)$ beschreibt die Temperatur eines Stabs der Länge $L$ am Ort $x$ zur Zeit $t$. Der Rand $\Gamma$ besteht aus dem Anfangszustand und den beiden Stabenden während der ganzen Zeit. Die obere Kante $t = T$ gehört nicht zu $\Gamma$. Für $t = T$ ist mit $u_t$ die linksseitige Ableitung gemeint.</p>
+<p class="bemerkung" data-name="Vorausgesetzt">Eine stetige Funktion auf einer abgeschlossenen und beschränkten Teilmenge der Ebene nimmt dort Maximum und Minimum an. Aus der Analysis einer Veränderlichen werden zwei Tatsachen benutzt. Hat eine differenzierbare Funktion $g$ im Inneren eines Intervalls ein Maximum an der Stelle $c$, so ist $g'(c) = 0$. Ist $g$ dort zweimal differenzierbar, so gilt ausserdem $g''(c) \le 0$. Hat eine Funktion $g$ auf einem Intervall $(a, b]$ ihr Maximum am rechten Ende $b$ und existiert dort die linksseitige Ableitung, so ist diese nicht negativ.</p>
+</section>
+
+<section class="idee">
+<p>An einem höchsten Punkt ausserhalb von $\Gamma$ wäre die Ableitung nach der Zeit nicht negativ und die zweite Ableitung nach dem Ort nicht positiv. Für eine Funktion $v$ mit $v_t - v_{xx} \lt 0$ ist das unmöglich. Die Lösung $u$ erfüllt nur $u_t - u_{xx} = 0$. Ein kleiner Zusatz $\varepsilon x^2$ macht daraus die strikte Ungleichung. Am Ende geht $\varepsilon$ gegen null.</p>
+</section>
+
+<section class="schritt" data-legende="Grün ist die Hilfsfunktion $v = u + \varepsilon x^2$. Das Raum-Zeit-Bild zeigt jetzt $v$. Der Regler ändert $\varepsilon$.">
+<h3>Eine gekippte Hilfsfunktion</h3>
+<p>Sei $\varepsilon \gt 0$ und
+$$v(x, t) = u(x, t) + \varepsilon x^2.$$
+Die Funktion $v$ ist stetig auf $Q$. Auf $Q \setminus \Gamma$ gilt $v_t = u_t$ und $v_{xx} = u_{xx} + 2\varepsilon$, also
+$$v_t - v_{xx} = u_t - u_{xx} - 2\varepsilon = -2\varepsilon \lt 0.$$</p>
+</section>
+
+<section class="schritt" data-legende="Die Sonde lässt sich im Raum-Zeit-Bild verschieben. An jedem Punkt ausserhalb von $\Gamma$ ist $v$ kurz vorher grösser oder daneben grösser.">
+<h3>Kein Maximum ausserhalb des parabolischen Rands</h3>
+<p>Angenommen, $v$ nimmt sein Maximum über $Q$ in einem Punkt $(x_0, t_0)$ mit $0 \lt x_0 \lt L$ und $0 \lt t_0 \le T$ an.</p>
+<p>Die Funktion $x \mapsto v(x, t_0)$ hat dann an der inneren Stelle $x_0$ ein Maximum. Sie ist dort zweimal differenzierbar, also gilt $v_{xx}(x_0, t_0) \le 0$.</p>
+<p>Die Funktion $t \mapsto v(x_0, t)$ hat auf $(0, T]$ ihr Maximum an der Stelle $t_0$. Für $t_0 \lt T$ ist $t_0$ eine innere Stelle, und es folgt $v_t(x_0, t_0) = 0$. Für $t_0 = T$ liegt das Maximum am rechten Ende, und die linksseitige Ableitung erfüllt $v_t(x_0, T) \ge 0$. In beiden Fällen ist $v_t(x_0, t_0) \ge 0$.</p>
+<p>Zusammen ergibt sich $v_t - v_{xx} \ge 0$ im Punkt $(x_0, t_0)$. Das widerspricht Schritt 1. Die stetige Funktion $v$ nimmt ihr Maximum auf der abgeschlossenen und beschränkten Menge $Q$ aber irgendwo an. Dieser Punkt liegt also auf $\Gamma$, und es gilt
+$$\max_Q v = \max_\Gamma v.$$</p>
+</section>
+
+<section class="schritt" data-legende="Die gestrichelte Linie ist $\max_\Gamma u$, die gepunktete liegt um $\varepsilon L^2$ höher. Die Kurve $u$ bleibt für jedes $\varepsilon$ unter der gepunkteten Linie.">
+<h3>Zurück zur Lösung</h3>
+<p>Für jeden Punkt $(x, t) \in Q$ gilt $u(x, t) \le v(x, t)$, weil $\varepsilon x^2 \ge 0$ ist. Auf $\Gamma$ gilt $v = u + \varepsilon x^2 \le u + \varepsilon L^2$. Mit Schritt 2 folgt
+$$u(x, t) \le v(x, t) \le \max_\Gamma v \le \max_\Gamma u + \varepsilon L^2.$$
+Die linke Seite hängt nicht von $\varepsilon$ ab, und die Ungleichung gilt für jedes $\varepsilon \gt 0$. Also ist $u(x, t) \le \max_\Gamma u$ für alle $(x, t) \in Q$. Weil $\Gamma$ in $Q$ liegt, gilt umgekehrt $\max_\Gamma u \le \max_Q u$. Damit ist $\max_Q u = \max_\Gamma u$.</p>
+</section>
+
+<section class="schritt" data-legende="Der rote Ring markiert das Maximum, der blaue das Minimum. Beide liegen auf $\Gamma$, auch wenn die Endtemperaturen während des Laufs verstellt werden.">
+<h3>Das Minimum</h3>
+<p>Mit $u$ erfüllt auch $-u$ alle Voraussetzungen des Satzes. Nach Schritt 3 gilt $\max_Q (-u) = \max_\Gamma (-u)$. Das ist dieselbe Aussage wie $\min_Q u = \min_\Gamma u$. Für alle $(x, t) \in Q$ gilt also
+$$\min_\Gamma u \le u(x, t) \le \max_\Gamma u.$$</p>
+</section>
+
+<section class="schritt" data-legende="Zwei Lösungen mit gleichen Randwerten und verschiedenen Anfangswerten. Das Raster zeigt ihre Differenz dreifach vergrössert. Sie ist am Anfang am grössten.">
+<h3>Eindeutigkeit und Stabilität</h3>
+<p class="folgerung">Seien $u$ und $\tilde u$ zwei Funktionen, die beide die Voraussetzungen des Satzes erfüllen. Dann gilt
+$$\max_Q |u - \tilde u| = \max_\Gamma |u - \tilde u|.$$
+Haben $u$ und $\tilde u$ dieselben Anfangswerte bei $t = 0$ und dieselben Randwerte bei $x = 0$ und $x = L$, so ist $u = \tilde u$ auf ganz $Q$.</p>
+<p>Die Differenz $w = u - \tilde u$ ist stetig auf $Q$ und erfüllt $w_t = w_{xx}$ auf $Q \setminus \Gamma$, weil die Gleichung linear ist. Nach Schritt 4 gilt für alle $(x, t) \in Q$
+$$-\max_\Gamma |w| \le \min_\Gamma w \le w(x, t) \le \max_\Gamma w \le \max_\Gamma |w|.$$
+Also ist $|w| \le \max_\Gamma |w|$ auf $Q$. Die umgekehrte Ungleichung gilt, weil $\Gamma$ in $Q$ liegt. Stimmen $u$ und $\tilde u$ auf $\Gamma$ überein, so ist $\max_\Gamma |w| = 0$ und damit $w = 0$.</p>
+<p>Die Folgerung enthält zwei Aussagen. Das Anfangsrandwertproblem hat höchstens eine Lösung. Ändern sich die Daten auf $\Gamma$ um höchstens $\delta$, so ändert sich die Lösung überall um höchstens $\delta$.</p>
+</section>
+
+<section class="nachsatz">
+<p>Der Satz sagt, dass im Inneren des Stabs kein neuer heisser Punkt entsteht. Die höchste Temperatur war schon am Anfang da, oder sie wird an einem Ende zugeführt.</p>
+<p>Der Satz behauptet nicht, dass das Maximum nur auf $\Gamma$ angenommen wird. Eine konstante Lösung nimmt es überall an. Das starke Maximumprinzip besagt, dass eine Lösung bis zur Zeit $t_0$ konstant ist, wenn sie ihr Maximum in einem Punkt $(x_0, t_0)$ ausserhalb von $\Gamma$ annimmt. Es wird hier nicht bewiesen. Auch die Existenz einer Lösung zu gegebenen Daten ist nicht Gegenstand dieses Kapitels.</p>
+<p>Für die rückwärts laufende Gleichung $u_t = -u_{xx}$ ist der Satz falsch. Die Funktion $u(x, t) = e^{t} \sin x$ löst sie auf $[0, \pi] \times [0, T]$ und nimmt ihr Maximum $e^{T}$ an der oberen Kante an. Die Ungleichungen aus Schritt 2 gelten dann weiterhin. Sie widersprechen der Gleichung aber nicht mehr, weil $v_{xx}$ mit dem anderen Vorzeichen eingeht.</p>
+<p>Das Bild rechnet mit dem expliziten Differenzenverfahren
+$$u_j^{k+1} = r\, u_{j-1}^{k} + (1 - 2r)\, u_j^{k} + r\, u_{j+1}^{k}, \qquad r = \frac{\Delta t}{\Delta x^2} = 0{,}4.$$
+Für $r \le \tfrac12$ ist jeder neue Wert ein gewichtetes Mittel dreier alter Werte. Das Verfahren erfüllt deshalb selbst ein Maximumprinzip, und die Ringe im Bild liegen exakt auf $\Gamma$.</p>
+<p>Für harmonische Funktionen gilt ein verwandtes Prinzip. Das <a href="weyl-lemma.html">Lemma von Weyl</a> auf Stufe 10 benutzt ihre Mittelwerteigenschaft.</p>
+</section>
+
+</article>
+
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/kapitel.js"></script>
+<script src="../assets/buch.js"></script>
+<script>
+Buch.buehne(function (B) {
+  var ctx = B.ctx;
+  var J = 60;        // Teilstücke des Stabs, L = 1
+  var K = 96;        // gespeicherte Zeitzeilen
+  var UNTER = 10;    // Rechenschritte zwischen zwei gespeicherten Zeilen
+  var R = 0.4;       // Delta t / Delta x^2; stabil für R <= 1/2
+  var DAUER = 7.5;   // Sekunden für einen ganzen Lauf
+  var LUPE = 3;      // Vergrösserung der Differenz in Schritt 5
+  var N1 = J + 1;
+
+  var form = new Float64Array(N1);                    // Anfangskurve ohne den Anteil der Endtemperaturen
+  var stoer = new Float64Array(N1);                   // Unterschied der zweiten Lösung am Anfang
+  var U = new Float32Array((K + 1) * N1), V = new Float32Array((K + 1) * N1); // Verlauf beider Lösungen
+  var cu = new Float64Array(N1), cv = new Float64Array(N1), nu = new Float64Array(N1), nv = new Float64Array(N1);
+  var zeile = 0, guthaben = 0, laeuft = true, zeichnet = false, vorlageNr = 0, letztesJ = -1;
+  var sonde = { j: 20, k: 1, selbst: true }, epsSelbst = false, epsLauf = 0, knopftext = '';
+
+  function komma(x, n) { if (Math.abs(x) < 0.5 * Math.pow(10, -n)) x = 0; return x.toFixed(n).replace('.', '{,}'); }
+  function reglerzahl(v) { return v.toFixed(2).replace('.', ',').replace('-', '−'); }
+  function glocke(x, m, s) { return Math.exp(-(x - m) * (x - m) / (s * s)); }
+  function vorlage(nr) {
+    for (var j = 0; j <= J; j++) {
+      var x = j / J, f;
+      if (nr === 0) f = 0.9 * glocke(x, 0.3, 0.09) - 0.65 * glocke(x, 0.7, 0.08);
+      else if (nr === 1) f = 0.7 * Math.sin(3 * Math.PI * x);
+      else f = 0.4 * (Math.tanh((x - 0.38) * 30) - Math.tanh((x - 0.62) * 30)) * 1.0;
+      form[j] = f * (1 - Math.pow(2 * x - 1, 12));
+      stoer[j] = 0.3 * Math.sin(2 * Math.PI * x);
+    }
+  }
+  // Anteil der Endtemperaturen an der Anfangskurve: nur nahe den Enden von null verschieden, damit die Daten stetig bleiben.
+  function randteil(j) { var x = j / J; return rl.wert * Math.pow(1 - x, 12) + rr.wert * Math.pow(x, 12); }
+  function anfang() {
+    for (var j = 0; j <= J; j++) {
+      U[j] = cu[j] = form[j] + randteil(j);
+      V[j] = cv[j] = cu[j] + stoer[j];
+    }
+    zeile = 0; guthaben = 0; sonde.selbst = true;
+  }
+  function rechneZeile() {
+    var a = rl.wert, b = rr.wert, s, j;
+    for (s = 0; s < UNTER; s++) {
+      cu[0] = cv[0] = a; cu[J] = cv[J] = b;
+      for (j = 1; j < J; j++) {
+        nu[j] = R * cu[j - 1] + (1 - 2 * R) * cu[j] + R * cu[j + 1];
+        nv[j] = R * cv[j - 1] + (1 - 2 * R) * cv[j] + R * cv[j + 1];
+      }
+      nu[0] = nv[0] = a; nu[J] = nv[J] = b;
+      var t = cu; cu = nu; nu = t; t = cv; cv = nv; nv = t;
+    }
+    zeile++;
+    for (j = 0; j <= J; j++) { U[zeile * N1 + j] = cu[j]; V[zeile * N1 + j] = cv[j]; }
+  }
+
+  var rl = B.regler('links', { min: -1, max: 1, schritt: 0.05, wert: 0, anzeige: reglerzahl, bei: function () { if (zeile === 0) anfang(); } });
+  var rr = B.regler('rechts', { min: -1, max: 1, schritt: 0.05, wert: 0.5, anzeige: reglerzahl, bei: function () { if (zeile === 0) anfang(); } });
+  var re = B.regler('ε', { min: 0, max: 0.6, schritt: 0.02, wert: 0.4, anzeige: reglerzahl, bei: function () { epsSelbst = false; } });
+  var kStart = B.knopf('Pause', function () {
+    if (zeile >= K) { anfang(); laeuft = true; } else laeuft = !laeuft;
+  });
+  B.knopf('Neu', function () { anfang(); laeuft = true; });
+  B.knopf('Andere Anfangskurve', function () { vorlageNr = (vorlageNr + 1) % 3; vorlage(vorlageNr); anfang(); laeuft = true; });
+  var hoehe = B.lauf(0, 1.5);   // zusätzlicher Platz nach oben im Kurvenbild für v = u + eps x^2
+
+  vorlage(0); anfang();
+
+  // Welche Grösse das Bild zeigt: u, v = u + eps x^2 oder die Differenz zweier Lösungen.
+  function art() { var s = B.schritt; return s === 1 || s === 2 ? 'v' : s === 5 ? 'w' : 'u'; }
+  function wert(k, j, a, eps) {
+    var i = k * N1 + j;
+    if (a === 'w') return U[i] - V[i];
+    if (a === 'v') return U[i] + eps * (j / J) * (j / J);
+    return U[i];
+  }
+  // Grösster Wert (richtung = 1) oder kleinster (richtung = -1) über alle berechneten Zeilen.
+  // Der parabolische Rand wird zuerst durchsucht, damit er bei Gleichstand gewinnt.
+  function extrem(a, eps, richtung, nurRand) {
+    var best = -Infinity, bk = 0, bj = 0, k, j, w;
+    for (j = 0; j <= J; j++) { w = richtung * wert(0, j, a, eps); if (w > best) { best = w; bk = 0; bj = j; } }
+    for (k = 1; k <= zeile; k++) for (j = 0; j <= J; j += J) { w = richtung * wert(k, j, a, eps); if (w > best) { best = w; bk = k; bj = j; } }
+    if (!nurRand) for (k = 1; k <= zeile; k++) for (j = 1; j < J; j++) { w = richtung * wert(k, j, a, eps); if (w > best) { best = w; bk = k; bj = j; } }
+    return { w: richtung * best, k: bk, j: bj };
+  }
+
+  var kasten = null; // Lage der beiden Bildteile im letzten Bild
+  B.bei({
+    runter: function (p) {
+      if (!kasten) return false;
+      if (p.y >= kasten.py0 - 6 && p.y <= kasten.py1 + 6 && p.x >= kasten.x0 - 10 && p.x <= kasten.x1 + 10) {
+        zeichnet = true; laeuft = false; letztesJ = -1; anfang(); this.zieh(p); return true;
+      }
+      if (B.schritt === 2 && p.y >= kasten.dy0 && p.y <= kasten.dy1 && p.x >= kasten.x0 && p.x <= kasten.x1) { sonde.selbst = false; setzeSonde(p); return true; }
+      return false;
+    },
+    zieh: function (p) {
+      if (!zeichnet) { setzeSonde(p); return; }
+      var j = Math.round((p.x - kasten.x0) / (kasten.x1 - kasten.x0) * J), y = B.klemm(kasten.wertBei(p.y), -1, 1);
+      j = B.klemm(j, 1, J - 1);
+      var von = letztesJ < 0 ? j : letztesJ, yv = letztesJ < 0 ? y : form[letztesJ] + randteil(letztesJ), i;
+      for (i = Math.min(von, j); i <= Math.max(von, j); i++) {
+        var t = von === j ? 1 : (i - von) / (j - von);
+        form[i] = yv + (y - yv) * t - randteil(i);
+      }
+      letztesJ = j; anfang();
+    },
+    hoch: function () { if (zeichnet) { zeichnet = false; laeuft = true; } },
+    beweg: function (p) {
+      if (!kasten) return;
+      var oben = p.y >= kasten.py0 - 6 && p.y <= kasten.py1 + 6;
+      B.cursor(oben ? 'crosshair' : B.schritt === 2 && p.y >= kasten.dy0 && p.y <= kasten.dy1 ? 'move' : '');
+    }
+  });
+  function setzeSonde(p) {
+    sonde.j = B.klemm(Math.round((p.x - kasten.x0) / (kasten.x1 - kasten.x0) * J), 1, J - 1);
+    sonde.k = B.klemm(Math.round((kasten.dy1 - p.y) / (kasten.dy1 - kasten.dy0) * K), 1, Math.max(1, zeile));
+  }
+
+  return {
+    schritt: function (s) {
+      rl.zeige(s === 0 || s >= 4); rr.zeige(s === 0 || s >= 4); re.zeige(s >= 1 && s <= 3);
+      if (s === 2) sonde.selbst = true;
+      if (s === 3) { if (re.wert < 0.3) re.wert = 0.4; epsSelbst = true; epsLauf = re.wert; }
+      else epsSelbst = false;
+      if (s === 1 && re.wert < 0.1) re.wert = 0.4;
+      if (s === 2 && re.wert < 0.1) re.wert = 0.4;
+    },
+    zeichne: function () {
+      var s = B.schritt, a = art(), j, k;
+
+      // Rechnen: mit Bewegung gleichmässig über DAUER Sekunden, ohne Bewegung sofort bis zum Ende.
+      if (laeuft && zeile < K) {
+        if (!B.bewegt) { while (zeile < K) rechneZeile(); }
+        else { guthaben += B.dt * K / DAUER; while (guthaben >= 1 && zeile < K) { rechneZeile(); guthaben -= 1; } }
+      }
+      var kt = zeile >= K ? 'Nochmals' : laeuft ? 'Pause' : 'Start';
+      if (kt !== knopftext) { knopftext = kt; kStart.text(kt); }
+      if (epsSelbst) {
+        // In Schritt 3 läuft eps von selbst gegen null. Der Regler rastet in Stufen ein, deshalb wird der genaue Wert getrennt geführt.
+        if (!B.bewegt) epsLauf = 0;
+        else if (B.ts > 1.2) epsLauf = Math.max(0, epsLauf - 0.16 * B.dt);
+        re.wert = epsLauf;
+        if (epsLauf <= 0) epsSelbst = false;
+      }
+      var eps = s >= 1 && s <= 3 ? (epsSelbst ? epsLauf : re.wert) : 0;
+      hoehe.ziel = s >= 1 && s <= 3 ? 0.6 : 0;
+
+      // Aufteilung: oben Kurvenbild, unten Raum-Zeit-Bild, ganz unten eine Zeile Messwerte.
+      var fuss = 36, x0 = 34, x1 = B.w - 12, py0 = 8;
+      var hp = B.klemm((B.h - fuss - py0) * 0.34, 54, 250), py1 = py0 + hp;
+      var dy0 = py1 + B.klemm(B.h * 0.05, 20, 28), dy1 = B.h - fuss - 4; // im Zwischenraum steht die Zeitangabe
+      var ymin = -1.25, ymax = 1.25 + hoehe.wert;
+      function X(jj) { return x0 + jj / J * (x1 - x0); }
+      function Y(v) { return py1 - (v - ymin) / (ymax - ymin) * hp; }
+      function Tz(kk) { return dy1 - kk / K * (dy1 - dy0); }
+      kasten = { x0: x0, x1: x1, py0: py0, py1: py1, dy0: dy0, dy1: dy1, wertBei: function (y) { return ymin + (py1 - y) / hp * (ymax - ymin); } };
+
+      // ---- Raum-Zeit-Bild ----
+      var ab = B.klemm(B.w / 64, 6, 9.5), lupe = a === 'w' ? LUPE : 1;
+      function dichte(vz) {
+        return function (fu, fv) {
+          var kk = Math.round((1 - fv) * K), jj = Math.round(fu * J);
+          if (kk > zeile) return 0;
+          var w = vz * lupe * wert(kk, jj, a, eps);
+          return w > 0 ? w : 0;
+        };
+      }
+      if (dy1 - dy0 > 12) {
+        B.punktraster(x0, dy0, x1 - x0, dy1 - dy0, dichte(1), { farbe: 'rot', abstand: ab, winkel: 0.3 });
+        B.punktraster(x0, dy0, x1 - x0, dy1 - dy0, dichte(-1), { farbe: 'blau', abstand: ab, winkel: 0.3 });
+      }
+      // Parabolischer Rand dick, obere Kante gestrichelt.
+      B.pfad([[x0, dy0], [x0, dy1], [x1, dy1], [x1, dy0]], { farbe: 'tinte', breite: 3 });
+      B.linie(x0, dy0, x1, dy0, { farbe: 'tinte', breite: 1.2, strich: [4, 5] });
+      var tz = Tz(zeile);
+      if (zeile < K) B.linie(x0, tz, x1, tz, { farbe: 'tinte', breite: 1 });
+      B.text('T', x0 - 14, dy0 + 6, { gr: 14, schrift: 'text', kursiv: true, fett: 500 });
+      if (dy1 - dy0 > 80) B.text('t', x0 - 14, (dy0 + dy1) / 2, { gr: 14, schrift: 'text', kursiv: true, fett: 500 });
+      B.text('0', x0 - 14, dy1 - 4, { gr: 13, fett: 500 });
+      B.marke('gamma', '\\Gamma', x0 + 16, dy1 - 15, { gr: 17, platte: true });
+
+      // ---- Kurvenbild ----
+      var kz = s === 2 ? B.klemm(sonde.k, 1, Math.max(1, zeile)) : zeile; // gezeigte Zeile
+      if (s === 2 && sonde.selbst && zeile >= 1) {
+        // Die Sonde sucht selbst den grössten Wert von v ausserhalb des Rands.
+        var bw = -Infinity;
+        for (k = 1; k <= zeile; k++) for (j = 1; j < J; j++) { var wv = wert(k, j, 'v', eps); if (wv > bw) { bw = wv; sonde.k = k; sonde.j = j; } }
+        kz = sonde.k;
+      }
+      B.linie(x0, Y(0), x1, Y(0), { farbe: 'blei', breite: 1 });
+      B.linie(x0, py0, x0, py1, { farbe: 'tinte', breite: 3 }); B.linie(x1, py0, x1, py1, { farbe: 'tinte', breite: 3 });
+      function kurve(f) { var pk = []; for (var q = 0; q <= J; q++) pk.push([X(q), Y(f(q))]); return pk; }
+      function uJ(q) { return U[kz * N1 + q]; }
+      var pu = kurve(uJ);
+      B.ueberdruck(function () {
+        // Fläche zwischen Kurve und Nulllinie, über null rot und darunter blau.
+        [[1, 'rot'], [-1, 'blau']].forEach(function (e) {
+          ctx.beginPath(); ctx.moveTo(X(0), Y(0));
+          for (var q = 0; q <= J; q++) { var w = a === 'w' ? uJ(q) - V[kz * N1 + q] : uJ(q); ctx.lineTo(X(q), Y(e[0] * w > 0 ? w : 0)); }
+          ctx.lineTo(X(J), Y(0)); ctx.closePath(); ctx.fillStyle = B.a(e[1], 0.5); ctx.fill();
+        });
+      });
+      if (a === 'w') {
+        B.pfad(kurve(function (q) { return V[kz * N1 + q]; }), { farbe: 'blei', breite: 2 });
+        B.pfad(kurve(function (q) { return uJ(q) - V[kz * N1 + q]; }), { farbe: 'tinte', breite: 1.2, strich: [3, 3] });
+      }
+      B.pfad(pu, { farbe: 'tinte', breite: 2.2 });
+      if (s >= 1 && s <= 3) B.pfad(kurve(function (q) { return uJ(q) + eps * (q / J) * (q / J); }), { farbe: 'gruen', breite: 2.2 });
+
+      var mx = extrem(a, eps, 1), mn = extrem(a, eps, -1), zeileText;
+      var gr = B.klemm(B.w / 34, B.w < 320 ? 12 : 13, 17);
+      if (s === 0 || s === 4) {
+        B.linie(x0, Y(mx.w), x1, Y(mx.w), { farbe: 'rot', breite: 1.3, strich: [6, 4] });
+        if (s === 4) B.linie(x0, Y(mn.w), x1, Y(mn.w), { farbe: 'blau', breite: 1.3, strich: [6, 4] });
+      }
+      if (s === 3) {
+        var mr = extrem('u', 0, 1, true).w;
+        B.linie(x0, Y(mr), x1, Y(mr), { farbe: 'rot', breite: 1.3, strich: [6, 4] });
+        B.linie(x0, Y(mr + eps), x1, Y(mr + eps), { farbe: 'gruen', breite: 1.6, strich: [1.5, 4] });
+      }
+
+      // ---- Ringe am grössten und kleinsten Wert ----
+      function ring(m, farbe, name) {
+        var rx = X(m.j), ry = Tz(m.k);
+        B.kreis(rx, ry, 9, { rand: 'weiss', breite: 5 }); B.kreis(rx, ry, 9, { rand: farbe, breite: 2.5 });
+        B.marke('ring-' + name, name, rx + (m.j > J * 0.8 ? -14 : 14), ry - 15, { text: true, gr: 13, farbe: farbe, platte: true, anker: m.j > J * 0.8 ? 'r' : 'l' });
+      }
+      if (s !== 2 && s !== 5) ring(mx, 'rot', 'max');
+      if (s === 4) ring(mn, 'blau', 'min');
+
+      // ---- Messwerte je Schritt ----
+      if (s === 0) zeileText = '\\max_Q u = \\max_\\Gamma u = ' + komma(mx.w, 2);
+      else if (s === 1) zeileText = 'v_t - v_{xx} = -2\\varepsilon = ' + komma(-2 * eps, 2) + ',\\quad \\max_Q v = \\max_\\Gamma v = ' + komma(mx.w, 2);
+      else if (s === 2) {
+        var sj = sonde.j, sk = B.klemm(sonde.k, 1, Math.max(1, zeile)), i0 = sk * N1 + sj;
+        // u_t wird aus der Gleichung u_t = u_xx gewonnen; so stimmt die Bilanz v_t - v_xx = -2 eps wie im Rechenverfahren genau.
+        var uxx = zeile >= 1 ? (U[i0 - 1] - 2 * U[i0] + U[i0 + 1]) * J * J : 0, vt = uxx, vxx = uxx + 2 * eps;
+        var sx = X(sj), sy = Tz(sk);
+        B.linie(sx, Y(ymin), sx, Y(ymax), { farbe: 'gruen', breite: 1, strich: [3, 4] });
+        B.linie(x0, sy, x1, sy, { farbe: 'gruen', breite: 1, strich: [3, 4] });
+        if (vt < 0) B.pfeil(sx, sy + 12, sx, sy + 40, { farbe: 'tinte', breite: 2.4, kopf: 9 });
+        // v_xx > 0 heisst: der Mittelwert der beiden Nachbarn ist grösser. Der Pfeil zeigt zu jedem grösseren Nachbarn.
+        var hier = wert(sk, sj, 'v', eps);
+        if (vxx > 0 && wert(sk, sj - 1, 'v', eps) > hier) B.pfeil(sx - 12, sy, sx - 40, sy, { farbe: 'tinte', breite: 2.4, kopf: 9 });
+        if (vxx > 0 && wert(sk, sj + 1, 'v', eps) > hier) B.pfeil(sx + 12, sy, sx + 40, sy, { farbe: 'tinte', breite: 2.4, kopf: 9 });
+        B.kreis(sx, sy, 8, { fuell: 'weiss', rand: 'gruen', breite: 2.5 });
+        B.kreis(sx, Y(wert(sk, sj, 'v', eps)), 5, { fuell: 'weiss', rand: 'gruen', breite: 2 });
+        var hinweis = vt < 0 && vxx > 0 ? 'vorher und daneben grösser' : vt < 0 ? 'vorher grösser' : 'daneben grösser';
+        B.marke('hinweis', hinweis, sx + (sj > J * 0.6 ? -16 : 16), sy - 20, { text: true, gr: 13, platte: true, anker: sj > J * 0.6 ? 'r' : 'l' });
+        zeileText = 'v_t = ' + komma(vt, 1) + ',\\quad v_{xx} = ' + komma(vxx, 1) + ',\\quad v_t - v_{xx} = ' + komma(-2 * eps, 2);
+      }
+      else if (s === 3) zeileText = 'u \\le \\max_\\Gamma u + \\varepsilon L^2 = ' + komma(extrem('u', 0, 1, true).w, 2) + ' + ' + komma(eps, 2);
+      else if (s === 4) zeileText = '\\min_\\Gamma u = ' + komma(mn.w, 2) + ' \\le u \\le ' + komma(mx.w, 2) + ' = \\max_\\Gamma u';
+      else {
+        var jetzt = 0, start = 0;
+        for (j = 0; j <= J; j++) { jetzt = Math.max(jetzt, Math.abs(wert(zeile, j, 'w', 0))); start = Math.max(start, Math.abs(wert(0, j, 'w', 0))); }
+        zeileText = '\\max_x |u - \\tilde u| = ' + komma(jetzt, 3) + ' \\le ' + komma(start, 3) + ' = \\max_\\Gamma |u - \\tilde u|';
+        if (hp > 90) B.marke('ut', '\\tilde u', X(15), Y(V[kz * N1 + 15]) - 15, { gr: 15, farbe: 'blei', platte: true });
+      }
+      B.marke('zeit', 't = ' + komma(kz * UNTER * R / (J * J), 3), x1, (py1 + dy0) / 2, { gr: 13, anker: 'r' });
+      B.marke('messwert', zeileText, B.w / 2, B.h - fuss / 2, { gr: gr });
+    }
+  };
+});
+</script>
+</body>
+</html>

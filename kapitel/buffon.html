@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buffons Nadel – Zwölf Stufen</title>
+<meta name="description" content="Die erwartete Zahl der Schnittpunkte hängt nur von der Länge ab. Ein Kreis liefert die Konstante.">
+<link rel="icon" href="../assets/winkel.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/buch.css">
+</head>
+<body class="kapitel" data-kapitel="buffon">
+<noscript>
+  <a href="../index.html#inhalt">Zwölf Stufen · Inhaltsverzeichnis</a>
+  <h1>Buffons Nadel</h1>
+  <p>Für das bewegte Bild und den Formelsatz ist JavaScript nötig. <a href="../index.html#entstehung">Zur Rolle der KI</a></p>
+</noscript>
+
+<article>
+
+<section class="satz" data-legende="Nadeln fallen auf liniertes Papier. Rot sind die Nadeln, die eine Gerade treffen. $\bar N$ ist die mittlere Zahl der Schnittpunkte je Wurf, bei der Nadel also der Anteil der Treffer.">
+<p>Auf einem Boden sind parallele Geraden im Abstand $d$ gezogen. Eine Nadel der Länge $\ell \le d$ wird zufällig auf den Boden geworfen. Die Wahrscheinlichkeit, dass sie eine der Geraden trifft, ist
+$$P = \frac{2\ell}{\pi d}.$$</p>
+</section>
+
+<section>
+<p class="definition">Der zufällige Wurf einer starren Figur ist so festgelegt. In der Figur ist ein Bezugspunkt markiert. Seine Höhe über der nächsten Geraden unter ihm ist gleichverteilt zwischen $0$ und $d$. Der Winkel, um den die Figur gedreht ist, ist gleichverteilt zwischen $0$ und $2\pi$. Höhe und Winkel sind unabhängig. Bei der Nadel ist der Bezugspunkt ihr Mittelpunkt.</p>
+</section>
+
+<section class="idee">
+<p>Gezählt werden die Schnittpunkte der geworfenen Figur mit den Geraden. Ihre erwartete Anzahl ist proportional zur Länge der Figur, gleichgültig wie die Figur geknickt ist. Ein Kreis vom Durchmesser $d$ hat immer genau zwei Schnittpunkte. Daraus ergibt sich der Proportionalitätsfaktor.</p>
+</section>
+
+<section>
+<p class="bemerkung" data-name="Vorausgesetzt">Der Erwartungswert ist additiv. Für zwei Zufallsgrössen $X$ und $Y$ gilt $E(X + Y) = E(X) + E(Y)$, auch wenn sie voneinander abhängen. Lagen, die nur mit Wahrscheinlichkeit null auftreten, ändern keinen Erwartungswert. Dazu gehören hier alle Lagen, in denen ein Endpunkt, ein Knick oder eine Ecke der Figur genau auf einer Geraden liegt oder eine Strecke der Figur parallel zu den Geraden ist. Eine Gerade, die durch das Innere eines konvexen Vielecks läuft und keine Ecke trifft, schneidet dessen Rand in genau zwei Punkten. Für $n \to \infty$ gilt $n \sin(\pi/n) \to \pi$ und $n \tan(\pi/n) \to \pi$.</p>
+</section>
+
+<section class="schritt" data-legende="Die Punkte markieren die Schnittpunkte. Eine Nadel mit $\ell \le d$ hat keinen oder einen Schnittpunkt.">
+<h3>Schnittpunkte zählen</h3>
+<p>Für eine geworfene Figur bezeichnet $N$ die Anzahl ihrer Schnittpunkte mit den Geraden. Für die Nadel der Länge $\ell$ sei
+$$e(\ell) = E(N)$$
+der Erwartungswert dieser Anzahl. Er ist endlich, denn eine Nadel der Länge $\ell$, die nicht in einer Geraden liegt, hat höchstens $\ell/d + 1$ Schnittpunkte.</p>
+<p>Zwei Geraden haben mindestens den Abstand $d$. Eine Nadel der Länge $\ell \le d$ trifft deshalb höchstens eine Gerade, abgesehen von Lagen mit Wahrscheinlichkeit null. Dann nimmt $N$ nur die Werte $0$ und $1$ an, und es ist
+$$E(N) = 0 \cdot P(N = 0) + 1 \cdot P(N = 1) = P.$$
+Es genügt also, $e(\ell)$ zu bestimmen.</p>
+</section>
+
+<section class="schritt" data-legende="Geknickte Nadeln aus drei Strecken. Die Zahl der Schnittpunkte ist die Summe über die drei Strecken.">
+<h3>Geknickte Nadeln</h3>
+<p>Eine geknickte Nadel ist ein starrer Streckenzug aus Strecken der Längen $\ell_1, \dots, \ell_m$. Die Zahl ihrer Schnittpunkte ist die Summe
+$$N = N_1 + \dots + N_m.$$
+Dabei zählt $N_i$ die Schnittpunkte der $i$-ten Strecke.</p>
+<p>Jede einzelne Strecke ist für sich eine zufällig geworfene Nadel. Zum Nachweis sei der Drehwinkel $\theta$ der Figur festgehalten. Der Mittelpunkt der Strecke liegt dann um einen festen Betrag höher oder tiefer als der Bezugspunkt. Mit der Höhe des Bezugspunkts ist deshalb auch die Höhe des Mittelpunkts über der nächsten Geraden gleichverteilt zwischen $0$ und $d$. Das gilt für jeden Wert von $\theta$, die Höhe ist also unabhängig von $\theta$. Die Richtung der Strecke unterscheidet sich von $\theta$ um einen festen Winkel und ist deshalb ebenfalls gleichverteilt.</p>
+<p>Aus der Additivität des Erwartungswerts folgt
+$$E(N) = e(\ell_1) + \dots + e(\ell_m).$$
+Die Strecken hängen starr zusammen, und ihre Schnittzahlen sind nicht unabhängig. Für den Erwartungswert spielt das keine Rolle. Dieselbe Rechnung gilt für geschlossene Streckenzüge, etwa für den Rand eines Vielecks.</p>
+</section>
+
+<section class="schritt" data-legende="Die Balken zeigen für vier Formen die mittlere Zahl der Schnittpunkte je Länge $d$. Alle laufen auf denselben Wert zu.">
+<h3>Der Erwartungswert ist proportional zur Länge</h3>
+<p>Eine gerade Nadel der Länge $\ell_1 + \ell_2$ ist ein Streckenzug aus zwei Strecken ohne Knick. Nach Schritt 2 gilt
+$$e(\ell_1 + \ell_2) = e(\ell_1) + e(\ell_2).$$
+Die Funktion $e$ nimmt keine negativen Werte an. Sie wächst deshalb mit der Länge.</p>
+<p>Sei $c = e(1)$. Für natürliche Zahlen $k$ und $m$ folgt aus der Additivität $e(k/m) = k \cdot e(1/m)$ und $e(1) = m \cdot e(1/m)$. Zusammen ergibt das $e(k/m) = c \cdot k/m$. Eine beliebige Länge $\ell$ liegt zwischen Brüchen $q_1 \le \ell \le q_2$, die beliebig nahe bei $\ell$ gewählt werden können. Aus $c\,q_1 \le e(\ell) \le c\,q_2$ folgt
+$$e(\ell) = c\,\ell.$$
+Ein Streckenzug der Gesamtlänge $L$ hat nach Schritt 2 den Erwartungswert $c\,L$, wie er auch geknickt ist.</p>
+</section>
+
+<section class="schritt" data-legende="Der Kreis vom Durchmesser $d$ mit einem einbeschriebenen und einem umbeschriebenen Vieleck. Der Kreis lässt sich verschieben, der Regler ändert die Eckenzahl.">
+<h3>Der Kreis legt den Faktor fest</h3>
+<p>Ein Kreis $K$ vom Durchmesser $d$ hat mit den Geraden immer genau zwei Punkte gemeinsam. Entweder schneidet er eine Gerade zweimal, oder er berührt zwei benachbarte Geraden. Der zweite Fall tritt nur ein, wenn der Mittelpunkt genau in der Mitte zwischen zwei Geraden liegt. Bei einem zufälligen Wurf hat er die Wahrscheinlichkeit null.</p>
+<p>Sei $P_n$ das regelmässige $n$-Eck, dessen Ecken auf $K$ liegen, und $Q_n$ das regelmässige $n$-Eck, dessen Seiten $K$ berühren. Geworfen werden die Ränder beider Vielecke, starr verbunden mit $K$. Eine Gerade, die durch keine Ecke geht, trifft den Rand eines konvexen Vielecks in genau zwei Punkten, wenn sie durch sein Inneres läuft. Sonst trifft sie den Rand nicht.</p>
+<p>Das Innere von $P_n$ liegt im Inneren der Kreisscheibe, und dieses trifft höchstens eine der Geraden. Der Rand von $P_n$ hat deshalb höchstens zwei Schnittpunkte. Die Gerade, die $K$ zweimal schneidet, läuft durch das Innere von $Q_n$ und trifft dessen Rand zweimal. Der Rand von $Q_n$ hat deshalb mindestens zwei Schnittpunkte. Für die Erwartungswerte folgt mit Schritt 3
+$$c \cdot L(P_n) \;\le\; 2 \;\le\; c \cdot L(Q_n).$$</p>
+<p>Die Umfänge sind $L(P_n) = n\,d \sin(\pi/n)$ und $L(Q_n) = n\,d \tan(\pi/n)$. Beide streben für $n \to \infty$ gegen $\pi d$. Im Grenzwert steht $c\,\pi d \le 2 \le c\,\pi d$. Also ist
+$$c = \frac{2}{\pi d}.$$</p>
+</section>
+
+<section class="schritt" data-legende="Zurück zur Nadel. Der Anteil der Treffer $\bar N$ nähert sich $2\ell/(\pi d)$, und daraus ergibt sich ein Schätzwert für $\pi$.">
+<h3>Das Ergebnis</h3>
+<p>Aus Schritt 3 und Schritt 4 folgt $e(\ell) = 2\ell/(\pi d)$ für jede Länge $\ell$. Für $\ell \le d$ ist dieser Erwartungswert nach Schritt 1 die gesuchte Wahrscheinlichkeit, und es gilt
+$$P = \frac{2\ell}{\pi d}.$$</p>
+</section>
+
+<section class="nachsatz">
+<p>Georges-Louis Leclerc de Buffon trug die Aufgabe 1733 der Pariser Akademie vor und veröffentlichte sie 1777. Er löste sie mit einem Integral. Der Weg über den Erwartungswert stammt von Joseph-Émile Barbier aus dem Jahr 1860.</p>
+<p>Das Integral bestätigt das Ergebnis. Eine Nadel mit dem Winkel $\varphi$ gegen die Geraden ist senkrecht zu ihnen $\ell \sin\varphi$ hoch und trifft mit der Wahrscheinlichkeit $\ell \sin\varphi / d$. Der Mittelwert über alle Winkel ist
+$$\frac{1}{\pi} \int_0^{\pi} \frac{\ell \sin\varphi}{d}\, d\varphi = \frac{2\ell}{\pi d}.$$</p>
+<p>Schritt 3 gilt für jeden Streckenzug. Die Nudel im Bild ist ein Streckenzug aus zwanzig kurzen Strecken, der bei jedem Wurf anders gebogen ist. Für glatte Kurven der Länge $L$ gilt ebenfalls $E(N) = 2L/(\pi d)$. Dazu wird die Kurve durch Streckenzüge angenähert. Dieser Grenzübergang ist hier nicht ausgeführt.</p>
+<p>Für Nadeln mit $\ell \gt d$ bleibt $E(N) = 2\ell/(\pi d)$ richtig. Die Zahl $N$ kann dann aber grösser als $1$ sein, und der Erwartungswert ist nicht mehr die Wahrscheinlichkeit eines Treffers.</p>
+<p>Der Schätzwert für $\pi$ im Bild ist $2L/(d\,\bar N)$. Er verbessert sich langsam. Nach $w$ Würfen liegt sein Fehler in der Grössenordnung $1/\sqrt{w}$.</p>
+</section>
+
+</article>
+
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/kapitel.js"></script>
+<script src="../assets/buch.js"></script>
+<script>
+Buch.buehne(function (B) {
+  var ctx = B.ctx, wuerfel = B.zufall(11), BAND = 108, MAXW = 420;
+  var FORMEN = ['nadel', 'knick', 'kreis', 'nudel'];
+  var NAMEN = { nadel: 'Nadel', knick: 'Knick', kreis: 'Kreis', nudel: 'Nudel' };
+  var form = 'nadel', stat = {}, wurf = [], seitWechsel = 0, faellig = 0;
+  // Papier: Längeneinheit ist der Geradenabstand d. Die Werte werden in jedem Bild neu bestimmt.
+  var perioden = 4, breite = 6, dpx = 60, px0 = 0, py0 = 0;
+  var kreisAb = 0, kreisHand = false, kreisGriff = false; // Schritt 4: Lage des Kreises zwischen den Geraden
+
+  function leereStat(f) { stat[f] = { wuerfe: 0, laenge: 0, schnitte: 0 }; }
+  FORMEN.forEach(leereStat);
+
+  // Geknickte Nadel: drei Strecken mit festen Winkeln, Gesamtlänge 1,7.
+  var KNICK = (function () {
+    var p = [[0, 0]], h = 0, teile = [[0.6, 0], [0.5, 1.3], [0.6, -1.9]];
+    teile.forEach(function (t) { h += t[1]; var q = p[p.length - 1]; p.push([q[0] + t[0] * Math.cos(h), q[1] + t[0] * Math.sin(h)]); });
+    return mittig(p);
+  })();
+  function mittig(p) {
+    var x = 0, y = 0; p.forEach(function (q) { x += q[0]; y += q[1]; });
+    x /= p.length; y /= p.length;
+    return p.map(function (q) { return [q[0] - x, q[1] - y]; });
+  }
+  function gestalt(f) {
+    if (f === 'nadel') { var l = laenge.wert; return { p: [[-l / 2, 0], [l / 2, 0]], L: l }; }
+    if (f === 'knick') return { p: KNICK, L: 1.7 };
+    // Nudel: zwanzig Strecken der Länge 0,12, bei jedem Wurf neu gebogen.
+    var p = [[0, 0]], h = 0;
+    for (var i = 0; i < 20; i++) { h += 0.5 * wuerfel.normal(); var q = p[i]; p.push([q[0] + 0.12 * Math.cos(h), q[1] + 0.12 * Math.sin(h)]); }
+    return { p: mittig(p), L: 2.4 };
+  }
+
+  // Ein Wurf. Mit merken = true wird die Figur zum Zeichnen aufbewahrt.
+  function wirf(f, merken) {
+    var st = stat[f], y0 = wuerfel() * perioden, x0 = (0.04 + 0.92 * wuerfel()) * breite, n = 0, kreuz = [], pts = null;
+    if (f === 'kreis') {
+      var k = Math.round(y0), dy = k - y0, dx = Math.sqrt(Math.max(0, 0.25 - dy * dy));
+      n = 2; kreuz = [[x0 - dx, k], [x0 + dx, k]];
+      st.laenge += Math.PI;
+    } else {
+      var g = gestalt(f), th = wuerfel() * 2 * Math.PI, c = Math.cos(th), s = Math.sin(th);
+      pts = g.p.map(function (q) { return [x0 + q[0] * c - q[1] * s, y0 + q[0] * s + q[1] * c]; });
+      for (var i = 0; i + 1 < pts.length; i++) {
+        var a = pts[i], b = pts[i + 1], fa = Math.floor(a[1]), fb = Math.floor(b[1]);
+        for (var q = Math.min(fa, fb) + 1; q <= Math.max(fa, fb); q++) {
+          n++; if (merken) { var t = (q - a[1]) / (b[1] - a[1]); kreuz.push([a[0] + t * (b[0] - a[0]), q]); }
+        }
+      }
+      st.laenge += g.L;
+    }
+    st.wuerfe++; st.schnitte += n;
+    if (merken) {
+      wurf.push({ f: f, pts: pts, x: x0, y: y0, n: n, kreuz: kreuz, zeit: B.t });
+      if (wurf.length > MAXW) wurf.shift();
+    }
+  }
+
+  function setzeForm(f) {
+    form = f; formwahl.wert = f; wurf = []; seitWechsel = 0; faellig = 0;
+    laenge.zeige(f === 'nadel' && B.schritt !== 4);
+  }
+  var formwahl = B.wahl('Form', FORMEN.map(function (f) { return [f, NAMEN[f]]; }), 'nadel', setzeForm);
+  var laenge = B.regler('Länge', {
+    min: 0.2, max: 1, schritt: 0.05, wert: 0.8,
+    anzeige: function (v) { return v.toFixed(2).replace('.', ',') + ' d'; },
+    bei: function () { leereStat('nadel'); wurf = []; seitWechsel = 0; }
+  });
+  var ecken = B.regler('Ecken', { min: 3, max: 30, wert: 6 }); ecken.zeige(false);
+  var neu = B.knopf('Neu zählen', function () { FORMEN.forEach(leereStat); wurf = []; seitWechsel = 0; });
+
+  // Schritt 4: Der Kreis lässt sich zwischen den Geraden verschieben.
+  B.bei({
+    runter: function () { if (B.schritt !== 4) return false; kreisGriff = true; kreisHand = true; return true; },
+    zieh: function (p) { kreisAb += p.dy; },
+    hoch: function () { kreisGriff = false; },
+    beweg: function () { B.cursor(B.schritt === 4 ? 'ns-resize' : ''); }
+  });
+
+  function komma(x, n) { return x.toFixed(n).replace('.', '{,}'); }
+  function PX(x) { return px0 + x * dpx; }
+  function PY(y) { return py0 + (y + 0.6) * dpx; }
+
+  // Liegende Balken mit Namen links und Wert rechts. ziel: gestrichelte Marke bei einem Sollwert.
+  function balken(zeilen, x, y, w, skala, ziel) {
+    var zh = 17, nameW = 44, zahlW = 46, bl = Math.max(20, w - nameW - zahlW);
+    zeilen.forEach(function (z, i) {
+      var yy = y + i * zh + zh / 2, len = bl * B.klemm(z.wert / skala, 0, 1);
+      if (z.tex) B.marke('bn' + i, z.tex, x, yy, { anker: 'l', gr: 13.5 });
+      else B.text(z.name, x, yy, { anker: 'l', gr: 12.5, fett: z.stark ? 800 : 540 });
+      B.rechteck(x + nameW, yy - 5, len, 10, { fuell: z.farbe, deck: z.deck === undefined ? 1 : z.deck });
+      B.text(z.text, x + nameW + len + 6, yy + 0.5, { anker: 'l', gr: 12.5, fett: z.stark ? 800 : 600 });
+    });
+    if (ziel) {
+      var zx = x + nameW + bl * ziel.wert / skala;
+      B.linie(zx, y - 2, zx, y + zeilen.length * zh + 2, { farbe: 'tinte', breite: 1.2, strich: [3, 3] });
+      B.marke('ziel', ziel.tex, zx, y - 11, { gr: 12.5 });
+    }
+  }
+
+  function papier(dichte) {
+    var ph = B.h - BAND - 8;
+    px0 = 0; py0 = 4;
+    perioden = Math.max(2, Math.round(ph / dichte - 1.2));
+    dpx = ph / (perioden + 1.2); breite = B.w / dpx;
+    for (var k = 0; k <= perioden; k++) B.linie(0, PY(k), B.w, PY(k), { farbe: 'tinte', breite: 1.1, deck: 0.55 });
+    return ph;
+  }
+
+  function zeichneRegen() {
+    var s = B.schritt, ph = papier(66), i;
+    // Würfe: zuerst einzeln, dann schneller. Alle vier Formen werden zusätzlich still mitgezählt.
+    if (B.bewegt) {
+      seitWechsel += B.dt;
+      var rate = wurf.length < 12 && stat[form].wuerfe < 4000 ? 3 : (wurf.length < 70 ? 16 : 80);
+      faellig += rate * B.dt;
+      while (faellig >= 1) { wirf(form, true); faellig -= 1; }
+      FORMEN.forEach(function (f) { for (var q = 0; q < 8; q++) wirf(f, false); });
+    } else if (!wurf.length) {
+      for (i = 0; i < 160; i++) wirf(form, true);
+      FORMEN.forEach(function (f) { while (stat[f].wuerfe < 6000) wirf(f, false); });
+    }
+
+    ctx.save(); ctx.beginPath(); ctx.rect(0, py0, B.w, ph); ctx.clip();
+    var anz = wurf.length;
+    for (i = 0; i < anz; i++) {
+      var w = wurf[i], alter = (anz - 1 - i) / MAXW, frisch = B.bewegt ? B.klemm((B.t - w.zeit) / 0.25, 0, 1) : 1;
+      ctx.globalAlpha = B.lerp(0.95, 0.2, alter); ctx.strokeStyle = B.F[w.n > 0 ? 'rot' : 'blau'];
+      ctx.lineWidth = B.lerp(3.6, 2, frisch);
+      ctx.beginPath();
+      if (w.f === 'kreis') ctx.arc(PX(w.x), PY(w.y), 0.5 * dpx, 0, 6.2832);
+      else { ctx.moveTo(PX(w.pts[0][0]), PY(w.pts[0][1])); for (var q = 1; q < w.pts.length; q++) ctx.lineTo(PX(w.pts[q][0]), PY(w.pts[q][1])); }
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    if (s >= 1) {
+      // Schnittpunkte der jüngsten Würfe.
+      for (i = Math.max(0, anz - 140); i < anz; i++) {
+        wurf[i].kreuz.forEach(function (k) { B.kreis(PX(k[0]), PY(k[1]), 2.6, { fuell: 'tinte' }); });
+      }
+    }
+    ctx.restore();
+    // Schnittzahl des letzten Wurfs, solange langsam geworfen wird.
+    if (s >= 1 && s <= 3 && B.bewegt && anz && anz < 12) {
+      var l = wurf[anz - 1];
+      B.marke('tag', 'N = ' + l.n, B.klemm(PX(l.x), 40, B.w - 40), B.klemm(PY(l.y) - 0.62 * dpx, 16, py0 + ph - 10), { gr: 15, platte: true });
+    }
+
+    // Auswertung unter dem Papier.
+    var y0 = B.h - BAND, schmal = B.w < 520, bw = schmal ? B.w * 0.55 : Math.min(B.w * 0.56, 340), zeilen = [];
+    FORMEN.forEach(function (f) {
+      var st = stat[f], v = st.laenge ? st.schnitte / st.laenge : 0;
+      zeilen.push({ name: NAMEN[f], wert: v, text: st.laenge ? v.toFixed(3).replace('.', ',') : '', farbe: f === form ? 'blau' : 'blei', deck: f === form ? 1 : 0.7, stark: f === form });
+    });
+    balken(zeilen, 8, y0 + 30, bw, 0.9, { wert: 2 / Math.PI, tex: '2/\\pi' });
+
+    var st = stat[form], tx = 8 + bw + (B.w - bw - 8) / 2, gr = B.klemm((B.w - bw) / 13, 13, 18);
+    if (st.wuerfe) {
+      var L = st.laenge / st.wuerfe, mittel = st.schnitte / st.wuerfe;
+      B.marke('a', '\\bar N = ' + (form === 'kreis' ? '2' : komma(mittel, 3)), tx, y0 + 30, { gr: gr });
+      B.marke('b', (form === 'nadel' ? '2\\ell/(\\pi d)' : '2L/(\\pi d)') + ' = ' + (form === 'kreis' ? '2' : komma(2 * L / Math.PI, 3)), tx, y0 + 30 + gr * 1.65, { gr: gr });
+      if (form !== 'kreis' && st.schnitte) B.marke('c', '\\pi \\approx ' + komma(2 * st.laenge / st.schnitte, 4), tx, y0 + 30 + gr * 3.3, { gr: gr });
+      B.text(st.wuerfe.toLocaleString('de-CH') + ' Würfe', 8, y0 + 13, { anker: 'l', gr: 12, fett: 540 });
+    }
+  }
+
+  // Schnittpunkte der waagrechten Geraden y = Y mit dem geschlossenen Streckenzug v.
+  function schnitte(v, Y) {
+    var erg = [];
+    for (var i = 0; i < v.length; i++) {
+      var a = v[i], b = v[(i + 1) % v.length];
+      if ((a[1] - Y) * (b[1] - Y) < 0) erg.push(a[0] + (Y - a[1]) / (b[1] - a[1]) * (b[0] - a[0]));
+    }
+    return erg;
+  }
+
+  function zeichneKreis() {
+    var ph = B.h - BAND - 8, n = ecken.wert, i, k;
+    var D = Math.min(ph / 2.5, B.w / 2.4), mx = B.w / 2, my = 4 + ph / 2, an = B.fort(0.6);
+    if (!kreisHand) kreisAb = B.bewegt ? 0.36 * D * Math.sin(0.5 * B.ts + 0.6) : 0.2 * D;
+    // Die Lage zählt nur modulo d.
+    var ab = ((kreisAb + D / 2) % D + D) % D - D / 2, cy = my + ab, dreh = 0.22 * B.t, r = D / 2, R = r / Math.cos(Math.PI / n);
+    var geraden = [];
+    for (k = -3; k <= 3; k++) { var Y = my + k * D; if (Y > 4 && Y < 4 + ph) geraden.push(Y); }
+
+    var Pn = [], Qn = [];
+    for (i = 0; i < n; i++) {
+      var w = dreh + 2 * Math.PI * i / n;
+      Pn.push([mx + r * Math.cos(w), cy + r * Math.sin(w)]);
+      Qn.push([mx + R * Math.cos(w + Math.PI / n), cy + R * Math.sin(w + Math.PI / n)]);
+    }
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 4, B.w, ph); ctx.clip();
+    geraden.forEach(function (Y) { B.linie(0, Y, B.w, Y, { farbe: 'tinte', breite: 1.2, deck: 0.6 }); });
+    B.ueberdruck(function () {
+      B.pfad(Qn, { fuell: 'rot', deck: 0.3 * an });
+      B.pfad(Pn, { fuell: 'blau', deck: 0.34 * an });
+    });
+    B.pfad(Qn, { zu: true, farbe: 'rot', breite: 2, deck: an });
+    B.pfad(Pn, { zu: true, farbe: 'blau', breite: 2, deck: an });
+    B.kreis(mx, cy, r, { rand: 'tinte', breite: 2.4 });
+
+    var nP = 0, nQ = 0, nK = 0;
+    geraden.forEach(function (Y) {
+      schnitte(Qn, Y).forEach(function (x) { nQ++; B.kreis(x, Y, 5, { fuell: 'rot', rand: 'weiss', breite: 1.5 }); });
+      schnitte(Pn, Y).forEach(function (x) { nP++; B.kreis(x, Y, 5, { fuell: 'blau', rand: 'weiss', breite: 1.5 }); });
+      var dy = Y - cy;
+      if (Math.abs(dy) < r) { var dx = Math.sqrt(r * r - dy * dy); nK += 2; [-dx, dx].forEach(function (q) { B.kreis(mx + q, Y, 5, { fuell: 'tinte', rand: 'weiss', breite: 1.5 }); }); }
+    });
+    ctx.restore();
+    // Abstand d am linken Rand.
+    if (geraden.length >= 2) {
+      var gx = 16, g0 = geraden[0], g1 = geraden[1];
+      B.pfeil(gx, (g0 + g1) / 2 + 12, gx, g1 - 2, { breite: 1.3, kopf: 7 }); B.pfeil(gx, (g0 + g1) / 2 - 12, gx, g0 + 2, { breite: 1.3, kopf: 7 });
+      B.marke('d', 'd', gx, (g0 + g1) / 2, { gr: 16 });
+    }
+
+    var y0 = B.h - BAND, schmal = B.w < 520, bw = schmal ? B.w * 0.55 : Math.min(B.w * 0.56, 340);
+    var lp = n * Math.sin(Math.PI / n), lq = n * Math.tan(Math.PI / n);
+    balken([
+      { tex: 'L(P_n)', wert: lp, text: lp.toFixed(3).replace('.', ',') + ' d', farbe: 'blau' },
+      { tex: 'L(K)', wert: Math.PI, text: Math.PI.toFixed(3).replace('.', ',') + ' d', farbe: 'tinte' },
+      { tex: 'L(Q_n)', wert: lq, text: lq.toFixed(3).replace('.', ',') + ' d', farbe: 'rot' }
+    ], 8, y0 + 34, bw, 5.3, null);
+    var tx = 8 + bw + (B.w - bw - 8) / 2, gr = B.klemm((B.w - bw) / 13, 13, 18);
+    B.marke('a', 'N(P_n) = ' + nP, tx, y0 + 30, { gr: gr, farbe: 'blau' });
+    B.marke('b', 'N(K) = ' + nK, tx, y0 + 30 + gr * 1.65, { gr: gr });
+    B.marke('c', 'N(Q_n) = ' + nQ, tx, y0 + 30 + gr * 3.3, { gr: gr, farbe: 'rot' });
+  }
+
+  return {
+    schritt: function (s) {
+      var kreis = s === 4;
+      formwahl.zeige(!kreis); neu.zeige(!kreis); ecken.zeige(kreis);
+      if (kreis) { laenge.zeige(false); kreisHand = false; }
+      else {
+        // Die Würfe bleiben liegen, wenn der neue Schritt dieselbe Form zeigt.
+        var f = s === 2 ? 'knick' : (s === 3 ? 'nudel' : 'nadel');
+        if (f !== form) setzeForm(f); else laenge.zeige(f === 'nadel');
+      }
+    },
+    zeichne: function () { if (B.schritt === 4) zeichneKreis(); else zeichneRegen(); }
+  };
+});
+</script>
+</body>
+</html>

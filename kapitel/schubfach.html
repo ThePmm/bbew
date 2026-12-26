@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unter n + 1 Zahlen bis 2n teilt eine die andere – Zwölf Stufen</title>
+<meta name="description" content="Die Zahlen von 1 bis 2n liegen in n Schubfächern. Wer n + 1 Zahlen wählt, greift zweimal ins selbe Fach.">
+<link rel="icon" href="../assets/winkel.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/buch.css">
+</head>
+<body class="kapitel" data-kapitel="schubfach">
+<noscript>
+  <a href="../index.html#inhalt">Zwölf Stufen · Inhaltsverzeichnis</a>
+  <h1>Unter n + 1 Zahlen bis 2n teilt eine die andere</h1>
+  <p>Für das bewegte Bild und den Formelsatz ist JavaScript nötig. <a href="../index.html#entstehung">Zur Rolle der KI</a></p>
+</noscript>
+
+<article>
+
+<section class="satz" data-legende="Das Bild zeigt die Zahlen von $1$ bis $2n$. Ein Klick wählt eine Zahl oder gibt sie wieder frei. Der Regler ändert $n$.">
+<p>Sei $n \ge 1$. Unter je $n+1$ verschiedenen Zahlen aus $\{1, 2, \dots, 2n\}$ gibt es zwei, von denen die eine die andere teilt. Mit $n$ statt $n+1$ Zahlen ist die Aussage falsch.</p>
+</section>
+
+<section class="idee">
+<p>Jede Zahl ist eine Zweierpotenz mal eine ungerade Zahl. Zwei Zahlen mit demselben ungeraden Anteil unterscheiden sich nur um eine Zweierpotenz, und dann teilt die kleinere die grössere. Bis $2n$ gibt es nur $n$ ungerade Zahlen. Unter $n+1$ gewählten Zahlen muss sich deshalb ein ungerader Anteil wiederholen.</p>
+</section>
+
+<section class="schritt" data-legende="Jede Zahl rückt in die Zeile ihres ungeraden Anteils $u$. Die Spalte gibt die Zweierpotenz an.">
+<h3>Der ungerade Anteil</h3>
+<p>Jede natürliche Zahl $m \ge 1$ lässt sich auf genau eine Weise als
+$$m = 2^k \cdot u$$
+mit einer ganzen Zahl $k \ge 0$ und einer ungeraden Zahl $u$ schreiben.</p>
+<p>Um die Darstellung zu finden, wird $m$ so oft durch $2$ geteilt, bis das Ergebnis ungerade ist. Jede Teilung macht das Ergebnis kleiner, und es bleibt mindestens $1$. Das Verfahren endet also nach endlich vielen Teilungen. Ihre Anzahl ist $k$, und das Ergebnis ist $u$.</p>
+<p>Die Darstellung ist eindeutig. Aus $2^k u = 2^l v$ mit $k \le l$ und ungeraden Zahlen $u$, $v$ folgt $u = 2^{l-k} v$. Weil $u$ ungerade ist, muss $l = k$ sein, und dann ist $u = v$. Die Zahl $u$ heisst der ungerade Anteil von $m$.</p>
+</section>
+
+<section class="schritt" data-legende="Jede Zeile ist ein Fach. Links steht der ungerade Anteil, der zum Fach gehört. Es gibt genau $n$ Fächer.">
+<h3><span>Nur $n$ Fächer für $2n$ Zahlen</span></h3>
+<p>Der ungerade Anteil $u$ von $m$ ist ein Teiler von $m$, also ist $u \le m$. Für $m \le 2n$ ist $u$ deshalb eine ungerade Zahl zwischen $1$ und $2n$. Davon gibt es genau $n$, nämlich $1, 3, 5, \dots, 2n-1$.</p>
+<p>Zu jeder dieser ungeraden Zahlen gehört ein Fach. Jede Zahl von $1$ bis $2n$ kommt in das Fach ihres ungeraden Anteils. Im Fach $u$ liegen dann die Zahlen $u, 2u, 4u, 8u, \dots$, soweit sie $2n$ nicht übersteigen.</p>
+</section>
+
+<section class="schritt" data-legende="Im Bild sind $n+1$ Zahlen gewählt und liegen in $n$ Fächern. Ein doppelt belegtes Fach ist gelb unterlegt.">
+<h3>Das Schubfachprinzip</h3>
+<p class="hilfssatz" data-name="Schubfachprinzip">Werden $n+1$ Gegenstände auf $n$ Fächer verteilt, so enthält mindestens ein Fach zwei oder mehr Gegenstände.</p>
+<p>Enthielte jedes Fach höchstens einen Gegenstand, so wären es zusammen höchstens $n$ Gegenstände. Das widerspricht der Anzahl $n+1$.</p>
+<p>Die $n+1$ gewählten Zahlen liegen in den $n$ Fächern aus Schritt 2. Nach dem Schubfachprinzip liegen zwei von ihnen im selben Fach. Diese beiden Zahlen haben denselben ungeraden Anteil.</p>
+</section>
+
+<section class="schritt" data-legende="Zwei gewählte Zahlen im selben Fach sind rot. Die kleinere teilt die grössere.">
+<h3>Gleiches Fach bedeutet Teilbarkeit</h3>
+<p>Seien $a$ und $b$ zwei verschiedene gewählte Zahlen aus dem Fach $u$. Dann ist $a = 2^k u$ und $b = 2^l u$. Wegen $a \ne b$ ist $k \ne l$. Die Bezeichnungen seien so gewählt, dass $k \lt l$ ist. Dann gilt
+$$b = 2^{\,l-k} \cdot a,$$
+und $a$ teilt $b$. Damit ist der erste Teil des Satzes bewiesen.</p>
+</section>
+
+<section class="schritt" data-legende="Gewählt sind die $n$ Zahlen von $n+1$ bis $2n$. In jedem Fach liegt genau eine von ihnen. Jede weitere Zahl trifft ein besetztes Fach.">
+<h3><span>Mit $n$ Zahlen geht es nicht</span></h3>
+<p>Die Zahlen $n+1, n+2, \dots, 2n$ sind $n$ verschiedene Zahlen aus $\{1, \dots, 2n\}$. Angenommen, eine von ihnen teilt eine andere, etwa $a$ teilt $b$ mit $a \ne b$. Dann ist $b = c \cdot a$ mit einer ganzen Zahl $c \ge 2$, also
+$$b \;\ge\; 2a \;\ge\; 2(n+1) \;\gt\; 2n.$$
+Das widerspricht $b \le 2n$. Unter diesen $n$ Zahlen teilt also keine eine andere.</p>
+</section>
+
+<section class="nachsatz">
+<p>Die Aufgabe wird Paul Erdős zugeschrieben. Das Schubfachprinzip trägt im Deutschen den Namen von Peter Gustav Lejeune Dirichlet, der es für die Näherung irrationaler Zahlen durch Brüche benutzte.</p>
+<p>Der Beweis liefert mehr als die Behauptung. Er zeigt, wo das Paar zu finden ist, nämlich in einem Fach, und dass der Quotient der beiden Zahlen eine Zweierpotenz ist.</p>
+<p>Mit anderen Fächern entsteht ein verwandter Satz. Die Paare $\{1, 2\}, \{3, 4\}, \dots, \{2n-1, 2n\}$ sind ebenfalls $n$ Fächer. Unter $n+1$ Zahlen aus $\{1, \dots, 2n\}$ liegen deshalb zwei im selben Paar. Sie sind aufeinanderfolgende Zahlen und haben keinen gemeinsamen Teiler ausser $1$, weil ein gemeinsamer Teiler auch ihre Differenz $1$ teilt.</p>
+</section>
+
+</article>
+
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/kapitel.js"></script>
+<script src="../assets/buch.js"></script>
+<script>
+Buch.buehne(function (B) {
+  var ctx = B.ctx, gew = {}, saat = 5, kacheln = [];
+
+  // Zerlegung m = 2^k · u, Rückgabe [u, k].
+  function teil(m) { var k = 0; while (m % 2 === 0) { m /= 2; k++; } return [m, k]; }
+  function anzahl() { return Object.keys(gew).length; }
+
+  function zufaellig() {
+    var n = nR.wert, z = B.zufall(saat++), alle = [];
+    for (var m = 1; m <= 2 * n; m++) alle.push(m);
+    for (var i = alle.length - 1; i > 0; i--) { var j = z.ganz(0, i), t = alle[i]; alle[i] = alle[j]; alle[j] = t; }
+    gew = {};
+    for (var q = 0; q <= n; q++) gew[alle[q]] = true;
+  }
+  function obere() { var n = nR.wert; gew = {}; for (var m = n + 1; m <= 2 * n; m++) gew[m] = true; }
+  // Stellt die Auswahl her, die zum aktuellen Schritt gehört.
+  function grundstellung() {
+    if (B.schritt === 3 || B.schritt === 4) zufaellig();
+    else if (B.schritt === 5) obere();
+    else gew = {};
+  }
+  // Fächer, in denen mindestens zwei gewählte Zahlen liegen, nach ungeradem Anteil geordnet.
+  function doppelte() {
+    var fach = {}, liste = [];
+    Object.keys(gew).forEach(function (m) { var u = teil(+m)[0]; (fach[u] = fach[u] || []).push(+m); });
+    Object.keys(fach).map(Number).sort(function (p, q) { return p - q; }).forEach(function (u) {
+      if (fach[u].length >= 2) liste.push({ u: u, zahlen: fach[u].sort(function (p, q) { return p - q; }) });
+    });
+    return liste;
+  }
+
+  var nR = B.regler('n', { min: 3, max: 16, wert: 8, bei: grundstellung });
+  B.knopf('n + 1 zufällig wählen', zufaellig);
+  B.knopf('n + 1 bis 2n', obere);
+  B.knopf('Leeren', function () { gew = {}; });
+
+  var u = B.lauf(0, 1.1);   // 0: Zahlen der Reihe nach, 1: in Fächern
+  var rahmen = B.lauf(0, 2.5); // Fächer als Rahmen mit ihrem ungeraden Anteil
+
+  function treffer(p) {
+    for (var i = kacheln.length - 1; i >= 0; i--) {
+      var k = kacheln[i];
+      if (p.x >= k.x - 2 && p.x <= k.x + k.s + 2 && p.y >= k.y - 2 && p.y <= k.y + k.s + 2) return k.m;
+    }
+    return 0;
+  }
+  B.bei({
+    klick: function (p) {
+      var m = treffer(p); if (!m) return false;
+      if (gew[m]) delete gew[m];
+      else if (anzahl() < nR.wert + 1) gew[m] = true;
+      return true;
+    },
+    beweg: function (p) { B.cursor(treffer(p) ? 'pointer' : ''); }
+  });
+
+  return {
+    schritt: function (s, vorher) {
+      u.ziel = s >= 1 ? 1 : 0; rahmen.ziel = s >= 2 ? 1 : 0;
+      if ((s === 3 || s === 4) && anzahl() < nR.wert + 1) zufaellig();
+      if (s === 5) obere();
+      if (s < 3 && vorher === 5) gew = {};
+    },
+    zeichne: function () {
+      var n = nR.wert, N2 = 2 * n, s = B.schritt;
+      var ax = 10, ay = 24, aw = B.w - 20, ah = B.h - ay - 58;  // Fläche für die Kacheln
+
+      // Anordnung der Reihe nach: zwei oder vier Zeilen.
+      var zr = n <= 8 ? 2 : 4, pr = Math.ceil(N2 / zr);
+      var sn = Math.max(8, Math.min(62, aw / pr - 5, ah / zr - 8));
+      var nx0 = ax + (aw - pr * (sn + 5) + 5) / 2, ny0 = ay + (ah - zr * (sn + 8) + 8) / 2;
+
+      // Anordnung in Fächern: eine Spalte, bei wenig Höhe zwei.
+      var sp = ah / n >= 21 ? 1 : 2, zs = Math.ceil(n / sp), rh = Math.min(60, ah / zs);
+      var lang = function (uu) { return Math.floor(Math.log2(N2 / uu) + 1e-9) + 1; }; // Zahlen im Fach uu
+      var lw = 30, cw = aw / sp, ts = Math.max(8, Math.min(rh - 7, (cw - lw - 12) / lang(1) - 4));
+      var fy0 = ay + (ah - zs * rh) / 2;
+      var spx = [];
+      for (var c = 0; c < sp; c++) {
+        var bw = lw + lang(2 * c * zs + 1) * (ts + 4) + 6;
+        spx.push(ax + c * cw + (cw - bw) / 2);
+      }
+      function fachOrt(uu, k) {
+        var i = (uu - 1) / 2, c = Math.floor(i / zs), r = i % zs;
+        return [spx[c] + lw + k * (ts + 4), fy0 + r * rh + (rh - ts) / 2];
+      }
+
+      var e = B.ease.io(B.klemm(u.wert, 0, 1)), doppelt = doppelte(), rot = {}, gelbFach = {};
+      doppelt.forEach(function (d) { gelbFach[d.u] = true; d.zahlen.forEach(function (m) { rot[m] = true; }); });
+
+      // Fächer: gelbe Unterlage bei Doppelbelegung, Rahmen, ungerader Anteil, Spaltenköpfe.
+      if (e > 0.01) {
+        for (var i = 0; i < n; i++) {
+          var uu = 2 * i + 1, o = fachOrt(uu, 0), len = lang(uu);
+          var fx = o[0] - 4, fy = o[1] - 3.5, fb = len * (ts + 4) + 4, fh = ts + 7;
+          if (gelbFach[uu]) B.ueberdruck(function () { B.rechteck(fx, fy, fb, fh, { fuell: 'gelb', deck: 0.9 * e }); });
+          if (rahmen.wert > 0.01) {
+            B.rechteck(fx, fy, fb, fh, { rand: 'tinte', breite: 1.5, deck: rahmen.wert });
+            B.text(String(uu), fx - 7, o[1] + ts / 2 + 0.5, { anker: 'r', gr: B.klemm(ts * 0.5, 10, 16), fett: 750, farbe: 'blau', deck: rahmen.wert });
+          }
+        }
+        for (var c2 = 0; c2 < sp; c2++) {
+          var u0 = 2 * c2 * zs + 1;
+          for (var k2 = 0; k2 < lang(u0); k2++) {
+            var ko = fachOrt(u0, k2);
+            B.text(k2 === 0 ? 'u' : (1 << k2) + 'u', ko[0] + ts / 2, fy0 - 9, { gr: B.klemm(ts * 0.42, 9.5, 12), fett: 600, farbe: 'blei', deck: e });
+          }
+        }
+      }
+
+      // Kacheln.
+      kacheln = [];
+      for (var m = 1; m <= N2; m++) {
+        var t = teil(m), zo = fachOrt(t[0], t[1]);
+        var nxm = nx0 + ((m - 1) % pr) * (sn + 5), nym = ny0 + Math.floor((m - 1) / pr) * (sn + 8);
+        var p = B.ease.io(B.klemm(u.wert * 1.6 - 0.6 * (m - 1) / (N2 - 1), 0, 1));
+        var x = B.lerp(nxm, zo[0], p), y = B.lerp(nym, zo[1], p), gs = B.lerp(sn, ts, p);
+        var voll = gew[m] ? (rot[m] && s !== 3 ? 'rot' : 'blau') : null;
+        B.rechteck(x, y, gs, gs, voll ? { fuell: voll } : { fuell: 'blatt', rand: B.a('tinte', 0.55), breite: 1 });
+        B.text(String(m), x + gs / 2, y + gs / 2 + 0.5, { gr: B.klemm(gs * 0.46, 8.5, 19), fett: 650, farbe: voll ? 'weiss' : 'tinte' });
+        kacheln.push({ m: m, x: x, y: y, s: gs });
+      }
+
+      // Stand der Auswahl.
+      var anz = anzahl(), z2 = '', gr = B.klemm(B.w / 26, 13, 16);
+      if (doppelt.length) {
+        var a = doppelt[0].zahlen[0], b = doppelt[0].zahlen[1];
+        z2 = s === 3 ? a + ' und ' + b + ' liegen im selben Fach.' : a + ' teilt ' + b + ', denn ' + b + ' = ' + (b / a) + ' · ' + a + '.';
+      } else if (anz === 0) z2 = 'Noch keine Zahl gewählt.';
+      else if (e > 0.5 && anz === n) z2 = 'Jedes Fach ist genau einmal belegt.';
+      else if (e > 0.5) z2 = 'Kein Fach ist doppelt belegt.';
+      B.marke('stand1', anz + ' von ' + (n + 1) + ' gewählt', B.w / 2, B.h - 38, { text: true, gr: gr });
+      if (z2) B.marke('stand2', z2, B.w / 2, B.h - 16, { text: true, gr: gr });
+    }
+  };
+});
+</script>
+</body>
+</html>

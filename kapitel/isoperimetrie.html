@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die isoperimetrische Ungleichung – Zwölf Stufen</title>
+<meta name="description" content="Eine Kurve zerfällt in Kreisbewegungen. Für denselben Umfang schliesst der Kreis die grösste Fläche ein.">
+<link rel="icon" href="../assets/winkel.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/buch.css">
+</head>
+<body class="kapitel" data-kapitel="isoperimetrie">
+<noscript>
+  <a href="../index.html#inhalt">Zwölf Stufen · Inhaltsverzeichnis</a>
+  <h1>Die isoperimetrische Ungleichung</h1>
+  <p>Für das bewegte Bild und den Formelsatz ist JavaScript nötig. <a href="../index.html#entstehung">Zur Rolle der KI</a></p>
+</noscript>
+
+<article>
+
+<section class="satz" data-legende="Eine geschlossene Kurve und der Kreis mit demselben Umfang. Auf der Bühne lässt sich mit dem Zeiger eine eigene Kurve zeichnen.">
+<p>Eine einfach geschlossene Kurve aus endlich vielen regulären, stetig differenzierbaren Bögen der Gesamtlänge $L$ in der Ebene umschliesse ein Gebiet mit dem Flächeninhalt $A$. Dann gilt
+$$L^2 \ge 4\pi A.$$
+Gleichheit gilt genau dann, wenn die Kurve ein Kreis ist.</p>
+</section>
+
+<section>
+<p class="definition" data-name="Bezeichnungen">Die Ebene wird mit $\mathbb{C}$ gleichgesetzt. Die Kurve besteht aus endlich vielen Bögen, die sich stetig differenzierbar und mit nirgends verschwindender Ableitung parametrisieren lassen. Sie wird im Gegenuhrzeigersinn und mit konstanter Geschwindigkeit durchlaufen, und ein Umlauf dauert $2\pi$. Das ergibt eine stetige, $2\pi$-periodische Funktion $\gamma = x + iy$ von $\mathbb{R}$ nach $\mathbb{C}$. Sie ist stückweise stetig differenzierbar, und an jeder Stelle, an der die Ableitung existiert, gilt $|\gamma'(t)| = L/2\pi$. Diese Parametrisierung entsteht aus der Parametrisierung nach der Bogenlänge $s$ durch $t = 2\pi s/L$.</p>
+</section>
+
+<section>
+<p class="bemerkung" data-name="Vorausgesetzt">Der Beweis benutzt zwei Ergebnisse ohne Beweis. Das erste ist die Gleichung von Parseval. Sind $f$ und $g$ stückweise stetige, $2\pi$-periodische Funktionen mit Werten in $\mathbb{C}$ und mit den Fourierkoeffizienten $a_n$ und $b_n$, so gilt
+$$\frac{1}{2\pi}\int_0^{2\pi} f(t)\,\overline{g(t)}\,dt = \sum_{n \in \mathbb{Z}} a_n\,\overline{b_n},$$
+und die Reihe konvergiert absolut. Das zweite ist die Flächenformel aus dem Satz von Green. Für eine einfach geschlossene, stückweise stetig differenzierbare und im Gegenuhrzeigersinn durchlaufene Kurve ist
+$$A = \frac{1}{2}\int_0^{2\pi}\bigl(x(t)\,y'(t) - y(t)\,x'(t)\bigr)\,dt.$$</p>
+</section>
+
+<section class="idee">
+<p>Eine geschlossene Kurve ist eine periodische Funktion und zerfällt in gleichmässige Kreisbewegungen. Das Quadrat der Länge und die Fläche lassen sich beide als Summe über diese Kreisbewegungen schreiben. Im Quadrat der Länge zählt die $n$-te Bewegung mit dem Gewicht $n^2$, in der Fläche mit dem Gewicht $n$. Der Vergleich der beiden Gewichte liefert die Ungleichung.</p>
+</section>
+
+<section class="schritt" data-legende="Die Kurve als Kette drehender Kreise. Der Kreis zur Nummer $n$ hat den Radius $|c_n|$ und dreht sich $n$-mal pro Umlauf. Die Balken zeigen die Radien. Ein Balken mit Bruchstelle ist höher als gezeichnet.">
+<h3>Die Kurve als Summe drehender Kreise</h3>
+<p>Für jede ganze Zahl $n$ sei
+$$c_n = \frac{1}{2\pi}\int_0^{2\pi}\gamma(t)\,e^{-int}\,dt$$
+der $n$-te Fourierkoeffizient von $\gamma$. Der Summand $c_n e^{int}$ der Fourierreihe beschreibt einen Punkt, der gleichmässig auf einem Kreis vom Radius $|c_n|$ umläuft. Während eines Umlaufs der Kurve dreht er sich $n$-mal, für negative $n$ im Uhrzeigersinn. Der Beweis braucht nur die Koeffizienten. Die Konvergenz der Reihe gegen $\gamma$ wird nicht benutzt.</p>
+<p>Die Ableitung $\gamma'$ ist stückweise stetig, und ihre Fourierkoeffizienten sind $in\,c_n$. Zum Nachweis seien $0 = t_0 \lt t_1 \lt \dots \lt t_m = 2\pi$ die Stellen, zwischen denen $\gamma$ stetig differenzierbar ist. Partielle Integration auf jedem Teilintervall ergibt
+$$\begin{aligned}\int_{t_{j-1}}^{t_j}\gamma'(t)\,e^{-int}\,dt ={}& \Bigl[\gamma(t)\,e^{-int}\Bigr]_{t_{j-1}}^{t_j}\\ &+ in\int_{t_{j-1}}^{t_j}\gamma(t)\,e^{-int}\,dt.\end{aligned}$$
+Beim Summieren über $j$ heben sich die Randterme auf, weil $\gamma$ stetig und $2\pi$-periodisch ist. Übrig bleibt
+$$\frac{1}{2\pi}\int_0^{2\pi}\gamma'(t)\,e^{-int}\,dt = in\,c_n.$$</p>
+</section>
+
+<section class="schritt" data-legende="Der Kreis zur Nummer $n$ trägt $n^2|c_n|^2$ zu $L^2/4\pi^2$ bei. Ein Balken mit Bruchstelle ist höher als gezeichnet.">
+<h3>Die Länge</h3>
+<p>Die Kurve wird mit der konstanten Geschwindigkeit $L/2\pi$ durchlaufen. Also ist
+$$\frac{1}{2\pi}\int_0^{2\pi}|\gamma'(t)|^2\,dt = \frac{L^2}{4\pi^2}.$$
+Die Gleichung von Parseval mit $f = g = \gamma'$ schreibt die linke Seite als Summe der Betragsquadrate der Koeffizienten $in\,c_n$. Das ergibt
+$$L^2 = 4\pi^2\sum_{n \in \mathbb{Z}} n^2\,|c_n|^2.$$</p>
+</section>
+
+<section class="schritt" data-legende="Der Kreis zur Nummer $n$ trägt $n|c_n|^2$ zu $A/\pi$ bei. Rückwärts drehende Kreise ziehen Fläche ab, ihre Balken zeigen nach unten.">
+<h3>Die Fläche</h3>
+<p>Für $\gamma = x + iy$ ist
+$$\begin{aligned}\gamma'\,\overline{\gamma} &= (x' + iy')(x - iy)\\ &= (xx' + yy') + i\,(xy' - yx').\end{aligned}$$
+Der Integrand der Flächenformel ist also der Imaginärteil von $\gamma'\,\overline{\gamma}$, und es gilt
+$$A = \frac{1}{2}\,\operatorname{Im}\int_0^{2\pi}\gamma'(t)\,\overline{\gamma(t)}\,dt.$$
+Die Gleichung von Parseval mit $f = \gamma'$ und $g = \gamma$ liefert
+$$\begin{aligned}\frac{1}{2\pi}\int_0^{2\pi}\gamma'(t)\,\overline{\gamma(t)}\,dt &= \sum_{n \in \mathbb{Z}} in\,c_n\,\overline{c_n}\\ &= i\sum_{n \in \mathbb{Z}} n\,|c_n|^2.\end{aligned}$$
+Die letzte Summe ist reell. Daraus folgt
+$$A = \pi\sum_{n \in \mathbb{Z}} n\,|c_n|^2.$$
+Kreise mit positivem $n$ tragen Fläche bei, Kreise mit negativem $n$ ziehen Fläche ab.</p>
+</section>
+
+<section class="schritt" data-legende="Rot ist der Überschuss $(n^2 - n)\,|c_n|^2$ jedes Kreises. Nur die Kreise mit $n = 0$ und $n = 1$ haben keinen.">
+<h3>Der Vergleich</h3>
+<p>Beide Reihen konvergieren absolut und dürfen gliedweise voneinander abgezogen werden. Es ist
+$$\begin{aligned}L^2 - 4\pi A &= 4\pi^2\sum_{n \in \mathbb{Z}} n^2\,|c_n|^2 - 4\pi^2\sum_{n \in \mathbb{Z}} n\,|c_n|^2\\ &= 4\pi^2\sum_{n \in \mathbb{Z}} (n^2 - n)\,|c_n|^2.\end{aligned}$$
+Für jede ganze Zahl $n$ ist $n^2 - n = n(n-1)$ das Produkt zweier aufeinanderfolgender ganzer Zahlen und deshalb nicht negativ. Jeder Summand der Reihe ist also nicht negativ, und es folgt $L^2 \ge 4\pi A$.</p>
+</section>
+
+<section class="schritt" data-legende="Ohne die übrigen Kreise bleibt der Kreis mit $n = 1$. Der Regler nimmt die Kreise einzeln zurück und bringt sie wieder.">
+<h3>Gleichheit nur beim Kreis</h3>
+<p>Das Produkt $n(n-1)$ verschwindet nur für $n = 0$ und $n = 1$. Gilt $L^2 = 4\pi A$, so sind alle Summanden der Reihe aus Schritt 4 null. Dann ist $c_n = 0$ für alle $n$ ausser $0$ und $1$.</p>
+<p>Die Funktion $h(t) = \gamma(t) - c_0 - c_1 e^{it}$ ist stetig, und alle ihre Fourierkoeffizienten sind null. Die Gleichung von Parseval mit $f = g = h$ ergibt $\int_0^{2\pi}|h(t)|^2\,dt = 0$. Eine stetige Funktion mit dieser Eigenschaft ist die Nullfunktion. Also ist
+$$\gamma(t) = c_0 + c_1 e^{it}.$$
+Das ist der Kreis um $c_0$ mit dem Radius $|c_1|$.</p>
+<p>Umgekehrt hat ein Kreis vom Radius $r$ die Länge $L = 2\pi r$ und die Fläche $A = \pi r^2$. Für ihn gilt $L^2 = 4\pi^2 r^2 = 4\pi A$.</p>
+</section>
+
+<section class="nachsatz">
+<p>Adolf Hurwitz veröffentlichte diesen Beweis 1902. Er lehrte damals am Polytechnikum in Zürich. Jakob Steiner hatte um 1840 mit geometrischen Mitteln gezeigt, dass keine andere Kurve als der Kreis bei gegebenem Umfang die grösste Fläche umschliessen kann. Dabei blieb offen, ob es überhaupt eine Kurve mit grösster Fläche gibt. Der Beweis von Hurwitz braucht diese Existenz nicht, weil er jede Kurve direkt mit dem Kreis vergleicht.</p>
+<p>Dass die Kurve einfach ist, geht nur in die Flächenformel ein. Für Kurven mit Überschneidungen bleibt die Rechnung gültig, wenn $A$ das Integral aus der Flächenformel bezeichnet. Dieses Integral zählt jedes Teilgebiet so oft, wie die Kurve es umläuft.</p>
+<p>Das Bild arbeitet mit 256 Punkten der Kurve und einer diskreten Fouriertransformation. Die angezeigten Werte für $L$ und $A$ sind am Streckenzug durch diese Punkte gemessen. Eine gezeichnete Linie, die sich selbst schneidet, wird nicht übernommen.</p>
+</section>
+
+</article>
+
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/kapitel.js"></script>
+<script src="../assets/buch.js"></script>
+<script>
+Buch.buehne(function (B) {
+  var ctx = B.ctx, M = 256, H = M / 2, ZP = 2 * Math.PI, GMAX = 32;
+  var COS = new Float64Array(M), SIN = new Float64Array(M), q;
+  for (q = 0; q < M; q++) { COS[q] = Math.cos(ZP * q / M); SIN[q] = Math.sin(ZP * q / M); }
+
+  // Der Koeffizient c_n liegt am Platz (n + M) % M.
+  var cr = new Float64Array(M), ci = new Float64Array(M), ab = new Float64Array(M);
+  var ordnung = [];                                         // Nummern n ohne 0, nach Radius absteigend
+  var kx = new Float64Array(M), ky = new Float64Array(M);   // die gezeigte Kurve
+  var gAlt = -1, laenge = 1, flaeche = 1, mass1 = 1, mass2 = 1;
+  var strich = null, W = null, haupt = null;
+  var TITEL = ['', '|c_n|', 'n^2\\,|c_n|^2', 'n\\,|c_n|^2', '(n^2-n)\\,|c_n|^2', '(n^2-n)\\,|c_n|^2'];
+
+  var VORLAGEN = {
+    niere: function () {
+      var P = [];
+      // Eine Ellipse, entlang einer Parabel gebogen.
+      for (var k = 0; k < 720; k++) { var t = ZP * k / 720, x = 1.35 * Math.cos(t); P.push([x, 0.85 * Math.sin(t) + 0.45 * (0.9 - x * x)]); }
+      return P;
+    },
+    ellipse: function () {
+      var P = [];
+      for (var k = 0; k < 720; k++) { var t = ZP * k / 720; P.push([1.6 * Math.cos(t), 0.8 * Math.sin(t)]); }
+      return P;
+    },
+    stern: function () {
+      var P = [];
+      for (var k = 0; k < 10; k++) { var t = Math.PI / 2 + k * Math.PI / 5, r = k % 2 ? 0.66 : 1.6; P.push([r * Math.cos(t), r * Math.sin(t)]); }
+      return P;
+    },
+    quadrat: function () { return [[1, 1], [-1, 1], [-1, -1], [1, -1]]; }
+  };
+
+  // Verteilt m Punkte in gleichen Abständen der Bogenlänge auf das geschlossene Vieleck P.
+  function verteile(P, m) {
+    var n = P.length, s = [0], i;
+    for (i = 0; i < n; i++) { var a = P[i], b = P[(i + 1) % n]; s.push(s[i] + Math.hypot(b[0] - a[0], b[1] - a[1])); }
+    var L = s[n], aus = [], seg = 0;
+    for (var j = 0; j < m; j++) {
+      var ziel = L * j / m;
+      while (seg < n - 1 && s[seg + 1] < ziel) seg++;
+      var a2 = P[seg], b2 = P[(seg + 1) % n], d = s[seg + 1] - s[seg], u = d > 0 ? (ziel - s[seg]) / d : 0;
+      aus.push([a2[0] + (b2[0] - a2[0]) * u, a2[1] + (b2[1] - a2[1]) * u]);
+    }
+    aus.laenge = L;
+    return aus;
+  }
+
+  // Übernimmt ein geschlossenes Vieleck als neue Kurve: Umlaufsinn, konstante
+  // Geschwindigkeit, Lage und Grösse werden normiert, dann folgen die Koeffizienten.
+  function setzeKurve(P) {
+    var n = P.length, i, j, fl = 0;
+    for (i = 0; i < n; i++) { var a = P[i], b = P[(i + 1) % n]; fl += a[0] * b[1] - a[1] * b[0]; }
+    if (fl < 0) P = P.slice().reverse();
+    var Q = verteile(P, M), mx = 0, my = 0, rmax = 0;
+    for (j = 0; j < M; j++) { mx += Q[j][0] / M; my += Q[j][1] / M; }
+    for (j = 0; j < M; j++) { Q[j][0] -= mx; Q[j][1] -= my; rmax = Math.max(rmax, Math.hypot(Q[j][0], Q[j][1])); }
+    // Die Kurve und der Kreis gleichen Umfangs müssen beide ins Fenster [-2, 2] passen.
+    var f = 1.72 / Math.max(rmax, Q.laenge / ZP);
+    for (var k = 0; k < M; k++) {
+      var nn = k < H ? k : k - M, re = 0, im = 0;
+      for (j = 0; j < M; j++) {
+        var w = (((nn * j) % M) + M) % M;
+        re += Q[j][0] * COS[w] + Q[j][1] * SIN[w]; im += Q[j][1] * COS[w] - Q[j][0] * SIN[w];
+      }
+      cr[k] = re * f / M; ci[k] = im * f / M; ab[k] = Math.hypot(cr[k], ci[k]);
+    }
+    ordnung = [];
+    for (i = -H; i < H; i++) if (i !== 0) ordnung.push(i);
+    ordnung.sort(function (p, r) { return ab[(r + M) % M] - ab[(p + M) % M]; });
+    // Massstäbe der Balken. Der Kreis n = 1 bleibt aussen vor, weil er alle anderen überragt.
+    mass1 = 0.08 * ab[1]; mass2 = 0.03 * ab[1] * ab[1];
+    for (i = -H; i < H; i++) {
+      if (i === 0 || i === 1) continue;
+      var c = ab[(i + M) % M];
+      mass1 = Math.max(mass1, c); mass2 = Math.max(mass2, (i * i + Math.abs(i)) * c * c);
+    }
+    gAlt = -1;
+  }
+
+  // Gewicht des Kreises n, wenn nur Kreise bis zur Nummer g mitlaufen.
+  function gewicht(n, g) {
+    if (n === 0 || n === 1 || g >= GMAX) return 1;
+    return B.klemm(g - Math.abs(n) + 1, 0, 1);
+  }
+
+  function rechneKurve(g) {
+    var j;
+    kx.fill(0); ky.fill(0);
+    for (var k = 0; k < M; k++) {
+      var n = k < H ? k : k - M, w = gewicht(n, g);
+      if (w <= 0 || ab[k] < 1e-9) continue;
+      var a = cr[k] * w, b = ci[k] * w;
+      for (j = 0; j < M; j++) { var p = (((n * j) % M) + M) % M; kx[j] += a * COS[p] - b * SIN[p]; ky[j] += a * SIN[p] + b * COS[p]; }
+    }
+    laenge = 0; flaeche = 0;
+    for (j = 0; j < M; j++) {
+      var j2 = (j + 1) % M;
+      laenge += Math.hypot(kx[j2] - kx[j], ky[j2] - ky[j]);
+      flaeche += (kx[j] * ky[j2] - ky[j] * kx[j2]) / 2;
+    }
+  }
+
+  // Echter Schnittpunkt zweier Strecken oder null.
+  function schnitt(a, b, c, d) {
+    var rx = b[0] - a[0], ry = b[1] - a[1], sx = d[0] - c[0], sy = d[1] - c[1], nen = rx * sy - ry * sx;
+    if (Math.abs(nen) < 1e-12) return null;
+    var t = ((c[0] - a[0]) * sy - (c[1] - a[1]) * sx) / nen, u = ((c[0] - a[0]) * ry - (c[1] - a[1]) * rx) / nen;
+    return t > 0 && t < 1 && u > 0 && u < 1 ? [a[0] + t * rx, a[1] + t * ry] : null;
+  }
+
+  // Entfernt kleine Schlaufen, wie sie beim Schliessen einer Handzeichnung
+  // entstehen. Liefert null, wenn die Linie sich wirklich überkreuzt.
+  function repariere(P) {
+    for (var lauf = 0; lauf < 14; lauf++) {
+      var n = P.length, fund = null;
+      for (var i = 0; i < n && !fund; i++) for (var j = i + 2; j < n; j++) {
+        if (i === 0 && j === n - 1) continue;
+        var S = schnitt(P[i], P[(i + 1) % n], P[j], P[(j + 1) % n]);
+        if (S) { fund = { i: i, j: j, S: S }; break; }
+      }
+      if (!fund) return P;
+      var innen = fund.j - fund.i, aussen = n - innen;
+      if (Math.min(innen, aussen) > 0.2 * n) return null;
+      P = innen <= aussen ? P.slice(0, fund.i + 1).concat([fund.S], P.slice(fund.j + 1)) : [fund.S].concat(P.slice(fund.i + 1, fund.j + 1));
+      if (P.length < 8) return null;
+    }
+    return null;
+  }
+
+  function uebernimm(roh) {
+    var P = roh.map(function (p) { return W.inv(p[0], p[1]); }), x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, i, r;
+    P.forEach(function (p) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); });
+    if (Math.hypot(x1 - x0, y1 - y0) < 0.6) return;
+    P = verteile(P, 160);
+    for (r = 0; r < 2; r++) {
+      var G = [];
+      for (i = 0; i < P.length; i++) {
+        var a = P[(i + P.length - 1) % P.length], b = P[i], c = P[(i + 1) % P.length];
+        G.push([(a[0] + 2 * b[0] + c[0]) / 4, (a[1] + 2 * b[1] + c[1]) / 4]);
+      }
+      P = G;
+    }
+    var vorher = P.length;
+    P = repariere(P);
+    if (!P) {
+      B.legende('Die gezeichnete Linie schneidet sich selbst. Die Flächenformel verlangt eine einfache Kurve. Die bisherige Kurve bleibt stehen.');
+      return;
+    }
+    setzeKurve(P); wahl.wert = 'eigen';
+    B.legende(P.length < vorher
+      ? 'Die eigene Kurve ist übernommen. Kleine Schlaufen an der Nahtstelle sind entfernt.'
+      : 'Die eigene Kurve ist übernommen und wird wie die Vorlagen mit konstanter Geschwindigkeit durchlaufen.');
+  }
+
+  var wahl = B.wahl('', [['niere', 'Niere'], ['ellipse', 'Ellipse'], ['stern', 'Stern'], ['quadrat', 'Quadrat']], 'niere', function (v) { setzeKurve(VORLAGEN[v]()); });
+  var regler = B.regler('Kreise', {
+    min: 0, max: GMAX, wert: GMAX,
+    anzeige: function (v) { return v === GMAX ? 'alle' : v === 0 ? 'nur n = 1' : '|n| ≤ ' + v; }
+  });
+  var g = B.lauf(GMAX, 16), kette = B.lauf(0, 2.5), fuell = B.lauf(1, 2.5), gleich = B.lauf(1, 2.5);
+
+  B.bei({
+    runter: function (p) { if (!haupt || p.y > haupt.h) return false; strich = [[p.x, p.y]]; return true; },
+    zieh: function (p) { var l = strich[strich.length - 1]; if (Math.hypot(p.x - l[0], p.y - l[1]) > 3) strich.push([p.x, p.y]); },
+    hoch: function () { var roh = strich; strich = null; if (roh && roh.length >= 10) uebernimm(roh); }
+  });
+  B.cursor('crosshair');
+  setzeKurve(VORLAGEN.niere());
+
+  function komma(x, n) { return x.toFixed(n).replace('.', '{,}'); }
+
+  // Die Kette der Kreise zum Zeitpunkt tau, vom grössten zum kleinsten.
+  function zeichneKette(tau, deck) {
+    var x = cr[0], y = ci[0], gez = 0;
+    for (var k = 0; k < ordnung.length; k++) {
+      var n = ordnung[k], pl = (n + M) % M, w = gewicht(n, g.wert);
+      if (w <= 0 || ab[pl] < 1e-7) continue;
+      var co = Math.cos(n * tau), si = Math.sin(n * tau);
+      var nx = x + w * (cr[pl] * co - ci[pl] * si), ny = y + w * (cr[pl] * si + ci[pl] * co), r = W.L(ab[pl] * w);
+      if (gez < 28 && r > 0.9) {
+        B.kreis(W.X(x), W.Y(y), r, { rand: n === 1 ? 'blau' : 'tinte', breite: n === 1 ? 1.8 : 1, deck: deck * (n === 1 ? 1 : 0.4) });
+        B.linie(W.X(x), W.Y(y), W.X(nx), W.Y(ny), { farbe: n === 1 ? 'blau' : 'tinte', breite: 1.3, deck: deck * 0.9 });
+        gez++;
+      }
+      x = nx; y = ny;
+    }
+    B.kreis(W.X(x), W.Y(y), 4, { fuell: 'tinte', deck: deck });
+  }
+
+  // Schritt 0: L² und 4πA als zwei Streifen, der Unterschied rot.
+  function vergleich(feld) {
+    var Lq = laenge * laenge, vA = 4 * Math.PI * flaeche, anteil = B.klemm(vA / Lq, 0, 1);
+    var x0 = feld.x + 62, x1 = feld.x + feld.w - 14, br = x1 - x0, bh = B.klemm(feld.h * 0.2, 9, 20);
+    var y1 = feld.y + feld.h * 0.3, y2 = feld.y + feld.h * 0.68;
+    B.rechteck(x0, y1 - bh / 2, br, bh, { fuell: 'tinte' });
+    B.rechteck(x0, y2 - bh / 2, br * anteil, bh, { fuell: 'blau' });
+    B.rechteck(x0 + br * anteil, y2 - bh / 2, br * (1 - anteil), bh, { fuell: 'rot' });
+    B.marke('vL', 'L^2', x0 - 9, y1, { anker: 'r', gr: 15 });
+    B.marke('vA', '4\\pi A', x0 - 9, y2, { anker: 'r', gr: 15 });
+  }
+
+  // Schritte 1 bis 5: ein Balken je Kreis.
+  function balken(feld, s) {
+    var K = feld.w >= 560 ? 12 : feld.w >= 420 ? 9 : 7, anzahl = 2 * K + 1;
+    var links = feld.x + 12, rechts = feld.x + feld.w - 12, oben = feld.y + 26, unten = feld.y + feld.h - 15;
+    var teil = (rechts - links) / anzahl, bw = Math.max(2, teil * 0.68), hoehe = unten - oben;
+    var pos = hoehe * 0.66, basis = oben + pos, wachs = B.fort(0.5), jede = teil >= 17 ? 1 : teil >= 10 ? 2 : 4;
+    for (var n = -K; n <= K; n++) {
+      var pl = (n + M) % M, w = gewicht(n, g.wert), c2 = ab[pl] * ab[pl] * w * w, v, f = 'tinte';
+      if (s === 1) { v = n === 0 ? 0 : ab[pl] * w / mass1; if (n === 1) f = 'blau'; }
+      else if (s === 2) v = n * n * c2 / mass2;
+      else if (s === 3) { v = n * c2 / mass2; f = 'blau'; }
+      else { v = (n * n - n) * c2 / mass2; f = 'rot'; }
+      var x = links + (n + K + 0.5) * teil, hh = v * 0.9 * pos * wachs, gekappt = false;
+      if (hh > pos) { hh = pos; gekappt = true; }
+      if (Math.abs(hh) > 0.3) B.rechteck(x - bw / 2, basis - hh, bw, hh, { fuell: f, deck: hh < 0 ? 0.6 : 0.94 });
+      if (gekappt) {
+        // Bruchzeichen: der Balken ist höher als gezeichnet.
+        ctx.strokeStyle = B.F.papier; ctx.lineWidth = 3; ctx.beginPath();
+        ctx.moveTo(x - bw / 2 - 2, basis - pos * 0.78 + 3); ctx.lineTo(x + bw / 2 + 2, basis - pos * 0.78 - 3); ctx.stroke();
+      }
+      if (s >= 4 && n === 1) B.rechteck(x - 3.5, basis - 3.5, 7, 7, { fuell: 'blau' });
+      if (n % jede === 0) B.text(String(n).replace('-', '−'), x, unten + 8, { gr: 10.5, fett: n === 1 ? 760 : 520, farbe: n === 1 ? 'blau' : 'tinte' });
+    }
+    B.linie(links, basis + 0.5, rechts, basis + 0.5, { farbe: 'tinte', breite: 1 });
+    B.marke('btitel', TITEL[s], links, feld.y + 12, { anker: 'l', gr: 14 });
+  }
+
+  return {
+    schritt: function (n, vorher) {
+      if (n === 5) regler.wert = 0;
+      else if (vorher === 5 && regler.wert === 0) regler.wert = GMAX;
+    },
+    zeichne: function () {
+      var s = B.schritt, w = B.w, h = B.h, j;
+      var zeileH = B.klemm(h * 0.09, 26, 40), balkenH = B.klemm(h * 0.27, 76, 180);
+      haupt = { x: 0, y: 0, w: w, h: h - zeileH - balkenH };
+      var feld = { x: 0, y: haupt.h, w: w, h: balkenH };
+      W = B.welt({ x: [-2, 2], y: [-2, 2], bereich: haupt, rand: 6 });
+
+      g.ziel = regler.wert;
+      kette.ziel = s === 0 ? 0 : (s === 1 || s === 5 ? 1 : 0.4);
+      fuell.ziel = s === 0 ? 1 : 0.45;
+      gleich.ziel = s === 0 ? 1 : 0;
+      if (g.wert !== gAlt) { rechneKurve(g.wert); gAlt = g.wert; }
+
+      var pts = [];
+      for (j = 0; j < M; j++) pts.push([W.X(kx[j]), W.Y(ky[j])]);
+
+      B.ueberdruck(function () {
+        if (gleich.wert > 0.01) B.kreis(W.X(0), W.Y(0), W.L(laenge / ZP), { fuell: 'blau', deck: 0.2 * gleich.wert });
+        B.pfad(pts, { fuell: 'gelb', deck: 0.62 * fuell.wert });
+      });
+      if (gleich.wert > 0.01) {
+        var rk = W.L(laenge / ZP);
+        B.kreis(W.X(0), W.Y(0), rk, { rand: 'blau', breite: 1.6, deck: gleich.wert });
+        B.marke('gleich', 'Kreis mit gleichem Umfang', W.X(0), Math.max(12, W.Y(0) - rk - 12), { text: true, gr: 12.5, farbe: 'blau', deck: gleich.wert });
+      }
+
+      // Kurve und Kette. Die Kette zeichnet die Kurve in jeder Runde neu nach.
+      var laeuft = kette.wert > 0.02 && B.bewegt && !strich;
+      if (laeuft) {
+        var tau = (B.t * 0.6) % ZP, bis = Math.floor(tau / ZP * M), spur = pts.slice(0, bis + 1);
+        B.pfad(pts, { zu: true, farbe: 'blei', breite: 1.2 });
+        if (spur.length > 1) B.pfad(spur, { farbe: 'tinte', breite: 2.4 });
+        zeichneKette(tau, kette.wert);
+      } else {
+        B.pfad(pts, { zu: true, farbe: 'tinte', breite: 2.2 });
+        if (kette.wert > 0.02 && !strich) zeichneKette(0, kette.wert);
+      }
+      if (strich && strich.length > 1) B.pfad(strich, { farbe: 'rot', breite: 2.2 });
+
+      if (s === 0) vergleich(feld); else balken(feld, s);
+
+      B.marke('werte',
+        'L = ' + komma(laenge, 2) + '\\qquad A = ' + komma(flaeche, 2) + '\\qquad \\tfrac{L^2}{4\\pi A} = ' + komma(laenge * laenge / (4 * Math.PI * flaeche), 3),
+        w / 2, h - zeileH / 2, { gr: B.klemm(w / 30, 12.5, 17) });
+    }
+  };
+});
+</script>
+</body>
+</html>

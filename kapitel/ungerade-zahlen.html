@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die Summe der ersten n ungeraden Zahlen ist n² – Zwölf Stufen</title>
+<meta name="description" content="Jede ungerade Zahl legt sich als Winkel um ein Quadrat und ergibt das nächste Quadrat.">
+<link rel="icon" href="../assets/winkel.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/buch.css">
+</head>
+<body class="kapitel" data-kapitel="ungerade-zahlen">
+<noscript>
+  <a href="../index.html#inhalt">Zwölf Stufen · Inhaltsverzeichnis</a>
+  <h1>Die Summe der ersten n ungeraden Zahlen ist n²</h1>
+  <p>Für das bewegte Bild und den Formelsatz ist JavaScript nötig. <a href="../index.html#entstehung">Zur Rolle der KI</a></p>
+</noscript>
+
+<article>
+
+<section class="satz" data-legende="Die ersten $n$ ungeraden Zahlen als Reihen von Kästchen. Der Regler ändert $n$.">
+<p>Für jede natürliche Zahl $n \ge 1$ gilt
+$$1 + 3 + 5 + \dots + (2n-1) = n^2.$$</p>
+</section>
+
+<section class="idee">
+<p>Die $k$-te ungerade Zahl ist $2k-1$. Genau so viele Kästchen braucht es, um ein Quadrat der Seitenlänge $k-1$ an zwei Seiten zu säumen. Das Ergebnis ist das Quadrat der Seitenlänge $k$. Eine solche Winkelfigur heisst seit der Antike Gnomon.</p>
+</section>
+
+<section class="schritt" data-legende="Jede Reihe klappt an ihrem mittleren Kästchen um. Die Winkel liegen danach ineinander.">
+<h3>Eine ungerade Zahl ist ein Winkel</h3>
+<p>Die Zahl $2k-1$ wird als Reihe von $2k-1$ Kästchen gelegt. Das mittlere Kästchen hat links und rechts gleich viele Nachbarn, weil
+$$2k-1 = (k-1) + 1 + (k-1)$$
+ist. Die rechte Hälfte der Reihe wird am mittleren Kästchen um einen rechten Winkel nach oben geklappt. Aus der Reihe wird ein Winkel mit einem Eckkästchen und zwei Schenkeln der Länge $k-1$.</p>
+</section>
+
+<section class="schritt" data-legende="Das Quadrat der Seitenlänge $n-1$ und der äusserste Winkel mit $2n-1$ Kästchen.">
+<h3>Der Winkel ergänzt ein Quadrat</h3>
+<p>Ein Quadrat der Seitenlänge $k-1$ besteht aus $(k-1)^2$ Kästchen. Der Winkel aus Schritt 1 legt sich an seine rechte und an seine untere Seite. Jeder Schenkel deckt eine Seite der Länge $k-1$ ab, und das Eckkästchen schliesst die Ecke. Zusammen entsteht ein Quadrat der Seitenlänge $k$. Als Gleichung gelesen heisst das
+$$(k-1)^2 + (2k-1) = k^2.$$
+Ausmultiplizieren der linken Seite bestätigt die Gleichung, denn $(k-1)^2 = k^2 - 2k + 1$.</p>
+</section>
+
+<section class="schritt" data-legende="Winkel um Winkel wächst das Quadrat. Nach dem $k$-ten Winkel hat es $k^2$ Kästchen.">
+<h3>Vollständige Induktion</h3>
+<p>Für $n = 1$ steht auf beiden Seiten der Behauptung die Zahl $1$. Angenommen, die Behauptung gilt für $n = k-1$ mit einem $k \ge 2$. Dann ergeben die ersten $k-1$ ungeraden Zahlen zusammen $(k-1)^2$. Kommt die nächste ungerade Zahl $2k-1$ dazu, so liefert Schritt 2 die Summe
+$$(k-1)^2 + (2k-1) = k^2.$$
+Die Behauptung gilt damit auch für $n = k$. Nach dem Induktionsprinzip gilt sie für alle $n \ge 1$.</p>
+</section>
+
+<section class="nachsatz">
+<p>Die einzige Rechnung des Beweises ist die binomische Formel in Schritt 2. Das Bild ersetzt die Induktion nicht. Es zeigt aber, warum der Induktionsschritt gelingt. Der Unterschied zweier aufeinanderfolgender Quadratzahlen ist ein Winkel, und ein Winkel ist eine ungerade Zahl.</p>
+<p>Die Figur ist alt. Aristoteles erwähnt in der <em>Physik</em> die Gnomone, die um die Eins gelegt immer wieder dieselbe Gestalt ergeben. Die Titelseite dieses Buchs zeigt den Fall $n = 12$ mit zwölf Winkeln und $144$ Kästchen.</p>
+</section>
+
+</article>
+
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/kapitel.js"></script>
+<script src="../assets/buch.js"></script>
+<script>
+Buch.buehne(function (B) {
+  var ctx = B.ctx, TINTEN = ['blau', 'rot', 'gelb'];
+  var n = B.regler('n', { min: 1, max: 12, wert: 6 });
+  // u = 0: Reihen, u = 1: Winkel ineinander, u = 2: äusserster Winkel abgerückt.
+  var u = B.lauf(0, 1);
+  var VERSATZ = 0.3; // Verzögerung von Reihe zu Reihe, als Anteil einer Klappbewegung
+
+  // Zeichnet ein Kästchen mit Mittelpunkt (x, y) in Weltkoordinaten, um w gedreht.
+  function kaestchen(W, x, y, w, tinte, deck) {
+    var s = W.L(1), luft = Math.max(1, s * 0.05);
+    ctx.save();
+    ctx.translate(W.X(x), W.Y(y)); ctx.rotate(-w);
+    ctx.globalAlpha = deck; ctx.fillStyle = B.farbe(tinte);
+    ctx.fillRect(-s / 2 + luft, -s / 2 + luft, s - 2 * luft, s - 2 * luft);
+    ctx.restore();
+  }
+
+  function summe(m, mitQuadrat) {
+    var glieder = [];
+    if (m <= 6) { for (var k = 1; k <= m; k++) glieder.push(2 * k - 1); }
+    else glieder = [1, 3, 5, '\\dots', 2 * m - 1];
+    return glieder.join('+') + ' = ' + (m * m) + (mitQuadrat && m > 1 ? ' = ' + m + '^2' : '');
+  }
+
+  return {
+    schritt: function (s) { u.ziel = s === 2 ? 2 : Math.min(s, 1); },
+    zeichne: function () {
+      var N = n.wert;
+      u.tempo = u.wert < 1 || u.ziel < 1 ? 1 / (0.9 + 0.2 * N) : 2.2;
+      var klapp = B.klemm(u.wert, 0, 1), ab = B.ease.io(B.klemm(u.wert - 1, 0, 1));
+      var spanne = 1 + VERSATZ * (N - 1);
+      var gesamt = B.ease.io(klapp);
+
+      // Induktion: m Winkel sind gelegt, der m-te rückt gerade heran.
+      var m = N, heran = 1;
+      if (B.schritt === 3 && B.bewegt && N > 1) {
+        var takt = 0.95, runde = takt * N + 1.6, zeit = B.ts % runde;
+        m = Math.min(N, 1 + Math.floor(zeit / takt));
+        heran = zeit < takt * N ? B.ease.aus(B.klemm((zeit % takt) / 0.55, 0, 1)) : 1;
+      }
+
+      var W = B.welt({
+        x: [B.lerp(-1.4, -0.4, gesamt), B.lerp(2 * N - 1, N + 0.6, gesamt)],
+        y: [-N - 0.4, 0.4], rand: 30, unten: 78
+      });
+      W.karo({ voll: true });
+
+      B.ueberdruck(function () {
+        for (var k = 1; k <= N; k++) {
+          if (k > m) continue;
+          var p = B.ease.io(B.klemm(klapp * spanne - VERSATZ * (k - 1), 0, 1));
+          var w = p * Math.PI / 2, tinte = TINTEN[(k - 1) % 3];
+          var ex = k - 0.5, ey = -(k - 0.5);         // Eckkästchen
+          var dx = 0, dy = 0, deck = 0.92;
+          if (k === N) { dx = 0.38 * ab; dy = -0.38 * ab; }
+          if (B.schritt === 3 && k === m && m > 1) { dx = dy = 0; dx = 0.7 * (1 - heran); dy = -0.7 * (1 - heran); deck = 0.92 * heran; }
+          kaestchen(W, ex + dx, ey + dy, 0, tinte, deck);
+          for (var d = 1; d < k; d++) {
+            kaestchen(W, ex - d + dx, ey + dy, 0, tinte, deck);                              // linker Schenkel bleibt liegen
+            kaestchen(W, ex + d * Math.cos(w) + dx, ey + d * Math.sin(w) + dy, w, tinte, deck); // rechter Schenkel klappt hoch
+          }
+        }
+      });
+
+      // Zahlen vor den Reihen, solange diese noch liegen.
+      if (gesamt < 0.98) {
+        var gr = B.klemm(W.L(1) * 0.42, 11, 20);
+        for (var r = 1; r <= N; r++) B.text(String(2 * r - 1), W.X(-0.45), W.Y(-(r - 0.5)), { anker: 'r', gr: gr, fett: 700, deck: 1 - gesamt });
+      }
+
+      // Umriss des inneren Quadrats in Schritt 2.
+      if (ab > 0.01 && N > 1) {
+        B.rechteck(W.X(0), W.Y(0), W.L(N - 1), W.L(N - 1), { rand: 'tinte', breite: 2, deck: ab });
+        B.marke('innen', '(n-1)^2', W.X((N - 1) / 2), W.Y(-(N - 1) / 2), { deck: ab, gr: B.klemm(W.L(1) * 0.42, 15, 24), platte: true });
+      }
+
+      var unten = Math.min(B.h - 34, W.y1 + 44);
+      B.marke('summe', summe(m, klapp > 0.99), B.w / 2, unten, { gr: B.klemm(B.w / 26, 17, 26) });
+    }
+  };
+});
+</script>
+</body>
+</html>

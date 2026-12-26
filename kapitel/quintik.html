@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keine Lösungsformel für den fünften Grad – Zwölf Stufen</title>
+<meta name="description" content="Zu jeder vorgeschlagenen Wurzelformel lässt sich eine Schleife finden, die Nullstellen vertauscht und die Formel unverändert lässt.">
+<link rel="icon" href="../assets/winkel.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/buch.css">
+</head>
+<body class="kapitel" data-kapitel="quintik">
+<noscript>
+  <a href="../index.html#inhalt">Zwölf Stufen · Inhaltsverzeichnis</a>
+  <h1>Keine Lösungsformel für den fünften Grad</h1>
+  <p>Für das bewegte Bild und den Formelsatz ist JavaScript nötig. <a href="../index.html#entstehung">Zur Rolle der KI</a></p>
+</noscript>
+
+<article>
+
+<section class="satz" data-name="Satz von Abel und Ruffini" data-legende="Fünf Nullstellen auf ihren Plätzen, darunter die fünf Koeffizienten. Die Knöpfe $a$ und $b$ vertauschen benachbarte Nullstellen. Eine einzelne Nullstelle lässt sich von Hand herumführen.">
+<p>Für Polynome fünften Grades gibt es keine Lösungsformel, die aus den Koeffizienten mit endlich vielen Additionen, Subtraktionen, Multiplikationen, Divisionen und Wurzeln beliebiger Ordnung eine Nullstelle berechnet. Genauer gesagt ist kein Wurzelturm im Sinn der folgenden Definitionen eine Lösungsformel für
+$$p(x) = x^5 + c_4x^4 + c_3x^3 + c_2x^2 + c_1x + c_0.$$</p>
+</section>
+
+<section>
+<div class="definition" data-name="Definition (Wurzelturm)">
+<p>Ein Wurzelturm besteht aus endlich vielen Wurzeln $w_1, \dots, w_N$ und einem Endausdruck. Die Wurzel $w_\nu$ ist durch eine Gleichung
+$$w_\nu^{\,k_\nu} = f_\nu(c, w_1, \dots, w_{\nu-1})$$
+erklärt. Dabei ist $k_\nu \ge 2$ eine natürliche Zahl, $c = (c_0, \dots, c_4)$ steht für die Koeffizienten, und $f_\nu$ ist eine rationale Funktion, also ein Quotient zweier Polynome. Der Endausdruck ist eine rationale Funktion $R(c, w_1, \dots, w_N)$.</p>
+<p>Eine Wurzel hat die Tiefe $1$, wenn in ihrem Radikanden $f_\nu$ keine frühere Wurzel vorkommt. Sonst ist ihre Tiefe um eins grösser als die grösste Tiefe der Wurzeln, die in $f_\nu$ vorkommen.</p>
+<p>Eine Belegung über $c$ ist eine Wahl komplexer Zahlen $w_1, \dots, w_N$, die alle diese Gleichungen erfüllen. Der Koeffizientenvektor $c$ heisst regulär, wenn bei jeder Wahl der Wurzeln kein Nenner verschwindet und kein Radikand null ist. Ausführlich bedeutet das Folgendes. Für jedes $\nu$ und alle Zahlen $w_1, \dots, w_{\nu-1}$, die die ersten $\nu - 1$ Gleichungen erfüllen, ist $f_\nu(c, w_1, \dots, w_{\nu-1})$ erklärt und von null verschieden, und für jede Belegung ist $R$ erklärt.</p>
+<p>Für $x^2 + c_1x + c_0$ bilden $w_1^2 = c_1^2 - 4c_0$ und $R = (-c_1 + w_1)/2$ einen Wurzelturm mit einer Wurzel der Tiefe $1$. Regulär sind alle Koeffizienten mit $c_1^2 - 4c_0 \neq 0$.</p>
+</div>
+</section>
+
+<section>
+<div class="definition" data-name="Definition (Lösungsformel)">
+<p>Ein Wurzelturm heisst Lösungsformel für den fünften Grad, wenn zwei Bedingungen gelten.</p>
+<ol>
+<li>Es gibt ein Polynom $Q \neq 0$ in den Koeffizienten, so dass jeder Koeffizientenvektor $c$ mit $Q(c) \neq 0$ regulär ist.</li>
+<li>Es gibt einen Koeffizientenvektor $c^*$ mit $Q(c^*) \neq 0$, dessen Polynom fünf verschiedene Nullstellen hat, und eine Belegung $\omega^*$ über $c^*$ mit folgender Eigenschaft. Verändert man die Koeffizienten stetig längs eines Wegs, der bei $c^*$ beginnt und auf dem $Q$ nirgends verschwindet, und führt man die Wurzeln von $\omega^*$ aus stetig mit, so ist der Wert des Endausdrucks in jedem Augenblick eine Nullstelle des Polynoms mit den augenblicklichen Koeffizienten.</li>
+</ol>
+<p>Schritt 3 zeigt, dass es genau eine Art gibt, die Wurzeln stetig mitzuführen.</p>
+</div>
+</section>
+
+<section class="idee">
+<p>Die Koeffizienten merken nicht, wenn Nullstellen die Plätze tauschen. Bewegen sich die Nullstellen stetig und landen vertauscht auf den alten Plätzen, so durchlaufen die Koeffizienten eine geschlossene Schleife. Eine Formel müsste einer Nullstelle auf dieser Reise folgen. Längs mehrfach verschachtelter Kommutatoren von Schleifen kehrt aber jeder Wurzelausdruck zu seinem Anfangswert zurück, während die Nullstellen vertauscht ankommen. Bei fünf Nullstellen gibt es solche Schleifen in jeder Verschachtelungstiefe, bei vier nicht.</p>
+</section>
+
+<section>
+<div class="bemerkung" data-name="Vorausgesetzt">
+<p>Der Beweis benutzt fünf Tatsachen ohne Beweis.</p>
+<ul>
+<li>(a) Jedes Polynom $x^5 + c_4x^4 + \dots + c_0$ mit komplexen Koeffizienten zerfällt in Linearfaktoren $(x - z_1)\cdots(x - z_5)$. Das folgt mit Polynomdivision aus dem <a href="fundamentalsatz-algebra.html">Fundamentalsatz der Algebra</a>.</li>
+<li>(b) Ein Polynom in einer komplexen Variablen, das nicht das Nullpolynom ist, hat nur endlich viele Nullstellen.</li>
+<li>(c) Ist $g\colon [0,1] \to \mathbb{C}$ stetig und ohne Nullstelle, ist $k \ge 2$ und gilt $a^k = g(0)$, so gibt es genau eine stetige Funktion $h\colon [0,1] \to \mathbb{C}$ mit $h^k = g$ und $h(0) = a$.</li>
+<li>(d) Das Intervall $[0,1]$ ist zusammenhängend. Eine Teilmenge, die nicht leer, offen und abgeschlossen ist, ist das ganze Intervall.</li>
+<li>(e) Jede Permutation hat ein Vorzeichen $+1$ oder $-1$, und das Vorzeichen eines Produkts ist das Produkt der Vorzeichen. Das wird nur in Schritt 7 gebraucht.</li>
+</ul>
+</div>
+</section>
+
+<section class="schritt" data-legende="Die Schleife $a$ vertauscht die Nullstellen auf den Plätzen 1 und 2. Die Koeffizienten $c_1$, $c_2$ und $c_3$ durchlaufen dabei geschlossene Kurven. In diesem Beispiel bleiben $c_0$ und $c_4$ stehen.">
+<h3>Nullstellen tauschen die Plätze, Koeffizienten laufen im Kreis</h3>
+<p>Für fünf komplexe Zahlen $z = (z_1, \dots, z_5)$ sei $\sigma(z) = (c_0, \dots, c_4)$ der Koeffizientenvektor von
+$$(x - z_1)(x - z_2)\cdots(x - z_5) = x^5 + c_4x^4 + \dots + c_0.$$
+Ausmultiplizieren zeigt, dass jedes $c_k$ ein Polynom in $z_1, \dots, z_5$ ist. Zum Beispiel ist $c_4 = -(z_1 + \dots + z_5)$ und $c_0 = -z_1z_2z_3z_4z_5$. Die Abbildung $\sigma$ ist deshalb stetig. Sie ändert sich nicht, wenn die Zahlen umgeordnet werden. Für eine Permutation $\pi$ der Zahlen $1, \dots, 5$ sei $z_\pi = (z_{\pi(1)}, \dots, z_{\pi(5)})$. Dann gilt $\sigma(z_\pi) = \sigma(z)$.</p>
+<p>Sei $z^*$ ein Fünftupel paarweise verschiedener Zahlen, die Grundstellung, und sei $c^* = \sigma(z^*)$. Eine Bewegung ist ein stetiger Weg $\zeta\colon [0,1] \to \mathbb{C}^5$ mit $\zeta(0) = z^*$ und $\zeta(1) = z^*_\pi$ für eine Permutation $\pi$, bei dem die fünf Zahlen $\zeta_1(t), \dots, \zeta_5(t)$ zu jeder Zeit paarweise verschieden sind. Die Nullstelle, die auf dem Platz $z^*_i$ startet, kommt auf dem Platz $z^*_{\pi(i)}$ an. Der Weg $\gamma = \sigma \circ \zeta$ der Koeffizienten beginnt und endet bei $c^*$. Er ist eine Schleife, obwohl die Nullstellen vertauscht ankommen.</p>
+<p>Zwei Bewegungen lassen sich hintereinander ausführen. Hat $\zeta$ die Permutation $\pi$ und $\xi$ die Permutation $\rho$, so durchläuft man erst $\zeta$ und danach $\xi_\pi(t) = (\xi_{\pi(1)}(t), \dots, \xi_{\pi(5)}(t))$. Das zweite Stück beginnt in $z^*_\pi$, wo das erste aufhört, und endet in $z^*_{\rho\circ\pi}$. Die Nullstelle von Platz $i$ landet erst auf Platz $\pi(i)$ und dann auf Platz $\rho(\pi(i))$. Wegen $\sigma(\xi_\pi) = \sigma(\xi)$ durchlaufen die Koeffizienten erst die Schleife von $\zeta$ und dann die von $\xi$.</p>
+<p>Rückwärts durchlaufen und umnummeriert ergibt $\zeta$ die Bewegung $\zeta^{-1}(t) = (\zeta_{\pi^{-1}(1)}(1-t), \dots, \zeta_{\pi^{-1}(5)}(1-t))$. Sie hat die Permutation $\pi^{-1}$, und ihre Schleife ist die rückwärts durchlaufene Schleife von $\zeta$. Der Kommutator zweier Bewegungen ist
+$$[\zeta, \xi] = \zeta\,\xi\,\zeta^{-1}\,\xi^{-1},$$
+von links nach rechts ausgeführt. Seine Permutation entsteht, indem man erst $\pi$, dann $\rho$, dann $\pi^{-1}$ und dann $\rho^{-1}$ anwendet.</p>
+</section>
+
+<section class="schritt" data-legende="Zwei Nullstellen tauschen die Plätze, während $s$ in der unteren Ebene von $0$ nach $1$ läuft. Rote Kreuze sind Zusammenstösse. Der Regler verschiebt die Ecke des Wegs, bei $\tau = 0$ stossen die Nullstellen zusammen.">
+<h3>Jede Vertauschung gelingt an den Ausnahmestellen vorbei</h3>
+<p class="hilfssatz">Sei $P$ ein Polynom in $z_1, \dots, z_5$ und seien $u, v \in \mathbb{C}^5$ zwei Punkte mit $P(u) \neq 0$ und $P(v) \neq 0$. Dann gibt es einen stetigen Weg von $u$ nach $v$, auf dem $P$ nirgends verschwindet.</p>
+<p>Für eine komplexe Zahl $s$ sei $\ell(s) = u + s(v - u)$. Dann ist $g(s) = P(\ell(s))$ ein Polynom in $s$ mit $g(0) \neq 0$ und $g(1) \neq 0$. Nach (b) hat es nur endlich viele Nullstellen. Für eine reelle Zahl $\tau$ führt ein Streckenzug in der $s$-Ebene von $0$ über die Ecke $\tfrac12 + i\tau$ nach $1$. Eine Nullstelle $s_0$ von $g$ liegt für höchstens einen Wert von $\tau$ auf der ersten Strecke, denn aus $s_0 = \lambda(\tfrac12 + i\tau)$ mit $0 \lt \lambda \le 1$ folgen $\lambda = 2\,\mathrm{Re}\,s_0$ und $\tau = \mathrm{Im}\,s_0/\lambda$. Dasselbe gilt für die zweite Strecke. Nur endlich viele Werte von $\tau$ sind also verboten. Für jedes andere $\tau$ läuft $\ell(s)$ längs des Streckenzugs von $u$ nach $v$, ohne eine Nullstelle von $P$ zu treffen.</p>
+<p>Von hier an sei angenommen, es gebe eine Lösungsformel mit dem Polynom $Q$, dem Punkt $c^*$ und der Belegung $\omega^*$ aus der Definition. Nach (a) hat das Polynom zu $c^*$ fünf Nullstellen. Sie sind nach Voraussetzung verschieden und bilden die Grundstellung $z^*$. Das Polynom
+$$P(z) = Q(\sigma(z)) \cdot \prod_{i \lt j} (z_i - z_j)$$
+erfüllt $P(z^*) \neq 0$. Für jede Permutation $\pi$ gilt $P(z^*_\pi) = \pm P(z^*) \neq 0$, weil $\sigma(z^*_\pi) = \sigma(z^*)$ ist und das Produkt der Differenzen beim Umordnen höchstens das Vorzeichen wechselt.</p>
+<p>Der Hilfssatz liefert einen Weg $\zeta$ von $z^*$ nach $z^*_\pi$ mit $P(\zeta(t)) \neq 0$ für alle $t$. Auf ihm bleiben die fünf Zahlen verschieden. Er ist also eine Bewegung mit der Permutation $\pi$. Ausserdem gilt $Q(\sigma(\zeta(t))) \neq 0$, die Schleife der Koeffizienten meidet also die Ausnahmemenge der Formel. Solche Bewegungen heissen zulässig. Zu jeder Permutation gibt es demnach eine zulässige Bewegung. Verkettungen und Umkehrungen zulässiger Bewegungen sind wieder zulässig.</p>
+</section>
+
+<section class="schritt" data-legende="Drei Zeiger folgen den Ausdrücken $D$, $\sqrt{D}$ und $\sqrt{\sqrt{D}-i}$. Nach der Schleife $a$ steht nur der Zeiger der Tiefe $0$ wieder am Anfang. Der Ring markiert die Nullstelle, der ein Formelwert $V$ folgt.">
+<h3>Die Formel fährt mit</h3>
+<p>Sei $\gamma$ die Koeffizientenschleife einer zulässigen Bewegung $\zeta$ und $\omega = (w_1, \dots, w_N)$ eine Belegung über $c^*$. Die Funktion $t \mapsto f_1(\gamma(t))$ ist stetig und hat keine Nullstelle, weil alle Punkte von $\gamma$ regulär sind. Nach (c) gibt es genau eine stetige Funktion $w_1(t)$ mit $w_1(t)^{k_1} = f_1(\gamma(t))$ und $w_1(0) = w_1$. Damit ist $t \mapsto f_2(\gamma(t), w_1(t))$ erklärt, stetig und ohne Nullstelle, und (c) liefert $w_2(t)$. So fortfahrend erhält man genau eine stetige Familie von Belegungen $\omega(t)$ über $\gamma(t)$ mit $\omega(0) = \omega$. Sie heisst die Fortsetzung von $\omega$ längs $\gamma$. Ihr Ende $\omega(1)$ ist wieder eine Belegung über $c^*$ und wird mit $M_\gamma(\omega)$ bezeichnet. Dieselbe Konstruktion erklärt das stetige Mitführen in Bedingung 2 der Definition.</p>
+<p>Durchläuft man erst $\gamma$ und dann eine zweite Schleife $\delta$, so setzt sich die Fortsetzung aus zwei Stücken zusammen, also gilt $M_{\gamma\delta}(\omega) = M_\delta(M_\gamma(\omega))$. Eine rückwärts durchlaufene Fortsetzung ist die Fortsetzung längs der rückwärts durchlaufenen Schleife. Deshalb ist $M_{\gamma^{-1}}$ die Umkehrabbildung von $M_\gamma$.</p>
+<p>Für die Belegung $\omega^*$ ist der Wert $V(t) = R(\gamma(t), \omega^*(t))$ stetig. Nach Bedingung 2 ist er zu jeder Zeit eine Nullstelle des Polynoms mit den Koeffizienten $\gamma(t)$, also eine der Zahlen $\zeta_1(t), \dots, \zeta_5(t)$. Sei $p$ der Platz mit $V(0) = z^*_p$. Dann gilt $V(t) = \zeta_p(t)$ für alle $t$.</p>
+<p>Zum Nachweis sei $T$ die Menge der Zeitpunkte $t$ mit $V(t) = \zeta_p(t)$. Sie enthält $0$ und ist abgeschlossen, weil $V$ und $\zeta_p$ stetig sind. Sie ist auch offen. Ist nämlich $t_0 \in T$ und $d$ der kleinste Abstand von $\zeta_p(t_0)$ zu den übrigen $\zeta_j(t_0)$, so gilt für alle $t$ nahe bei $t_0$ sowohl $|V(t) - \zeta_p(t)| \lt d/3$ als auch $|\zeta_j(t) - \zeta_p(t)| \gt 2d/3$ für $j \neq p$. Für solche $t$ kann $V(t)$ nur $\zeta_p(t)$ sein. Nach (d) ist $T = [0,1]$. Insbesondere gilt
+$$V(1) = \zeta_p(1) = z^*_{\pi(p)}.$$
+Der Formelwert landet dort, wo die Nullstelle von Platz $p$ landet.</p>
+<p>Das Bild verfolgt als Beispiel drei Ausdrücke. Die Diskriminante $D = \prod_{i \lt j}(z_i - z_j)^2$ ist nach dem Hauptsatz über symmetrische Polynome ein Polynom in den Koeffizienten und hat die Tiefe $0$. Die Wurzel $\sqrt{D}$ hat die Tiefe $1$, und $\sqrt{\sqrt{D} - i}$ hat die Tiefe $2$. Jeder Zeiger zeigt die Richtung des fortgesetzten Werts in der komplexen Ebene.</p>
+</section>
+
+<section class="schritt" data-legende="Nach dem Kommutator $[a,b]$ stehen die Zeiger der Tiefen $0$ und $1$ wieder am Anfang, der Zeiger der Tiefe $2$ nicht. Drei Nullstellen sind zyklisch vertauscht.">
+<h3>Kommutatoren bringen Wurzeln zurück</h3>
+<p>Jede zulässige Bewegung heisst Kommutator der Tiefe $0$. Ein Kommutator der Tiefe $r + 1$ ist eine Bewegung $[\zeta, \xi]$, bei der $\zeta$ und $\xi$ Kommutatoren der Tiefe $r$ sind.</p>
+<p class="hilfssatz">Längs der Schleife eines Kommutators der Tiefe $r$ kehrt jede Wurzel der Tiefe höchstens $r$ zu ihrem Anfangswert zurück, und zwar für jede Belegung, mit der man startet. Dasselbe gilt für jeden rationalen Ausdruck in den Koeffizienten und in diesen Wurzeln.</p>
+<p>Der Beweis läuft durch Induktion nach $r$. Für $r = 0$ gibt es keine Wurzeln der Tiefe höchstens $0$. Ein rationaler Ausdruck in den Koeffizienten allein hat am Ende der Schleife denselben Wert wie am Anfang, weil die Koeffizienten wieder dieselben sind.</p>
+<p>Die Aussage gelte für $r$. Sei $[\zeta, \xi]$ ein Kommutator der Tiefe $r + 1$, und seien $\gamma$ und $\delta$ die Schleifen von $\zeta$ und $\xi$. Die Schleife des Kommutators ist $\gamma\,\delta\,\gamma^{-1}\,\delta^{-1}$. Nach Induktionsannahme lassen $M_\gamma$ und $M_\delta$ in jeder Belegung alle Wurzeln der Tiefe höchstens $r$ unverändert. Dasselbe gilt dann für die Umkehrabbildungen $M_{\gamma^{-1}}$ und $M_{\delta^{-1}}$, also für alle vier Teilstücke.</p>
+<p>Sei $w$ eine Wurzel der Tiefe $r + 1$ mit der Gleichung $w^k = f$. Der Radikand $f$ enthält nur Wurzeln der Tiefe höchstens $r$. Startet man mit einer Belegung $\omega$ und durchläuft $\gamma$, so hat $f$ am Ende denselben Wert wie am Anfang. Für die Fortsetzung gilt deshalb $w(1)^k = w(0)^k$, also
+$$w(1) = \varepsilon_\gamma \cdot w(0)$$
+mit einer $k$-ten Einheitswurzel $\varepsilon_\gamma$. Dieser Faktor hängt nur von den Werten ab, die $\omega$ den Wurzeln der Tiefe höchstens $r$ gibt. Diese Werte legen nämlich die Fortsetzung der Wurzeln der Tiefe höchstens $r$ fest, weil deren Radikanden nur Wurzeln noch geringerer Tiefe enthalten. Damit legen sie auch die Funktion $f$ längs $\gamma$ fest. Ersetzt man den Startwert $w(0)$ durch $\eta\,w(0)$ mit einer $k$-ten Einheitswurzel $\eta$, so ist $\eta\,w(t)$ nach (c) die Fortsetzung, und der Faktor bleibt derselbe. Entsprechend gehört zu $\delta$ ein Faktor $\varepsilon_\delta$.</p>
+<p>Längs $\gamma\,\delta\,\gamma^{-1}\,\delta^{-1}$ haben die Wurzeln der Tiefe höchstens $r$ nach jedem Teilstück wieder ihre Anfangswerte. Die Faktoren $\varepsilon_\gamma$ und $\varepsilon_\delta$ sind deshalb auf allen vier Teilstücken dieselben Zahlen. Das Stück $\gamma$ multipliziert $w$ mit $\varepsilon_\gamma$ und das Stück $\delta$ mit $\varepsilon_\delta$. Das Stück $\gamma^{-1}$ macht eine Fortsetzung längs $\gamma$ rückgängig. Die Belegung nach diesem Stück geht nämlich unter $M_\gamma$ in die Belegung davor über, und beide geben den Wurzeln der Tiefe höchstens $r$ dieselben Werte. Das Stück multipliziert $w$ deshalb mit $\varepsilon_\gamma^{-1}$. Entsprechend multipliziert $\delta^{-1}$ mit $\varepsilon_\delta^{-1}$. Insgesamt wird $w$ mit
+$$\varepsilon_\gamma\,\varepsilon_\delta\,\varepsilon_\gamma^{-1}\,\varepsilon_\delta^{-1} = 1$$
+multipliziert, weil Zahlen miteinander vertauschen. Die Wurzel $w$ kehrt also zurück. Rationale Ausdrücke in zurückkehrenden Grössen kehren ebenfalls zurück.</p>
+</section>
+
+<section class="schritt" data-legende="Ein Kommutator der Tiefe $2$, nämlich $[[a,b],[c,d]]$. Alle drei Zeiger kehren zurück. Die Nullstellen der Plätze 2, 3 und 5 sind zyklisch vertauscht.">
+<h3>Dreierzyklen sind Kommutatoren von Dreierzyklen</h3>
+<p>Der Zyklus $(i\;j\;k)$ bezeichnet die Permutation, die $i$ auf $j$, $j$ auf $k$ und $k$ auf $i$ abbildet und alles andere festlässt. Seien $i, j, k, l, m$ die Zahlen $1, \dots, 5$ in irgendeiner Reihenfolge, und seien
+$$\pi = (i\;l\;k), \qquad \rho = (i\;m\;j).$$
+Wendet man nacheinander $\pi$, $\rho$, $\pi^{-1} = (i\;k\;l)$ und $\rho^{-1} = (i\;j\;m)$ an, so wandern die fünf Zahlen wie folgt.
+$$\begin{array}{c|cccc}
+\text{Start} & \text{nach } \pi & \text{nach } \rho & \text{nach } \pi^{-1} & \text{nach } \rho^{-1} \\ \hline
+i & l & l & i & j \\
+j & j & i & k & k \\
+k & i & m & m & i \\
+l & k & k & l & l \\
+m & m & j & j & m
+\end{array}$$
+Die letzte Spalte zeigt den Dreierzyklus $(i\;j\;k)$. Die Rechnung braucht fünf verschiedene Zahlen. Mit vier Nullstellen fehlt die Zahl $m$.</p>
+<p class="hilfssatz">Zu jedem Dreierzyklus und jedem $r \ge 0$ gibt es einen Kommutator der Tiefe $r$, dessen Permutation dieser Dreierzyklus ist.</p>
+<p>Für $r = 0$ ist das die Aussage von Schritt 2. Die Aussage gelte für $r$, und sei $(i\;j\;k)$ ein Dreierzyklus. Mit den beiden übrigen Zahlen $l$ und $m$ werden $\pi$ und $\rho$ wie oben gebildet. Nach Annahme gibt es Kommutatoren $\zeta$ und $\xi$ der Tiefe $r$ mit den Permutationen $\pi$ und $\rho$. Der Kommutator $[\zeta, \xi]$ hat die Tiefe $r + 1$. Nach Schritt 1 entsteht seine Permutation aus $\pi$, $\rho$, $\pi^{-1}$, $\rho^{-1}$ in dieser Reihenfolge, sie ist also $(i\;j\;k)$.</p>
+<p>Im Bild sind $a$, $b$, $c$, $d$ die Vertauschungen benachbarter Plätze. Auch zwei Vertauschungen mit einem gemeinsamen Platz haben einen Dreierzyklus als Kommutator. So hat $[a,b]$ die Permutation $(1\;2\;3)$ und $[c,d]$ die Permutation $(3\;4\;5)$. Diese beiden Zyklen haben genau eine Zahl gemeinsam, und $[[a,b],[c,d]]$ hat die Permutation $(2\;3\;5)$.</p>
+</section>
+
+<section class="schritt" data-legende="Ein Kommutator der Tiefe $3$. Alle Zeiger stehen am Anfang, ein Formelwert müsste also auf Platz 2 liegen. Die Nullstelle im Ring, der er folgt, liegt auf Platz 3.">
+<h3>Der Widerspruch</h3>
+<p>Sei $r$ die grösste Tiefe, die unter den Wurzeln der angenommenen Lösungsformel vorkommt, und sei $p$ der Platz aus Schritt 3 mit $V(0) = z^*_p$. Enthält die Formel keine Wurzel, so sei $r = 0$. Nach Schritt 5 gibt es einen Kommutator der Tiefe $r$, dessen Permutation $\pi$ ein Dreierzyklus mit $\pi(p) \neq p$ ist. Sei $\gamma$ seine Schleife.</p>
+<p>Nach Schritt 4 kehren längs $\gamma$ alle Wurzeln der Formel zu ihren Anfangswerten zurück. Es gilt also $M_\gamma(\omega^*) = \omega^*$ und damit
+$$V(1) = R(c^*, \omega^*) = V(0) = z^*_p.$$
+Nach Schritt 3 gilt andererseits $V(1) = z^*_{\pi(p)}$. Die Plätze $z^*_p$ und $z^*_{\pi(p)}$ sind verschieden. Dieser Widerspruch zeigt, dass es keine Lösungsformel gibt.<span class="qed" role="img" aria-label="Beweisende"></span></p>
+</section>
+
+<section class="schritt" data-legende="Vier Nullstellen. Nach dem Kommutator der Tiefe $3$ liegt jede wieder auf ihrem Platz. Der Schalter wechselt zwischen Grad 4 und Grad 5.">
+<h3>Gegenprobe mit vier Nullstellen</h3>
+<p>Für Gleichungen vierten Grades gibt es eine Lösungsformel aus verschachtelten Wurzeln. Der Beweis muss dort also scheitern. Er scheitert in Schritt 5.</p>
+<p>Die Permutation eines Kommutators entsteht aus $\pi$, $\rho$, $\pi^{-1}$, $\rho^{-1}$. Nach (e) hat sie das Vorzeichen $+1$. Die Permutationen von vier Zahlen mit Vorzeichen $+1$ sind die Identität, acht Dreierzyklen und die drei Doppelvertauschungen $(1\;2)(3\;4)$, $(1\;3)(2\;4)$, $(1\;4)(2\;3)$. Die Doppelvertauschungen und die Identität bilden die Kleinsche Vierergruppe $V_4$.</p>
+<p>Vier Zahlen lassen sich auf drei Arten in zwei Paare teilen, nämlich $12|34$, $13|24$ und $14|23$. Jede Permutation führt Paarungen in Paarungen über. Die Elemente von $V_4$ lassen jede Paarung fest. Der Dreierzyklus $(1\;2\;3)$ führt $12|34$ in $23|14$, diese in $13|24$ und diese wieder in $12|34$ über. Er vertauscht die drei Paarungen also zyklisch. Dasselbe gilt für jeden Dreierzyklus, weil er aus $(1\;2\;3)$ durch Umbenennen der Zahlen entsteht. Jede Permutation mit Vorzeichen $+1$ dreht die drei Paarungen demnach um null, eine oder zwei Stellen weiter. Solche Drehungen vertauschen miteinander. Sind $\pi$ und $\rho$ gerade, so lässt die Folge $\pi$, $\rho$, $\pi^{-1}$, $\rho^{-1}$ deshalb jede Paarung fest. Das Ergebnis ist kein Dreierzyklus und liegt folglich in $V_4$.</p>
+<p>Je zwei Elemente von $V_4$ vertauschen miteinander. Zum Beispiel ergibt $(1\;2)(3\;4)$ gefolgt von $(1\;3)(2\;4)$ in beiden Reihenfolgen $(1\;4)(2\;3)$. Für $\pi$ und $\rho$ aus $V_4$ ist die Folge $\pi$, $\rho$, $\pi^{-1}$, $\rho^{-1}$ also die Identität.</p>
+<p>Bei vier Nullstellen hat ein Kommutator der Tiefe $1$ demnach eine gerade Permutation, einer der Tiefe $2$ eine Permutation aus $V_4$ und einer der Tiefe $3$ die Identität. Ein Kommutator der Tiefe $3$ lässt alle vier Nullstellen auf ihren Plätzen, und der Widerspruch aus Schritt 6 kommt für Formeln mit Wurzeln der Tiefe $3$ nicht zustande. Bei fünf Nullstellen bricht die Kette nicht ab, weil nach Schritt 5 in jeder Tiefe ein Dreierzyklus übrig bleibt.</p>
+</section>
+
+<section class="nachsatz">
+<p>Paolo Ruffini veröffentlichte 1799 einen lückenhaften Beweis, Niels Henrik Abel 1824 einen vollständigen. Der hier dargestellte topologische Beweis geht auf eine Vorlesung zurück, die Wladimir Arnold 1963 und 1964 in Moskau für Schüler hielt. W. B. Alexejew hat sie zu einem Buch ausgearbeitet.</p>
+<p>Der Satz betrifft Formeln, die für alle Gleichungen fünften Grades zugleich gelten. Einzelne Gleichungen wie $x^5 - 1 = 0$ sind durch Wurzeln lösbar. Dass die Nullstellen bestimmter einzelner Gleichungen, etwa von $x^5 - x - 1$, durch keinen Wurzelausdruck darstellbar sind, zeigt die Galoistheorie. Das wird hier nicht bewiesen.</p>
+<p>Bedingung 1 der Definition ist eine echte Anforderung an die Formel. Für die Lösungsformel der quadratischen Gleichung und für die Formel von Cardano lässt sie sich direkt nachprüfen. Sie versagt zum Beispiel, wenn ein Radikand für eine Wahl der früheren Wurzeln überall verschwindet. Dass sich jeder Wurzelausdruck so umschreiben lässt, dass Bedingung 1 gilt, ist ein Ergebnis der Algebra und wird hier nicht bewiesen. Bedingung 2 lässt sich abschwächen. Liefert die Formel in einer Umgebung von $c^*$ eine Nullstelle, so überträgt sich das nach dem Identitätssatz für analytische Funktionen auf alle Wege. Auch das wird hier nicht bewiesen.</p>
+<p>Das Argument benutzt von den rationalen Funktionen nur, dass sie eindeutig und stetig sind. Es gilt unverändert für Formeln, in denen zusätzlich ganze Funktionen wie $\exp$ oder $\sin$ vorkommen, solange die Ausnahmemenge in der Nullstellenmenge einer ganzen Funktion $Q$ mit $Q(c^*) \neq 0$ liegt. Der Hilfssatz aus Schritt 2 bleibt richtig, weil eine ganze Funktion einer Variablen, die nicht überall verschwindet, nur abzählbar viele Nullstellen hat.</p>
+<p>Dieselbe Überlegung zeigt, dass Formeln für die Grade 2, 3 und 4 mindestens Wurzeln der Tiefe 1, 2 und 3 brauchen. Bei zwei Nullstellen vertauscht schon eine einfache Schleife, bei drei noch ein Kommutator, bei vier noch ein Kommutator von Kommutatoren.</p>
+</section>
+
+</article>
+
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/kapitel.js"></script>
+<script src="../assets/buch.js"></script>
+<script>
+Buch.buehne(function (B) {
+  var ctx = B.ctx;
+  // Plätze der Nullstellen auf der reellen Achse, in einer Einheit, die unten so
+  // gewählt wird, dass der Ausdruck der Tiefe 2 die Form sqrt(sqrt(D) - i) hat.
+  // Bei mu * |sqrt(D)| = 1 liegt i zwischen den Kurven, die sqrt(D) beim
+  // Vertauschen der Plätze 1, 2 und der Plätze 2, 3 durchläuft. Deshalb ändert
+  // der Kommutator [a, b] das Vorzeichen der äusseren Wurzel.
+  var GRAD = { 5: { lage: [-3, -1, 0, 1, 3], mu: 1.83 }, 4: { lage: [-2.2, -1, 1, 2.2], mu: 1.75 } };
+  var TINTEN = ['blau', 'rot', 'gelb', 'gruen', 'tinte'];
+  var FORMELN = ['D', '\\sqrt{D}', '\\sqrt{\\sqrt{D}-i}'];
+  var MERK = 1;          // die Nullstelle von Platz 2 trägt den Ring des Formelwerts
+  var ABSTAND = 0.075;   // so nah dürfen sich Nullstellen beim Ziehen von Hand kommen
+  var SCHNAPP = 0.11;    // Fangbereich des eigenen Platzes beim Loslassen
+
+  // sqrt(D) = Produkt der Differenzen. Mit fest nummerierten Nullstellen ist
+  // dieses Produkt längs jeder Bewegung die stetige Fortsetzung der Wurzel.
+  function delta(z) {
+    var re = 1, im = 0, n = z.length, i, j, a, b, t;
+    for (i = 0; i < n; i++) for (j = i + 1; j < n; j++) {
+      a = z[i][0] - z[j][0]; b = z[i][1] - z[j][1];
+      t = re * a - im * b; im = re * b + im * a; re = t;
+    }
+    return [re, im];
+  }
+  // Koeffizienten c_0 ... c_{n-1} von (x - z_1)...(x - z_n).
+  function koeff(z) {
+    var c = [[1, 0]], i, k, neu, unten, oben;
+    for (i = 0; i < z.length; i++) {
+      neu = [];
+      for (k = 0; k <= c.length; k++) {
+        unten = k > 0 ? c[k - 1] : [0, 0]; oben = k < c.length ? c[k] : [0, 0];
+        neu.push([unten[0] - (z[i][0] * oben[0] - z[i][1] * oben[1]), unten[1] - (z[i][0] * oben[1] + z[i][1] * oben[0])]);
+      }
+      c = neu;
+    }
+    return c.slice(0, z.length);
+  }
+
+  // Lage der Nullstellen samt stetig nachgeführten Argumenten von sqrt(D) und E = sqrt(D) - i.
+  function Zustand(n) {
+    var G = GRAD[n], d0 = 1, i, j;
+    for (i = 0; i < n; i++) for (j = i + 1; j < n; j++) d0 *= (G.lage[i] - G.lage[j]);
+    var mass = Math.pow(1 / (G.mu * Math.abs(d0)), 2 / (n * (n - 1)));
+    var Z = { n: n, P: G.lage.map(function (x) { return x * mass; }) };
+    Z.neu = function () {
+      Z.z = Z.P.map(function (x) { return [x, 0]; });
+      Z.platz = Z.P.map(function (_, w) { return w; });  // platz[w]: Platz der Nullstelle w
+      Z.d = delta(Z.z); Z.E = [Z.d[0], Z.d[1] - 1];
+      Z.d0 = Z.d.slice(); Z.E0 = Z.E.slice(); Z.thD = 0; Z.thE = 0;
+    };
+    // Nach jeder kleinen Lageänderung aufrufen: führt die Argumente stetig nach.
+    Z.folge = function () {
+      var dn = delta(Z.z), En = [dn[0], dn[1] - 1];
+      Z.thD += Math.atan2(dn[1] * Z.d[0] - dn[0] * Z.d[1], dn[0] * Z.d[0] + dn[1] * Z.d[1]);
+      Z.thE += Math.atan2(En[1] * Z.E[0] - En[0] * Z.E[1], En[0] * Z.E[0] + En[1] * Z.E[1]);
+      Z.d = dn; Z.E = En;
+    };
+    // Vertauschung der Plätze k und k + 1: beide Nullstellen drehen um ihren Mittelpunkt.
+    Z.beginn = function (k) { Z.k = k; Z.w1 = Z.platz.indexOf(k); Z.w2 = Z.platz.indexOf(k + 1); };
+    Z.schwenk = function (phi) {
+      var m = (Z.P[Z.k] + Z.P[Z.k + 1]) / 2, r = Z.P[Z.k] - m, c = Math.cos(phi), s = Math.sin(phi);
+      Z.z[Z.w1] = [m + r * c, r * s]; Z.z[Z.w2] = [m - r * c, -r * s]; Z.folge();
+    };
+    Z.ende = function () {
+      Z.platz[Z.w1] = Z.k + 1; Z.platz[Z.w2] = Z.k;
+      Z.z[Z.w1] = [Z.P[Z.k + 1], 0]; Z.z[Z.w2] = [Z.P[Z.k], 0]; Z.folge();
+    };
+    Z.ganz = function (g) {
+      var vz = g > 0 ? 1 : -1, q;
+      Z.beginn(Math.abs(g) - 1);
+      for (q = 1; q <= 160; q++) Z.schwenk(vz * Math.PI * q / 160);
+      Z.ende();
+    };
+    // Stehen D, sqrt(D) und sqrt(sqrt(D) - i) wieder auf ihrem Anfangswert?
+    Z.zurueck = function () {
+      var t = 1e-6, d = Z.d, a = Z.d0;
+      var gleichD = Math.hypot(d[0] * d[0] - d[1] * d[1] - a[0] * a[0] + a[1] * a[1], 2 * d[0] * d[1] - 2 * a[0] * a[1]) < t;
+      var gleich1 = Math.hypot(d[0] - a[0], d[1] - a[1]) < t;
+      return [gleichD, gleich1, gleich1 && Math.abs(Math.sin(Z.thE / 4)) < 1e-3];
+    };
+    Z.zyklen = function () {
+      var gesehen = [], teile = [], a, b, zyk;
+      for (a = 0; a < n; a++) {
+        if (gesehen[a] || Z.platz[a] === a) continue;
+        zyk = []; b = a;
+        while (!gesehen[b]) { gesehen[b] = true; zyk.push(b + 1); b = Z.platz[b]; }
+        teile.push('(' + zyk.join(' ') + ')');
+      }
+      return teile.join('');
+    };
+    Z.neu();
+    return Z;
+  }
+
+  // Wörter in den Vertauschungen a = 1, b = 2, c = 3, d = 4; negative Zahl = Umkehrung.
+  function um(w) { return w.slice().reverse().map(function (g) { return -g; }); }
+  function kom(x, y) { return x.concat(y, um(x), um(y)); }
+  function worte(n) {
+    var a = [1], b = [2], c = [3], d = [4];
+    var K1 = kom(a, b), K1s = n === 5 ? kom(c, d) : kom(b, c);
+    var K2 = kom(K1, K1s), K2s = n === 5 ? kom(kom(b, a), kom(d, c)) : kom(kom(b, a), kom(b, c));
+    return {
+      a: a, b: b, ai: um(a), bi: um(b), K1: K1, K2: K2, K3: kom(K2, K2s),
+      n2: n === 5 ? '[[a,b],[c,d]]' : '[[a,b],[b,c]]',
+      n3: n === 5 ? '[[[a,b],[c,d]],[[b,a],[d,c]]]' : '[[[a,b],[b,c]],[[b,a],[b,c]]]'
+    };
+  }
+  // Tabelle: Ergebnis jeder der vier Schleifen, aus der Grundstellung gerechnet.
+  function tabelle(n) {
+    var Wn = worte(n);
+    return [['a', Wn.a], ['[a, b]', Wn.K1], ['Tiefe 2', Wn.K2], ['Tiefe 3', Wn.K3]].map(function (ze) {
+      var Z = Zustand(n); ze[1].forEach(function (g) { Z.ganz(g); });
+      return { name: ze[0], zurueck: Z.zurueck(), perm: Z.zyklen() || 'alle am Platz' };
+    });
+  }
+  // Grösste Auslenkung jedes Koeffizienten aus seinem Ruhewert längs der
+  // Vertauschungen a und b, als Massstab der kleinen Ebenen.
+  function koeffMass(n) {
+    var Z = Zustand(n), ruhe = koeff(Z.z), max = ruhe.map(function () { return 0; }), g, q;
+    for (g = 0; g < 2; g++) {
+      Z.beginn(g);
+      for (q = 1; q <= 40; q++) { Z.schwenk(Math.PI * q / 40); koeff(Z.z).forEach(function (c, k) { max[k] = Math.max(max[k], Math.hypot(c[0] - ruhe[k][0], c[1] - ruhe[k][1])); }); }
+      Z.ende(); Z.ganz(-(g + 1));
+    }
+    // Ein Koeffizient, der sich bei den Vertauschungen nicht rührt, bekommt einen festen Massstab.
+    return max.map(function (m) { return m < 1e-9 ? 0.3 : m; });
+  }
+
+  var S = Zustand(5), WORTE = worte(5);
+  var TAB = { 5: tabelle(5), 4: tabelle(4) }, KMASS = { 5: koeffMass(5), 4: koeffMass(4) };
+  var spur = [], kspur = [], kruhe = [], wort = [], warte = [], akt = null, hand = null, zeile = -1, Wakt = null;
+
+  function merke(w) { var s = spur[w]; s.push(S.z[w].slice()); if (s.length > 3200) s.splice(0, 1000); }
+  function merkeKoeff() {
+    koeff(S.z).forEach(function (c, k) { kspur[k].push(c); if (kspur[k].length > 1500) kspur[k].splice(0, 500); });
+  }
+  function neu(n) {
+    if (n && n !== S.n) { S = Zustand(n); WORTE = worte(n); } else S.neu();
+    spur = S.z.map(function (p) { return [p.slice()]; });
+    kruhe = koeff(S.z); kspur = kruhe.map(function (c) { return [c]; });
+    wort = []; warte = []; akt = null; hand = null; zeile = -1;
+  }
+  function ruht() { return !akt && !warte.length && !hand; }
+  function starte(marke, gens, dauer, weich, zeileNr) {
+    if (hand) return;
+    zeile = ruht() && !wort.length && zeileNr !== undefined ? zeileNr : -1;
+    wort.push(marke);
+    gens.forEach(function (g) { warte.push({ g: g, dauer: dauer, weich: weich }); });
+  }
+
+  // Zieht die Nullstelle w in kleinen Schritten zum Punkt q und hält Abstand zu den anderen.
+  function bewegeNach(w, q) {
+    var z = S.z[w], dx = q[0] - z[0], dy = q[1] - z[1], nS = Math.max(1, Math.ceil(Math.hypot(dx, dy) / 0.012)), i, c, o, mal, ex, ey, e;
+    for (i = 1; i <= nS; i++) {
+      c = [z[0] + dx * i / nS, z[1] + dy * i / nS];
+      for (mal = 0; mal < 2; mal++) for (o = 0; o < S.n; o++) {
+        if (o === w) continue;
+        ex = c[0] - S.z[o][0]; ey = c[1] - S.z[o][1]; e = Math.hypot(ex, ey);
+        if (e < ABSTAND) { if (e < 1e-9) { ex = 0; ey = 1; e = 1; } c = [S.z[o][0] + ex / e * ABSTAND, S.z[o][1] + ey / e * ABSTAND]; }
+      }
+      S.z[w] = c; S.folge();
+    }
+  }
+
+  // Arbeitet die Warteschlange ab. Ohne Bewegung wird alles sofort zu Ende gerechnet.
+  function treibe() {
+    var rest = B.dt, sofort = !B.bewegt, wache = 0, u1, ziel, nS, q, zi;
+    while ((akt || warte.length) && (sofort || rest > 1e-6) && wache++ < 500) {
+      if (!akt) { akt = warte.shift(); akt.u = 0; akt.phi = 0; S.beginn(Math.abs(akt.g) - 1); }
+      u1 = sofort ? 1 : Math.min(1, akt.u + rest / akt.dauer);
+      rest -= (u1 - akt.u) * akt.dauer;
+      if (akt.typ === 'rueck') {
+        // Losgelassen fern vom Platz: die Nullstelle läuft ihren Weg rückwärts.
+        zi = Math.round((1 - u1) * (hand.pfad.length - 1));
+        while (akt.i > zi) { akt.i--; bewegeNach(hand.w, hand.pfad[akt.i]); }
+        akt.u = u1;
+        if (u1 >= 1) {
+          S.z[hand.w] = hand.pfad[0]; S.thD = hand.thD; S.thE = hand.thE; S.d = hand.d; S.E = hand.E;
+          spur[hand.w].length = hand.sl; kspur.forEach(function (k) { k.length = Math.min(k.length, hand.kl); });
+          hand = null; akt = null;
+        }
+        continue;
+      }
+      ziel = (akt.g > 0 ? 1 : -1) * Math.PI * (akt.weich ? B.ease.io(u1) : u1);
+      nS = Math.max(1, Math.ceil(Math.abs(ziel - akt.phi) / 0.02));
+      for (q = 1; q <= nS; q++) {
+        S.schwenk(akt.phi + (ziel - akt.phi) * q / nS);
+        if (q % 8 === 0 || q === nS) { merke(S.w1); merke(S.w2); merkeKoeff(); }
+      }
+      akt.phi = ziel; akt.u = u1;
+      if (u1 >= 1) { S.ende(); merke(S.w1); merke(S.w2); merkeKoeff(); akt = null; }
+    }
+  }
+
+  B.bei({
+    runter: function (p) {
+      if (B.schritt === 2 || !ruht() || !Wakt) return false;
+      for (var w = 0; w < S.n; w++) {
+        var q = Wakt.p(S.z[w]);
+        if (B.nah(p, q[0], q[1], 20)) {
+          hand = { w: w, pfad: [S.z[w].slice()], thD: S.thD, thE: S.thE, d: S.d.slice(), E: S.E.slice(), sl: spur[w].length, kl: kspur[0].length };
+          zeile = -1; return true;
+        }
+      }
+      return false;
+    },
+    zieh: function (p) {
+      if (!hand || akt) return;
+      var q = Wakt.inv(p.x, p.y);
+      bewegeNach(hand.w, [B.klemm(q[0], -1.7, 1.7), B.klemm(q[1], -0.74, 0.74)]);
+      hand.pfad.push(S.z[hand.w].slice()); merke(hand.w); merkeKoeff();
+    },
+    hoch: function () {
+      if (!hand || akt) return;
+      var w = hand.w, heim = [S.P[S.platz[w]], 0], z = S.z[w];
+      if (Math.hypot(z[0] - heim[0], z[1] - heim[1]) < SCHNAPP) {
+        bewegeNach(w, heim); S.z[w] = heim; S.folge(); merke(w); merkeKoeff();
+        if (hand.pfad.length > 4) wort.push('\\text{Hand}');
+        hand = null;
+      } else akt = { typ: 'rueck', dauer: 0.45, u: 0, i: hand.pfad.length - 1 };
+    },
+    beweg: function (p) {
+      var nahe = false;
+      if (B.schritt !== 2 && ruht() && Wakt) for (var w = 0; w < S.n; w++) { var q = Wakt.p(S.z[w]); if (B.nah(p, q[0], q[1], 20)) nahe = true; }
+      B.cursor(nahe ? 'grab' : '');
+    }
+  });
+
+  var kA = B.knopf('a', function () { starte('a', WORTE.a, 0.7, true, 0); });
+  var kB = B.knopf('b', function () { starte('b', WORTE.b, 0.7, true); });
+  var kAi = B.knopf('a<sup>−1</sup>', function () { starte('a^{-1}', WORTE.ai, 0.7, true); });
+  var kBi = B.knopf('b<sup>−1</sup>', function () { starte('b^{-1}', WORTE.bi, 0.7, true); });
+  var kK1 = B.knopf('[a, b]', function () { starte('[a,b]', WORTE.K1, 0.5, true, 1); });
+  var kK2 = B.knopf('Tiefe 2', function () { starte(WORTE.n2, WORTE.K2, 0.17, false, 2); });
+  var kK3 = B.knopf('Tiefe 3', function () { starte(WORTE.n3, WORTE.K3, 0.075, false, 3); });
+  var kNeu = B.knopf('Grundstellung', function () { neu(); });
+  var tau = B.regler('τ', { min: -1, max: 1, schritt: 0.05, wert: 0.6, anzeige: function (v) { return v.toFixed(2).replace('.', ',').replace('-', '−'); } });
+  var grad = B.wahl('Grad', [[4, '4'], [5, '5']], 5, function (v) { neu(v); });
+
+  // ---- Zeichnen ----
+
+  function achse(Wl) {
+    B.linie(Wl.X(-1.72), Wl.Y(0), Wl.X(1.72), Wl.Y(0), { farbe: 'blei', breite: 1, deck: 0.7 });
+    return B.klemm(Wl.L(0.045), 5.5, 10);
+  }
+  // Platznummern, mit Papier unterlegt, damit sie über den Spuren lesbar bleiben.
+  function nummern(Wl, rr) {
+    for (var i = 0; i < S.n; i++) {
+      var x = Wl.X(S.P[i]), y = Wl.Y(0) + rr + 15;
+      B.rechteck(x - 7, y - 8, 14, 15, { fuell: 'papier' });
+      B.text(String(i + 1), x, y, { gr: 12, farbe: 'tinte', fett: 650, deck: 0.75 });
+    }
+  }
+  function scheibe(Wl, z, tinte, rr) {
+    var p = Wl.p(z);
+    B.kreis(p[0], p[1], rr, { fuell: tinte, rand: 'tinte', breite: 1 });
+    return p;
+  }
+
+  function bewegung(Wl, s) {
+    var rr = achse(Wl), w, p;
+    for (w = 0; w < S.n; w++) if (spur[w].length > 1) B.pfad(spur[w].map(Wl.p), { farbe: TINTEN[w], breite: 1.6, deck: 0.6 });
+    nummern(Wl, rr);
+    // Platz, an dem der Formelwert liegen müsste, solange seine Nullstelle unterwegs ist.
+    if (s >= 3 && S.platz[MERK] !== MERK && ruht()) B.kreis(Wl.X(S.P[MERK]), Wl.Y(0), rr + 6, { rand: 'blei', breite: 1.5, strich: [3, 4] });
+    for (w = 0; w < S.n; w++) {
+      p = scheibe(Wl, S.z[w], TINTEN[w], hand && hand.w === w ? rr + 2 : rr);
+      if (s >= 3 && w === MERK) {
+        B.kreis(p[0], p[1], rr + 6, { rand: 'tinte', breite: 1.8 });
+        B.marke('wert', 'V', p[0], p[1] - rr - 19, { gr: 15, platte: true });
+      }
+    }
+    if (wort.length) {
+      var teile = wort.slice(), grenze = Math.floor(B.w / 10), text = teile.join('\\,');
+      while (teile.length > 1 && text.length > grenze) { teile.shift(); text = '\\dots\\,' + teile.join('\\,'); }
+      B.marke('wort', text, 8, 15, { anker: 'l', gr: B.klemm(B.w / 34, 12, 16) });
+    }
+    if (ruht()) B.text(S.zyklen() ? 'Vertauschung ' + S.zyklen() : 'alle Nullstellen am Platz', B.w - 8, Wl.y1 - 6, { anker: 'r', basis: 'u', gr: 13, fett: 650 });
+  }
+
+  // Schritt 2: Platztausch längs der komplexen Geraden, s weicht in seiner Ebene aus.
+  function ausweichen(Wl, F) {
+    var rr = achse(Wl), P = S.P, d = P[1] - P[0], t = tau.wert, u, zeit, w, j;
+    if (!B.bewegt) u = 0.5;
+    else { zeit = B.ts % 6.2; u = zeit < 2.4 ? B.ease.io(zeit / 2.4) : zeit < 3.1 ? 1 : zeit < 5.5 ? 1 - B.ease.io((zeit - 3.1) / 2.4) : 0; }
+    function sVon(v) { return [v, 2 * t * (v < 0.5 ? v : 1 - v)]; }
+    function ort(wn, s) { return wn === 0 ? [P[0] + s[0] * d, s[1] * d] : [P[1] - s[0] * d, -s[1] * d]; }
+    var sJetzt = sVon(u);
+    for (w = 0; w < 2; w++) B.pfad([ort(w, sVon(0)), ort(w, sVon(0.5)), ort(w, sVon(1))].map(Wl.p), { farbe: TINTEN[w], breite: 1.8, deck: 0.6 });
+    nummern(Wl, rr);
+    for (w = 2; w < S.n; w++) scheibe(Wl, S.z[w], TINTEN[w], rr);
+    for (w = 0; w < 2; w++) scheibe(Wl, ort(w, sJetzt), TINTEN[w], rr);
+    if (Math.abs(t) < 0.03) {
+      var m = Wl.p([(P[0] + P[1]) / 2, 0]);
+      B.linie(m[0] - 9, m[1] - 9, m[0] + 9, m[1] + 9, { farbe: 'rot', breite: 3 });
+      B.linie(m[0] - 9, m[1] + 9, m[0] + 9, m[1] - 9, { farbe: 'rot', breite: 3 });
+      B.text('Zusammenstoss', m[0], m[1] - rr - 18, { gr: 13, farbe: 'rot', fett: 700 });
+    }
+    // Die s-Ebene.
+    var Ws = B.welt({ x: [-0.85, 1.85], y: [-1.12, 1.12], bereich: F, rand: 8, oben: 20 });
+    B.text('Ebene der Zahl s', F.x + 8, F.y + 10, { anker: 'l', gr: 12, farbe: 'blei', fett: 650 });
+    B.linie(Ws.X(-0.85), Ws.Y(0), Ws.X(1.85), Ws.Y(0), { farbe: 'blei', breite: 1, deck: 0.7 });
+    var verboten = [0.5];
+    for (j = 2; j < S.n; j++) { verboten.push((P[j] - P[0]) / d); verboten.push((P[1] - P[j]) / d); }
+    verboten.forEach(function (v) {
+      if (v < -0.8 || v > 1.8) return;
+      var x = Ws.X(v), y = Ws.Y(0);
+      B.linie(x - 5, y - 5, x + 5, y + 5, { farbe: 'rot', breite: 2.5 }); B.linie(x - 5, y + 5, x + 5, y - 5, { farbe: 'rot', breite: 2.5 });
+    });
+    B.pfad([[0, 0], [0.5, t], [1, 0]].map(Ws.p), { farbe: 'blau', breite: 2.2 });
+    B.rechteck(Ws.X(0.5) - 4, Ws.Y(t) - 4, 8, 8, { fuell: 'blau' });
+    B.kreis(Ws.X(0), Ws.Y(0), 4, { fuell: 'tinte' }); B.kreis(Ws.X(1), Ws.Y(0), 4, { fuell: 'tinte' });
+    B.text('0', Ws.X(0), Ws.Y(0) + 15, { gr: 12, fett: 650 }); B.text('1', Ws.X(1), Ws.Y(0) + 15, { gr: 12, fett: 650 });
+    var ps = Ws.p(sJetzt);
+    B.kreis(ps[0], ps[1], 6, { fuell: 'weiss', rand: 'tinte', breite: 2 });
+    B.marke('s', 's', ps[0] + 13, ps[1] - 12, { gr: 15 });
+  }
+
+  // Schritte 0 und 1: jeder Koeffizient in seiner eigenen kleinen Ebene. Das
+  // Kreuz in der Mitte ist der Wert in der Grundstellung. Der Massstab wächst
+  // mit, wenn eine von Hand geführte Nullstelle den Koeffizienten weiter auslenkt.
+  function koeffBild(F) {
+    var n = S.n, q = Math.min(F.h - 44, F.w / n - 12, 150), y0 = F.y + 34 + Math.max(0, (F.h - 44 - q) * 0.3), k, i, cx, cy, sk, pk, c, weit, r0;
+    for (i = 0; i < n; i++) {
+      k = n - 1 - i; cx = F.x + F.w * (i + 0.5) / n; cy = y0 + q / 2; r0 = kruhe[k];
+      weit = KMASS[n][k];
+      kspur[k].forEach(function (v) { weit = Math.max(weit, Math.hypot(v[0] - r0[0], v[1] - r0[1])); });
+      sk = (q / 2) * 0.8 / weit;
+      B.rechteck(cx - q / 2, cy - q / 2, q, q, { rand: 'blei', breite: 1 });
+      B.linie(cx - 6, cy, cx + 6, cy, { farbe: 'blei', breite: 1.5 });
+      B.linie(cx, cy - 6, cx, cy + 6, { farbe: 'blei', breite: 1.5 });
+      pk = kspur[k].map(function (v) { return [cx + (v[0] - r0[0]) * sk, cy - (v[1] - r0[1]) * sk]; });
+      if (pk.length > 1) B.pfad(pk, { farbe: 'tinte', breite: 1.5 });
+      c = pk[pk.length - 1];
+      B.kreis(c[0], c[1], 4.5, { fuell: 'blau' });
+      B.marke('c' + k, 'c_' + k, cx, cy - q / 2 - 14, { gr: 15 });
+    }
+  }
+
+  // Ein Zeiger: Startmarke am Rand, Spirale der zurückgelegten Drehung, Zeiger auf den jetzigen Wert.
+  function zeiger(nr, cx, cy, r, w0, netto, status, mitTiefe) {
+    var m, q, th, ra, pk = [], w = w0 + netto;
+    B.kreis(cx, cy, r, { rand: 'tinte', breite: 1.5 });
+    B.linie(cx + (r + 2) * Math.cos(w0), cy - (r + 2) * Math.sin(w0), cx + (r + 8) * Math.cos(w0), cy - (r + 8) * Math.sin(w0), { farbe: 'blei', breite: 3.5 });
+    if (Math.abs(netto) > 0.03) {
+      m = Math.max(2, Math.ceil(Math.abs(netto) / 0.12));
+      for (q = 0; q <= m; q++) { th = netto * q / m; ra = r * Math.min(0.84, 0.3 + 0.1 * Math.abs(th) / (2 * Math.PI)); pk.push([cx + ra * Math.cos(w0 + th), cy - ra * Math.sin(w0 + th)]); }
+      B.pfad(pk, { farbe: 'blei', breite: 1.5 });
+    }
+    B.linie(cx, cy, cx + (r - 3) * Math.cos(w), cy - (r - 3) * Math.sin(w), { farbe: 'tinte', breite: 3 });
+    B.kreis(cx, cy, 3, { fuell: 'tinte' });
+    B.marke('formel' + nr, FORMELN[nr], cx, cy - r - 16, { gr: B.klemm(r * 0.42, 13, 17) });
+    var y = cy + r + 14;
+    if (mitTiefe) { B.text('Tiefe ' + nr, cx, y, { gr: 12, farbe: 'blei', fett: 650 }); y += 16; }
+    if (status !== null) B.text(status ? 'zurück' : 'verändert', cx, y, { gr: 13, fett: 720, farbe: status ? 'tinte' : 'rot' });
+  }
+  function zeigerBild(F) {
+    var mitTiefe = F.h >= 150, r = Math.max(10, Math.min((F.h - (mitTiefe ? 76 : 58)) / 2, F.w / 6 - 14, 58));
+    var cy = F.y + 30 + r, zur = ruht() ? S.zurueck() : [null, null, null];
+    zeiger(0, F.x + F.w / 6, cy, r, 0, 2 * S.thD, zur[0], mitTiefe);
+    zeiger(1, F.x + F.w / 2, cy, r, 0, S.thD, zur[1], mitTiefe);
+    zeiger(2, F.x + F.w * 5 / 6, cy, r, Math.atan2(S.E0[1], S.E0[0]) / 2, S.thE / 2, zur[2], mitTiefe);
+  }
+
+  // Tabelle: Zeilen sind Schleifen, Spalten die drei Ausdrücke und die Nullstellen.
+  function tabelleBild(F) {
+    var T = TAB[S.n], zh = Math.min(30, (F.h - 52) / 4), x0 = F.x + Math.max(8, (F.w - 520) / 2), sp = Math.min(96, (F.w - 250) / 3);
+    var xs = [x0 + 96 + sp * 0.5, x0 + 96 + sp * 1.5, x0 + 96 + sp * 2.5], xp = x0 + 96 + sp * 3 + 8, y0 = F.y + 30, i, j, y, g;
+    B.linie(F.x + 8, F.y + 4, F.x + F.w - 8, F.y + 4, { farbe: 'tinte', breite: 1.5 });
+    for (j = 0; j < 3; j++) B.marke('kopf' + j, FORMELN[j], xs[j], F.y + 18, { gr: 13 });
+    B.text('Nullstellen', xp, F.y + 18, { anker: 'l', gr: 12, fett: 650 });
+    for (i = 0; i < 4; i++) {
+      y = y0 + zh * (i + 0.5); g = Math.min(15, zh - 8);
+      if (i === zeile && ruht()) B.rechteck(x0 - 2, y - zh / 2 + 1, xp - x0 + 124, zh - 2, { rand: 'tinte', breite: 1.5 });
+      B.text(T[i].name, x0 + 6, y, { anker: 'l', gr: 13, fett: 650 });
+      for (j = 0; j < 3; j++) B.rechteck(xs[j] - g / 2, y - g / 2, g, g, { fuell: T[i].zurueck[j] ? 'tinte' : 'rot' });
+      B.text(T[i].perm, xp, y, { anker: 'l', gr: 13, fett: 600 });
+    }
+    y = y0 + zh * 4 + 12;
+    B.rechteck(x0 + 6, y - 5, 10, 10, { fuell: 'tinte' }); B.text('kehrt zurück', x0 + 22, y, { anker: 'l', gr: 12, farbe: 'blei', fett: 650 });
+    B.rechteck(x0 + 116, y - 5, 10, 10, { fuell: 'rot' }); B.text('verändert', x0 + 132, y, { anker: 'l', gr: 12, farbe: 'blei', fett: 650 });
+  }
+
+  neu();
+
+  return {
+    schritt: function (n) {
+      neu(n === 7 ? 4 : 5); grad.wert = S.n;
+      [kA, kB, kAi, kBi].forEach(function (k) { k.zeige(n !== 2 && n !== 7); });
+      [kK1, kK2, kK3].forEach(function (k) { k.zeige(n >= 4); });
+      kNeu.zeige(n !== 2); tau.zeige(n === 2); grad.zeige(n === 7);
+      if (n === 1 || n === 3) starte('a', WORTE.a, 0.9, true, 0);
+      if (n === 4) starte('[a,b]', WORTE.K1, 0.5, true, 1);
+      if (n === 5) starte(WORTE.n2, WORTE.K2, 0.17, false, 2);
+      if (n === 6 || n === 7) starte(WORTE.n3, WORTE.K3, 0.075, false, 3);
+    },
+    zeichne: function () {
+      var s = B.schritt, W = B.w, H = B.h, hoch = H >= 500, tab = hoch && s >= 4 && W >= 440;
+      treibe();
+      var hE = Math.round(H * (hoch ? (tab ? 0.34 : 0.46) : 0.48));
+      var hF = tab ? Math.round(H * 0.31) : H - hE;
+      var Wl = B.welt({ x: [-1.75, 1.75], y: [-0.8, 0.8], bereich: { x: 0, y: 0, w: W, h: hE }, rand: 6 });
+      Wakt = Wl;
+      var F = { x: 0, y: hE, w: W, h: hF };
+      if (s === 2) { ausweichen(Wl, F); return; }
+      bewegung(Wl, s);
+      if (s <= 1) koeffBild(F); else zeigerBild(F);
+      if (tab) tabelleBild({ x: 0, y: hE + hF, w: W, h: H - hE - hF });
+    }
+  };
+});
+</script>
+</body>
+</html>

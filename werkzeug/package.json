@@ -1,0 +1,19 @@
+{
+  "name": "zwoelf-stufen-werkzeug",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Technische Prüfungen für das interaktive Mathematikbuch Zwölf Stufen",
+  "scripts": {
+    "test": "node test.mjs",
+    "aktualisieren": "node test.mjs --aktualisieren",
+    "test:browser": "node pruefen.mjs --schnell",
+    "test:pages": "node pruefen.mjs --pages --schnell"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}

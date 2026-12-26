@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pólyas Satz über Irrfahrten – Zwölf Stufen</title>
+<meta name="description" content="In der Ebene kehrt die Irrfahrt mit Wahrscheinlichkeit 1 zurück. Im Raum kann sie für immer fortbleiben.">
+<link rel="icon" href="../assets/winkel.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/buch.css">
+</head>
+<body class="kapitel" data-kapitel="irrfahrt">
+<noscript>
+  <a href="../index.html#inhalt">Zwölf Stufen · Inhaltsverzeichnis</a>
+  <h1>Pólyas Satz über Irrfahrten</h1>
+  <p>Für das bewegte Bild und den Formelsatz ist JavaScript nötig. <a href="../index.html#entstehung">Zur Rolle der KI</a></p>
+</noscript>
+
+<article>
+
+<section class="satz" data-name="Satz von Pólya" data-legende="Fünf Irrfahrten in der Ebene. Jede Rückkehr zum roten Ursprung wird gezählt. Das Fenster wird weiter, sobald ein Läufer den Rand erreicht.">
+<p>Die einfache Irrfahrt auf dem Gitter $\mathbb Z^d$ startet im Ursprung. In jedem Schritt geht sie zu einem der $2d$ Nachbarpunkte, zu jedem mit Wahrscheinlichkeit $\tfrac{1}{2d}$ und unabhängig von allen früheren Schritten. Sei $\rho_d$ die Wahrscheinlichkeit, dass sie irgendwann zum Ursprung zurückkehrt. Dann gilt
+$$\rho_1 = 1, \qquad \rho_2 = 1, \qquad \rho_3 \lt 1.$$</p>
+</section>
+
+<section class="idee">
+<p>Die Irrfahrt kehrt genau dann mit Wahrscheinlichkeit $1$ zurück, wenn sie im Mittel unendlich oft zurückkehrt. Die mittlere Anzahl der Rückkehren ist die Summe der Wahrscheinlichkeiten, zur Zeit $2n$ im Ursprung zu sein. Zu ungeraden Zeiten ist eine Rückkehr unmöglich. Auf der Geraden fallen die Wahrscheinlichkeiten zu geraden Zeiten wie $n^{-1/2}$, in der Ebene wie $n^{-1}$ und im Raum wie $n^{-3/2}$. Die ersten beiden Reihen divergieren, die dritte konvergiert.</p>
+</section>
+
+<section>
+<p class="bemerkung" data-name="Vorausgesetzt">Der Ort nach $n$ Schritten heisst $S_n$, und es ist $S_0 = 0$. Drei Tatsachen werden ohne Beweis benutzt. Für Zufallsgrössen mit Werten in $[0, \infty]$ darf der Erwartungswert mit einer unendlichen Summe vertauscht werden. Die harmonische Reihe $\sum 1/n$ divergiert, was das Kapitel über die <a href="harmonische-reihe.html">harmonische Reihe</a> beweist. Nach dem Multinomialsatz hat die Summe der Zahlen $\frac{n!}{j!\,k!\,l!}$ über alle $j, k, l \ge 0$ mit $j + k + l = n$ den Wert $3^n$.</p>
+</section>
+
+<section class="schritt" data-legende="Eine Irrfahrt auf der Geraden. Nach rechts läuft die Zeit, nach oben ist der Ort aufgetragen. Bei jeder Rückkehr zur Achse wechselt die Farbe. Jedes Farbstück ist ein unabhängiger Neustart.">
+<h3>Jede Rückkehr ist ein Neustart</h3>
+<p>Sei $\rho$ die Rückkehrwahrscheinlichkeit und $N$ die Anzahl der Zeitpunkte $n \ge 1$ mit $S_n = 0$. Der Wert $N = \infty$ ist zugelassen. Sei $T$ der Zeitpunkt der ersten Rückkehr.</p>
+<p>Das Ereignis $T = m$ hängt nur von den ersten $m$ Schritten ab. Die Schritte danach bilden eine neue Irrfahrt $S_{m+n} - S_m$. Sie ist von den ersten $m$ Schritten unabhängig und hat dieselbe Verteilung wie die ursprüngliche. Auf dem Ereignis $T = m$ ist $S_m = 0$. Die weiteren Rückkehren der ursprünglichen Irrfahrt sind dann genau die Rückkehren der neuen. Für $k \ge 1$ folgt
+$$P(N \ge k+1,\ T = m) = P(T = m)\cdot P(N \ge k).$$
+Die Summe über alle $m$ ergibt $P(N \ge k+1) = \rho\cdot P(N \ge k)$. Wegen $P(N \ge 1) = \rho$ ist
+$$P(N \ge k) = \rho^{\,k} \qquad\text{für alle } k \ge 1.$$</p>
+</section>
+
+<section class="schritt" data-legende="Unten die Summen $\sum_{k\le n}P(S_{2k}=0)$ für $d = 1, 2, 3$, aufgetragen über $n$ mit logarithmischer Achse. Der rote Punkt ist die gezählte mittlere Zahl der Rückkehren der Läufer oben.">
+<h3>Fast sichere Rückkehr und divergente Reihe</h3>
+<p>Die Zahl $N$ ist die Summe der Indikatoren der Ereignisse $N \ge k$ über $k \ge 1$. Also ist
+$$E(N) = \sum_{k\ge1}P(N \ge k) = \sum_{k\ge1}\rho^{\,k}.$$
+Für $\rho \lt 1$ ist das die endliche Zahl $\rho/(1-\rho)$. Für $\rho = 1$ ist die Summe unendlich. Andererseits ist $N$ auch die Summe der Indikatoren der Ereignisse $S_n = 0$ über $n \ge 1$. Das ergibt
+$$E(N) = \sum_{n\ge1}P(S_n = 0).$$
+Nach einer ungeraden Zahl von Schritten ist die Summe der Koordinaten ungerade. Rückkehren sind deshalb nur zu geraden Zeiten möglich.</p>
+<p class="hilfssatz">Es ist $\rho = 1$ genau dann, wenn die Reihe $\sum_{n\ge1}P(S_{2n} = 0)$ divergiert.</p>
+</section>
+
+<section class="schritt" data-legende="Irrfahrten auf der Geraden. Rote Marken auf der Achse sind Rückkehren. Die Summe für $d = 1$ wächst wie $\sqrt n$ und verlässt das untere Bild nach oben.">
+<h3>Die Gerade</h3>
+<p>Auf der Geraden ist die Irrfahrt nach $2n$ Schritten genau dann im Ursprung, wenn sie $n$ Schritte nach rechts und $n$ nach links gemacht hat. Von den $4^n$ gleich wahrscheinlichen Schrittfolgen leisten das $\binom{2n}{n}$. Mit $\binom{2n}{n} = \binom{2n-2}{n-1}\cdot\frac{2n\,(2n-1)}{n^2}$ folgt
+$$u_n := P(S_{2n} = 0) = \binom{2n}{n}\,4^{-n} = \prod_{k=1}^{n}\frac{2k-1}{2k}.$$</p>
+<p>Für $k \ge 2$ ist $(2k-1)^2 \ge (2k-2)\cdot 2k$, also $\bigl(\tfrac{2k-1}{2k}\bigr)^2 \ge \tfrac{k-1}{k}$. Für alle $k \ge 1$ ist $(2k-1)(2k+1) \le (2k)^2$, also $\bigl(\tfrac{2k-1}{2k}\bigr)^2 \le \tfrac{2k-1}{2k+1}$. In beiden Produkten kürzen sich aufeinanderfolgende Faktoren. Das ergibt
+$$u_n^2 \ge \frac14\prod_{k=2}^{n}\frac{k-1}{k} = \frac{1}{4n} \qquad\text{und}\qquad u_n^2 \le \prod_{k=1}^{n}\frac{2k-1}{2k+1} = \frac{1}{2n+1}.$$
+Damit gilt
+$$\frac{1}{2\sqrt n} \;\le\; u_n \;\le\; \frac{1}{\sqrt{2n+1}}.$$
+Aus der unteren Schranke folgt $u_n \ge \tfrac{1}{2n}$. Die Reihe $\sum u_n$ divergiert also mit der harmonischen Reihe, und nach Schritt 2 ist $\rho_1 = 1$.</p>
+</section>
+
+<section class="schritt" data-legende="Die schrägen Achsen sind die gedrehten Koordinaten $a$ und $b$. Die roten Marken zeigen $a$ und $b$ des ersten Läufers. Jede Marke macht für sich eine Irrfahrt auf ihrer Achse.">
+<h3>Die Ebene</h3>
+<p>Ein Schritt der ebenen Irrfahrt ändert die Koordinaten $(x, y)$ um $(\pm1, 0)$ oder um $(0, \pm1)$. In den gedrehten Koordinaten $a = x + y$ und $b = x - y$ ändern sich bei jedem Schritt beide Koordinaten, und zwar um $(+1,+1)$, $(-1,-1)$, $(+1,-1)$ oder $(-1,+1)$. Jede der vier Vorzeichenkombinationen hat die Wahrscheinlichkeit $\tfrac14$. Die Änderungen von $a$ und von $b$ sind also zwei unabhängige faire Vorzeichen, und $a$ und $b$ sind zwei unabhängige Irrfahrten auf der Geraden.</p>
+<p>Der Ursprung ist genau dann erreicht, wenn $a = 0$ und $b = 0$ gilt. Mit Schritt 3 folgt
+$$P(S_{2n} = 0) = u_n^2 \ge \frac{1}{4n}.$$
+Auch diese Reihe divergiert mit der harmonischen Reihe. Nach Schritt 2 ist $\rho_2 = 1$.</p>
+</section>
+
+<section class="schritt" data-legende="Irrfahrten im Raum. Der Würfel wächst mit den Läufern, der Ursprung ist rot. Die Summe für $d = 3$ bleibt unter $0{,}52$.">
+<h3>Eine Formel für den Raum</h3>
+<p>Im Raum kehrt die Irrfahrt nach $2n$ Schritten genau dann zurück, wenn sie in jeder der drei Achsenrichtungen gleich viele Schritte vor wie zurück gemacht hat. Seien $j$, $k$, $l$ die Anzahlen der Schritte in die drei positiven Richtungen. Dann ist $j + k + l = n$, und zu festen $j$, $k$, $l$ gibt es $\frac{(2n)!}{(j!\,k!\,l!)^2}$ passende Schrittfolgen. Jede Schrittfolge hat die Wahrscheinlichkeit $6^{-2n}$. Die gesuchte Wahrscheinlichkeit ist die Summe über alle $j$, $k$, $l$. Wegen $(2n)! = \binom{2n}{n}(n!)^2$ und $6^{2n} = 4^n\cdot 9^n$ folgt
+$$P(S_{2n} = 0) = u_n\sum_{j+k+l=n}q(j,k,l)^2$$
+mit den Gewichten
+$$q(j,k,l) = \frac{n!}{j!\,k!\,l!}\,3^{-n}.$$
+Die Gewichte sind nicht negativ und haben nach dem Multinomialsatz die Summe $1$. Sei $m_n$ das grösste von ihnen. Dann ist $\sum q^2 \le m_n\sum q = m_n$, also
+$$P(S_{2n} = 0) \le u_n\,m_n.$$</p>
+</section>
+
+<section class="schritt" data-legende="Die Gewichte $q(j,k,l)$ für alle $j + k + l = n$ als Punkte im Dreieck. Das grösste liegt in der Mitte und ist rot. Ist $n$ nicht durch $3$ teilbar, so tritt es an drei Stellen auf. Der Regler ändert $n$.">
+<h3>Das grösste Gewicht im Raum</h3>
+<p>Drei Beobachtungen schätzen $m_n$ ab. Die erste betrifft die Lage des grössten Gewichts. Ist $j \ge l + 2$, so ist $q(j-1,k,l+1) = \tfrac{j}{l+1}\,q(j,k,l)$ grösser als $q(j,k,l)$. Dasselbe gilt für jedes andere Paar von Stellen. Beim grössten Gewicht unterscheiden sich $j$, $k$, $l$ deshalb um höchstens $1$. Für $n = 3m$ bleibt nur $j = k = l = m$, und es ist $m_{3m} = t_m$ mit
+$$t_m = \frac{(3m)!}{(m!)^3}\,3^{-3m}.$$</p>
+<p>Die zweite Beobachtung ist, dass $t_m$ wie $1/m$ fällt. Es ist
+$$\frac{t_{m+1}}{t_m} = \frac{(3m+1)(3m+2)(3m+3)}{27\,(m+1)^3} = \frac{(m+\frac13)(m+\frac23)}{(m+1)^2} \le \frac{m+\frac13}{m+\frac43}.$$
+Die Ungleichung gilt wegen $(m+\tfrac23)(m+\tfrac43) = (m+1)^2 - \tfrac19$. Die Folge $(m+\tfrac13)\,t_m$ wächst also nicht. Mit $t_1 = \tfrac29$ folgt
+$$t_m \le \frac{\frac43\cdot\frac29}{m+\frac13} \le \frac{8}{27\,m}.$$</p>
+<p>Die dritte Beobachtung ist, dass $m_n$ mit $n$ nicht wächst. Für $j + k + l = n+1$ ist $(n+1)! = n!\,(j+k+l)$. Teilen durch $j!\,k!\,l!\,3^{n+1}$ ergibt
+$$q_{n+1}(j,k,l) = \tfrac13\bigl[q_n(j-1,k,l) + q_n(j,k-1,l) + q_n(j,k,l-1)\bigr].$$
+Der Index gibt die Schrittzahl an, und Gewichte mit einer negativen Stelle zählen als $0$. Das Mittel dreier Zahlen ist höchstens so gross wie die grösste von ihnen. Also ist $m_{n+1} \le m_n$.</p>
+<p>Sei nun $n \ge 3$ und $m$ die grösste ganze Zahl mit $3m \le n$. Für $n = 3$ und $n = 4$ ist $m = 1$, und für $n \ge 5$ ist $m \ge \tfrac{n-2}{3} \ge \tfrac n5$. In jedem Fall ist $m \ge n/5$. Die drei Beobachtungen ergeben
+$$m_n \le m_{3m} = t_m \le \frac{8}{27\,m} \le \frac{40}{27\,n} \le \frac{3}{2n}.$$
+Mit $u_n \le 1/\sqrt{2n}$ aus Schritt 3 folgt für alle $n \ge 3$
+$$P(S_{2n} = 0) \le \frac{3}{2\sqrt2}\,n^{-3/2}.$$</p>
+<p>Die Reihe $\sum n^{-3/2}$ konvergiert. Für $n \ge 2$ ist nämlich
+$$\frac{1}{\sqrt{n-1}} - \frac{1}{\sqrt n} = \frac{1}{\sqrt n\,\sqrt{n-1}\,\bigl(\sqrt n + \sqrt{n-1}\bigr)} \ge \frac{1}{2\,n^{3/2}},$$
+und die Summe der linken Seiten über $n = 2, \dots, K$ ist $1 - 1/\sqrt K \le 1$. Also ist $\sum_{n\ge1}P(S_{2n} = 0)$ endlich. Nach Schritt 2 ist $\rho_3 \lt 1$.</p>
+</section>
+
+<section class="nachsatz">
+<p>Georg Pólya veröffentlichte den Satz 1921. Er arbeitete damals an der ETH Zürich. Die Reihe für $d = 3$ hat den Wert $E(N) \approx 0{,}516$. Nach Schritt 2 ist deshalb $\rho_3 \approx 0{,}34$. Etwa zwei von drei Irrfahrten im Raum kehren nie zum Startpunkt zurück. Auch in jeder Dimension $d \ge 4$ ist $\rho_d \lt 1$. Das wird hier nicht bewiesen.</p>
+<p>Auf der Geraden und in der Ebene ist die Rückkehr fast sicher. Es gibt durchaus Wege, die nie zurückkehren, etwa den Weg, der immer nach rechts führt. Alle Wege ohne Rückkehr zusammen haben Wahrscheinlichkeit $0$. Der Erwartungswert der Rückkehrzeit ist in beiden Fällen unendlich, was hier ebenfalls nicht bewiesen wird. Shizuo Kakutani wird der Satz zugeschrieben, ein betrunkener Mensch finde immer nach Hause, ein betrunkener Vogel aber könne sich für immer verirren.</p>
+<p>Die Schranken für $u_n$ aus Schritt 3 kommen ohne die Stirlingsche Formel aus. Für grosse $n$ ist $u_n$ ungefähr $1/\sqrt{\pi n}$.</p>
+</section>
+
+</article>
+
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/kapitel.js"></script>
+<script src="../assets/buch.js"></script>
+<script>
+Buch.buehne(function (B) {
+  var ctx = B.ctx, i;
+
+  // ---- Die drei Reihen, exakt summiert ----
+  // u_n = C(2n,n)/4^n. Für d = 3 ist P(S_2n = 0) = u_n * p_n mit p_n = Summe der q^2.
+  // p_n erfüllt 9 (n+1)^2 p_{n+1} = (10 n^2 + 10 n + 3) p_n - n^2 p_{n-1}; die
+  // Rekursion ist vorwärts stabil, weil die zweite Lösung wie 9^-n abklingt.
+  var PKT = 241, GENAU = 4096, NGR = 1000000;
+  var grob = [new Float64Array(PKT), new Float64Array(PKT), new Float64Array(PKT)], stuetz = new Float64Array(PKT);
+  var fein = [new Float64Array(GENAU + 1), new Float64Array(GENAU + 1), new Float64Array(GENAU + 1)];
+  (function () {
+    var u = 1, pv = 1, pc = 1 / 3, s1 = 0, s2 = 0, s3 = 0, idx = 0, naechst = 1;
+    for (var n = 1; n <= NGR; n++) {
+      u *= (2 * n - 1) / (2 * n);
+      s1 += u; s2 += u * u; s3 += u * pc;
+      if (n <= GENAU) { fein[0][n] = s1; fein[1][n] = s2; fein[2][n] = s3; }
+      while (idx < PKT && n >= naechst) {
+        stuetz[idx] = n; grob[0][idx] = s1; grob[1][idx] = s2; grob[2][idx] = s3;
+        idx++; naechst = Math.round(Math.pow(10, idx / 40));
+      }
+      var pn = ((10 * n * n + 10 * n + 3) * pc - n * n * pv) / (9 * (n + 1) * (n + 1));
+      pv = pc; pc = pn;
+    }
+  })();
+  // Teilsumme bis n für die Dimension d.
+  function reihe(d, n) {
+    if (n < 1) return 0;
+    if (n <= GENAU) return fein[d - 1][Math.floor(n)];
+    var t = Math.min(PKT - 1.0001, 40 * Math.log10(n)), a = Math.floor(t);
+    return grob[d - 1][a] + (grob[d - 1][a + 1] - grob[d - 1][a]) * (t - a);
+  }
+
+  // ---- Zustand der Irrfahrten ----
+  var LMAX = 25, ZEIG = 6, TL = 1400, TEMPI = [0.25, 1, 4, 16, 64, 256, 1024];
+  var dim = 2, L = 5, zeit = 0, saat = 3, rng = B.zufall(saat);
+  var X = new Int32Array(LMAX), Y = new Int32Array(LMAX), Z = new Int32Array(LMAX), ret = new Int32Array(LMAX), summeRet = 0;
+  var R2 = 16, T1 = 160, P1 = 30, R3 = 8, R3zeig = 8, blitz = 0, akku = 0, farbNr = 0;
+  var frisch = true, feldKey = '', feldA = { x: 0, y: 0, w: 100, h: 100 };
+  var schweif = [], kopf = new Int32Array(ZEIG), laenge = new Int32Array(ZEIG), takt = 1;
+  for (i = 0; i < ZEIG; i++) schweif.push(new Float32Array(3 * TL));
+  var spur = B.ebene(function () { frisch = true; });
+  var hilf = document.createElement('canvas'), hilfCtx = hilf.getContext('2d');
+  var BUNT = ['blau', 'gruen', 'tinte'];
+
+  // ---- Bedienung ----
+  var dimW = B.wahl('', [[1, 'd = 1'], [2, 'd = 2'], [3, 'd = 3']], 2, function (v) { dim = +v; frisch = true; });
+  var anzW = B.wahl('Läufer', [[1, '1'], [5, '5'], [25, '25']], 5, function (v) { L = +v; frisch = true; });
+  var tempoR = B.regler('Tempo', { min: 0, max: 6, wert: 3, anzeige: function (v) { return Math.round(TEMPI[v] * 60) + '/s'; } });
+  var festeSaat = 0;   // fester Startwert für das Bild zu Schritt 1, siehe schritt()
+  var neuK = B.knopf('Neu', function () { festeSaat = 0; frisch = true; });
+  var nTri = B.regler('n', { min: 3, max: 90, wert: 30 });
+  var kam = B.kamera({ laenge: 0.5, breite: 0.32, abstand: 7, groesse: 0.255, dreh: 0.22, bereich: function () { return feldA; } });
+
+  // Staucht den Inhalt der Spurebene um die Faktoren fx, fy auf den Punkt (ox, oy) zu.
+  // So bleibt die bisherige Spur sichtbar, wenn das Fenster weiter wird.
+  function stauche(fx, fy, ox, oy) {
+    var c = spur.canvas; if (!c.width || !c.height) return;
+    hilf.width = c.width; hilf.height = c.height; hilfCtx.drawImage(c, 0, 0);
+    spur.leere();
+    var e = spur.ctx; e.save();
+    e.globalCompositeOperation = 'source-over'; e.globalAlpha = 1;
+    e.translate(ox, oy); e.scale(fx, fy); e.translate(-ox, -oy);
+    e.drawImage(hilf, 0, 0, B.w, B.h);
+    e.restore();
+  }
+  function tinte() { return B.a('blau', L === 1 ? 0.9 : L === 5 ? 0.62 : 0.34); }
+
+  function geo1(A) { return { x0: A.x + 14, bw: A.w - 28, cy: A.y + A.h / 2, hh: A.h / 2 - 10 }; }
+  function laufe1(K, A) {
+    var e = spur.ctx, g = geo1(A), bunt = B.schritt === 1 && L === 1, marken = [], k, w;
+    function stil() {
+      e.globalCompositeOperation = 'multiply'; e.lineWidth = L === 1 ? 2 : 1.3;
+      e.strokeStyle = bunt ? B.farbe(BUNT[farbNr % 3]) : tinte();
+    }
+    function setzeMarken() {
+      if (!marken.length) return;
+      e.globalCompositeOperation = 'source-over'; e.fillStyle = B.farbe('rot');
+      for (var q = 0; q < marken.length; q++) e.fillRect(marken[q] - 1, g.cy - 4, 2, 8);
+      marken = [];
+    }
+    stil(); e.beginPath();
+    for (k = 0; k < K; k++) {
+      if (zeit >= T1) {
+        e.stroke(); setzeMarken(); stauche(0.5, Math.SQRT1_2, g.x0, g.cy);
+        T1 *= 2; P1 *= Math.SQRT2; stil(); e.beginPath();
+      }
+      var xa = g.x0 + zeit / T1 * g.bw, xb = g.x0 + (zeit + 1) / T1 * g.bw;
+      for (w = 0; w < L; w++) {
+        var alt = X[w], neuP = alt + (rng() < 0.5 ? 1 : -1); X[w] = neuP;
+        e.moveTo(xa, g.cy - alt / P1 * g.hh); e.lineTo(xb, g.cy - neuP / P1 * g.hh);
+        if (neuP === 0) {
+          ret[w]++; summeRet++; marken.push(xb);
+          if (bunt) { e.stroke(); farbNr++; stil(); e.beginPath(); }
+        }
+      }
+      zeit++;
+    }
+    e.stroke(); setzeMarken();
+  }
+
+  function geo2(A) { var halb = Math.min(A.w, A.h) / 2 - 6; return { cx: A.x + A.w / 2, cy: A.y + A.h / 2, halb: halb, s: halb / R2 }; }
+  function laufe2(K, A) {
+    var e = spur.ctx, g = geo2(A), s = g.s, k, w, r;
+    function stil() { e.globalCompositeOperation = 'multiply'; e.lineWidth = B.klemm(s * 0.3, 0.9, 2.4); e.strokeStyle = tinte(); }
+    for (w = 0; w < L; w++) {
+      var x = X[w], y = Y[w];
+      stil(); e.beginPath(); e.moveTo(g.cx + x * s, g.cy - y * s);
+      for (k = 0; k < K; k++) {
+        r = (rng() * 4) | 0;
+        if (r === 0) x++; else if (r === 1) x--; else if (r === 2) y++; else y--;
+        e.lineTo(g.cx + x * s, g.cy - y * s);
+        if (x === 0 && y === 0) { ret[w]++; summeRet++; blitz = 1; }
+        if (x >= R2 || -x >= R2 || y >= R2 || -y >= R2) {
+          e.stroke(); stauche(0.5, 0.5, g.cx, g.cy);
+          R2 *= 2; s = g.halb / R2; stil(); e.beginPath(); e.moveTo(g.cx + x * s, g.cy - y * s);
+        }
+      }
+      e.stroke(); X[w] = x; Y[w] = y;
+    }
+    zeit += K;
+  }
+
+  function merke(w, x, y, z) {
+    var t = schweif[w], h = kopf[w];
+    t[3 * h] = x; t[3 * h + 1] = y; t[3 * h + 2] = z;
+    kopf[w] = (h + 1) % TL; if (laenge[w] < TL) laenge[w]++;
+  }
+  function laufe3(K) {
+    var k, w, r;
+    for (w = 0; w < L; w++) {
+      var x = X[w], y = Y[w], z = Z[w];
+      for (k = 0; k < K; k++) {
+        r = (rng() * 6) | 0;
+        if (r === 0) x++; else if (r === 1) x--; else if (r === 2) y++; else if (r === 3) y--; else if (r === 4) z++; else z--;
+        if (x === 0 && y === 0 && z === 0) { ret[w]++; summeRet++; blitz = 1; }
+        if (w < ZEIG && (zeit + k) % takt === 0) merke(w, x, y, z);
+      }
+      X[w] = x; Y[w] = y; Z[w] = z;
+    }
+    zeit += K;
+  }
+  function laufe(K, A) { if (K < 1) return; if (dim === 1) laufe1(K, A); else if (dim === 2) laufe2(K, A); else laufe3(K); }
+
+  function neu(A) {
+    if (festeSaat && dim === 1 && L === 1) rng = B.zufall(festeSaat);
+    else { saat += 13; rng = B.zufall(saat); }
+    zeit = 0; summeRet = 0; blitz = 0; akku = 0; farbNr = 0;
+    for (var w = 0; w < LMAX; w++) { X[w] = 0; Y[w] = 0; Z[w] = 0; ret[w] = 0; }
+    R2 = 16; T1 = 160; P1 = 2.4 * Math.sqrt(T1); R3 = 8; R3zeig = 8; takt = 1;
+    for (w = 0; w < ZEIG; w++) { kopf[w] = 0; laenge[w] = 0; merke(w, 0, 0, 0); }
+    spur.leere(); frisch = false;
+    // Ohne Bewegung zeigt das Bild eine fertige Spur.
+    if (!B.bewegt) laufe(dim === 1 ? 640 : 4000, A);
+  }
+
+  // ---- Zeichnen der drei Ansichten ----
+  function zeigeSpur(A) {
+    ctx.save(); ctx.beginPath(); ctx.rect(A.x, A.y, A.w, A.h); ctx.clip();
+    spur.zeige(); ctx.restore();
+  }
+  function ansicht1(A) {
+    var g = geo1(A), w;
+    B.linie(g.x0, g.cy, g.x0 + g.bw, g.cy, { breite: 1 });
+    B.linie(g.x0, A.y + 6, g.x0, A.y + A.h - 6, { breite: 1 });
+    zeigeSpur(A);
+    var xk = g.x0 + Math.min(zeit, T1) / T1 * g.bw;
+    for (w = 0; w < L; w++) B.kreis(xk, g.cy - X[w] / P1 * g.hh, L === 25 ? 2 : 3.2, { fuell: 'tinte' });
+    B.text('Zeit', g.x0 + g.bw, g.cy + 12, { anker: 'r', gr: 12, fett: 560 });
+    B.text('Ort', g.x0 + 6, A.y + 12, { anker: 'l', gr: 12, fett: 560 });
+  }
+  function ansicht2(A, schraeg) {
+    var g = geo2(A), s = g.s, w;
+    // Häuschen, solange sie gross genug sind.
+    if (s >= 7) {
+      ctx.strokeStyle = B.a('blau', 0.14); ctx.lineWidth = 1; ctx.beginPath();
+      for (var q = -R2; q <= R2; q++) {
+        ctx.moveTo(Math.round(g.cx + q * s) + 0.5, g.cy - R2 * s); ctx.lineTo(Math.round(g.cx + q * s) + 0.5, g.cy + R2 * s);
+        ctx.moveTo(g.cx - R2 * s, Math.round(g.cy + q * s) + 0.5); ctx.lineTo(g.cx + R2 * s, Math.round(g.cy + q * s) + 0.5);
+      }
+      ctx.stroke();
+    }
+    B.rechteck(g.cx - g.halb, g.cy - g.halb, 2 * g.halb, 2 * g.halb, { rand: 'blei', breite: 1 });
+    if (schraeg) {
+      B.linie(g.cx - g.halb, g.cy + g.halb, g.cx + g.halb, g.cy - g.halb, { farbe: 'tinte', breite: 1.2 });
+      B.linie(g.cx - g.halb, g.cy - g.halb, g.cx + g.halb, g.cy + g.halb, { farbe: 'tinte', breite: 1.2 });
+      B.marke('achseA', 'a', g.cx + g.halb - 12, g.cy - g.halb + 26, { gr: 17, platte: true });
+      B.marke('achseB', 'b', g.cx + g.halb - 12, g.cy + g.halb - 26, { gr: 17, platte: true });
+    }
+    zeigeSpur(A);
+    for (w = L - 1; w >= 0; w--) B.kreis(g.cx + X[w] * s, g.cy - Y[w] * s, w === 0 && schraeg ? 5 : L === 25 ? 2.2 : 3.4, { fuell: 'tinte' });
+    if (schraeg) {
+      // Der erste Läufer und seine Koordinaten a = x + y und b = x - y auf den schrägen Achsen.
+      var hx = g.cx + X[0] * s, hy = g.cy - Y[0] * s, a = (X[0] + Y[0]) / 2, b = (X[0] - Y[0]) / 2;
+      var ax = g.cx + a * s, ay = g.cy - a * s, bx = g.cx + b * s, by = g.cy + b * s;
+      B.linie(hx, hy, ax, ay, { farbe: 'rot', breite: 1.2, strich: [3, 3] });
+      B.linie(hx, hy, bx, by, { farbe: 'rot', breite: 1.2, strich: [3, 3] });
+      B.kreis(ax, ay, 5, { fuell: 'rot' }); B.kreis(bx, by, 5, { fuell: 'rot' });
+    }
+    B.kreis(g.cx, g.cy, 4 + 7 * blitz, { fuell: 'rot' });
+    B.kreis(g.cx, g.cy, 4 + 7 * blitz, { rand: 'weiss', breite: 1.5 });
+    B.text('Fenster ±' + R2, g.cx - g.halb + 5, g.cy - g.halb + 11, { anker: 'l', gr: 12, fett: 560, farbe: 'blei' });
+  }
+  function ansicht3(A) {
+    var gezeigt = Math.min(L, ZEIG), mx = 4, w, n, j, t, p;
+    for (w = 0; w < gezeigt; w++) mx = Math.max(mx, Math.abs(X[w]), Math.abs(Y[w]), Math.abs(Z[w]));
+    // Die Würfelgrösse wächst in den Stufen 8, 12, 16, 24, 32, ... und schrumpft nicht wieder.
+    var ziel = 8; while (ziel < mx * 1.08) ziel = (ziel & (ziel - 1)) === 0 ? ziel * 1.5 : ziel / 1.5 * 2;
+    if (ziel > R3) R3 = ziel;
+    R3zeig = B.bewegt ? R3zeig + (R3 - R3zeig) * Math.min(1, 3 * B.dt) : R3;
+    var f = 1 / R3zeig, g = R3 / R3zeig;
+    ctx.save(); ctx.beginPath(); ctx.rect(A.x, A.y, A.w, A.h); ctx.clip();
+    // Würfel mit Kantenlänge 2 R3 und die drei Achsen.
+    for (var a = 0; a < 3; a++) for (var u = -1; u <= 1; u += 2) for (var v = -1; v <= 1; v += 2) {
+      var p0 = [0, 0, 0], p1 = [0, 0, 0];
+      p0[a] = -g; p1[a] = g; p0[(a + 1) % 3] = p1[(a + 1) % 3] = u * g; p0[(a + 2) % 3] = p1[(a + 2) % 3] = v * g;
+      var s0 = kam.p(p0), s1 = kam.p(p1);
+      B.linie(s0[0], s0[1], s1[0], s1[1], { farbe: 'blei', breite: 1, deck: 0.75 });
+    }
+    for (a = 0; a < 3; a++) {
+      var q0 = [0, 0, 0], q1 = [0, 0, 0]; q0[a] = -g; q1[a] = g;
+      var r0 = kam.p(q0), r1 = kam.p(q1);
+      B.linie(r0[0], r0[1], r1[0], r1[1], { farbe: 'blei', breite: 1, strich: [2, 5], deck: 0.8 });
+    }
+    B.ueberdruck(function () {
+      ctx.strokeStyle = tinte(); ctx.lineWidth = 1.5;
+      for (w = 0; w < gezeigt; w++) {
+        n = laenge[w]; t = schweif[w]; var anfang = (kopf[w] - n + TL) % TL;
+        ctx.beginPath();
+        for (j = 0; j < n; j++) {
+          var k = 3 * ((anfang + j) % TL);
+          p = kam.p([t[k] * f, t[k + 1] * f, t[k + 2] * f]);
+          if (j) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]);
+        }
+        p = kam.p([X[w] * f, Y[w] * f, Z[w] * f]); ctx.lineTo(p[0], p[1]);
+        ctx.stroke();
+      }
+    });
+    for (w = 0; w < gezeigt; w++) { p = kam.p([X[w] * f, Y[w] * f, Z[w] * f]); B.kreis(p[0], p[1], 3.2, { fuell: 'tinte' }); }
+    var o = kam.p([0, 0, 0]);
+    B.kreis(o[0], o[1], 4 + 7 * blitz, { fuell: 'rot' });
+    B.kreis(o[0], o[1], 4 + 7 * blitz, { rand: 'weiss', breite: 1.5 });
+    ctx.restore();
+    B.text('Würfel ±' + R3, A.x + 14, A.y + 12, { anker: 'l', gr: 12, fett: 560, farbe: 'blei' });
+  }
+
+  // Gewichte q(j,k,l) im Dreieck. Liefert das grösste Gewicht.
+  var LF = [0]; for (i = 1; i <= 90; i++) LF.push(LF[i - 1] + Math.log(i));
+  function dreieck(A, n) {
+    var seite = Math.min(A.w - 70, (A.h - 56) * 2 / Math.sqrt(3)), hoch = seite * Math.sqrt(3) / 2;
+    var mx = A.x + A.w / 2, oy = A.y + (A.h - hoch) / 2 + 6, ln3 = Math.log(3), j, k, l;
+    var Pj = [mx, oy], Pk = [mx - seite / 2, oy + hoch], Pl = [mx + seite / 2, oy + hoch];
+    B.pfad([Pj, Pk, Pl], { zu: true, farbe: 'blei', breite: 1 });
+    var jm = Math.floor(n / 3), km = Math.floor((n - jm) / 2), lm = n - jm - km;
+    var qmax = Math.exp(LF[n] - LF[jm] - LF[km] - LF[lm] - n * ln3), rmax = Math.max(1.8, seite / n * 0.58), spitzen = [];
+    B.ueberdruck(function () {
+      ctx.fillStyle = B.farbe('blau'); ctx.beginPath();
+      for (j = 0; j <= n; j++) for (k = 0; k <= n - j; k++) {
+        l = n - j - k;
+        var q = Math.exp(LF[n] - LF[j] - LF[k] - LF[l] - n * ln3), r = rmax * Math.sqrt(q / qmax);
+        if (r < 0.3) continue;
+        var px = (j * Pj[0] + k * Pk[0] + l * Pl[0]) / n, py = (j * Pj[1] + k * Pk[1] + l * Pl[1]) / n;
+        if (q > qmax * 0.999999) { spitzen.push([px, py]); continue; }
+        ctx.moveTo(px + r, py); ctx.arc(px, py, r, 0, 6.2832);
+      }
+      ctx.fill();
+    });
+    spitzen.forEach(function (p) { B.kreis(p[0], p[1], rmax, { fuell: 'rot' }); });
+    var gr = B.klemm(B.w / 34, 13, 17);
+    B.marke('eckeJ', 'j = n', Pj[0], Pj[1] - 6, { basis: 'u', gr: gr });
+    B.marke('eckeK', 'k = n', Pk[0] - 4, Pk[1] + 6, { basis: 'o', anker: 'l', gr: gr });
+    B.marke('eckeL', 'l = n', Pl[0] + 4, Pl[1] + 6, { basis: 'o', anker: 'r', gr: gr });
+    return qmax;
+  }
+
+  // Die drei Teilsummen über n, n logarithmisch. `hervor` ist die betonte Dimension.
+  function schaubild(C, hervor) {
+    var x0 = C.x + 30, x1 = C.x + C.w - 16, yo = C.y + 12, yu = C.y + C.h - 22, YMAX = 6, d, k;
+    var PX = function (n) { return x0 + Math.log10(n) / 6 * (x1 - x0); };
+    var PY = function (v) { return yu - Math.min(v, YMAX * 1.1) / YMAX * (yu - yo); };
+    var klein = B.klemm(B.w / 44, 11, 13);
+    B.linie(x0, yu, x1, yu, { breite: 1 }); B.linie(x0, yo, x0, yu, { breite: 1 });
+    for (k = 0; k <= 6; k++) {
+      B.linie(PX(Math.pow(10, k)), yu, PX(Math.pow(10, k)), yu + 4, { breite: 1 });
+      if (k % 2 === 0 || x1 - x0 > 420) B.marke('zehn' + k, k === 0 ? '1' : k === 1 ? '10' : '10^{' + k + '}', PX(Math.pow(10, k)), yu + 5, { basis: 'o', gr: klein + 1 });
+    }
+    for (k = 0; k <= YMAX; k += 2) {
+      B.linie(x0 - 4, PY(k), x0, PY(k), { breite: 1 });
+      B.text(String(k), x0 - 7, PY(k), { anker: 'r', gr: klein, fett: 560 });
+    }
+    ctx.save(); ctx.beginPath(); ctx.rect(x0, yo - 2, x1 - x0 + 2, yu - yo + 2); ctx.clip();
+    for (d = 1; d <= 3; d++) {
+      if (d === hervor) continue;
+      kurve(d, { farbe: hervor ? 'blei' : 'tinte', breite: hervor ? 1.6 : 2 });
+    }
+    if (hervor) kurve(hervor, { farbe: 'blau', breite: 2.8 });
+    ctx.restore();
+    function kurve(d, stil) {
+      var pk = []; for (var q = 0; q < PKT; q++) pk.push([PX(stuetz[q]), PY(grob[d - 1][q])]);
+      B.pfad(pk, stil);
+    }
+    function name(d, x, y, anker) {
+      B.marke('kurve' + d, 'd = ' + d, x, y, { anker: anker, gr: klein + 2, farbe: d === hervor ? 'blau' : hervor ? 'blei' : 'tinte' });
+    }
+    name(1, PX(28) + 8, PY(5.2), 'l');
+    name(2, PX(3e4), PY(reihe(2, 3e4)) - 12, 'r');
+    name(3, x1 - 2, PY(0.516) - 11, 'r');
+    // Gezählte mittlere Zahl der Rückkehren der Läufer.
+    var halbe = Math.floor(zeit / 2), mittel = summeRet / L;
+    if (halbe >= 1 && halbe <= NGR && mittel <= YMAX) {
+      B.kreis(PX(halbe), PY(mittel), 5.5, { fuell: 'rot' });
+      B.kreis(PX(halbe), PY(mittel), 5.5, { rand: 'weiss', breite: 1.2 });
+    }
+  }
+
+  function tausend(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '\\,'); }
+  function komma(v, st) { return v.toFixed(st).replace('.', '{,}'); }
+
+  var DIM = [2, 1, 2, 1, 2, 3, 3], LAEUFER = [5, 1, 5, 5, 5, 5, 5], TEMPO = [3, 1, 3, 3, 2, 3, 3];
+  return {
+    schritt: function (s, vorher) {
+      // Startwert 497 liefert in den ersten 150 Schritten zehn Rückkehren. So ist der Farbwechsel sofort zu sehen.
+      festeSaat = s === 1 ? 497 : 0;
+      dim = DIM[s]; L = LAEUFER[s]; dimW.wert = dim; anzW.wert = L; tempoR.wert = TEMPO[s];
+      nTri.zeige(s === 6); dimW.zeige(s !== 6); anzW.zeige(s !== 6); tempoR.zeige(s !== 6); neuK.zeige(s !== 6);
+      if (!((s === 5 && vorher === 6) || (s === 6 && vorher === 5)) || s === vorher) frisch = true;
+    },
+    zeichne: function () {
+      var s = B.schritt, zweizeilig = B.w < 560 && s >= 2 && s !== 6, zh = zweizeilig ? 56 : 36;
+      var H = B.h - zh, hb = s >= 2 ? B.klemm(H * 0.3, 84, 200) : 0;
+      var A = { x: 0, y: 0, w: B.w, h: H - hb }, C = { x: 0, y: H - hb, w: B.w, h: hb };
+      feldA = A;
+      var key = dim + ':' + L + ':' + A.w + 'x' + A.h;
+      if (key !== feldKey) { feldKey = key; frisch = true; }
+      if (frisch) neu(A);
+      kam.ziehen = dim === 3 && s !== 6; B.cursor(kam.ziehen ? 'grab' : 'default');
+
+      // Rechnen.
+      var jeBild = TEMPI[tempoR.wert];
+      takt = Math.max(1, Math.round(jeBild / 6));
+      akku += jeBild * B.dt * 60;
+      var K = Math.floor(akku); akku -= K;
+      if (zeit + K > 2 * NGR) K = 0;
+      laufe(K, A);
+      blitz *= Math.exp(-5 * B.dt);
+
+      var gr = B.klemm(B.w / 31, 12, 17), tex1, tex2 = '';
+      if (s === 6) {
+        var n = nTri.wert, qmax = dreieck(A, n);
+        tex1 = 'n = ' + n + ',\\qquad m_n = ' + komma(qmax, 4) + ' \\le \\tfrac{3}{2n} = ' + komma(1.5 / n, 4);
+      } else {
+        if (dim === 1) ansicht1(A); else if (dim === 2) ansicht2(A, s === 4); else ansicht3(A);
+        tex1 = '\\text{Schritte: }' + tausend(zeit) + ',\\qquad\\text{Rückkehren je Läufer: }' + komma(summeRet / L, L === 1 ? 0 : 1);
+        if (s >= 2) tex2 = '\\sum_{k\\le ' + tausend(Math.floor(zeit / 2)) + '}P(S_{2k}=0) = ' + komma(reihe(dim, Math.floor(zeit / 2)), dim === 3 ? 3 : 2);
+      }
+      if (hb) schaubild(C, s === 2 ? 0 : dim);
+      if (zweizeilig) {
+        B.marke('werte1', tex1, B.w / 2, B.h - zh + 14, { gr: gr });
+        B.marke('werte2', tex2, B.w / 2, B.h - 17, { gr: gr });
+      } else {
+        B.marke('werte1', tex1 + (tex2 ? ',\\qquad ' + tex2 : ''), B.w / 2, B.h - zh / 2 + 2, { gr: gr });
+      }
+    }
+  };
+});
+</script>
+</body>
+</html>
