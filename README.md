@@ -1,5 +1,7 @@
 # Zwölf Stufen
 
+**[Buch online lesen](https://thepmm.github.io/bbew/)**
+
 **36 mathematische Beweise in bewegten Bildern.** Weshalb ergeben die ersten
 zwölf ungeraden Zahlen zusammen ein Quadrat aus 144 Kästchen? Das Titelbild
 zeigt den Grund. Jeder farbige Winkel führt zu einer der zwölf Stufen.
@@ -13,9 +15,8 @@ unabhängig fachlich begutachtet.
 
 ## Das Buch öffnen
 
-Über den Website-Link im Abschnitt **About** des Repositorys lässt sich das
-Buch nach der Freischaltung im Browser lesen. Für eine lokale Kopie auf GitHub **Code → Download ZIP**
-wählen, das Archiv ganz entpacken und `index.html` öffnen. Die Schriften und
+Für eine lokale Kopie auf GitHub **Code → Download ZIP** wählen,
+das Archiv ganz entpacken und `index.html` öffnen. Die Schriften und
 der Formelsatz sind enthalten. Zum Lesen und Ausprobieren genügt ein moderner
 Browser mit JavaScript. Eine Installation ist nicht nötig.
 
